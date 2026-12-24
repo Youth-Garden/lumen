@@ -74,7 +74,8 @@ Each run records both responses, the admin count and the number of audit rows. A
 | The role is assigned again | The next request works |
 | A1 removes one permission from a role held by three people | All three are affected on the next request (AC-231) |
 | Rights removed while a slow save by that person is running | Role and account commands check again inside the transaction and give 403; other commands may finish |
-| Lock an account with an open session | Next request 401; refresh and sign-in refused; no session rows left (AC-213) |
+| Lock an account with an open session | Next request 401; refresh 401 `AUTH_INVALID_CREDENTIALS`; sign-in 403 `AUTH_ACCOUNT_LOCKED`; no session rows left (AC-213) |
+| Locked staff member calls an admin endpoint | 401; no audit row and no missing-permission log line |
 | Unlock | Can sign in again; the old session does not come back |
 | Two admins save the same role one after the other | Second gets 409; first change kept (AC-234) |
 | Same assignment sent twice in parallel | Both succeed, one row, one audit row (AC-240) |
