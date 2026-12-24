@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings | Lumen</title>
+<link rel="stylesheet" href="../admin-mockup/admin.css">
+<link rel="stylesheet" href="../dashboard-mockup/dash.css">
+<link rel="stylesheet" href="learner.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="../admin-mockup/admin.js"></script>
+<script src="learner.js"></script>
+<script>
+// ?state=data|loading|error|paused|badtime|noday|savefail  &open=delete|code|badcode|lastadmin|mailfail  &export=busy|failed|limit
+const current = 'settings';
+const pageTitle = () => t('Cài đặt', 'Settings');
+let app = true, mail = state === 'paused', saved = { devices: [['Edge', 'Windows', 'monitor', t('hôm nay, 09:12', 'today at 09:12'), t('3 tháng 12', 'December 3'), true], ['Chrome', 'Android', 'phone', t('hôm qua, 21:40', 'yesterday at 21:40'), t('18 tháng 11', 'November 18')], [null, null, 'monitor', t('12 tháng 12', 'December 12'), t('12 tháng 12', 'December 12')]] };
+const toggle = (id, label, note, on) => `<div class="r"><span class="tx"><label for="${id}"><b>${label}</b></label><span class="small sub" id="${id}-n">${note}</span></span><span class="sw"><input type="checkbox" role="switch" id="${id}" aria-describedby="${id}-n" ${on ? 'checked' : ''}><i></i></span></div>`;
+const section = (id, title, body, note = '') => `<section aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${note ? `<p class="small sub">${note}</p>` : '<div style="height:8px"></div>'}<div class="card">${body}</div></section>`;
+const row = (title, note, action) => `<div class="r ${title ? '' : 'wrapm'}"><span class="tx">${title ? `<b>${title}</b><span class="small sub">${note}</span>` : note}</span>${action}</div>`;
+function reminders() {
+  const on = app || mail, note = t('Lumen chỉ nhắc khi có từ cần ôn và hôm đó bạn chưa học.', 'Lumen reminds you only when words are due and you have not studied that day.');
+  if (state === 'loading') return section('s-rem', t('Lời nhắc', 'Reminders'), loading(bones('60%', '60%', '40%')), note);
+  const days = lang === 'en' ? [['Mon', 'Monday'], ['Tue', 'Tuesday'], ['Wed', 'Wednesday'], ['Thu', 'Thursday'], ['Fri', 'Friday'], ['Sat', 'Saturday'], ['Sun', 'Sunday']] : [['T2', 'Thứ Hai'], ['T3', 'Thứ Ba'], ['T4', 'Thứ Tư'], ['T5', 'Thứ Năm'], ['T6', 'Thứ Sáu'], ['T7', 'Thứ Bảy'], ['CN', 'Chủ Nhật']];
+  return section('s-rem', t('Lời nhắc', 'Reminders'), `${toggle('in-app', t('Trong ứng dụng', 'In the app'), t('Hiện trong mục Thông báo.', 'Shown in Notifications.'), app)}${toggle('by-mail', t('Qua email', 'By email'), t('Gửi đến an@lumen.test.', 'Sent to an@lumen.test.'), mail)}${state === 'paused' ? `<p class="note" style="margin:0 0 12px">${t('Bạn đã nghỉ hơn 14 ngày nên email đang tạm ngừng. Email sẽ gửi lại sau phiên học tới.', 'You have been away for more than 14 days, so emails are on hold. They start again after your next session.')}</p>` : ''}
+  ${on ? `<div class="r" style="border-top:1px solid color-mix(in srgb,var(--border) 45%,transparent)"><span class="tx"><label for="time"><b>${t('Giờ nhắc', 'Time')}</b></label><span class="small sub">${t('Theo múi giờ Asia/Ho_Chi_Minh.', 'In the time zone Asia/Ho_Chi_Minh.')}</span>${state === 'badtime' ? `<span class="err" id="time-e">${t('Chọn giờ chẵn hoặc giờ rưỡi, từ 05:00 đến 23:00.', 'Choose a full or half hour from 05:00 to 23:00.')}</span>` : ''}</span><select class="sel" id="time" style="min-height:44px" ${state === 'badtime' ? 'aria-invalid="true" aria-describedby="time-e"' : ''}><option>19:30</option><option selected>20:00</option><option>20:30</option></select></div>
+  <div class="block" role="group" aria-labelledby="days"><b id="days">${t('Ngày nhắc', 'Days')}</b><div class="wd">${days.map(([short, full]) => `<label><input type="checkbox" aria-label="${full}" ${state === 'noday' ? '' : 'checked'}><span aria-hidden="true">${short}</span></label>`).join('')}</div>${state === 'noday' ? `<p class="err" role="alert">${t('Chọn ít nhất một ngày.', 'Choose at least one day.')}</p>` : ''}</div>` : ''}${state === 'savefail' ? `<p class="errs" role="alert">${t('Chưa lưu được lời nhắc. Hãy thử lại.', 'Could not save the reminders. Try again.')}</p>` : ''}`, note);
+}
+function devices() {
+  const title = t('Thiết bị', 'Devices');
+  if (state === 'loading') return section('s-dev', title, loading(bones('50%', '50%')));
+  if (state === 'error') return section('s-dev', title, `<div class="r wrapm"><span class="tx" role="alert">${t('Không tải được danh sách thiết bị.', 'Could not load the devices.')}</span><button class="btn">${t('Thử lại', 'Try again')}</button></div>`);
+  const name = ([browser, system]) => (browser ? t(`${browser} trên ${system}`, `${browser} on ${system}`) : t('Thiết bị không rõ', 'Unknown device'));
+  return section('s-dev', title, `<ul class="rows">${saved.devices.map((device, index) => `<li><div class="r"><span class="dot">${icon(device[2])}</span><span class="tx"><b>${name(device)}</b><span class="small sub">${device[5] ? `${t('Thiết bị này', 'This device')}. ` : `${t(`Dùng gần nhất ${device[3]}`, `Last used ${device[3]}`)}. `}${t(`Đăng nhập ${device[4]}`, `Signed in ${device[4]}`)}</span></span>${device[5] ? '' : `<button class="btn" data-out="${index}" aria-label="${t(`Đăng xuất ${name(device)}`, `Sign out ${name(device)}`)}">${t('Đăng xuất', 'Sign out')}</button>`}</div></li>`).join('')}</ul>${saved.devices.length > 1 ? `<div class="r" style="border-top:1px solid color-mix(in srgb,var(--border) 45%,transparent)"><button class="btn ghost" id="out-all" style="margin-left:-14px">${t('Đăng xuất mọi thiết bị khác', 'Sign out all other devices')}</button></div>` : ''}`);
+}
+function yourData() {
+  const mode = query.get('export'), busy = mode === 'busy';
+  return section('s-data', t('Dữ liệu của bạn', 'Your data'), `${row('', t('Một tệp JSON gồm tài khoản, tiến độ, thư mục riêng và lịch sử ôn.', 'One JSON file with your account, progress, private folders and review history.'), `<button class="btn" id="export" ${busy ? 'disabled' : ''}>${busy ? t('Đang chuẩn bị tệp…', 'Preparing the file…') : `${icon('download')}${t('Tải dữ liệu của tôi', 'Download my data')}`}</button>`)}${mode === 'failed' ? `<p class="errs" role="alert">${t('Chưa tải được dữ liệu. Hãy thử lại.', 'Could not download your data. Try again.')}</p>` : ''}${mode === 'limit' ? `<p class="errs" role="alert">${t('Bạn đã tải 3 lần trong một giờ. Thử lại lúc 10:30.', 'You have downloaded 3 times within an hour. Try again at 10:30.')}</p>` : ''}${row('', t('Không thể hoàn tác việc này.', 'This cannot be undone.'), `<button class="btn bad" id="delete">${t('Xóa tài khoản', 'Delete account')}</button>`)}`);
+}
+// Profile, appearance, streak freezes and the daily goal keep the content they have in the code today.
+const view = () => `<div class="page"><h1>${pageTitle()}</h1><div class="set2">
+  ${section('s-pro', t('Hồ sơ', 'Profile'), `<div class="r"><span class="ava" style="width:48px;height:48px" aria-hidden="true">AN</span><span class="tx"><b>An</b><span class="small sub">an@lumen.test</span></span><button class="btn">${icon('edit')}${t('Chỉnh sửa', 'Edit')}</button></div>`, t('Tên và ảnh của bạn hiện trên bảng xếp hạng.', 'Your name and picture appear on the leaderboard.'))}
+  ${section('s-study', t('Học tập', 'Study'), `${row(t('Mục tiêu hằng ngày', 'Daily goal'), t('10 phút', '10 minutes'), `<button class="btn">${t('Thay đổi', 'Change')}</button>`)}${row(t('Giới hạn mỗi ngày', 'Daily limits'), t('10 từ mới, 100 lượt ôn', '10 new words, 100 reviews'), `<button class="btn">${t('Thay đổi', 'Change')}</button>`)}${row(t('Trình độ', 'Level'), 'B1', `<button class="btn">${t('Thay đổi', 'Change')}</button>`)}${row(t('Lượt giữ chuỗi', 'Streak freezes'), t('Còn 2 trên 5 lượt', '2 of 5 left'), `<button class="btn">${t('Mua thêm', 'Buy more')}</button>`)}`)}
+  ${reminders()}
+  ${section('s-look', t('Giao diện', 'Appearance'), `<div class="r"><span class="tx"><label for="th"><b>${t('Chế độ giao diện', 'Theme')}</b></label></span><select class="sel" id="th" style="min-height:44px"><option>${t('Hệ thống', 'System')}</option><option>${t('Sáng', 'Light')}</option><option>${t('Tối', 'Dark')}</option></select></div><div class="r"><span class="tx"><label for="ln"><b>${t('Ngôn ngữ', 'Language')}</b></label></span><select class="sel" id="ln" style="min-height:44px"><option lang="vi">Tiếng Việt</option><option lang="en" ${lang === 'en' ? 'selected' : ''}>English</option></select></div>`)}
+  ${devices()}${yourData()}
+  <nav class="row small" aria-label="${t('Thông tin', 'Information')}">${[[t('Trợ giúp', 'Help'), 'help'], [t('Điều khoản', 'Terms'), 'terms'], [t('Chính sách quyền riêng tư', 'Privacy Policy'), 'privacy'], [t('Nguồn dữ liệu', 'Data sources'), 'sources']].map(([text, doc]) => `<a class="btn ghost" href="reading.html?doc=${doc}">${text}</a>`).join('')}<a class="btn ghost" href="mailto:support@lumen.test">${t('Liên hệ hỗ trợ', 'Contact support')}</a></nav></div></div>`;
+const askDelete = (error = '') => show('del', t('Xóa tài khoản của bạn?', 'Delete your account?'), `<p>${t('Bạn sẽ mất vĩnh viễn:', 'You will lose for good:')}</p><ul class="loss">${[t('Tiến độ và lịch ôn của mọi từ', 'Your progress and review schedule for every word'), t('Thư mục riêng và các từ đã lưu trong đó', 'Your private folders and the words saved in them'), t('Chuỗi ngày, lượt giữ chuỗi, XP và huy hiệu', 'Your streak, streak freezes, XP and badges'), t('Kết quả nghe chép, thông báo và cài đặt', 'Your dictation results, notifications and settings')].map((text) => `<li>${text}</li>`).join('')}</ul><p><b>${t('Không thể hoàn tác việc này.', 'This cannot be undone.')}</b></p>${error ? `<p class="errs" style="margin:0" role="alert">${error}</p>` : ''}<button class="btn">${icon('download')}${t('Tải dữ liệu trước khi xóa', 'Download your data first')}</button><button class="btn bad" id="send">${t('Gửi mã', 'Send code')}</button>`);
+function askCode(wrong) {
+  show('cod', t('Xóa tài khoản của bạn?', 'Delete your account?'), `<p>${t('Đã gửi mã đến an@lumen.test. Mã dùng được trong 10 phút.', 'We sent a code to an@lumen.test. It works for 10 minutes.')}</p><div class="f"><label for="code">${t('Mã 6 chữ số', '6-digit code')}</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="font-size:20px;letter-spacing:.3em" ${wrong ? 'aria-invalid="true" value="482913"' : ''} aria-describedby="code-h"><span class="h err" id="code-h">${wrong ? t('Mã không đúng hoặc đã hết hạn. Kiểm tra lại hoặc gửi mã mới.', 'The code is wrong or has expired. Check it or send a new one.') : ''}</span></div><button class="btn bad" id="final" ${wrong ? '' : 'disabled'}>${t('Xóa vĩnh viễn', 'Delete for good')}</button><button class="btn ghost" id="again">${t('Gửi mã mới', 'Send a new code')}</button>`);
+  $('#code').focus(); $('#code').oninput = () => { $('#final').disabled = !/^\d{6}$/.test($('#code').value); };
+}
+function after() {
+  const both = (id, change) => { if ($(id)) $(id).onchange = (event) => { change(event.target.checked); shell(); $(id).focus(); toast(t('Đã lưu lời nhắc.', 'Reminders saved.')); }; };
+  both('#in-app', (value) => { app = value; }); both('#by-mail', (value) => { mail = value; });
+  document.querySelectorAll('[data-out]').forEach((button) => { button.onclick = () => { const label = button.getAttribute('aria-label').replace(/^(Đăng xuất|Sign out) /, ''); saved.devices.splice(+button.dataset.out, 1); shell(); $('#s-dev').setAttribute('tabindex', '-1'); $('#s-dev').focus(); toast(t(`Đã đăng xuất ${label}.`, `Signed out ${label}.`)); }; });
+  if ($('#out-all')) $('#out-all').onclick = () => { saved.devices.length = 1; shell(); toast(t('Đã đăng xuất các thiết bị khác.', 'Signed out all other devices.')); };
+  $('#delete').onclick = () => { askDelete(); $('#send').onclick = () => askCode(); };
+  const open = query.get('open'); if (open === 'delete') askDelete(); if (open === 'code') askCode(); if (open === 'badcode') askCode(true);
+  if (open === 'lastadmin') askDelete(t('Bạn là quản trị viên duy nhất đang hoạt động. Hãy thêm một quản trị viên khác trước.', 'You are the only active admin. Add another admin first.')); if (open === 'mailfail') askDelete(t('Chưa gửi được mã. Tài khoản của bạn vẫn còn nguyên.', 'Could not send the code. Your account is unchanged.'));
+}
+shell();
+</script>
+</body>
+</html>

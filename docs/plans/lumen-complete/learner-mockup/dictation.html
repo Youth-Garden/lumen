@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictation | Lumen</title>
+<link rel="stylesheet" href="../admin-mockup/admin.css">
+<link rel="stylesheet" href="../dashboard-mockup/dash.css">
+<link rel="stylesheet" href="learner.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="../admin-mockup/admin.js"></script>
+<script src="learner.js"></script>
+<script>
+// ?screen=list|exercise|result
+// list: state=data|empty|nomatch|loading|error &level=A1..C2 | exercise: state=data|playing|audio-loading|audio-error|voice|no-voice|last|leave|empty-check|submitting|submit-error|loading|missing | result: state=data|perfect|repeat|zero
+const current = 'dictation', screen = query.get('screen') || 'list';
+let level = query.get('level') || '';
+const pageTitle = () => t('Nghe chép', 'Dictation');
+const lessons = [['A1', t('Ở quán cà phê', 'At the café'), 6, 45, 100], ['A1', t('Gia đình tôi', 'My family'), 5, 38, 72], ['A2', t('Hỏi đường', 'Asking the way'), 7, 62, null], ['A2', t('Đặt phòng khách sạn', 'Booking a hotel room'), 8, 70, null], ['B1', t('Một ngày làm việc', 'A day at work'), 8, 85, null], ['B2', t('Thành phố và giao thông', 'Cities and traffic'), 7, 92, null]];
+const time = (seconds) => (seconds < 60 ? t('dưới 1 phút', 'under 1 min') : t(`khoảng ${Math.round(seconds / 60)} phút`, `about ${Math.round(seconds / 60)} min`));
+function list() {
+  const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], head = `<h1>${pageTitle()}</h1><p class="sub" style="margin:-8px 0 16px">${t('Nghe từng câu và gõ lại những gì bạn nghe được.', 'Listen to one sentence at a time and type what you hear.')}</p>`;
+  if (state === 'empty') return head + message(t('Chưa có bài nghe chép', 'No dictation lessons yet'), t('Bài mới sẽ hiện ở đây.', 'New lessons will show here.'), [t('Học từ vựng', 'Study words')]);
+  const filter = `<div class="pick" role="group" aria-label="${t('Trình độ', 'Level')}"><button data-level="" aria-pressed="${!level}">${t('Tất cả', 'All')}</button>${levels.map((value) => `<button data-level="${value}" aria-pressed="${value === level}">${value}</button>`).join('')}</div>`;
+  if (state === 'loading') return head + filter + loading(bones('20%', '100%', '100%', '100%', '100%'));
+  if (state === 'error') return head + filter + failed(t('Không tải được danh sách bài', 'Could not load the lessons'));
+  const found = lessons.filter((lesson) => !level || lesson[0] === level);
+  if (!found.length || state === 'nomatch') return `${head}${filter}${message(t(`Chưa có bài trình độ ${level || 'C2'}`, `No lessons at level ${level || 'C2'} yet`), t('Thử trình độ khác hoặc xem tất cả bài.', 'Try another level or see all lessons.'), [t('Xem tất cả bài', 'Show all lessons'), 'clear'])}`;
+  return head + filter + levels.filter((value) => found.some((lesson) => lesson[0] === value)).map((value) => `<section><h2 class="lv-h">${value}</h2><ul class="rows">${found.filter((lesson) => lesson[0] === value).map(([, title, sentences, seconds, best]) => `<li><a class="r les" href="?screen=exercise"><span class="tx"><b>${title}</b><span class="small sub">${t(`${sentences} câu`, `${sentences} sentences`)}, ${time(seconds)}</span></span><span class="end small">${best === null ? `<span class="sub">${t('Chưa làm', 'Not done yet')}</span>` : `<span class="sub">${t('Điểm cao nhất', 'Best score')}</span><br><b class="num" style="font-size:14px">${best}</b>`}</span>${icon('right')}</a></li>`).join('')}</ul></section>`).join('');
+}
+const typed = ['Can I have a cup of tea, please?', 'sure what you needs', '', '', '', ''];
+let index = state === 'last' || ['empty-check', 'submitting', 'submit-error'].includes(state) ? 5 : 1;
+if (index === 5) typed.splice(2, 4, 'I would like some cake too', 'That is five pounds', '', 'Have a nice day');
+const backLink = () => `<a class="btn ghost" style="margin-left:-14px" href="?screen=list" id="back">${icon('back')}${t('Tất cả bài', 'All lessons')}</a>`;
+function exercise() {
+  if (state === 'missing') return message(t('Không tìm thấy bài này', 'Lesson not found'), t('Bài có thể đã được gỡ.', 'It may have been removed.'), [t('Về danh sách bài', 'Back to the lessons'), 'list'], 'search');
+  if (state === 'loading') return `<div class="ex">${backLink()}<h1 class="sr">${pageTitle()}</h1>${loading(`${bones('40%', '100%')}<div class="hear"></div>${bones('100%', '100%')}`)}</div>`;
+  const last = index === 5, playing = state === 'playing', waiting = state === 'audio-loading', bad = state === 'audio-error', mute = state === 'no-voice', busy = state === 'submitting', filled = typed.filter((text) => text.trim()).length;
+  const status = bad ? `<span role="alert">${t('Không tải được âm thanh. Phần bạn đã gõ vẫn còn.', 'Could not load the audio. What you typed is kept.')}</span><button class="btn">${icon('refresh')}${t('Thử lại', 'Try again')}</button>` : `<span class="sub">${waiting ? t('Đang tải âm thanh', 'Loading audio') : playing ? t('Đang phát', 'Playing') : t('Nghe lại bao nhiêu lần cũng được.', 'Listen as many times as you like.')}</span>`;
+  return `<div class="ex">${backLink()}<h1 style="margin:8px 0 12px">${t('Ở quán cà phê', 'At the café')}</h1><div class="between" style="margin-bottom:8px"><span id="where">${t(`Câu ${index + 1}/6`, `Sentence ${index + 1} of 6`)}</span><span class="sub small">${t(`Đã gõ ${filled} câu`, `${count(filled, 'sentence', 'sentences')} typed`)}</span></div><div class="track" aria-hidden="true"><i style="width:${((index + 1) / 6) * 100}%"></i></div>
+  ${mute ? message(t('Trình duyệt này không đọc được bài', 'This browser cannot read this lesson aloud'), t('Bài này cần giọng đọc của trình duyệt. Hãy mở bằng trình duyệt khác hoặc chọn bài khác.', 'It needs a voice from the browser. Open it in another browser or choose another lesson.'), [t('Chọn bài khác', 'Choose another lesson'), 'list'], 'volume')
+    : `<button class="hear ${playing ? 'play' : ''}" id="hear" ${waiting || bad ? 'disabled style="opacity:.5"' : ''} aria-label="${playing ? t('Nghe lại từ đầu câu', 'Play again from the start') : t('Nghe câu này', 'Play this sentence')}">${icon(playing ? 'refresh' : 'volume')}</button><div class="hint" role="status">${status}</div>${state === 'voice' ? `<p class="small sub center">${t('Bài này dùng giọng máy của trình duyệt.', "This lesson uses the browser's computer voice.")}</p>` : ''}
+    <label class="sr" for="write">${t('Gõ câu bạn nghe được', 'Type the sentence you hear')}</label><textarea class="write" id="write" lang="en" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="500" placeholder="${t('Gõ câu bạn nghe được', 'Type the sentence you hear')}">${typed[index]}</textarea>
+    ${state === 'submit-error' ? `<p class="errs" role="alert">${t('Chưa nộp được bài. Câu trả lời của bạn vẫn còn, hãy thử lại.', 'Could not submit. Your answers are kept, please try again.')}</p>` : ''}
+    <div class="steps2"><button class="btn" id="prev" ${index ? '' : 'disabled'}>${icon('back')}${t('Câu trước', 'Previous')}</button><button class="btn pri" id="next" ${busy || (last && !filled) ? 'disabled' : ''}>${busy ? t('Đang chấm', 'Checking') : last ? t('Nộp bài', 'Submit') : t('Câu tiếp', 'Next')}${last ? '' : ` <kbd class="hide-m">Enter</kbd>`}</button></div>`}</div>`;
+}
+const words = (items) => items.map(([status, expected, answer]) => ({ C: `<span>${expected}</span>`, W: `<span><span class="sr">${t('sai', 'wrong')}: </span><s>${answer}</s> <span class="fix">${expected}</span><small>${t('sai', 'wrong')}</small></span>`, M: `<span><span class="miss">${expected}</span><small>${t('thiếu', 'missing')}</small></span>`, X: `<span><s>${answer}</s><small>${t('thừa', 'extra')}</small></span>` }[status])).join(' ');
+function result() {
+  const perfect = state === 'perfect', zero = state === 'zero', score = perfect ? 100 : zero ? 41 : 78, right = perfect ? 6 : zero ? 0 : 4;
+  const reward = state === 'repeat' ? t('Bạn đã nhận XP cho bài này hôm nay, nên lần này không cộng thêm.', 'You already earned XP for this lesson today, so this time adds none.') : zero ? t('Mỗi câu đúng hoàn toàn được 1 XP.', 'Each fully correct sentence gives 1 XP.') : t(`Bạn nhận được ${right} XP.`, `You earned ${right} XP.`);
+  const all = [[1, 'Can I have a cup of tea, please?', t('Cho tôi một tách trà được không?', 'Can I have a cup of tea, please?'), null], [2, 'Sure, what do you need?', 'Được chứ, bạn cần gì?', [['C', 'Sure,'], ['C', 'what'], ['M', 'do'], ['C', 'you'], ['W', 'need?', 'needs']]], [3, 'I would like some cake too.', 'Tôi cũng muốn một ít bánh ngọt.', null], [4, 'That is five pounds.', 'Hết năm bảng.', [['C', 'That'], ['C', 'is'], ['X', '', 'the'], ['C', 'five'], ['C', 'pounds.']]], [5, 'Here you are.', 'Của bạn đây.', perfect ? null : 'empty']];
+  return `<div class="ex">${backLink()}<h1 tabindex="-1" style="margin:8px 0 0">${t('Ở quán cà phê', 'At the café')}</h1><p class="nb" style="margin-top:16px"><span class="big num">${score}</span><span class="sub">${t('điểm trên 100', 'points out of 100')}</span></p><p style="margin-top:8px">${t(`Đúng ${right}/6 câu.`, `${right} of 6 sentences correct.`)} ${reward}</p><div class="row gap"><button class="btn pri">${t('Chọn bài khác', 'Choose another lesson')}</button><button class="btn">${icon('refresh')}${t('Làm lại', 'Do it again')}</button></div>
+  <ol class="res">${all.map(([number, text, meaning, tokens]) => { const good = !tokens || perfect; return `<li><span class="k small ${good ? '' : 'sub'}">${t(`Câu ${number}`, `Sentence ${number}`)}: ${good ? t('đúng', 'correct') : tokens === 'empty' ? t('bỏ trống', 'left empty') : t('chưa đúng', 'not correct yet')}</span>${good || tokens === 'empty' ? '' : `<p class="tok" lang="en">${words(tokens)}</p>`}<p lang="en" style="font-weight:600">${text}</p><p class="sub" lang="vi">${number === 1 ? 'Cho tôi một tách trà được không?' : meaning}</p><button class="icon" aria-label="${t(`Nghe câu ${number}`, `Play sentence ${number}`)}">${icon('volume')}</button></li>`; }).join('')}</ol></div>`;
+}
+const view = () => (screen === 'list' ? `<div class="page">${list()}</div>` : screen === 'exercise' ? exercise() : result());
+function after() {
+  document.querySelectorAll('[data-level]').forEach((button) => { button.onclick = () => { level = button.dataset.level; if (state === 'nomatch') state = 'data'; shell(); $(`[data-level="${level}"]`)?.focus(); }; });
+  if ($('[data-act=clear]')) $('[data-act=clear]').onclick = () => { level = ''; state = 'data'; shell(); };
+  if ($('[data-act=list]')) $('[data-act=list]').onclick = () => { location.search = '?screen=list'; };
+  const move = (step) => { typed[index] = $('#write').value; if (step > 0 && index === 5) return submit(); index += step; state = 'data'; shell(); $('#write').focus(); say($('#where').textContent); };
+  if ($('#write')) {
+    $('#prev').onclick = () => move(-1); $('#next').onclick = () => move(1);
+    $('#hear').onclick = () => { state = 'playing'; typed[index] = $('#write').value; shell(); $('#write').focus(); };
+    $('#write').onkeydown = (event) => { if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); move(1); } };
+    $('#back').onclick = (event) => { typed[index] = $('#write').value; if (typed.some((text) => text.trim())) { event.preventDefault(); leave(); } };
+  }
+  if (state === 'leave') leave(); if (state === 'empty-check') submit();
+}
+const leave = () => { show('lv', t('Rời bài này?', 'Leave this lesson?'), `<p>${t('Những câu bạn đã gõ chưa được nộp và sẽ mất.', 'The sentences you typed are not submitted and will be lost.')}</p><a class="btn bad" href="?screen=list">${t('Rời bài', 'Leave')}</a>`); };
+function submit() { const left = typed.filter((text) => !text.trim()).length; if (!left) { location.search = '?screen=result'; return; } show('sb', t(`Còn ${left} câu bỏ trống`, `${count(left, 'sentence is', 'sentences are')} empty`), `<p>${t('Câu bỏ trống được 0 điểm. Đóng hộp này nếu bạn muốn làm tiếp.', 'Empty sentences score 0. Close this box to keep working.')}</p><a class="btn pri" href="?screen=result">${t('Vẫn nộp bài', 'Submit anyway')}</a>`); }
+shell();
+</script>
+</body>
+</html>

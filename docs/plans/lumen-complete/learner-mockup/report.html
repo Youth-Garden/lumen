@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report an error | Lumen</title>
+<link rel="stylesheet" href="../admin-mockup/admin.css">
+<link rel="stylesheet" href="../dashboard-mockup/dash.css">
+<link rel="stylesheet" href="learner.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="../admin-mockup/admin.js"></script>
+<script src="learner.js"></script>
+<script>
+// The form opened from word details and from the answer panel. ?state=data|noreason|nonote|limit|failed|gone|sending
+const current = 'words';
+const pageTitle = () => 'agreement';
+const reasons = () => [t('Nghĩa', 'Meaning'), t('Ví dụ', 'Example'), t('Phát âm hoặc âm thanh', 'Pronunciation or audio'), t('Hình ảnh', 'Picture'), t('Trình độ', 'Level'), t('Khác', 'Other')];
+const view = () => `<div class="page"><h1 lang="en">agreement</h1><p class="sub">${t('thỏa thuận', 'a decision made together')}</p><button class="btn ghost gap" id="open" style="margin-left:-14px">${icon('flag')}${t('Báo lỗi', 'Report an error')}</button></div>`;
+const limits = () => ({ limit: t('Hôm nay bạn đã gửi 20 báo lỗi. Hãy gửi tiếp vào ngày mai.', 'You have sent 20 reports today. You can send more tomorrow.'), failed: t('Chưa gửi được. Hãy thử lại.', 'Could not send the report. Try again.'), gone: t('Không tìm thấy từ này.', 'This word was not found.') });
+function form(status) {
+  const other = status === 'nonote', picked = ['failed', 'limit', 'gone', 'sending'].includes(status) ? 1 : other ? 5 : -1, problem = limits()[status];
+  show('rp', t('“agreement” sai ở đâu?', 'What is wrong with “agreement”?'), `<fieldset class="opts" aria-labelledby="rp-t" ${status === 'noreason' ? 'aria-describedby="rp-e"' : ''}>${reasons().map((text, index) => `<label><input type="radio" name="why" value="${index}" ${index === picked ? 'checked' : ''}>${text}</label>`).join('')}</fieldset>${status === 'noreason' ? `<p class="err" id="rp-e" role="alert" style="margin:0">${t('Chọn chỗ bị sai.', 'Choose what is wrong.')}</p>` : ''}<div class="f"><label for="note" id="note-l">${other ? t('Mô tả lỗi', 'Describe the error') : t('Ghi chú (không bắt buộc)', 'Note (optional)')}</label><textarea id="note" maxlength="500" aria-describedby="note-h" ${other ? 'aria-invalid="true"' : ''}></textarea><span class="h ${other ? 'err' : ''}" id="note-h">${other ? t('Hãy mô tả lỗi.', 'Describe the error.') : t('Tối đa 500 ký tự. Đừng ghi thông tin cá nhân.', 'Up to 500 characters. Do not include personal information.')}</span></div>${problem ? `<p class="errs" role="alert" style="margin:0">${problem}</p>` : ''}<button class="btn pri" id="send" ${status === 'sending' ? 'disabled' : ''}>${t('Gửi', 'Send')}</button>`);
+  document.querySelectorAll('[name=why]').forEach((input) => { input.onchange = () => { $('#note-l').textContent = input.value === '5' ? t('Mô tả lỗi', 'Describe the error') : t('Ghi chú (không bắt buộc)', 'Note (optional)'); }; });
+  $('#send').onclick = () => { const chosen = $('[name=why]:checked'); if (!chosen) form('noreason'); else if (chosen.value === '5' && !$('#note').value.trim()) form('nonote'); else { $('#rp').close(); toast(t('Đã gửi báo lỗi. Cảm ơn bạn.', 'Report sent. Thank you.')); } };
+}
+function after() { $('#open').onclick = () => form(); form(state); }
+shell();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help | Lumen</title>
+<link rel="stylesheet" href="../admin-mockup/admin.css">
+<link rel="stylesheet" href="../dashboard-mockup/dash.css">
+<link rel="stylesheet" href="learner.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="../admin-mockup/admin.js"></script>
+<script src="learner.js"></script>
+<script>
+// ?doc=help|terms|privacy|sources|unsubscribe  &signedout=1 (no menu)  &state=done|failed for unsubscribe. Only titles are final; BA writes the body later.
+const current = 'help', doc = query.get('doc') || 'help', plain = query.has('signedout') || doc === 'unsubscribe';
+const pageTitle = () => ({ help: t('Trợ giúp', 'Help'), terms: t('Điều khoản', 'Terms'), privacy: t('Chính sách quyền riêng tư', 'Privacy Policy'), sources: t('Nguồn dữ liệu', 'Data sources'), unsubscribe: t('Ngừng nhận email nhắc?', 'Stop reminder emails?') }[doc]);
+const helpSections = () => [['start', t('Bắt đầu', 'Getting started')], ['session', t('Một phiên học diễn ra thế nào', 'How a session works')], ['ratings', t('Bốn mức đánh giá', 'The four ratings')], ['memory', t('Vì sao từ quay lại và cây có nghĩa gì', 'Why words come back and what the plants mean')], ['limits', t('Giới hạn mỗi ngày và học lại sau khi nghỉ', 'Daily limits and coming back after a break')], ['streak', t('Mục tiêu, chuỗi ngày và lượt giữ chuỗi', 'Goal, streak and freezes')], ['offline', t('Học khi không có mạng', 'Studying offline')], ['reminders', t('Lời nhắc', 'Reminders')], ['data', t('Dữ liệu của bạn', 'Your data')], ['contact', t('Báo lỗi và liên hệ', 'Reporting an error and contact')]];
+const blank = () => `<div aria-hidden="true" style="display:grid;gap:12px;padding-top:6px"><span class="sk" style="width:100%"></span><span class="sk" style="width:94%"></span><span class="sk" style="width:60%"></span></div>`;
+const sources = [['Tatoeba', 'CC BY 2.0', 'tatoeba.org'], ['New General Service List', 'CC BY-SA 4.0', 'newgeneralservicelist.com']];
+function article() {
+  if (doc === 'sources') return `<p class="sub">${t('Lumen dùng nội dung từ các nguồn dưới đây.', 'Lumen uses content from the sources below.')}</p>${sources.map(([name, licence, link], index) => `<section id="s${index}"><h2 lang="en">${name}</h2><p class="sub">${t('Giấy phép', 'Licence')}: ${licence}</p><p><a class="in" href="#s${index}">${link}</a></p></section>`).join('')}`;
+  const list = doc === 'help' ? helpSections() : [1, 2, 3, 4].map((value) => [`p${value}`, t(`Mục ${value}`, `Section ${value}`)]);
+  return `${doc === 'help' ? '' : `<p>${badge('wait', '', t('Bản nháp', 'Draft'))}</p>`}<details class="jump"><summary>${t('Mục lục', 'Contents')}${icon('down')}</summary>${list.map(([id, text]) => `<a href="#${id}">${text}</a>`).join('')}</details>${list.map(([id, text]) => `<section id="${id}"><h2 tabindex="-1">${text}</h2>${blank()}</section>`).join('')}`;
+}
+function unsubscribe() {
+  if (state === 'done') return `<div class="solo">${logo}<h1 tabindex="-1">${t('Ngừng nhận email nhắc', 'Stop reminder emails')}</h1><p role="status">${t('Lumen sẽ không gửi email nhắc nữa. Bạn có thể bật lại trong Cài đặt.', 'Lumen will not send reminder emails any more. You can turn them on again in Settings.')}</p></div>`;
+  return `<div class="solo">${logo}<h1>${pageTitle()}</h1><p class="sub">${t('Lời nhắc trong ứng dụng không thay đổi.', 'Reminders in the app do not change.')}</p>${state === 'failed' ? `<p class="errs" role="alert" style="margin:0">${t('Chưa ngừng được. Hãy thử lại.', 'That did not work. Try again.')}</p>` : ''}<button class="btn pri" id="stop" style="min-width:200px;height:48px">${t('Ngừng nhận email', 'Stop emails')}</button></div>`;
+}
+const view = () => (doc === 'unsubscribe' ? unsubscribe() : `<div class="read"><article><h1>${pageTitle()}</h1>${article()}</article>${doc === 'help' ? `<nav class="toc" aria-label="${t('Mục lục', 'Contents')}">${helpSections().map(([id, text], index) => `<a href="#${id}" ${index ? '' : 'aria-current="true"'}>${text}</a>`).join('')}</nav>` : ''}</div>`);
+function after() {
+  if ($('#stop')) $('#stop').onclick = () => { state = 'done'; shell(); $('h1').focus(); };
+  if (location.hash) $(`${location.hash} h2`)?.focus();
+}
+if (plain) { document.body.className = 'plain'; const framed = shell; shell = () => { framed(); const main = $('#main'), top = doc === 'unsubscribe' ? '' : `<header class="top"><div class="brand" style="padding:0">${logo}<span>Lumen</span></div><div class="sp"></div><button class="btn ghost" data-do="lang" aria-label="${t('Đổi ngôn ngữ', 'Change language')}">${lang.toUpperCase()}</button></header>`; $('#app').innerHTML = top; $('#app').append(main); after(); }; }
+shell();
+</script>
+</body>
+</html>

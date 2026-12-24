@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achievements | Lumen</title>
+<link rel="stylesheet" href="../admin-mockup/admin.css">
+<link rel="stylesheet" href="../dashboard-mockup/dash.css">
+<link rel="stylesheet" href="learner.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="../admin-mockup/admin.js"></script>
+<script src="learner.js"></script>
+<script>
+// ?tab=rank|badges|activity  &period=weekly|all-time  &page=1|2  &state=data|noxp|empty|loading|error|long
+const current = 'achievements';
+let tab = query.get('tab') || 'rank', period = query.get('period') || 'weekly', pageNumber = +(query.get('page') || 1), more = false;
+const pageTitle = () => t('Thành tích', 'Achievements');
+const names = ['Mai', 'Tuấn Kiệt', 'Ngọc Ánh', null, 'Hoàng Long', 'Sarah', 'Bảo Trâm', 'Đức', 'Linh Chi', 'Quang'];
+const people = () => {
+  const first = pageNumber === 1, points = first ? [420, 380, 380, 310, 265, 240, 190, 175, 150, 140] : [32, 28, 21, 18, 12, 9, 6, 4, 2, 1], ranks = first ? [1, 2, 2, 4, 5, 6, 7, 8, 9, 10] : [31, 32, 33, 34, 35, 36, 37, 38, 39, 40];
+  return points.map((xp, index) => ({ rank: ranks[index], xp: period === 'weekly' ? xp : xp * 23, name: state === 'long' && index === 1 ? 'Nguyễn Hoàng Phương Anh '.repeat(4) : names[index], me: !first && index === 7 && state !== 'noxp' }));
+};
+const initials = (name) => (name ? name.split(' ').slice(0, 2).map((part) => part[0]).join('') : '');
+function rank() {
+  const head = `<div class="between gap" style="flex-wrap:wrap"><div class="pick quiet" role="group" aria-label="${t('Khoảng thời gian', 'Period')}">${[['weekly', t('Hàng tuần', 'Weekly')], ['all-time', t('Tất cả thời gian', 'All time')]].map(([id, text]) => `<button data-period="${id}" aria-pressed="${period === id}">${text}</button>`).join('')}</div>${period === 'weekly' ? `<span class="sub small">${t('Bảng tuần bắt đầu lại vào thứ Hai.', 'The weekly table starts again on Monday.')}</span>` : ''}</div>`;
+  if (state === 'loading') return head + loading(bones('100%', '100%', '100%', '100%', '100%', '100%'));
+  if (state === 'error') return head + failed(t('Không tải được bảng xếp hạng', 'Could not load the leaderboard'));
+  if (state === 'empty') return head + message(t('Tuần này chưa có ai trên bảng', 'Nobody is on the table this week'), t('Học một phiên để có tên đầu tiên.', 'Finish a session to be the first.'), [t('Học ngay', 'Study now')]);
+  const mine = state === 'noxp' ? `<div class="mine"><div class="tx"><b>${t('Thứ hạng của bạn', 'Your rank')}</b><p class="sub">${period === 'weekly' ? t('Bạn chưa có XP trong tuần này.', 'You have no XP this week yet.') : t('Bạn chưa có XP.', 'You have no XP yet.')}</p></div><button class="btn pri">${t('Học ngay', 'Study now')}</button></div>`
+    : `<div class="mine"><div class="tx"><b>${t('Thứ hạng của bạn', 'Your rank')}</b></div><span class="num">${t('Hạng 38', 'Rank 38')}</span><span class="num sub">${fmt(period === 'weekly' ? 4 : 92)} XP</span></div>`;
+  return `${head}${mine}<section class="card pad lb" aria-label="${t('Bảng xếp hạng', 'Leaderboard')}"><div class="r small sub" style="min-height:40px" aria-hidden="true"><span class="rk">${t('Hạng', 'Rank')}</span><span class="tx">${t('Người học', 'Learner')}</span><span>${t('XP đã kiếm', 'XP earned')}</span></div><ol class="rows">${people().map((person) => `<li><div class="r ${person.me ? 'me' : ''}"><span class="rk num"><span class="sr">${t('Hạng', 'Rank')} </span>${person.rank}</span><span class="dot" data-vi aria-hidden="true">${initials(person.name) || icon('users')}</span><span class="tx"><b data-vi>${person.name || t('Người học', 'Learner')}</b>${person.me ? `<span class="small">${t('Bạn', 'You')}</span>` : ''}</span><b class="num">${fmt(person.xp)}<span class="sr"> XP</span></b></div></li>`).join('')}</ol>
+  <nav class="foot" aria-label="${t('Phân trang', 'Pages')}"><span class="sub small">${t('41 người', '41 people')}</span><div class="pages"><button class="icon" data-page="1" ${pageNumber === 1 ? 'disabled' : ''} aria-label="${t('Trang trước', 'Previous page')}">${icon('left')}</button>${[1, 2, 3].map((value) => `<button data-page="${value}" ${value === pageNumber ? 'aria-current="page"' : ''}>${value}</button>`).join('')}<button class="icon" data-page="${Math.min(3, pageNumber + 1)}" ${pageNumber === 3 ? 'disabled' : ''} aria-label="${t('Trang sau', 'Next page')}">${icon('right')}</button></div></nav></section>`;
+}
+function badges() {
+  if (state === 'loading') return loading(`<ul class="bd">${'<li><span class="medal"></span><span class="sk" style="width:90px"></span></li>'.repeat(6)}</ul>`);
+  if (state === 'error') return failed(t('Không tải được huy hiệu', 'Could not load the badges'));
+  // Names and descriptions come from the API in both languages; these are samples.
+  const none = state === 'empty', list = [['trophy', t('Khởi đầu', 'First step'), t('Kiếm XP đầu tiên', 'Earn your first XP'), 1, 1, 'XP'], ['flame', t('Chuỗi 3 ngày', '3-day streak'), t('Học 3 ngày liên tiếp', 'Study 3 days in a row'), 3, 3, ''], ['flame', t('Chuỗi 7 ngày', '7-day streak'), t('Học 7 ngày liên tiếp', 'Study 7 days in a row'), 6, 7, ''], ['flame', t('Chuỗi 30 ngày', '30-day streak'), t('Học 30 ngày liên tiếp', 'Study 30 days in a row'), 6, 30, ''], ['trophy', '1.000 XP', t('Kiếm tổng cộng 1.000 XP', 'Earn 1,000 XP in total'), 640, 1000, 'XP'], ['trophy', '5.000 XP', t('Kiếm tổng cộng 5.000 XP', 'Earn 5,000 XP in total'), 640, 5000, 'XP']];
+  return `<ul class="bd">${list.map(([iconName, name, text, have, target, unit]) => { const value = none ? 0 : have, got = value >= target; return `<li class="${got ? 'got' : ''}"><span class="medal">${icon(iconName)}</span><h2>${lang === 'en' ? name.replace('.', ',') : name}</h2><p class="small sub">${text}</p>${got ? `<p class="small">${icon('check').replace('class="i"', 'class="i" style="width:14px;height:14px;vertical-align:-2px"')} ${t('Đã đạt', 'Reached')}</p>` : `<div class="line" aria-hidden="true"><i style="width:${(value / target) * 100}%"></i></div><p class="small num">${fmt(value)}/${fmt(target)} ${unit || t('ngày', 'days')}</p>`}</li>`; }).join('')}</ul>`;
+}
+function activity() {
+  if (state === 'loading') return loading(bones('30%', '100%', '100%', '30%', '100%', '100%'));
+  if (state === 'error') return failed(t('Không tải được hoạt động', 'Could not load your activity'));
+  if (state === 'empty') return message(t('Chưa có hoạt động nào', 'No activity yet'), t('Những gì bạn học mỗi ngày sẽ hiện ở đây.', 'What you study each day will show here.'), [t('Học ngay', 'Study now')]);
+  const days = [[t('Thứ Năm, 24 tháng 12', 'Thursday, December 24'), [[20, 8, 24], [2, 9, 12]]], [t('Thứ Tư, 23 tháng 12', 'Wednesday, December 23'), [[34, 12, 41]]], [t('Thứ Hai, 21 tháng 12', 'Monday, December 21'), [[18, 7, 20]]]].concat(more ? [[t('Chủ Nhật, 20 tháng 12', 'Sunday, December 20'), [[25, 10, 30]]]] : []);
+  return `<div class="gap">${days.map(([day, items]) => `<section><h2 class="lv-h">${day}</h2><ul class="rows">${items.map(([amount, minutes, xp], index) => `<li><div class="r"><span class="dot">${icon(index ? 'headphones' : 'layers')}</span><span class="tx"><b>${index ? t(`Nghe chép ${amount} bài`, `${count(amount, 'dictation lesson', 'dictation lessons')}`) : t(`Ôn ${amount} từ`, `Reviewed ${count(amount, 'word', 'words')}`)}</b><span class="small sub">${t(`${minutes} phút`, `${minutes} min`)}</span></span><b class="num">${xp} XP</b></div></li>`).join('')}</ul></section>`).join('')}</div>${more ? '' : `<p class="center gap"><button class="btn" id="more">${t('Xem thêm', 'Show more')}</button></p>`}`;
+}
+const view = () => `<div class="page"><h1>${pageTitle()}</h1><div class="seg" role="tablist" aria-label="${pageTitle()}">${[['rank', t('Xếp hạng', 'Leaderboard')], ['badges', t('Huy hiệu', 'Badges')], ['activity', t('Hoạt động', 'Activity')]].map(([id, text]) => `<button role="tab" id="t-${id}" aria-controls="panel" data-tab="${id}" aria-selected="${tab === id}" tabindex="${tab === id ? 0 : -1}">${text}</button>`).join('')}</div><div id="panel" role="tabpanel" aria-labelledby="t-${tab}">${{ rank, badges, activity }[tab]()}</div></div>`;
+function after() {
+  const go = (key, change) => { change(); shell(); $(key)?.focus(); };
+  const tabs = [...document.querySelectorAll('[data-tab]')];
+  tabs.forEach((button, index) => { button.onclick = () => go(`#t-${button.dataset.tab}`, () => { tab = button.dataset.tab; }); button.onkeydown = (event) => { const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]; if (step) tabs[(index + step + 3) % 3].click(); }; });
+  document.querySelectorAll('[data-period]').forEach((button) => { button.onclick = () => go(`[data-period="${button.dataset.period}"]`, () => { period = button.dataset.period; pageNumber = 1; }); });
+  document.querySelectorAll('[data-page]').forEach((button) => { button.onclick = () => go('.pages [aria-current]', () => { pageNumber = +button.dataset.page; }); });
+  if ($('#more')) $('#more').onclick = () => { more = true; shell(); };
+}
+shell();
+</script>
+</body>
+</html>

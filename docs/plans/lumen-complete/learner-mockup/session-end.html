@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session finished | Lumen</title>
+<link rel="stylesheet" href="../admin-mockup/admin.css">
+<link rel="stylesheet" href="../study-mockup/study.css">
+<style>
+main{padding:0 20px 24px}.fin{width:100%;max-width:440px;margin:auto 0;display:grid;gap:28px;padding:16px 0}.fin>header{display:grid;justify-items:center;text-align:center;gap:4px}.fin img{width:176px;height:132px;margin-bottom:8px}.fin h1{outline:0}
+.sum{font-size:16px;font-weight:600}.back{color:var(--muted-foreground)}.fin h2{font-size:14px}.goal{display:grid;gap:8px}.goal p{display:flex;justify-content:space-between;gap:12px}.goal .track .met{background:var(--success)}
+.miss{list-style:none;padding:0}.miss li{display:flex;align-items:center;gap:8px;min-height:44px}.miss span{flex:1;min-width:0;overflow-wrap:anywhere}.invite{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--primary) 16%,transparent)}.invite p{width:100%;font-weight:600}
+.bar2{flex:none;padding:12px 20px 20px;display:grid;justify-items:center}.bar2>div{width:100%;max-width:440px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.bar2 .btn{height:52px;border-radius:18px;font-size:16px}.bar2 .btn.one{grid-column:1/-1}.bar2 .small{text-align:center;color:var(--muted-foreground)}
+@media(max-width:767px){.bar2>div{grid-template-columns:minmax(0,1fr)}.bar2 .pri{order:-1}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../admin-mockup/admin.js"></script>
+<script>
+// End of a session (EXP-10). ?state=review|new|set|finish|goal-open|first|reminder|waiting|partial|none|loading
+let state = query.get('state') || 'review', missedOpen = false, invited = true;
+const count = (number, one, many) => `${number} ${number === 1 ? one : many}`;
+const open = () => ['goal-open', 'first', 'reminder'].includes(state);
+const buttons = () => ({
+  new: [t('Học thêm 5 từ mới', 'Learn 5 more new words'), t('Xong', 'Done')], set: [t('Chọn thư mục khác', 'Choose another folder'), t('Xong', 'Done')],
+  finish: [t('Xong', 'Done'), t('Học thêm', 'Study more'), t('10 từ mới', '10 new words')], waiting: [t('Xong', 'Done')], partial: [t('Xong', 'Done')], none: [t('Xong', 'Done')], first: [t('Học thêm 5 từ mới', 'Learn 5 more new words'), t('Xong', 'Done')], reminder: [t('Học thêm 5 từ mới', 'Learn 5 more new words'), t('Xong', 'Done')],
+}[state] || [t('Ôn tiếp', 'Review more'), t('Xong', 'Done')]);
+const comeBack = () => ({ waiting: '', partial: t('Không tải được lịch ôn.', 'Could not load the schedule.'), none: '', loading: '', set: t('7 từ quay lại vào thứ Bảy, 26 tháng 12.', '7 words come back on Saturday, December 26.'), first: t('5 từ quay lại vào ngày mai.', '5 words come back tomorrow.'), reminder: t('5 từ quay lại vào ngày mai.', '5 words come back tomorrow.') }[state] ?? t('12 từ quay lại vào ngày mai.', '12 words come back tomorrow.'));
+function goal() {
+  if (['waiting', 'partial'].includes(state)) return '';
+  if (state === 'loading') return `<div class="goal" role="status"><span class="sr">${t('Đang tải tiến độ', 'Loading your progress')}</span><span class="sk" style="width:60%"></span><span class="sk"></span></div>`;
+  const first = ['first', 'reminder'].includes(state), minutes = open() ? 5 : 12, streak = first ? 0 : 6;
+  return `<section class="goal"><p><b style="font-weight:600">${t(`Hôm nay: ${minutes}/10 phút`, `Today: ${minutes}/10 minutes`)}</b><span class="sub">${t(`Chuỗi ${streak} ngày`, `${streak}-day streak`)}</span></p><div class="track" aria-hidden="true"><i class="${minutes >= 10 ? 'met' : ''}" style="width:${Math.min(100, minutes * 10)}%"></i></div>${minutes >= 10 ? `<p class="sub">${t('Đã đạt mục tiêu hôm nay', 'Goal reached today')}</p>` : ''}</section>`;
+}
+function missed() {
+  if (['first', 'reminder', 'none', 'set'].includes(state)) return '';
+  const list = [['borrow', 'mượn', 'to take and give back later'], ['weather', 'thời tiết', 'rain, sun, wind and so on'], ['quiet', 'yên tĩnh', 'with little noise'], ['receipt', 'biên lai', 'a paper that shows you paid'], ['although', 'mặc dù', 'in spite of the fact that']];
+  return `<section><h2>${t('Từ cần luyện thêm', 'Words to practise')}</h2><ul class="miss">${list.slice(0, missedOpen ? 5 : 3).map(([term, vi, en]) => `<li><span><b lang="en" style="font-weight:600">${term}</b> <span class="sub">${t(vi, en)}</span></span><button class="icon" aria-label="${t('Nghe', 'Play')} ${term}">${icon('volume')}</button></li>`).join('')}</ul>${missedOpen ? '' : `<button class="btn ghost" id="all" style="margin-left:-14px">${t('Xem cả 5 từ', 'Show all 5 words')}</button>`}</section>`;
+}
+shell = () => {
+  document.documentElement.dataset.theme = theme; document.documentElement.lang = lang; document.title = `${t('Đã hoàn thành phiên học', 'Session finished')} | Lumen`;
+  const [main, second, hint] = buttons(), first = ['first', 'reminder'].includes(state), done = first ? t('5 từ mới', '5 new words') : state === 'none' ? t('8 từ đã ôn', '8 words reviewed') : t('5 từ mới, 12 từ đã ôn', '5 new words, 12 words reviewed');
+  $('#app').innerHTML = `<main id="main"><div class="fin"><header><img src="../study-mockup/empty-due.svg" alt=""><h1 tabindex="-1">${t('Đã hoàn thành phiên học', 'Session finished')}</h1><p class="sum">${done}</p>${state === 'set' ? `<p class="back">${t('Bạn đã bắt đầu học mọi từ trong thư mục này.', 'You have started every word in this folder.')}</p>` : ''}<p class="back">${comeBack()}</p>${state === 'waiting' ? `<p class="back" role="status">${t('17 kết quả đang giữ trên máy này và sẽ được gửi khi có mạng.', '17 results are kept on this device and will be sent when you are back online.')}</p>` : ''}</header>${goal()}
+  ${first && invited ? `<div class="invite" id="invite"><p>${t('Bạn có muốn Lumen nhắc ôn bài không?', 'Would you like Lumen to remind you to review?')}</p><button class="btn" id="remind">${t('Đặt lời nhắc', 'Set a reminder')}</button><button class="btn ghost" id="no">${t('Để sau', 'Not now')}</button></div>` : ''}${missed()}</div></main>
+  <footer class="bar2"><div><button class="btn ${second ? '' : 'one'}" ${second ? '' : 'hidden'}>${second || ''}</button><button class="btn pri ${second ? '' : 'one'}" id="main-action">${main}</button>${hint ? `<span class="small">${hint}</span>` : ''}</div></footer>
+  ${dialog('rm', t('Đặt lời nhắc ôn bài', 'Set a review reminder'), `<p>${t('Lumen chỉ nhắc khi có từ cần ôn và hôm đó bạn chưa học.', 'Lumen reminds you only when words are due and you have not studied that day.')}</p><div class="f"><label for="at">${t('Giờ nhắc', 'Time')}</label><select id="at"><option>19:30</option><option selected>20:00</option><option>20:30</option></select></div><label class="row" style="min-height:44px;flex-wrap:nowrap"><input type="checkbox">${t('Gửi cả email', 'Send an email too')}</label><button class="btn pri" id="save">${t('Bật lời nhắc', 'Turn on reminders')}</button>`)}<div id="live" class="sr" aria-live="polite"></div>`;
+  $('.btn[hidden]')?.remove();
+  if ($('#all')) $('#all').onclick = () => { missedOpen = true; shell(); };
+  if ($('#invite')) { $('#remind').onclick = () => $('#rm').showModal(); $('#no').onclick = () => { invited = false; shell(); $('h1').focus(); }; $('#save').onclick = () => { invited = false; shell(); toast(t('Đã lưu lời nhắc.', 'Reminders saved.')); }; }
+  if (state === 'reminder' && invited) $('#rm').showModal();
+};
+shell();
+</script>
+</body>
+</html>
