@@ -256,7 +256,7 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 
 - **Chọn:** xóa trong một commit riêng (UI-10), trước khi đổi màu để không tốn công sửa.
 - **File:** `study-page`, `study-session-action-card`, `review-readiness-chart`, `daily-goal-widget`, `study-goal-consistency-chart`, `neon-gradient-card`, `highlighter`, `flashcard-review`, `flashcard-grade-buttons`.
-- **Vì sao:** BA đã tìm toàn bộ `frontend/apps` và `frontend/packages`: 7 file không được import ở đâu. `flashcard-review` chỉ được `study-page` dùng, `flashcard-grade-buttons` chỉ được `flashcard-review` dùng. `locale-display-behavior-refinement.md` có nhắc `flashcard-review.tsx`; BA cập nhật tài liệu đó trong FEAT-10, còn hành vi ẩn nghĩa phụ phải giữ ở flashcard đang dùng (`study-flashcard.tsx`).
+- **Vì sao:** BA đã tìm toàn bộ `frontend/apps` và `frontend/packages`: 7 file không được import ở đâu. `flashcard-review` chỉ được `study-page` dùng, `flashcard-grade-buttons` chỉ được `flashcard-review` dùng. `locale-display-behavior-refinement.md` có nhắc `flashcard-review.tsx`; flashcard đang dùng (`study-flashcard.tsx`) chỉ hiện một nghĩa theo ngôn ngữ đang chọn nên không mất hành vi nào. BA cập nhật tài liệu đó trong FEAT-10.
 - **Đảo lại:** `git revert` commit xóa.
 
 ## Mặc định kỹ thuật
