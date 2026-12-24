@@ -1,10 +1,10 @@
-# Learner dashboard: three directions (UI-11)
+# Learner dashboard (UI-11)
 
-Author: UI, 2026-12-24. BA chooses one. Acceptance criteria: AC-513 to AC-521 in `backlog.md`. Data and wording follow `spec-memory.md`, `spec-experience.md` (EXP-05) and `study-ui.md`.
+Author: UI, 2026-12-24. **BA chose direction B** (`D-92`), and the mockup has BA's corrections. FE builds B; A and C are kept for reference. Acceptance criteria: AC-513 to AC-521 and AC-546 to AC-549 in `backlog.md`. Data and wording follow `spec-memory.md`, `spec-experience.md` (EXP-05) and `study-ui.md`.
 
-Open `dashboard-mockup/dashboard.html` in a browser. Parameters: `dir=a|b|c`, `state=normal|backlog|done|new|empty|loading|error|partial`, `theme=light|dark`, `lang=vi|en`, `stress=1` (1,000-day streak, 180-minute goal). All data is made up; it only uses fields that exist or are in the contract. Boards with every state: `direction-a.webp`, `direction-b.webp`, `direction-c.webp`.
+Open `dashboard-mockup/dashboard.html` in a browser. Parameters: `dir=a|b|c`, `state=normal|goal|backlog|done|new|empty|loading|error|partial|early`, `year=2026`, `theme=light|dark`, `lang=vi|en`, `stress=1` (1,000-day streak, 180-minute goal). All data is made up; it only uses fields that exist or are in the contract. Boards with every state: `direction-a.webp`, `direction-b.webp`, `direction-c.webp`.
 
-## Recommendation: B
+## Why B
 
 | | A. Tidy grid | **B. Today's path** | C. Timeline |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ Open `dashboard-mockup/dashboard.html` in a browser. Parameters: `dir=a|b|c`, `s
 | Best at | Familiar, least work | Says what to do now and what comes next | Shows how studying leads to reviews |
 | Weak at | Still looks like a statistics page | The steps need their own component | Two units, minutes and words, in one chart; empty for the first week |
 
-B answers "what do I do now?" without reading any number, and it is the only one that also shows the second step. It has one card instead of five to six, so it is the cleanest. If less work matters more, choose A.
+B answers "what do I do now?" without reading any number, and it is the only one that also shows the second step. It has one card instead of five to six, so it is the cleanest.
 
 ## Blocks and the question each answers
 
@@ -53,25 +53,38 @@ C also drops the activity calendar, so it needs another way to reach older histo
 | --- | --- |
 | New | "Learn your first 5 words" and two short explanations. No chart, no zero, no streak |
 | Nothing due | "Nothing to review", with learning new words as the main task. A chart without data becomes one sentence |
-| Goal met | "Done for today", when the words return, and "Learn more words" as the next step |
-| Large backlog | Today's share as the large number and one line about the rest (AC-426) |
+| Goal met, reviews left | Reviewing stays the main task; only the goal step is ticked (AC-547) |
+| Done | "Done for today", when the words return, and "Study more". Only when no review and no new word is offered |
+| Large backlog | Today's share as the large number and one line about the rest (AC-426). Step 2 shows "Reviews come first today. New words will be back by themselves.", with no number and no button (AC-546) |
+| Queue and forecast APIs not built yet (`early`) | No "Coming up", and step 2 has no number (AC-548) |
 | Loading | Placeholders in the final layout |
 | One API fails | A message and "Try again" inside that block only |
 | All APIs fail | One message for the whole page; the streak shows "–", never 0 |
 
 ## Rules for building
 
-- Text sizes: 48, 20, 14 and 12 px. One gap between blocks: 20 px, 16 px on phones. In B the side column uses 36 px because its blocks have no background.
+- Text sizes: 48, 20, 14 and 12 px. Gaps between blocks: 20 px in the main column, 36 px in the side column, 28 px everywhere on phones.
 - One `default` button per page. Everything else is `secondary` or `ghost`.
 - The bar for today has no visible number, because the main task already shows it (AC-514). Screen readers still get it.
+- In "Coming up", the bar for today is at most 15% taller than the highest other day, so a backlog does not flatten the week.
 - Level names are the ones in `study-ui.md` section 8.
-- On phones the order is: main task, next step, goal, activity, week, coming up, memory.
-- The sidebar item and the page title read "Hôm nay" / "Today" instead of "Tổng quan" / "Overview". This is a proposal; the layout works with either.
+- On phones the order is: main task, next step, goal, this week, coming up, memory, activity. Activity comes last in the HTML too, so the reading order is the same at every width.
+- Activity shows the last 5 months. The list beside it offers each year with history. A full year scrolls sideways inside its own area on narrow screens and starts at the newest days. It also shows when nothing is due, if the learner has any history.
+- The page is called "Hôm nay" / "Today" in the menu, page title, tab title and search palette (AC-549). Admin pages keep "Overview".
 
 ## What was checked
 
-400 views in headless Edge: three directions, eight states each (nine for B), at 375, 768, 1024 and 1440 px, in both languages and both themes. No sideways overflow, no cut text, no text under 12 px, at most four text sizes and exactly one primary button. The main task is fully visible without scrolling at 1440×900 and 375×812. Tap targets on phones are at least 40 px.
+Direction B after the corrections: 192 views in headless Edge, twelve cases at 375, 768, 1024 and 1440 px, in both languages and both themes. Before that, all three directions in 400 views. No sideways overflow of the page, no cut text, no text under 12 px, at most four text sizes and exactly one primary button. The main task is fully visible without scrolling at 1440×900 and 375×812. Tap targets on phones are at least 40 px.
 
 Not checked: a real phone, screen readers, keyboard order in the real app, and real data.
 
-The "before" images for UI-11 are in `ui-before/`; see `ui-direction.md` section 7.
+## Before images
+
+`ui-before/dashboard-<state>--<theme>--<language>--<width>.jpg`, 24 files. They show the real code at frontend `27abf77`; the API answers are sample data given in the browser, the same as in the mockup. States: normal in both languages; new, nothing due, loading and error in Vietnamese. Use the same names in `ui-after/`.
+
+Problems they show, besides the repeated numbers:
+
+- When every API fails, most cards stay as loading placeholders, and the activity map says "0 activities". There is no message and no retry (AC-517).
+- A new account sees "You have finished all reviews" and rows of zeros (BUG-07).
+- The goal card labels the minutes that are left as "Completed today": 4 of 10 minutes shows "Completed today 6m".
+- On a phone, the streak card comes first and pushes the review button down.

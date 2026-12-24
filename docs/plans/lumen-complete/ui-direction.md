@@ -411,6 +411,8 @@ Tên file: `<man>--<theme>--<rong>.jpg`. Mỗi màn có `light`, `dark` và rộ
 | `notifications` | Mở chuông | | x | **Thiếu dữ liệu:** chưa có thông báo chưa đọc, không thấy chấm số |
 | `settings` | `/settings` | x | x | Đủ |
 
+Newer images of the dashboard, from frontend `27abf77` with sample data, are `ui-before/dashboard-*.jpg`; see `dashboard-ui.md`.
+
 Lưu ý khi chụp ảnh sau:
 - Tắt tiện ích ép tối (Dark Reader) trên trang, nếu không cả hai theme đều sai màu.
 - Chờ dữ liệu tải xong. API giới hạn 100 yêu cầu mỗi phút; mở nhiều trang cùng lúc sẽ bị từ chối và ảnh chỉ có khung chờ.

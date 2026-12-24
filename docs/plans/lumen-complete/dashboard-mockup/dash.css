@@ -68,3 +68,8 @@ h1{margin-bottom:20px}h1 small{display:block;font-size:14px;font-weight:400;lett
 @media(max-width:767px){:root{--g:16px}.now-box .hd{order:1}.now-box .art{order:2}.now-box .nt,.now-box .btn{order:3;width:100%}.gb .year{padding-left:0;margin-top:12px}.gb .now-box{min-height:0}.goal{min-height:44px}.card{padding:20px}.now-box{gap:8px 16px}.wrap .lg{font-size:14px}.hc .nt{margin-top:4px}}
 @media(max-width:1099px){.gb .year{margin-bottom:20px}}
 @media(max-width:767px){.now-box img.art{height:auto}}
+/* Direction B after D-92: 20 px in the main column, 36 px in the side column, one value on phones. */
+.path{margin:0}.path>li{padding-bottom:20px}.path>li:last-child{padding-bottom:0}.gb{grid-template-rows:auto 1fr;row-gap:20px}.gb .rail{grid-column:2;grid-row:1/3}.gb .year{grid-column:1;margin:0;padding-left:56px;min-width:0}
+.mid{align-items:center}.year .sel{height:32px;font-size:12px}.wide{overflow-x:auto;padding:2px}.wide .yr{min-width:620px}
+@media(max-width:1099px){.gb .rail,.gb .year{grid-column:1;grid-row:auto}.gb .year{margin:0}.gb{row-gap:36px;grid-template-rows:none}}
+@media(max-width:767px){.gb{row-gap:28px}.rail{gap:28px}.path>li{padding-bottom:28px}.gb .year{padding-left:0}.year .sel{height:44px;font-size:16px}}

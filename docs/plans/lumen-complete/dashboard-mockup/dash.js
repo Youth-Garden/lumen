@@ -1,13 +1,13 @@
-/* ?dir=a|b|c  &state=normal|backlog|done|new|empty|loading|error|partial. ?stress=1 uses a 1,000-day streak and a 180-minute goal. Sample data only. */
+/* ?dir=a|b|c  &state=normal|backlog|done|new|empty|loading|error|partial|goal|early (goal = goal met, reviews left; early = before the queue and forecast APIs exist). ?stress=1 uses a 1,000-day streak and a 180-minute goal. Sample data only. */
 const dir = query.get('dir') || 'b', state = query.get('state') || 'normal';
 Object.assign(paths, {
   grid: '<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',
-  gear: paths.sliders, flame: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3 0-6 2-10Z"/>',
+  gear: paths.sliders, flame: '<path d="M12 2.800c.4 3.700 6.500 5.700 6.500 11.700a6.500 6.500 0 0 1-13 0c0-2.300 1-4 2.600-5.300.2 1.600.9 2.600 2 3.100C11.600 9.300 10.500 6 12 2.800Z"/>',
   snow: '<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/>',
 });
 // Shape of GET /progress/dashboard, /progress/heatmap, /vocabulary/words/overview, /vocabulary/study/queue (summary), /vocabulary/study/forecast
 const stress = query.has('stress');
-const data = { streak: stress ? 1000 : 6, goal: stress ? 180 : 10, minutes: state === 'done' ? 12 : 4, offered: state === 'backlog' ? 80 : 24, due: state === 'backlog' ? 300 : 24, fresh: 10, levels: [18, 42, 61, 37, 26] };
+const data = { streak: stress ? 1000 : 6, goal: stress ? 180 : 10, minutes: ['done', 'goal'].includes(state) ? 12 : 4, offered: state === 'backlog' ? 80 : 24, due: state === 'backlog' ? 300 : 24, fresh: 10, levels: [18, 42, 61, 37, 26] };
 const forecast = state === 'done' ? [0, 12, 18, 7, 15, 9, 21] : state === 'empty' ? [0, 0, 0, 0, 0, 0, 0] : [data.due, 12, 18, 7, 15, 9, 21];
 const dayNames = () => (lang === 'en' ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);
 const count = (number, one, many) => `${number} ${number === 1 ? one : many}`;
@@ -21,7 +21,7 @@ const bones = (...widths) => `<div aria-hidden="true" style="display:grid;gap:12
 
 function week() {
   if (state === 'loading') return bones('45%', '100%', '100%');
-  const days = state === 'empty' ? ['', '', '', 'now', '', '', ''] : ['hit', 'hit', 'frz', state === 'done' ? 'hit now2' : 'now', '', '', ''];
+  const days = state === 'empty' ? ['', '', '', 'now', '', '', ''] : ['hit', 'hit', 'frz', ['done', 'goal'].includes(state) ? 'hit now2' : 'now', '', '', ''];
   const label = { hit: t('đạt mục tiêu', 'goal met'), frz: t('được giữ chuỗi', 'streak kept by a freeze'), now: t('hôm nay, chưa đạt', 'today, not met yet') };
   const hits = days.filter((day) => day.startsWith('hit')).length;
   return `<div class="between" style="margin-bottom:12px"><h2 style="margin:0">${t('Tuần này', 'This week')}</h2><span class="sub small">${hits ? t(`Đạt mục tiêu ${hits} ngày`, `Goal met on ${count(hits, 'day', 'days')}`) : t('Chưa có ngày nào', 'No days yet')}</span></div>
@@ -32,8 +32,9 @@ function upcoming() {
   const title = `<h2>${t('Sắp tới', 'Coming up')}</h2>`;
   if (state === 'partial') return `${title}${retry(t('Không tải được lịch ôn.', 'Could not load the schedule.'))}`;
   if (!forecast.some(Boolean)) return `${title}<p class="sub">${t('7 ngày tới chưa có từ nào cần ôn. Học thêm từ mới để có lịch ôn.', 'Nothing to review in the next 7 days. Learn new words to fill your schedule.')}</p>`;
-  const top = Math.max(...forecast);
-  return `${title}<ul class="fc" aria-label="${t('Số từ cần ôn trong 7 ngày tới', 'Words to review in the next 7 days')}">${forecast.map((value, index) => `<li class="${index ? '' : 'now'}"><b class="num ${index ? '' : 'sr'}">${value}</b><i style="height:${Math.round((value / top) * 72)}px"></i><span>${index ? dayNames()[(3 + index) % 7] : t('Nay', 'Today')}</span></li>`).join('')}</ul><p class="small sub" style="margin-top:8px">${t('Tính theo những từ bạn đã học.', 'Based on what you have learned so far.')}</p>`;
+  // A large backlog must not flatten the other days, so today's bar is capped.
+  const top = Math.max(...forecast.slice(1), 1) * (forecast[0] > Math.max(...forecast.slice(1)) ? 1.15 : 1);
+  return `${title}<ul class="fc" aria-label="${t('Số từ cần ôn trong 7 ngày tới', 'Words to review in the next 7 days')}">${forecast.map((value, index) => `<li class="${index ? '' : 'now'}"><b class="num ${index ? '' : 'sr'}">${value}</b><i style="height:${Math.min(72, Math.round((value / top) * 72))}px"></i><span>${index ? dayNames()[(3 + index) % 7] : t('Nay', 'Today')}</span></li>`).join('')}</ul><p class="small sub" style="margin-top:8px">${t('Tính theo những từ bạn đã học.', 'Based on what you have learned so far.')}</p>`;
 }
 function memory() {
   if (state === 'loading') return bones('45%', '100%', '80%', '80%');
@@ -42,10 +43,13 @@ function memory() {
   return `<div class="between" style="margin-bottom:12px"><h2 style="margin:0">${title}</h2><span class="sub small num">${t(`${total} từ đã học`, `${total} words learned`)}</span></div><div class="mem" aria-hidden="true">${data.levels.map((value, index) => `<i class="l${index + 1}" style="flex:${value}"></i>`).join('')}</div>
   <ul class="lv">${data.levels.map((value, index) => `<li><em class="l${index + 1}"></em><span>${levelNames()[index]}</span><b class="num">${value}</b></li>`).join('')}</ul>`;
 }
+let period = query.get('year') || 'recent';
 function year() {
-  if (['loading', 'new', 'empty'].includes(state)) return '';
-  const cells = Array.from({ length: 53 * 7 }, (_, index) => { const seed = Math.abs(Math.sin(index * 12.9898) * 43758.5453) % 1; const active = state !== 'empty' && index > 250 && index < 361 && seed > 0.4; return `<i class="${index < 53 * 7 - 154 ? 'old' : ''} ${active ? `l${1 + Math.floor(((seed - 0.4) / 0.6) * 5)}` : ''}" ${index > 360 ? 'style="visibility:hidden"' : ''}></i>`; });
-  return `<section class="${dir === 'b' ? 'year' : ''}"><div class="between" style="margin-bottom:12px"><h2>${t('Hoạt động', 'Activity')}</h2><span class="sub small">${dir === 'b' ? t('5 tháng qua', 'Last 5 months') : t('12 tháng qua', 'Last 12 months')}</span></div><div class="yr" role="img" aria-label="${t('Lịch số phút học mỗi ngày', 'Calendar of minutes studied each day')}">${cells.join('')}</div></section>`;
+  if (['loading', 'new'].includes(state)) return '';
+  const full = dir !== 'b' || period !== 'recent', weeks = full ? 53 : 22, title = t('Hoạt động', 'Activity');
+  const cells = Array.from({ length: weeks * 7 }, (_, slot) => { const index = slot + (53 - weeks) * 7, seed = Math.abs(Math.sin(index * 12.9898) * 43758.5453) % 1; const active = index > 250 && index < (state === 'empty' ? 340 : 361) && seed > 0.4; return `<i class="${active ? `l${1 + Math.floor(((seed - 0.4) / 0.6) * 5)}` : ''}" ${index > 360 ? 'style="visibility:hidden"' : ''}></i>`; });
+  const choose = `<select class="sel" id="period" aria-label="${t('Khoảng thời gian', 'Period')}">${[['recent', t('5 tháng qua', 'Last 5 months')], ['2026', '2026'], ['2025', '2025']].map(([value, text]) => `<option value="${value}" ${value === period ? 'selected' : ''}>${text}</option>`).join('')}</select>`;
+  return `<section class="${dir === 'b' ? 'year' : ''}"><div class="between mid" style="margin-bottom:12px"><h2>${title}</h2>${dir === 'b' ? choose : `<span class="sub small">${t('12 tháng qua', 'Last 12 months')}</span>`}</div><div class="${full ? 'wide' : ''}" ${full ? `tabindex="0" role="group" aria-label="${title}"` : ''}><div class="yr" role="img" aria-label="${t('Lịch số phút học mỗi ngày', 'Calendar of minutes studied each day')}">${cells.join('')}</div></div></section>`;
 }
 const goalLine = () => `<div class="line" role="progressbar" aria-valuemin="0" aria-valuemax="${data.goal}" aria-valuenow="${Math.min(data.minutes, data.goal)}" aria-label="${t('Mục tiêu hôm nay', 'Goal for today')}"><i class="${data.minutes >= data.goal ? 'ok' : ''}" style="width:${Math.min(100, (data.minutes / data.goal) * 100)}%"></i></div>`;
 const heading = () => `<h1>${t('Hôm nay', 'Today')}<small>${t('Thứ Năm, 24 tháng 12', 'Thursday, December 24')}</small></h1>`;
@@ -56,7 +60,7 @@ const topicImage = '<img src="../admin-mockup/img/education.webp" width="48" hei
 function task() {
   if (state === 'error') return { title: t('Không tải được bài hôm nay', "Could not load today's words"), note: t('Tiến độ của bạn vẫn còn nguyên. Kiểm tra mạng rồi thử lại.', 'Your progress is safe. Check your connection and try again.'), action: t('Thử lại', 'Try again'), art: '' };
   if (state === 'new') return { title: t('Học 5 từ đầu tiên', 'Learn your first 5 words'), note: t('Từ thông dụng, chỉ mất vài phút.', 'Common words, just a few minutes.'), action: t('Bắt đầu', 'Start'), art: cards() };
-  if (state === 'done') return { title: t('Xong việc hôm nay', 'Done for today'), note: t('12 từ quay lại vào ngày mai.', '12 words come back tomorrow.'), action: t('Học thêm từ mới', 'Learn more words'), art: doneArt };
+  if (state === 'done') return { title: t('Xong việc hôm nay', 'Done for today'), note: t('12 từ quay lại vào ngày mai.', '12 words come back tomorrow.'), action: t('Học thêm', 'Study more'), art: doneArt };
   if (state === 'empty') return { title: t('Không có từ cần ôn', 'Nothing to review'), number: data.fresh, unit: t('từ mới để học', 'new words to learn'), note: place(), action: t('Học từ mới', 'Learn new words'), art: cards() };
   return { title: t('Ôn từ cũ', 'Review'), number: data.offered, unit: t('từ cần ôn', 'words to review'), note: state === 'backlog' ? t('Còn 300 từ đang chờ. Lumen chia ra các ngày tới.', '300 words are waiting. We spread them over the next days.') : t('Ôn trước khi bạn quên.', 'Review before you forget.'), action: t('Ôn ngay', 'Review now'), art: cards() };
 }
@@ -80,10 +84,11 @@ function directionB() {
   if (state === 'loading') return `${heading()}<div class="gb">${loadingBox(`<ol class="path">${step('', '', skBox)}${step('', '', bones('40%', '60%'))}${step('', '', bones('40%', '100%'))}</ol>`)}<div class="rail"><section>${week()}</section><section>${upcoming()}</section><section>${memory()}</section></div></div>`;
   if (state === 'error') return `${heading()}${nowBox()}`;
   if (state === 'new') return `${heading()}<ol class="path solo">${step('on', '1', nowBox())}${howItWorks().map(([title, note], index) => step('', index + 2, row(title, note))).join('')}</ol>`;
-  const learn = row(t(`Học ${data.fresh} từ mới`, `Learn ${data.fresh} new words`), place(), t('Học từ mới', 'Learn'), topicImage);
+  const learn = state === 'backlog' ? row(t('Hôm nay ôn từ cũ trước', 'Reviews come first today'), t('Từ mới sẽ tự quay lại.', 'New words will be back by themselves.'))
+    : row(state === 'early' ? t('Học từ mới', 'Learn new words') : t(`Học ${data.fresh} từ mới`, `Learn ${data.fresh} new words`), place(), t('Học từ mới', 'Learn'), topicImage);
   const second = state === 'done' ? step('done', icon('check'), row(t('Đã học 10 từ mới', '10 new words learned'), place(), '', topicImage)) : step('', '2', learn);
   const path = state === 'empty' ? `${step('on', '1', nowBox())}${goal.replace('>3<', '>2<')}` : `${step(state === 'done' ? 'done' : 'on', state === 'done' ? icon('check') : '1', nowBox())}${second}${goal}`;
-  return `${heading()}<div class="gb"><div><ol class="path">${path}</ol>${year()}</div><div class="rail"><section>${week()}</section><section>${upcoming()}</section><section>${memory()}</section></div></div>`;
+  return `${heading()}<div class="gb"><ol class="path">${path}</ol><div class="rail"><section>${week()}</section>${state === 'early' ? '' : `<section>${upcoming()}</section>`}<section>${memory()}</section></div>${year()}</div>`;
 }
 function directionC() {
   if (state === 'loading') return `${heading()}${loadingBox(`<div class="hc"><div class="tx">${bones('20%', '30%')}</div></div><section class="card">${bones('100%', '100%', '100%', '100%', '100%', '100%')}</section><div class="gh"><section class="card">${memory()}</section><section class="card">${memory()}</section></div>`)}`;
@@ -99,6 +104,8 @@ shell = () => {
   document.documentElement.dataset.theme = theme; document.documentElement.lang = lang; document.title = `${t('Hôm nay', 'Today')} | Lumen`;
   $('#app').innerHTML = `<nav class="side desk" aria-label="${t('Điều hướng', 'Navigation')}">${nav()}</nav><div class="body"><header class="top"><button class="icon menu" data-do="menu" aria-label="${t('Mở menu', 'Open menu')}">${icon('menu')}</button><label class="field">${icon('search')}<span class="sr">${t('Tìm từ hoặc thư mục', 'Search words or folders')}</span><input type="search" placeholder="${t('Tìm từ', 'Search words')}"></label><div class="sp hide-m"></div>
   ${state === 'new' ? '' : `<button class="pill num" data-open="streak" aria-label="${t(`Chuỗi ${data.streak} ngày. Xem chi tiết`, `${data.streak}-day streak. Show details`)}">${icon('flame')}${state === 'loading' ? '<span class="sk" style="width:12px"></span>' : state === 'error' ? '–' : state === 'empty' ? 0 : new Intl.NumberFormat(lang).format(data.streak)}</button>`}<button class="icon" aria-label="${t('Thông báo', 'Notifications')}">${icon('bell')}</button><button class="ava" aria-label="${t('Tài khoản', 'Account')}">AN</button></header><main id="main"><div class="wrap">${{ a: directionA, b: directionB, c: directionC }[dir]()}</div></main></div><dialog class="sheet" id="menu" aria-label="${t('Điều hướng', 'Navigation')}">${nav()}</dialog>${dialog('streak', t('Chuỗi ngày', 'Streak'), `<p>${t('Đạt mục tiêu mỗi ngày để nối chuỗi.', 'Meet your goal each day to keep the streak.')}</p><p class="between"><span>${t('Lượt giữ chuỗi còn lại', 'Streak freezes left')}</span><b>1</b></p><p class="sub">${t('Khi bạn nghỉ một ngày, Lumen tự dùng một lượt để giữ chuỗi.', 'If you miss a day, Lumen uses one to keep the streak.')}</p>`)}${dialog('goal', t('Mục tiêu mỗi ngày', 'Daily goal'), `<div class="row">${[5, 10, 20, 30].map((value) => `<button class="btn ${value === data.goal ? 'pri' : ''}" style="width:auto;flex:1">${value}</button>`).join('')}</div><p class="sub">${t('Số phút học mỗi ngày.', 'Minutes of study a day.')}</p>`)}`;
+  if ($('.wide')) $('.wide').scrollLeft = 9999; // newest days first on narrow screens
+  if ($('#period')) $('#period').onchange = (event) => { period = event.target.value; shell(); $('#period').focus(); };
   document.querySelectorAll('[data-open]').forEach((button) => { button.onclick = () => $(`#${button.dataset.open}`).showModal(); });
 };
 shell();
