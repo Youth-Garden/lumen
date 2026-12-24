@@ -221,6 +221,7 @@ Full AC in `spec.md`; contract in `api-contract.md`.
 | ENG-BE-02 | No lost XP; activity heatmap; maximum | BE | BASE-02 | `CTX/progress`, `batch-review-flashcards.handler.ts` | done (`3c0a0cd`) |
 | ENG-FE-01 | No lost study results when the network drops | FE | FIX-FE-02 | `WEB/features/study` | replaced by MEM-05 |
 | ENG-BE-03 | Close the remaining holes | BE | FIX-BE-03 | `CTX/iam`, `CTX/notification`, `CTX/vocabulary` | done (QA, `60f266d`); one ESLint error left in `email-otp-login.spec.ts` · BE 2 |
+| ENG-BE-04 | `backend/.gitattributes`, so files have LF on every machine | BE | None | `backend/.gitattributes`, line endings only | ready · BE 1, between two items |
 
 **ENG-BE-01**
 - When a new word was correct 1–5 times and the learner left, then the next "Learn new words" still has that word, with the steps already reached.
@@ -241,6 +242,11 @@ Full AC in `spec.md`; contract in `api-contract.md`.
 
 **ENG-FE-01** (now checked in MEM-05)
 - When sending the results at the end of a session fails, then the results are kept and there is a button to send again; after sending again successfully, nothing is recorded twice.
+
+**ENG-BE-04**
+- When cloning the backend on Windows with `core.autocrlf=true`, then `pnpm format:check` and `email.service.spec.ts` pass without any other step.
+- When comparing the commit with the one before it, ignoring line endings, then only `.gitattributes` (`* text=auto eol=lf`, as in the frontend) differs. `README.md` and `.env.example` get LF; images and other binary files stay identical byte for byte.
+- The commit is made alone, when Lead says both backend worktrees have nothing uncommitted. Existing worktrees keep CRLF files until these are checked out again; each owner does that in a clean worktree.
 
 **ENG-BE-03**
 Split in two so that the two BE developers do not touch the same files.
@@ -268,9 +274,9 @@ Specs: `spec-memory.md` (BA), `spec-rbac.md` (BA-2). Done before any new feature
 | MEM-06 | Independent check of the algorithm, conversion, midnight and time zones | QA | MEM-02, MEM-03 | QA report | waiting |
 | RBAC-01 | Spec for permissions, roles and the audit log | BA-2 | None | `spec-rbac.md` | done (`0217859`) |
 | RBAC-BE-01 | Check that Google tokens were issued to Lumen, and the token type | BE | None | `google-auth.service.ts`, `google-login.handler.ts`, `jwt.strategy.ts` | done (QA, `60f266d`; Google was simulated, a real Google sign-in is not checked) |
-| RBAC-BE-02 | Role and permission tables, permission check on every endpoint, `GET /iam/me/access`, command to grant the first admin | BE | RBAC-BE-01 | `backend/migrations`, `CTX/iam`, `BE/shared`, `app.module.ts`, every controller, `BE/scripts`, `BE/seed` | waiting · BE 2 |
-| RBAC-BE-03 | Audit log, connected to the three word APIs | BE | RBAC-BE-02 | `CTX/iam`, `BE/shared`, `CTX/vocabulary` | waiting · BE 2 |
-| RBAC-BE-04 | APIs for roles and role assignments | BE | RBAC-BE-03 | `CTX/iam` | waiting · BE 2 |
+| RBAC-BE-02 | Role and permission tables, permission check on every endpoint, `GET /iam/me/access`, command to grant the first admin | BE | RBAC-BE-01 | `backend/migrations`, `CTX/iam`, `BE/shared`, `app.module.ts`, every controller, `BE/scripts`, `BE/seed` | done (QA, `92a3990`) |
+| RBAC-BE-03 | Audit log, connected to the three word APIs | BE | RBAC-BE-02 | `CTX/iam`, `BE/shared`, `CTX/vocabulary` | built (`53bd4ac`), waiting for QA |
+| RBAC-BE-04 | APIs for roles and role assignments | BE | RBAC-BE-03 | `CTX/iam` | built (`f1d9bc4`), waiting for QA |
 | RBAC-FE-01 | Remove `role` from the web app; message for a locked account | FE | RBAC-BE-02 | `WEB/services/auth`, `profile-card.tsx` | waiting · FE 2 |
 
 AC per item:
@@ -647,18 +653,21 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-11 (QA-L12) | The console logs what is sent to the API, including emails and sign-in codes | Medium | FE 2 | AC-133 | With BUG-12 | new |
 | BUG-12 (QA-L14) | After sign-in, the page goes to any address in `callbackUrl` | Medium | FE 2 | AC-134, AC-135 | First work of FE 2; with only one FE, right after BUG-04 | new |
 | BUG-13 (QA-N02) | A word of only spaces, a 300-character word and a duplicate that differs only by spaces can be added | Medium | BE 1 | AC-136 to AC-138 | With ENG-BE-03b | closed (QA, `60f266d`) |
-| BUG-14 (QA-N03) | A NUL character in a full name, folder name or word search answers 500 | Minor | BE 1 | AC-139 | With ENG-BE-03b; changes `BE/shared/presentation/pipes`, separate commit | reopened (`60f266d`): `POST /iam/refresh` and `/iam/logout` still answer 500 for a NUL in `refreshToken`, because `refresh-token.decorator.ts` reads the body directly. 16 other APIs pass. BE 2 is fixing it |
+| BUG-14 (QA-N03) | A NUL character in a full name, folder name or word search answers 500 | Minor | BE 1 | AC-139 | With ENG-BE-03b; changes `BE/shared/presentation/pipes`, separate commit | closed (QA, `92a3990`) |
 | BUG-15 (QA-N04) | Deleting a folder while a card is being added makes the add request answer 500 | Minor | BE 1 | AC-140 | With the BE part of FEAT-01 | closed (QA, `60f266d`) |
 | BUG-16 (QA-N05) | 5 reviews of one card at the same moment count only 2 steps | Medium | BE 1 | Check again on `2bdd07e`; repeated sending: AC in `spec-memory.md` | MEM-02 | QA passed simultaneous reviews (`3c0a0cd`: 2, 5 and 10 parallel requests and 4 batches in reverse order); repeated sending (AC-162, AC-163) waits for MEM-02 |
 | BUG-17 (QA-N06) | Quick search finds nothing once the box has been open for about half a second; the word list search too | Major | FE 1, next | AC-500 to AC-503, AC-542 | QA confirmed three more faults, all given to FE 1: automatic audio plays only on the first card, the replacement voice is called twice, `useContinuousRetry` stops after 2 calls | being fixed |
-| BUG-18 (QA-N07) | Using a second tab after the token was refreshed signs out both tabs | Major | FE 2, next; FE 1 after BUG-17 if there is no FE 2 | AC-504 to AC-506 | Taken out of EXP-04-FE. Frontend only, no wait for EXP-04-BE. Before ADM-FE-01, which moves the same file | new |
+| BUG-18 (QA-N07) | Using a second tab after the token was refreshed signs out both tabs | Major | FE 2, next; FE 1 after BUG-17 if there is no FE 2 | AC-504 to AC-506 | Taken out of EXP-04-FE. Frontend only, no wait for EXP-04-BE. Before ADM-FE-01, which moves the same file | closed (QA, `8eba501`) |
 | BUG-19 (QA-N08) | A server or network failure looks like "Page Not Found" or an empty list | Medium | FE 1, right after BUG-17 | AC-507 to AC-509 | Same files as BUG-17. The folder page part is already in `29d65d8` and only needs checking | new |
 | BUG-20 (QA-N09) | The unused service worker would break `/` and `/login` if turned on | Minor | FE 1 | AC-510 | With BRAND-02, which changes the manifest (`D-91`) | new |
-| BUG-21 (QA-N10) | The email with the sign-in code puts the code in a "Verify Email" button and a "copy this link" line. Both are broken links, and nothing says it is a code to type | Medium | BE 2; the page language: FE 2 | AC-562 to AC-565, AC-568 | BE: with the rest of BUG-14, same area. FE: with BUG-18, same sign-in files | new |
+| BUG-21 (QA-N10) | The email with the sign-in code puts the code in a "Verify Email" button and a "copy this link" line. Both are broken links, and nothing says it is a code to type | Medium | BE 2; the page language: FE 2 | AC-562 to AC-565, AC-568 | BE: with the rest of BUG-14, same area. FE: with BUG-18, same sign-in files | BE passed (QA, `92a3990`, with a fake mail service; sending through Resend is not checked). FE (`22ef708`): to be checked |
 | BUG-22 (BA-2) | Google's sign-in script loads on every page, also for people who sign in by email | Medium | FE 2 | AC-569 | With BUG-21, same page | new |
-| BUG-23 (BA-2) | Unexpected errors are written whole to the server log, with values that can be personal data | Medium | BE 2 | AC-570 | Right after BUG-21, separate commit | new |
+| BUG-23 (BA-2) | Unexpected errors are written whole to the server log, with values that can be personal data | Medium | BE 2 | AC-570 | Right after BUG-21, separate commit | to be checked (`d2fb976`) |
 | BUG-24 (BA-2) | The stored copy of a Google picture has the person's Google id in its public address, and nothing records whose file it is | Medium | BE 2 | AC-571, AC-572 | After BUG-23. Migration `0020`. Deleting the file is in EXP-03-BE | new |
-| BUG-25 (QA-N11) | `memory:convert` stops for a learner with more than about 4,300 words, and nobody after that learner is converted. No data is lost, but running it again stops at the same place. All words of a learner go into one `INSERT`, which passes the Postgres limit of 65,535 parameters | Medium | BE 1 | AC-577 to AC-579 | Now, own commit. Before MEM-02 is done, because the app will then depend on the conversion | new |
+| BUG-25 (QA-N11) | `memory:convert` stops for a learner with more than about 4,300 words, and nobody after that learner is converted. No data is lost, but running it again stops at the same place. All words of a learner go into one `INSERT`, which passes the Postgres limit of 65,535 parameters | Medium | BE 1 | AC-577 to AC-579 | Now, own commit. Before MEM-02 is done, because the app will then depend on the conversion | to be checked (`4297643`, `895e401`) |
+| BUG-26 (QA-N12) | Signing out does not end the session on the server: the web app sends no refresh token. The old token still gets new ones for up to 30 days | Major | FE 2 | AC-582, AC-583 | Now, before the rest of ADM-FE-02, which needs the same sign-out | new |
+| BUG-27 (QA-N13) | When the API cannot be reached, "Log out" only shows "Network Error" and the person stays signed in | Medium | FE 2 | AC-584 | Same commit as BUG-26, same function (`D-183`) | new |
+| BUG-28 (QA-N14) | A request body with 200,000 nested levels answers 500, also without signing in. The server keeps running | Minor | BE 2 | AC-585 | Next for BE 2, before BUG-24, own commit | new |
 
 The AC of every BUG are in `spec.md`.
 
@@ -722,6 +731,8 @@ The owner allows more people when the machine has room. BE 2 works in a separate
 | 6 | EXP-04-BE → ADM-BE-05 → ADM-BE-06 → ADM-BE-07 → EXP-02-BE → EXP-03-BE → ADM-BE-08 → ADM-BE-09 | `CTX/iam`, `CTX/media`, `CTX/material`, `CTX/notification`, `CTX/marketing`, `CTX/setting`, migrations `0012`, `0013`, `0015` to `0017` | EXP-04-BE: after RBAC-BE-02. ADM-BE-05: after migration `0011`, which itself needs FEAT-02. If an item waits, take the next one that is ready |
 | 7 | GATE-01a | `backend/test/*.e2e-spec.ts`, `jest-e2e.json` | Reuse `test/integration/support` without changing it |
 
+**Before the next feature:** BE 2 does BUG-28, then BUG-24. BE 1 does ENG-BE-04 between two items.
+
 **BE 1 keeps:** `CTX/vocabulary`, `test/integration`, and the work ENG-BE-03b with BUG-13, BUG-14 → the BE part of FEAT-01 with BUG-15 → FEAT-09 → MEM-01 → MEM-02 → MEM-03 → SEED-12-BE → ADM-BE-01 → ADM-BE-02 → EXP-05-BE → ADM-BE-03 → GATE-01b → EXP-01-BE → EXP-07-BE → ADM-BE-04. MEM-01 may move up to right after the current item.
 
 Rules for both BE developers:
@@ -737,6 +748,7 @@ FE 2 works in a separate worktree on logic and new pages. FE 1 keeps the shared 
 
 | Order | FE 2 work | Files | Start when |
 | --- | --- | --- | --- |
+| 0 | BUG-26 with BUG-27 | `services/auth/auth.service.ts`, `use-logout.ts` | Now |
 | 1 | BUG-18: `core.service.ts`, `auth.store.ts`. Then BUG-12 with EXP-11, BUG-11 | `login-page.tsx`, `proxy.ts`, `API/base-api.service.ts`, `use-session-expired-listener.ts`, `folder-list-page.tsx` | Now. One shared function checks the return address for both |
 | 2 | FEAT-06 | `WEB/features/settings`, `WEB/services/progress` | Now; ENG-BE-02 is committed |
 | 3 | IMG-05 | `folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | Now |

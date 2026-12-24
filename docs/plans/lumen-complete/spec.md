@@ -254,6 +254,15 @@ Reasons: `D-99`.
 - AC-571 (BUG-24): When a new person signs in with Google, then the stored picture has a random name that contains neither the Google id nor the email, and its storage key is saved in `iam_users.avatarStorageKey`. The key is never returned by an API or taken from a request.
 - AC-572 (BUG-24): When migration `0020` runs, then accounts whose picture address contains `avatars/google_` followed by their own Google id get that key; no other account does, and no address changes.
 
+### BUG-26 to BUG-28: signing out, and very deep request bodies
+
+- AC-582 (BUG-26): When signing out from the user menu or from quick search, then `POST /iam/logout` carries the refresh token, that session is gone from the database, and the old refresh token gets 401 from `/iam/refresh`. Sessions on other devices stay.
+- AC-583 (BUG-26): When signing out while a token refresh is running, or right after another tab refreshed, then the newest refresh token is the one ended, and no session of this sign-in is left.
+- AC-584 (BUG-27): When signing out while the API is unreachable, answers an error, or gives no answer within 5 seconds in total, then the person is signed out on this device anyway: tokens, account data and caches are gone, other tabs are signed out too, the sign-in page opens and no "Network Error" shows. Reloading or going back does not sign in again. Results waiting on the device follow AC-187.
+- AC-585 (BUG-28): When any API gets a body nested more than 32 levels deep, then the answer is 400 `VALIDATION_ERROR`, also with 200,000 levels and without signing in, and the server keeps answering. A NUL character at any allowed level still gives 400 (AC-139), and normal requests do not change.
+
+An access token already issued works until it expires, at most 15 minutes. EXP-04-BE ends that.
+
 ### Editing a word that has sources (SEED-02)
 
 - AC-83: When an `ADMIN` changes the CEFR level, IPA or audio, then the old source of that field is dropped and the sources of other fields stay; the new level has `cefrLevelEstimated` `false`. Sending the old value again changes neither the source nor the estimate label.

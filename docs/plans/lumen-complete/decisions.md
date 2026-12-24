@@ -681,6 +681,13 @@ Corrections to the mockup:
 - **Why:** a stored moment falls on another day after the time zone changes, so one day could count twice in the streak. Keeping the API value a moment does not break the current web app.
 - **To reverse:** the SQL at the top of `0005`. The time of day is lost, but nothing uses it.
 
+### D-183. What does "Log out" do when the server cannot be reached? (BUG-27)
+
+- **Choice:** it signs out on this device anyway, after at most 5 seconds. The refresh token is deleted, not kept for a later try.
+- **Why:** on a shared machine, staying signed in is the greater risk. Keeping the token to try again would leave on the device the thing that must go.
+- **Limit:** the session stays on the server until it expires, but no one has its token. From EXP-04 on, it can be ended from the device list on another device.
+- **To reverse:** keep the person signed in and show an error with retry.
+
 ### D-99. How are the gaps found while writing the privacy page closed?
 
 BA-2 compared the page with the code and found seven gaps (`content/privacy-evidence.md`).
