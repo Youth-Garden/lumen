@@ -1,250 +1,250 @@
-# Đặc tả: sửa các chỗ frontend và backend lệch nhau
+# Spec: fixing mismatches between frontend and backend
 
-Nhóm việc: `FIX-BE-01..04`, `FIX-FE-01..04` trong `backlog.md`. Hợp đồng API: `api-contract.md`.
-Mốc code đã đọc: root `54168d1`, backend `0cebe0b`, frontend `e417bc4`.
+Work items: `FIX-BE-01..04`, `FIX-FE-01..04` in `backlog.md`. API contract: `api-contract.md`.
+Code read at root `54168d1`, backend `0cebe0b`, frontend `e417bc4`.
 
-Viết tắt đường dẫn:
+Path shorthand:
 
 - `WEB/` = `frontend/apps/web/src/`
 - `API/` = `frontend/packages/shared-api/src/`
 - `BE/` = `backend/src/`
 - `CTX/` = `backend/src/contexts/`
 
-## Mục tiêu
+## Goal
 
-Mọi thao tác đã có trên giao diện phải lưu đúng ở backend và hiện đúng ngay sau khi lưu. Người dùng không đọc hay sửa được dữ liệu riêng của người khác.
+Every action already in the interface saves correctly in the backend and shows the right result straight after saving. Nobody can read or change another person's private data.
 
-## Phạm vi
+## Scope
 
-- Cập nhật hồ sơ: họ tên, ảnh đại diện, số điện thoại.
-- Đặt một từ về trạng thái chưa học.
-- Xóa thư mục và làm mới dữ liệu sau khi xóa.
-- Quy tắc thử lại khi gọi API lỗi.
-- Làm mới danh sách từ cần ôn sau khi ôn.
-- Quyền thêm thẻ vào thư mục, đọc thư mục riêng, sửa kho từ chung.
-- Ghi `createdBy`, `updatedBy`.
-- Bỏ các đường dẫn trùng không có tác dụng.
+- Updating the profile: full name, photo, phone.
+- Resetting a word to unlearned.
+- Deleting a folder and refreshing data afterwards.
+- Retry rules when an API call fails.
+- Refreshing the due word list after a review.
+- Access to add cards to folders, read private folders and edit shared words.
+- Recording `createdBy` and `updatedBy`.
+- Removing duplicate paths that have no effect.
 
-## Ngoài phạm vi
+## Out of scope
 
-- Công thức SRS và danh sách từ đang học dở: `ENG-BE-01`.
-- Mất XP khi gửi nhiều kết quả ôn: `ENG-BE-02`.
-- Màn hình sửa thư mục, gỡ từ khỏi thư mục: `FEAT-01`.
-- Trang quản trị kho từ. Đợt này chỉ khóa quyền ở API.
-- Đổi giao diện. Dùng component và variant đang có.
+- SRS formulas and the list of half-learned words: `ENG-BE-01`.
+- XP lost when sending many reviews: `ENG-BE-02`.
+- Screens to edit a folder or remove a word from it: `FEAT-01`.
+- An admin page for words. This round only locks access in the API.
+- Visual changes. Use existing components and variants.
 
-## Vai người dùng và quyền
+## Roles and access
 
-| Việc | Khách | Người dùng (`USER`) | Quản trị (`ADMIN`) |
+| Action | Guest | User (`USER`) | Admin (`ADMIN`) |
 | --- | --- | --- | --- |
-| Xem kho từ chung | Có | Có | Có |
-| Thêm, sửa, xóa từ trong kho chung | Không (401) | Không (403) | Có |
-| Xem thư mục hệ thống | Không (401) | Có | Có |
-| Xem thư mục riêng | Không (401) | Chỉ của mình; của người khác trả 404 | Như người dùng |
-| Thêm thẻ vào thư mục | Không (401) | Chỉ thư mục mình tạo; thư mục hệ thống trả 403 | Như người dùng |
-| Ôn thẻ | Không (401) | Thẻ trong thư mục hệ thống hoặc thư mục của mình | Như người dùng |
-| Sửa hồ sơ | Không (401) | Chỉ của mình | Chỉ của mình |
+| View shared words | Yes | Yes | Yes |
+| Add, edit, delete shared words | No (401) | No (403) | Yes |
+| View system folders | No (401) | Yes | Yes |
+| View private folders | No (401) | Own only; others' answer 404 | Same as a user |
+| Add a card to a folder | No (401) | Only folders they created; system folders answer 403 | Same as a user |
+| Review a card | No (401) | Cards in system folders or own folders | Same as a user |
+| Edit a profile | No (401) | Own only | Own only |
 
-"Thư mục hệ thống" là thư mục có `isSystem = true` hoặc có `category`, giống điều kiện đang dùng trong `findFolderByIdAndUserId`. Định nghĩa này đúng với mọi người, kể cả tài khoản đã tạo thư mục. Mọi API trong bảng dùng chung một định nghĩa này.
+A "system folder" has `isSystem = true` or a `category`, the same condition used in `findFolderByIdAndUserId`. This holds for everyone, including the account that created the folder. Every API in the table uses this one definition.
 
-## Hiện trạng
+## Current state
 
-Cả 7 lỗi nghi ngờ ở mục 9 của hồ sơ dự án đều đúng.
+All 7 suspected bugs in section 9 of the project profile are real.
 
-| # | Lỗi | Bằng chứng | Hậu quả |
+| # | Bug | Evidence | Consequence |
 | --- | --- | --- | --- |
-| 1 | Cập nhật hồ sơ sai phương thức | `WEB/services/auth/auth.service.ts` hàm `updateProfile` gọi `_post`; `CTX/iam/presentation/http/iam.controller.ts:200` là `@Put('profile')` | Lưu hồ sơ luôn trả 404 |
-| 1b | Ảnh đại diện trống bị từ chối | `WEB/features/settings/components/profile-card.tsx` gửi `avatarUrl: ''`; `CTX/iam/application/dtos/update-profile.dto.ts` có `@IsUrl`. Đã chạy class-validator: `''` lỗi, `null` hợp lệ | Sửa phương thức xong vẫn lỗi 400 với người chưa có ảnh |
-| 1c | Số điện thoại không được trả về | `CTX/iam/application/responses/user.response.dto.ts` thiếu `phone`; FE đọc ở `WEB/services/auth/auth.mappers.ts:13,25` | Số đã lưu không bao giờ hiện lại |
-| 2 | Không gửi cờ đặt lại | `WEB/services/study/study.service.ts` không đưa `isResetToUnlearned` vào body; nơi gọi `WEB/features/vocabulary/components/folder-detail/word-detail-sheet.tsx:151` | "Đặt về chưa học" bị tính là trả lời sai |
-| 3 | Đọc sai kiểu bộ nhớ đệm | `WEB/features/vocabulary/hooks/use-vocabulary.ts:36-43` coi dữ liệu là `Folder[]`, trong khi dòng 107-114 lưu `BaseResponse<Folder[]>` | Thư mục không biến mất ngay khi xóa |
-| 4 | Không thấy mã HTTP khi quyết định thử lại | `WEB/shared/components/providers/query-provider.tsx:15-21` đọc `error.response.status`; `API/types.ts:44-54` không có trường này | Lỗi 4xx vẫn bị gọi lại |
-| 5a | Thêm thẻ không kiểm tra chủ thư mục | `CTX/vocabulary/application/commands/create-flashcard.handler.ts:28-53`; controller không truyền `userId` | Ai đăng nhập cũng thêm được thẻ vào thư mục người khác |
-| 5b | Sửa kho từ không kiểm tra vai trò | `CTX/vocabulary/presentation/http/vocabulary.controller.ts:74,112,133`; `RolesGuard` có sẵn nhưng chưa dùng | Người dùng thường xóa được từ của cả hệ thống |
-| 6 | `createdBy`, `updatedBy` luôn trống | `BE/shared/infrastructure/database/request-context.middleware.ts:12-17` đọc `req.user` trước khi guard chạy | Không biết ai tạo, ai sửa |
-| 7 | Hai `@Get` chồng nhau | `vocabulary.controller.ts:211-212` và `329-330`. Đã chạy thử với Nest: chỉ đường dẫn phía trên có hiệu lực | `folders/:id/flashcards` và `flashcards/due` không tồn tại |
+| 1 | Profile update uses the wrong method | `updateProfile` in `WEB/services/auth/auth.service.ts` calls `_post`; `CTX/iam/presentation/http/iam.controller.ts:200` is `@Put('profile')` | Saving the profile always answers 404 |
+| 1b | An empty photo is refused | `WEB/features/settings/components/profile-card.tsx` sends `avatarUrl: ''`; `CTX/iam/application/dtos/update-profile.dto.ts` has `@IsUrl`. Tried with class-validator: `''` fails, `null` passes | After fixing the method, people without a photo still get 400 |
+| 1c | The phone number is not returned | `CTX/iam/application/responses/user.response.dto.ts` lacks `phone`; FE reads it at `WEB/services/auth/auth.mappers.ts:13,25` | A saved number never shows again |
+| 2 | The reset flag is not sent | `WEB/services/study/study.service.ts` leaves `isResetToUnlearned` out of the body; called from `WEB/features/vocabulary/components/folder-detail/word-detail-sheet.tsx:151` | "Reset to unlearned" counts as a wrong answer |
+| 3 | The cache is read with the wrong type | `WEB/features/vocabulary/hooks/use-vocabulary.ts:36-43` treats the data as `Folder[]`, while lines 107-114 store `BaseResponse<Folder[]>` | A deleted folder does not disappear at once |
+| 4 | The HTTP code is not visible when deciding to retry | `WEB/shared/components/providers/query-provider.tsx:15-21` reads `error.response.status`; `API/types.ts:44-54` has no such field | 4xx errors are still retried |
+| 5a | Adding a card does not check the folder owner | `CTX/vocabulary/application/commands/create-flashcard.handler.ts:28-53`; the controller does not pass `userId` | Anyone signed in can add cards to another person's folder |
+| 5b | Editing words does not check the role | `CTX/vocabulary/presentation/http/vocabulary.controller.ts:74,112,133`; `RolesGuard` exists but is unused | An ordinary user can delete words for everyone |
+| 6 | `createdBy` and `updatedBy` are always empty | `BE/shared/infrastructure/database/request-context.middleware.ts:12-17` reads `req.user` before the guard runs | Nobody knows who created or edited a record |
+| 7 | Two stacked `@Get` decorators | `vocabulary.controller.ts:211-212` and `329-330`. Tried with Nest: only the upper path works | `folders/:id/flashcards` and `flashcards/due` do not exist |
 
-Lỗi cùng luồng, phát hiện thêm khi kiểm tra:
+Bugs in the same flows, found while checking:
 
-| # | Lỗi | Bằng chứng | Hậu quả |
+| # | Bug | Evidence | Consequence |
 | --- | --- | --- | --- |
-| 8 | Khóa làm mới không khớp | `WEB/services/study/study.keys.ts` tạo khóa có `undefined` ở cuối. Đã chạy với TanStack Query: không khớp khóa có `{limit:100}` | Trang từ cần ôn giữ dữ liệu cũ tới 5 phút |
-| 9 | Hiện trước kết quả ôn bị sai | `WEB/features/study/hooks/use-study.ts:22-73` đặt "đã biết" thành cấp 6 (đúng là 5), "nhớ tạm" thành cấp 3 (đúng là 2); đọc sai kiểu; không trả lại khi lỗi | Cấp độ nhảy sai rồi đổi lại |
-| 10 | Gửi mã từ thay cho mã thẻ | `word-detail-sheet.tsx` dùng `flashcardId ?? id` với từ mở qua từ đồng nghĩa; `wordMapper` trong `WEB/services/vocabulary/vocabulary.mappers.ts` cũng gán `flashcardId` bằng `id` | Bấm "đã biết" trả 404 |
-| 11 | Lộ thư mục riêng | `CTX/vocabulary/infrastructure/repositories/vocabulary-query.repository.ts`: `findFolderTopics`, `findAllTopics`, `findFlashcardsByFolderAndTopic`, `findDueWords` không lọc chủ sở hữu | Đọc được từ và tên thư mục riêng của người khác |
+| 8 | The refresh key does not match | `WEB/services/study/study.keys.ts` builds a key ending in `undefined`. Tried with TanStack Query: it does not match the key with `{limit:100}` | The due page keeps old data for up to 5 minutes |
+| 9 | The optimistic review result is wrong | `WEB/features/study/hooks/use-study.ts:22-73` sets "known" to level 6 (should be 5) and "temporary memory" to level 3 (should be 2); reads the wrong type; does not restore on error | The level jumps wrongly, then changes back |
+| 10 | The word id is sent instead of the card id | `word-detail-sheet.tsx` uses `flashcardId ?? id` for a word opened from a synonym; `wordMapper` in `WEB/services/vocabulary/vocabulary.mappers.ts` also sets `flashcardId` to `id` | Pressing "known" answers 404 |
+| 11 | Private folders leak | `CTX/vocabulary/infrastructure/repositories/vocabulary-query.repository.ts`: `findFolderTopics`, `findAllTopics`, `findFlashcardsByFolderAndTopic`, `findDueWords` do not filter by owner | Words and names of other people's private folders can be read |
 
-## Yêu cầu
+## Requirements
 
-### Hồ sơ (FIX-BE-01, FIX-FE-01)
+### Profile (FIX-BE-01, FIX-FE-01)
 
-- AC-01: Khi người dùng đổi họ tên và bấm Lưu, thì yêu cầu là `PUT /api/iam/profile`, có thông báo thành công, tên mới hiện ngay ở trang Cài đặt và menu tài khoản, và vẫn còn sau khi tải lại trang.
-- AC-02: Khi người dùng chưa có ảnh đại diện và chỉ đổi họ tên, thì lưu thành công.
-- AC-03: Khi người dùng xóa trống ô ảnh đại diện rồi lưu, thì ảnh cũ bị gỡ và hiện ảnh thay thế.
-- AC-04: Khi địa chỉ ảnh không phải URL `http` hoặc `https`, thì lỗi hiện ngay dưới ô nhập và không gọi API.
-- AC-05: Khi người dùng lưu số điện thoại hợp lệ, thì số đó hiện lại sau khi tải lại trang. Khi xóa trống rồi lưu, thì số bị gỡ.
-- AC-06: Khi họ tên trống, chỉ có khoảng trắng hoặc dài quá 100 ký tự, thì form báo lỗi dưới ô nhập; gọi thẳng API trả 400 `VALIDATION_ERROR`.
-- AC-07: Khi API lỗi lúc lưu, thì form vẫn mở, giữ nguyên nội dung đã nhập và chỉ có một thông báo lỗi.
+- AC-01: When a user changes their name and presses Save, then the request is `PUT /api/iam/profile`, a success message appears, the new name shows at once in Settings and the account menu, and it is still there after a reload.
+- AC-02: When a user without a photo changes only their name, then it saves.
+- AC-03: When a user clears the photo field and saves, then the old photo is removed and the placeholder shows.
+- AC-04: When the photo address is not an `http` or `https` URL, then an error shows under the field and the API is not called.
+- AC-05: When a user saves a valid phone number, then it still shows after a reload. When it is cleared and saved, then it is removed.
+- AC-06: When the name is empty, only spaces or over 100 characters, then the form shows an error under the field; calling the API directly answers 400 `VALIDATION_ERROR`.
+- AC-07: When the API fails while saving, then the form stays open, keeps what was typed, and there is exactly one error message.
 
-### Đặt lại và ôn từ (FIX-FE-02)
+### Resetting and reviewing words (FIX-FE-02)
 
-- AC-08: Khi bấm "Đặt về chưa học", thì body có `isResetToUnlearned: true`, và sau khi tải lại trang từ đó ở cấp 0, bước 0, 0%.
-- AC-09: Khi gửi nhiều kết quả một lần và có thẻ mang cờ đặt lại, thì cờ đó cũng có trong body.
-- AC-10: Khi bấm "Đã biết", thì giao diện hiện cấp 5 ngay. Khi bấm "Nhớ tạm", thì hiện cấp 2. Tải lại trang vẫn ra đúng cấp đó.
-- AC-11: Khi API ôn từ lỗi, thì cấp độ trên giao diện trở về giá trị trước khi bấm.
-- AC-12: Khi ôn xong rồi mở trang từ cần ôn, thì danh sách được tải lại và không còn từ vừa ôn đúng.
-- AC-13: Khi mở một từ qua từ đồng nghĩa hoặc trái nghĩa mà không có mã thẻ, thì các nút đánh dấu học không hiện và không có yêu cầu ôn nào được gửi.
+- AC-08: When pressing "Reset to unlearned", then the body has `isResetToUnlearned: true`, and after a reload the word is at level 0, step 0, 0%.
+- AC-09: When several results are sent together and a card has the reset flag, then that flag is in the body too.
+- AC-10: When pressing "Known", then the interface shows level 5 at once. When pressing "Temporary memory", then it shows level 2. The same level shows after a reload.
+- AC-11: When the review API fails, then the level in the interface returns to its value before the press.
+- AC-12: When the learner finishes a review and opens the due page, then the list is reloaded and no longer has the word just answered correctly.
+- AC-13: When a word is opened from a synonym or antonym and has no card id, then the study buttons are hidden and no review request is sent.
 
-### Xóa thư mục (FIX-FE-03)
+### Deleting a folder (FIX-FE-03)
 
-- AC-14: Khi xác nhận xóa thư mục của mình, thì thư mục biến mất khỏi danh sách trước khi API trả lời.
-- AC-15: Khi API xóa lỗi, thì thư mục hiện lại đúng vị trí, chỉ có một thông báo lỗi và console không có lỗi `unhandled rejection`.
-- AC-16: Khi xóa thành công, thì số liệu tổng quan và danh sách từ cần ôn được tải lại, không còn tính từ của thư mục đã xóa.
+- AC-14: When the user confirms deleting their own folder, then it leaves the list before the API answers.
+- AC-15: When the delete API fails, then the folder returns to its place, there is exactly one error message, and the console has no `unhandled rejection`.
+- AC-16: When deletion succeeds, then the overview numbers and the due list are reloaded and no longer count the words of the deleted folder.
 
-### Thử lại khi lỗi (FIX-FE-04)
+### Retrying on errors (FIX-FE-04)
 
-- AC-17: Khi truy vấn đọc trả mã 400–499, thì trình duyệt chỉ gửi đúng một yêu cầu, trừ luồng làm mới phiên khi gặp 401.
-- AC-18: Khi truy vấn đọc trả 5xx hoặc mất mạng, thì số lần thử lại giữ như cấu hình hiện tại rồi mới báo lỗi.
-- AC-19: Khi dùng tùy chọn tắt thông báo lỗi, thì quy tắc AC-17 và AC-18 vẫn đúng.
+- AC-17: When a read query answers 400–499, then the browser sends exactly one request, except for the session refresh after a 401.
+- AC-18: When a read query answers 5xx or the network is lost, then it retries as many times as configured today before reporting the error.
+- AC-19: When the option to silence error messages is used, then AC-17 and AC-18 still hold.
 
-### Quyền (FIX-BE-02, FIX-BE-03)
+### Access (FIX-BE-02, FIX-BE-03)
 
-- AC-20: Khi người dùng A thêm thẻ vào thư mục của B, thì trả 404 `VOCAB_FOLDER_NOT_FOUND` và không có thẻ mới.
-- AC-21: Khi người dùng thêm thẻ vào thư mục hệ thống, thì trả 403 `VOCAB_NOT_FOLDER_OWNER`.
-- AC-22: Khi `USER` gọi API thêm, sửa hoặc xóa từ, thì trả 403 `FORBIDDEN` và dữ liệu không đổi. Khi `ADMIN` gọi, thì thành công.
-- AC-23: Khi A đọc chi tiết, chủ đề hoặc danh sách từ của thư mục riêng của B, thì trả 404 `VOCAB_FOLDER_NOT_FOUND`.
-- AC-24: Khi A tìm chủ đề hoặc lấy từ cần ôn (có hoặc không có `includeNew`), thì kết quả không có thẻ, chủ đề hay tên thư mục riêng của B.
-- AC-25: Khi A ôn một thẻ nằm trong thư mục riêng của B, thì trả 404 `VOCAB_FLASHCARD_NOT_FOUND`. Với lô, chỉ cần một thẻ như vậy thì cả lô không được ghi.
+- AC-20: When user A adds a card to B's folder, then the answer is 404 `VOCAB_FOLDER_NOT_FOUND` and there is no new card.
+- AC-21: When a user adds a card to a system folder, then the answer is 403 `VOCAB_NOT_FOLDER_OWNER`.
+- AC-22: When a `USER` calls the API to add, edit or delete a word, then the answer is 403 `FORBIDDEN` and data does not change. When an `ADMIN` calls it, then it succeeds.
+- AC-23: When A reads the detail, topics or word list of B's private folder, then the answer is 404 `VOCAB_FOLDER_NOT_FOUND`.
+- AC-24: When A searches topics or gets due words (with or without `includeNew`), then the result has no card, topic or name from B's private folders.
+- AC-25: When A reviews a card in B's private folder, then the answer is 404 `VOCAB_FLASHCARD_NOT_FOUND`. In a batch, one such card means nothing in the batch is saved.
 
-### Dấu vết và đường dẫn (FIX-BE-04)
+### Traces and paths (FIX-BE-04)
 
-- AC-26: Khi người dùng đã đăng nhập tạo một thư mục, thì `createdBy` và `updatedBy` bằng mã người đó. Khi sửa, thì `updatedBy` là mã người sửa.
-- AC-27: Khi hai người gửi yêu cầu cùng lúc, thì mỗi bản ghi mang đúng mã của người gửi.
-- AC-28: Khi thao tác chạy ngoài một yêu cầu HTTP (ví dụ seed), thì vẫn lưu được và hai cột để trống.
-- AC-29: Khi mở Swagger, thì chỉ thấy `folders/{id}/words` và `due`; code FE không còn `VOCABULARY_FOLDER_FLASHCARDS`.
+- AC-26: When a signed-in user creates a folder, then `createdBy` and `updatedBy` equal their id. When it is edited, then `updatedBy` is the editor's id.
+- AC-27: When two people send requests at the same time, then each record has the id of its own sender.
+- AC-28: When a write runs outside an HTTP request (for example seed), then it still saves and both columns are empty.
+- AC-29: When opening Swagger, then only `folders/{id}/words` and `due` appear; the FE code no longer has `VOCABULARY_FOLDER_FLASHCARDS`.
 
-### Bổ sung sau câu hỏi của BE
+### Added after BE's questions
 
-- AC-30 (FIX-BE-02, FIX-BE-03): Khi gọi API vocabulary với mã không phải uuid, thì trả 400 `VALIDATION_ERROR` và server không ghi lỗi hệ thống. Khi mở trang thư mục bằng mã như vậy, thì thấy trang không tìm thấy.
-- AC-31 (FIX-BE-03): Khi một phần tử trong lô ôn thiếu `isCorrect`, thì trả 400 và không thẻ nào được ghi.
-- AC-32 (FIX-BE-02): Khi tài khoản đã tạo thư mục hệ thống sửa, xóa, thêm hoặc gỡ thẻ ở thư mục đó, thì trả 403. Danh sách và chi tiết trả `isSystem: true` cho tài khoản này.
-- AC-33 (FIX-BE-03): Khi người dùng có tiến độ ở thẻ thuộc thư mục riêng của người khác, thì `/overview` không đếm và không liệt kê thẻ đó; số từ cần ôn bằng số thẻ `/due` trả về khi lấy hết các trang.
-- AC-34 (FIX-BE-02): Khi `ADMIN` thêm từ thiếu phiên âm hoặc âm thanh, thì từ được lưu với `null` và server không gọi mạng ra ngoài.
-- AC-35 (FIX-BE-02): Khi `ADMIN` thêm hoặc sửa từ có `phoneticUs`, `phoneticUk`, `audioUsUrl`, `audioUkUrl`, thì đọc lại thấy đủ bốn giá trị.
-- AC-36 (FIX-BE-01): Khi lưu hồ sơ rồi gọi `GET /api/iam/me` ngay, thì nhận giá trị mới, không phải bản trong cache.
-- AC-37 (FIX-BE-02): Khi hai yêu cầu thêm cùng một từ vào một thư mục đến cùng lúc, thì chỉ có một thẻ và yêu cầu còn lại trả 400 `VOCAB_FLASHCARD_ALREADY_EXISTS`.
+- AC-30 (FIX-BE-02, FIX-BE-03): When the vocabulary API is called with an id that is not a uuid, then the answer is 400 `VALIDATION_ERROR` and the server logs no system error. When a folder page is opened with such an id, then the not-found page shows.
+- AC-31 (FIX-BE-03): When an item in a review batch lacks `isCorrect`, then the answer is 400 and no card is saved.
+- AC-32 (FIX-BE-02): When the account that created a system folder edits or deletes it, or adds or removes a card there, then the answer is 403. The list and detail return `isSystem: true` for this account.
+- AC-33 (FIX-BE-03): When a user has progress on a card in another person's private folder, then `/overview` neither counts nor lists it; the due count equals the number of cards `/due` returns across all pages.
+- AC-34 (FIX-BE-02): When an `ADMIN` adds a word without phonetics or audio, then it is saved with `null` and the server makes no outside network call.
+- AC-35 (FIX-BE-02): When an `ADMIN` adds or edits a word with `phoneticUs`, `phoneticUk`, `audioUsUrl`, `audioUkUrl`, then reading it back shows all four values.
+- AC-36 (FIX-BE-01): When the profile is saved and `GET /api/iam/me` is called straight after, then it returns the new values, not a cached copy.
+- AC-37 (FIX-BE-02): When two requests add the same word to the same folder at once, then there is only one card and the other request answers 400 `VOCAB_FLASHCARD_ALREADY_EXISTS`.
 
-### BUG-01: cookie `jwta` làm hỏng đăng nhập
+### BUG-01: the `jwta` cookie breaks sign-in
 
-Nguyên nhân: FE đặt cookie cờ `jwta=true` để `proxy.ts` biết đã đăng nhập. Khi web và API cùng host, trình duyệt gửi cookie này tới API, và `jwt.strategy.ts` đọc nó trước header Bearer. Backend hiện không ghi cookie `jwta` hay `jwtr` ở đâu, nên bỏ đọc cả hai không làm ai mất đăng nhập.
+Cause: FE sets a flag cookie `jwta=true` so `proxy.ts` knows the person is signed in. When web and API share a host, the browser sends this cookie to the API, and `jwt.strategy.ts` reads it before the Bearer header. The backend writes neither `jwta` nor `jwtr` anywhere, so no longer reading them signs nobody out.
 
-- AC-75: Khi gửi Bearer hợp lệ kèm cookie `jwta=true` hoặc giá trị bất kỳ, thì API trả 200 với đúng người trong Bearer.
-- AC-76: Khi chỉ có cookie `jwta`, kể cả chứa JWT hợp lệ, hoặc Bearer sai kèm cookie đó, thì trả 401.
-- AC-77: Khi gọi làm mới phiên hoặc đăng xuất, thì mã làm mới chỉ lấy từ body hoặc header `x-refresh-token`; chỉ có cookie `jwtr` thì được coi như không gửi mã.
-- AC-78: Khi chạy web và API cùng host `localhost`, đăng nhập rồi mở tổng quan và tải lại trang, thì các API trả 200 và có dữ liệu. Khi token hết hạn, thì phiên được làm mới và không bị đẩy về đăng nhập.
-- AC-79: Khi chạy `pnpm test`, thì có test giữ lại cho AC-75, AC-76 và AC-77, đi qua guard thật với cookie plugin và không cần DB. Test phải đỏ khi trả lại code cũ.
+- AC-75: When a valid Bearer is sent with the cookie `jwta=true` or any value, then the API answers 200 for the person in the Bearer.
+- AC-76: When there is only a `jwta` cookie, even one holding a valid JWT, or a wrong Bearer with that cookie, then the answer is 401.
+- AC-77: When refreshing a session or signing out, then the refresh token comes only from the body or the `x-refresh-token` header; a `jwtr` cookie alone counts as no token.
+- AC-78: When web and API run on the same host `localhost`, and the person signs in, opens the overview and reloads, then the APIs answer 200 with data. When the token expires, then the session is refreshed and the person is not sent to sign-in.
+- AC-79: When running `pnpm test`, then permanent tests cover AC-75, AC-76 and AC-77 through the real guard with the cookie plugin and without a database. They must fail when the old code is restored.
 
-### BUG-02: `--baseline` bỏ sót `pg_trgm`
+### BUG-02: `--baseline` misses `pg_trgm`
 
-Nguyên nhân: `--baseline` chỉ ghi nhận `0000` đã chạy, nên các extension mà file đó tạo không được cài trên DB cũ.
+Cause: `--baseline` only records `0000` as run, so the extensions that file creates are not installed on an old database.
 
-- AC-80: Khi chạy `pnpm db:migrate --baseline` trên DB cũ thiếu `pg_trgm`, thì lệnh cài các extension mà `0000` cần, dữ liệu giữ nguyên và tìm từ gần đúng có kết quả.
-- AC-81: Khi tài khoản DB không có quyền cài extension, thì lệnh dừng với mã khác 0, nêu extension còn thiếu và không ghi nhận file nào đã chạy.
+- AC-80: When running `pnpm db:migrate --baseline` on an old database without `pg_trgm`, then the command installs the extensions `0000` needs, data is unchanged, and fuzzy word search returns results.
+- AC-81: When the database account may not install extensions, then the command stops with a non-zero code, names the missing extension and records no file as run.
 
-### BUG-03: thêm từ làm mất nghĩa và ví dụ
+### BUG-03: adding a word loses its definitions and examples
 
-- AC-82: Khi `ADMIN` thêm từ, hoặc sửa từ có gửi `definitions`, thì đọc lại thấy đủ nghĩa và ví dụ đúng thứ tự. Lỗi giữa chừng thì từ, nghĩa và ví dụ đều không đổi.
+- AC-82: When an `ADMIN` adds a word, or edits one and sends `definitions`, then reading it back shows all definitions and examples in order. On an error partway, the word, definitions and examples all stay unchanged.
 
-### BUG-04: học từ trang chủ đề kết thúc ngay
+### BUG-04: studying from a topic page ends at once
 
-Nguyên nhân, đọc từ code frontend `3fd9de2` và backend `d19f5c4`:
+Cause, from reading frontend `3fd9de2` and backend `d19f5c4`:
 
-- `resolveStudyPool` lọc lại thẻ theo tên chủ đề tiếng Anh, nhưng trang chủ đề truyền mã chủ đề lấy từ địa chỉ. Hai giá trị không bao giờ khớp.
-- Với "Học từ mới" và "Luyện tập", `/due` không trả chủ đề, nên sửa mapper ở FE không đủ. "Thẻ ghi nhớ" có tên chủ đề nhưng vẫn bị lọc hết vì so với mã.
-- Khi không còn thẻ nào sau khi lọc, màn hình học rơi vào nhánh "hoàn thành".
-- Trang chỉ lấy 500 thẻ đầu của cả thư mục rồi mới lọc, nên ở thư mục lớn, chủ đề phía sau có thể thiếu từ.
+- `resolveStudyPool` filters cards again by the English topic name, but the topic page passes the topic id from the address. The two never match.
+- For "Learn new words" and "Practice", `/due` does not return the topic, so fixing the FE mapper is not enough. "Flashcards" has the topic name but is still filtered out because it is compared with the id.
+- When no card is left after filtering, the study screen falls into the "completed" branch.
+- The page takes only the first 500 cards of the whole folder before filtering, so later topics in a large folder can miss words.
 
-Hướng sửa (`D-67`): backend lọc chủ đề, FE không lọc lại.
+Fix (`D-67`): the backend filters by topic and FE does not filter again.
 
-- AC-117 (BE): Khi gọi `/due` với `folderId` và `topic` là mã hoặc tên tiếng Anh, tiếng Việt, thì chỉ trả thẻ của chủ đề đó, kể cả khi thư mục có hơn 500 thẻ cần học đứng trước. Không gửi `topic` thì kết quả như cũ.
-- AC-118 (FE): Khi mở chủ đề từ lưới thư mục hoặc từ tìm kiếm nhanh, rồi bấm "Học từ mới", "Luyện tập" hoặc "Thẻ ghi nhớ", thì phiên học mở với đúng từ của chủ đề đó.
-- AC-119 (FE): Khi không có từ nào để học, thì không mở phiên học và không hiện "Đã hoàn thành phiên học"; có thông báo đúng lý do. Thông báo không nói "chuyển sang Luyện tập" nếu app không chuyển.
-- AC-120 (FE): Khi học từ trang thư mục, danh sách thư mục hoặc danh sách từ cần ôn, thì vẫn chạy như trước.
-- AC-121: Khi chạy test, thì có test bắt được lỗi cũ: BE cho AC-117, FE cho AC-118 với mã chủ đề dạng uuid và cho AC-119.
+- AC-117 (BE): When calling `/due` with `folderId` and a `topic` that is an id or an English or Vietnamese name, then only cards of that topic are returned, even when more than 500 cards to study come before them in the folder. Without `topic` the result is as before.
+- AC-118 (FE): When a topic is opened from the folder grid or quick search and the learner presses "Learn new words", "Practice" or "Flashcards", then the session opens with the words of that topic.
+- AC-119 (FE): When there is nothing to study, then no session opens and "Session completed" does not show; a message gives the right reason. It does not say "switching to Practice" when the app does not switch.
+- AC-120 (FE): When studying from a folder page, the folder list or the due list, then it works as before.
+- AC-121: When running the tests, then there are tests that catch the old bug: BE for AC-117; FE for AC-118 with a uuid topic id, and for AC-119.
 
-### BUG-05: "Hay sai" không dựa trên số lần sai
+### BUG-05: "Often missed" is not based on wrong answers
 
-Nguyên nhân: tỉ lệ lỗi được tính là 100 trừ độ thuộc, vì hệ thống chưa lưu số lần sai. Từ mới học đúng một lần nên bị coi là sai 95%.
+Cause: the error rate is 100 minus the mastery score, because the number of wrong answers is not stored. A new word answered correctly once therefore counts as 95% wrong.
 
-- AC-122 (BE): Khi một từ chưa từng bị trả lời sai, thì không nằm trong "Hay sai". Dữ liệu trước bản sửa không có số lần sai nên danh sách bắt đầu trống.
-- AC-123 (BE): Khi trả lời một từ 4 lần, trong đó sai 1 lần, thì `errorRate` là 25. Danh sách xếp theo tỉ lệ giảm dần, rồi số lần sai giảm dần, tối đa 3 từ. "Đã biết" và "Nhớ tạm" tính là đúng; đặt lại từ thì hai số đếm về 0.
-- AC-124 (FE): Khi chưa có từ nào hay sai, thì không hiện thẻ "Hay sai" hoặc hiện trạng thái rỗng; FE không tự tính tỉ lệ từ độ thuộc.
+- AC-122 (BE): When a word was never answered wrong, then it is not in "Often missed". Data from before the fix has no wrong count, so the list starts empty.
+- AC-123 (BE): When a word is answered 4 times, once wrong, then `errorRate` is 25. The list is sorted by rate descending, then wrong count descending, at most 3 words. "Known" and "Temporary memory" count as correct; resetting a word sets both counts to 0.
+- AC-124 (FE): When there is no often-missed word, then the card is hidden or shows an empty state; FE does not work out a rate from mastery.
 
-### BUG-06: gửi email mã đăng nhập lỗi vẫn báo thành công
+### BUG-06: a failed sign-in code email is reported as sent
 
-Nguyên nhân: `iam-email.service.ts` gửi ngầm rồi trả về ngay, lỗi chỉ nằm trong log.
+Cause: `iam-email.service.ts` sends in the background and returns at once; the error is only in the log.
 
-- AC-125: Khi dịch vụ email báo lỗi hoặc không trả lời trong 10 giây, thì API trả 503 `AUTH_EMAIL_SEND_FAILED`, mã vừa tạo bị hủy; trang đăng nhập ở nguyên bước nhập email, có đúng một thông báo lỗi và không báo đã gửi mã.
-- AC-126: Khi `NODE_ENV=development` và không đặt `RESEND_API_KEY`, thì API trả 201 và mã được ghi ra log của server local để đăng nhập. Ở mọi môi trường khác, thiếu key thì app không khởi động và mã không bao giờ được ghi ra log.
-- AC-127: Khi khởi động app, thì không có cảnh báo thiếu mẫu email; mẫu không nơi nào dùng bị bỏ khỏi cấu hình. Log gửi email không chứa địa chỉ email đầy đủ.
+- AC-125: When the email service fails or does not answer within 10 seconds, then the API answers 503 `AUTH_EMAIL_SEND_FAILED` and the new code is cancelled; the sign-in page stays on the email step with exactly one error message and does not say a code was sent.
+- AC-126: When `NODE_ENV=development` and `RESEND_API_KEY` is not set, then the API answers 201 and the code is written to the local server log for signing in. In every other environment, a missing key stops the app from starting and the code is never logged.
+- AC-127: When the app starts, then there is no warning about a missing email template; templates used nowhere are removed from the configuration. The email log has no full email address.
 
-### BUG-07 đến BUG-12: các lỗi FE còn lại
+### BUG-07 to BUG-12: the other FE bugs
 
-- AC-128 (BUG-07): Khi tài khoản chưa học từ nào, thì trang từ vựng và tổng quan không nói đã luyện tập hay đã ôn xong hôm nay, mà mời bắt đầu học. Khi đã học và không còn từ đến hạn, thì nói không còn từ cần ôn.
-- AC-129 (BUG-08): Khi mở chủ đề không có trong thư mục, thì hiện trang không tìm thấy với đường về thư mục. Khi API lỗi, thì hiện trạng thái lỗi và nút thử lại, không phải trang không tìm thấy.
-- AC-130 (BUG-09): Khi mở trang ở tiếng Việt, thì tiêu đề tab và mô tả trang là tiếng Việt; đổi ngôn ngữ thì đổi theo. Metadata của trang không tồn tại trong app bị xóa.
-- AC-131 (BUG-10): Khi dùng trình đọc màn hình, thì nút chuông đọc tên và số thông báo chưa đọc, nút đóng đọc tên theo ngôn ngữ đang chọn; không còn chữ "Close" cố định trong uikit.
-- AC-132 (BUG-10): Khi chỉ dùng bàn phím, thì mở được thẻ thư mục và thẻ chủ đề bằng Enter. Thẻ dẫn tới trang khác là liên kết thật, không có nút lồng trong liên kết.
-- AC-133 (BUG-11): Khi API lỗi, thì console chỉ có phương thức, đường dẫn không kèm tham số, mã HTTP, mã lỗi và thông báo. Không có nội dung gửi lên, nội dung trả về, token, email hay mã đăng nhập.
-- AC-134 (BUG-12): Khi `callbackUrl` là địa chỉ ngoài, bắt đầu bằng `//`, có `\\` ở đầu, hoặc dạng `javascript:`, kể cả khi đã mã hóa, thì sau đăng nhập về tổng quan. Áp dụng cho cả mã email và Google.
-- AC-135 (BUG-12): Khi mở `/vi/vocabulary/due` lúc chưa đăng nhập, thì đăng nhập xong về đúng trang đó, đúng một tiền tố ngôn ngữ và giữ tham số trên địa chỉ.
+- AC-128 (BUG-07): When an account has not studied any word, then the vocabulary and overview pages do not say it has practised or finished today's reviews, but invite it to start. When it has studied and nothing is due, then they say there is nothing to review.
+- AC-129 (BUG-08): When opening a topic that is not in the folder, then the not-found page shows with a way back to the folder. When the API fails, then the error state with a retry button shows, not the not-found page.
+- AC-130 (BUG-09): When a page is opened in Vietnamese, then the tab title and page description are Vietnamese; they change with the language. Metadata of pages that do not exist in the app is deleted.
+- AC-131 (BUG-10): When using a screen reader, then the bell reads its name and the number of unread notifications, and close buttons read their name in the chosen language; uikit has no fixed "Close" text.
+- AC-132 (BUG-10): When using only the keyboard, then folder and topic cards open with Enter. A card that leads to another page is a real link, with no button nested inside a link.
+- AC-133 (BUG-11): When an API fails, then the console has only the method, the path without parameters, the HTTP code, the error code and the message. No request body, response body, token, email or sign-in code.
+- AC-134 (BUG-12): When `callbackUrl` is an outside address, starts with `//`, starts with `\\`, or is a `javascript:` address, also when encoded, then sign-in ends at the overview. This applies to both email codes and Google.
+- AC-135 (BUG-12): When opening `/vi/vocabulary/due` while signed out, then sign-in returns to that page, with exactly one language prefix and the address parameters kept.
 
-### BUG-13 đến BUG-15: lỗi backend từ đợt kiểm `d19f5c4`
+### BUG-13 to BUG-15: backend bugs from the `d19f5c4` check
 
-- AC-136 (BUG-13): Khi `ADMIN` thêm hoặc sửa từ mà `term` trống, chỉ có khoảng trắng hoặc dài hơn 100 ký tự sau khi làm sạch, thì trả 400 `VALIDATION_ERROR` có lỗi ở ô `term` và không ghi gì.
-- AC-137 (BUG-13): Khi đã có `qa zebra` mà thêm ` qa  zebra `, thì bị từ chối như trùng từ. Khi thêm ` new term `, thì lưu `new term`.
-- AC-138 (BUG-13): Khi kiểm bộ dữ liệu của SEED-03, thì mọi `term` đạt cùng quy tắc.
-- AC-139 (BUG-14): Khi bất kỳ chuỗi nào trong body, query hoặc đường dẫn có ký tự NUL (`\u0000`), thì mọi API trả 400 `VALIDATION_ERROR`, không trả 500. Sửa ở một nơi dùng chung, không sửa từng DTO.
-- AC-140 (BUG-15): Khi thư mục bị xóa trong lúc đang thêm thẻ vào đó, thì yêu cầu thêm thẻ trả 404 `VOCAB_FOLDER_NOT_FOUND`, không còn thẻ mồ côi. Chỉ đổi đúng lỗi khóa ngoại của thư mục thành 404; lỗi DB khác vẫn là 500.
+- AC-136 (BUG-13): When an `ADMIN` adds or edits a word whose `term` is empty, only spaces, or over 100 characters after cleaning, then the answer is 400 `VALIDATION_ERROR` with an error on `term` and nothing is saved.
+- AC-137 (BUG-13): When `qa zebra` exists and ` qa  zebra ` is added, then it is refused as a duplicate. When ` new term ` is added, then `new term` is saved.
+- AC-138 (BUG-13): When checking the SEED-03 dataset, then every `term` meets the same rule.
+- AC-139 (BUG-14): When any string in the body, query or path has a NUL character (`\u0000`), then every API answers 400 `VALIDATION_ERROR`, not 500. Fix it in one shared place, not in each DTO.
+- AC-140 (BUG-15): When a folder is deleted while a card is being added to it, then the add request answers 404 `VOCAB_FOLDER_NOT_FOUND` and no orphan card remains. Only the folder's foreign key error becomes 404; other database errors stay 500.
 
-BUG-16 (ôn cùng lúc, gửi trùng): xem `spec-memory.md`.
+BUG-16 (reviews at the same moment, repeated submissions): see `spec-memory.md`.
 
-### Sửa từ đã có nguồn (SEED-02)
+### Editing a word that has sources (SEED-02)
 
-- AC-83: Khi `ADMIN` đổi cấp CEFR, IPA hoặc âm thanh, thì nguồn cũ của đúng trường đó bị bỏ, nguồn của trường khác giữ nguyên; cấp mới có `cefrLevelEstimated` là `false`. Gửi lại đúng giá trị cũ thì nguồn và nhãn ước lượng không đổi.
+- AC-83: When an `ADMIN` changes the CEFR level, IPA or audio, then the old source of that field is dropped and the sources of other fields stay; the new level has `cefrLevelEstimated` `false`. Sending the old value again changes neither the source nor the estimate label.
 
-## Trạng thái giao diện
+## Interface states
 
-| Nơi | Đang tải | Rỗng | Lỗi | Không có quyền |
+| Place | Loading | Empty | Error | No access |
 | --- | --- | --- | --- | --- |
-| Form hồ sơ | Nút Lưu khóa và hiện trạng thái chờ | Ô chưa có dữ liệu để trống, có nhãn gợi ý | Lỗi nhập hiện dưới ô; lỗi API do `CoreService` thông báo | 401 chuyển về đăng nhập |
-| Chi tiết từ | Nút vừa bấm bị khóa đến khi có kết quả | Không có mã thẻ thì ẩn nút học | Trả lại cấp độ cũ | 404: thông báo, đóng bảng chi tiết |
-| Hộp xác nhận xóa | Nút Xóa khóa | Không áp dụng | Hộp đóng, thư mục hiện lại | 403: thông báo, thư mục hiện lại |
-| Danh sách thư mục | Skeleton hiện có | Trạng thái rỗng hiện có | Trạng thái lỗi hiện có, có nút thử lại | Không áp dụng |
-| Trang thư mục | Skeleton hiện có | "Chưa có từ" hiện có | Trạng thái lỗi hiện có | 404: dùng trang không tìm thấy hiện có |
+| Profile form | Save is disabled and shows a waiting state | Fields without data are empty, with a hint label | Input errors under the field; API errors reported by `CoreService` | 401 goes to sign-in |
+| Word detail | The pressed button is disabled until there is a result | Without a card id, study buttons are hidden | The old level is restored | 404: message, the detail sheet closes |
+| Delete confirmation | Delete is disabled | Does not apply | The dialog closes, the folder reappears | 403: message, the folder reappears |
+| Folder list | Existing skeleton | Existing empty state | Existing error state with a retry button | Does not apply |
+| Folder page | Existing skeleton | Existing "No words yet" | Existing error state | 404: existing not-found page |
 
-Không gọi `toast.error` trong feature vì `CoreService` đã thông báo. Chữ mới phải có ở cả `en.json` và `vi.json`.
+Do not call `toast.error` in a feature, because `CoreService` already reports the error. New text must be in both `en.json` and `vi.json`.
 
-## Hướng làm bắt buộc
+## Required approach
 
-- FE: hook trả dữ liệu đã bóc, service trả `BaseResponse`. Bộ nhớ đệm giữ nguyên `BaseResponse`; chỗ cập nhật trước phải đọc và ghi vào `data`.
-- FE: thêm `status?: number` vào `ApiError` khi ném ở `API/base-api.service.ts:191`. Quy tắc thử lại chỉ đọc một hàm lấy mã HTTP dùng chung, không ép kiểu.
-- FE: khóa `studyKeys.dueWords()` không được chứa `undefined` ở cuối.
-- FE: form hồ sơ dùng `useZodForm`. Chỉ giữ một form hồ sơ trên trang Cài đặt, gồm cả số điện thoại.
-- FE: `wordMapper` không tự gán mã từ làm mã thẻ. API danh sách từ trong thư mục trả `id` là mã thẻ, nên dùng mapper riêng cho dữ liệu đó.
-- BE: kiểm tra quyền trong handler hoặc câu truy vấn, không đặt trong controller. Riêng vai trò dùng `@Roles(Role.ADMIN)` với `RolesGuard`.
-- BE: gán `userId` vào request context sau khi `JwtAuthGuard` xác thực xong.
-- Mỗi AC về logic có ít nhất một unit test đặt trong `__tests__/`. Các AC về quyền phải có trường hợp bị từ chối.
+- FE: hooks return unwrapped data, services return `BaseResponse`. The cache keeps `BaseResponse`; optimistic updates must read and write `data`.
+- FE: add `status?: number` to `ApiError` where it is thrown at `API/base-api.service.ts:191`. The retry rule reads the HTTP code through one shared function, without a type cast.
+- FE: the key `studyKeys.dueWords()` must not end in `undefined`.
+- FE: the profile form uses `useZodForm`. Keep one profile form on the Settings page, including the phone number.
+- FE: `wordMapper` does not use the word id as the card id. The folder word list returns the card id in `id`, so it needs its own mapper.
+- BE: check access in the handler or the query, not in the controller. Only roles use `@Roles(Role.ADMIN)` with `RolesGuard`.
+- BE: set `userId` in the request context after `JwtAuthGuard` has finished.
+- Every AC about logic has at least one unit test in `__tests__/`. ACs about access must include a refused case.
 
-## Ảnh hưởng tính năng cũ
+## Effect on existing features
 
-- Script seed ghi qua repository, không qua API, nên khóa quyền `ADMIN` không ảnh hưởng seed.
-- Người dùng thường mất khả năng sửa từ chung qua API. Giao diện hiện không có chỗ nào dùng.
-- Bộ tìm kiếm nhanh dùng API chủ đề: vẫn thấy chủ đề hệ thống và chủ đề trong thư mục của mình.
-- Dữ liệu cũ có `createdBy` trống được giữ nguyên, không điền bù.
-- Hai đường dẫn bị bỏ vốn không hoạt động, nên không ai bị ảnh hưởng.
-- Nhóm này không cần đổi bảng.
-- Số liệu tổng quan có thể giảm với người từng học thẻ trong thư mục riêng của người khác. Tiến độ cũ không bị xóa.
+- Seed scripts write through repositories, not the API, so locking words to `ADMIN` does not affect seed.
+- Ordinary users can no longer edit shared words through the API. No part of the interface uses this today.
+- Quick search uses the topic API: it still finds system topics and topics in the user's own folders.
+- Old data with an empty `createdBy` is left as it is.
+- The two removed paths never worked, so nobody is affected.
+- This group needs no table change.
+- Overview numbers may drop for people who studied cards in another person's private folder. Their old progress is not deleted.
 
-## Quyết định
+## Decisions
 
-Ngày 2026-12-24, BA chốt: `D-05` đến `D-13` và `D-38` đến `D-41` trong `decisions.md`.
+Decided by BA on 2026-12-24: `D-05` to `D-13` and `D-38` to `D-41` in `decisions.md`.
