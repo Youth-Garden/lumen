@@ -2,7 +2,7 @@
 
 Ngày chốt: 2026-12-24. Người chốt: BA, theo ủy quyền của chủ dự án khi chủ không theo dõi.
 
-Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc định do Research đề xuất. Đội vẫn làm theo các mục này cho đến khi chủ đổi. Chủ cũng nên xem lại `D-01` và `D-02`.
+Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc định do Research đề xuất. Đội vẫn làm theo các mục này cho đến khi chủ đổi. Chủ cũng nên xem lại `D-01`, `D-02` và `D-50`.
 
 ## Phạm vi
 
@@ -184,7 +184,9 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 ### D-34. Ảnh minh họa lấy từ đâu?
 
 - **Chọn:** đội tự tạo ảnh, theo cho phép của chủ ngày 2026-12-24. Làm chủ đề và thư mục trước, rồi 300 từ cụ thể, rồi trạng thái rỗng và ảnh cũ không rõ nguồn. Từ trừu tượng không cần ảnh.
-- **Cách làm:** dùng công cụ tạo ảnh có sẵn trong session; hết hạn mức thì tự vẽ SVG hoặc dùng ảnh có giấy phép cho dùng lại. Đợt thử 20 ảnh phải được QA duyệt trước khi chạy lô.
+- **Công cụ:** chủ chỉ định Antigravity, Copilot và Claude. Mỗi bên thử một ảnh, UI so sánh trong `image-style.md`. Chưa chọn bên nào; BA ghi vào đây khi có kết quả. Backlog không gắn với một công cụ.
+- **Dự phòng:** SVG tự vẽ, hoặc ảnh có giấy phép cho dùng lại.
+- **Cách làm:** đợt thử 20 ảnh phải được QA duyệt trước khi chạy lô.
 - **Nơi lưu:** trong `frontend/apps/web/public/images/`, tổng tối đa 40 MB, không cần dịch vụ ngoài.
 - **Vì sao:** Pixabay cấm tải hàng loạt, Unsplash bắt buộc dùng URL gốc. Mức 300 từ là lựa chọn của BA để giữ repo nhẹ và đủ sức xem từng ảnh. Quyết định này thay mục tiêu "0 từ thiếu ảnh" trong tài liệu cũ.
 - **Ghi rõ với người dùng:** trang "Nguồn dữ liệu" nêu ảnh do AI tạo.
@@ -258,6 +260,25 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 - **File:** `study-page`, `study-session-action-card`, `review-readiness-chart`, `daily-goal-widget`, `study-goal-consistency-chart`, `neon-gradient-card`, `highlighter`, `flashcard-review`, `flashcard-grade-buttons`.
 - **Vì sao:** BA đã tìm toàn bộ `frontend/apps` và `frontend/packages`: 7 file không được import ở đâu. `flashcard-review` chỉ được `study-page` dùng, `flashcard-grade-buttons` chỉ được `flashcard-review` dùng. `locale-display-behavior-refinement.md` có nhắc `flashcard-review.tsx`; flashcard đang dùng (`study-flashcard.tsx`) chỉ hiện một nghĩa theo ngôn ngữ đang chọn nên không mất hành vi nào. BA cập nhật tài liệu đó trong FEAT-10.
 - **Đảo lại:** `git revert` commit xóa.
+
+### D-49. Thay logo thế nào?
+
+- **Chọn:** làm bộ nhận diện mới theo yêu cầu của chủ. UI vẽ ba hướng bằng SVG, BA chọn một. **Chưa chọn**, chờ BRAND-01.
+- **Tiêu chí chọn, theo thứ tự:** đọc được ở 16 px; không giống thương hiệu khác; hợp với việc học từ vựng và tên Lumen (ánh sáng); dùng được ở một màu và trên cả nền sáng, nền tối; hợp với màu `#66abff`.
+- **Vì sao vẽ tay:** ảnh tạo bằng AI khó sửa và vỡ nét ở cỡ nhỏ, nên chỉ dùng để tìm ý.
+- **Đảo lại:** revert commit BRAND-02; bản cũ vẫn có trong `brand-old/`.
+
+### D-50. "Trang chủ" nào nhận banner?
+
+- **Chọn:** trang đăng nhập và trang chọn ngôn ngữ. Không làm trang giới thiệu công khai. Trang tổng quan không có banner.
+- **Vì sao:** app không có trang giới thiệu; khách mở `/` được chuyển tới trang chọn ngôn ngữ hoặc đăng nhập, nên đó là nơi đầu tiên họ thấy Lumen. Ở tổng quan, banner sẽ đẩy việc ôn hôm nay xuống, trái với UI-04.
+- **Đảo lại:** nếu chủ muốn có trang giới thiệu, thêm mục mới ở route công khai và dùng lại banner này.
+
+### D-51. Lỗi QA tìm thấy đi theo đường nào?
+
+- **Chọn:** QA báo BA, BA phân loại và giao vai, Lead chuyển tới dev, QA kiểm lại. Theo yêu cầu của chủ. Chi tiết ở mục "Lỗi QA báo" trong `backlog.md`.
+- **Vì sao:** một nơi quyết mức ưu tiên và sửa đặc tả, tránh dev tự đoán.
+- **Đảo lại:** cho QA giao thẳng dev với lỗi có AC rõ ràng.
 
 ## Mặc định kỹ thuật
 

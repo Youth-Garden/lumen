@@ -16,7 +16,7 @@ Lumen hoàn thành khi tất cả điều dưới đây đúng, đo trên một 
 3. Mọi mục P0 đến P3, trừ `SEED-11` và phần ảnh vượt 300 từ của `IMG-03`, ở trạng thái `xong` và QA xác nhận từng AC, gồm cả trường hợp lỗi và không có quyền.
 4. Dữ liệu mẫu đạt mọi AC từ `SEED-03` đến `SEED-08`, và mẫu kiểm ở `SEED-10` có tối đa 3% lỗi; chạy lại seed không tạo bản trùng và không đổi dữ liệu người dùng. `SEED-11` không chặn cổng này.
 5. Các luồng chính chạy trọn trên trình duyệt, không có lỗi mới ở console và server: đăng nhập, chọn ngôn ngữ, xem tổng quan, học từ mới, ôn từ, quản lý thư mục, nghe chép, cài đặt.
-6. Không còn dữ liệu giả, TODO hoặc lỗi chặn mà chưa ghi lại. Mục nào kẹt thì nêu rõ và dự án chưa được báo là hoàn thành.
+6. Không còn dữ liệu giả hoặc TODO chưa ghi lại. Mọi lỗi mức Chặn, Nặng và Vừa đã đóng; lỗi Nhẹ còn lại được liệt kê. Mục nào kẹt thì nêu rõ và dự án chưa được báo là hoàn thành.
 
 ## Hiện trạng so với tài liệu
 
@@ -280,9 +280,12 @@ Chủ cho phép tự tạo ảnh. Quyết định: `D-34`.
 - Khi ngắt mạng ngoài, thì ảnh vẫn hiện. File nằm trong `frontend/apps/web/public/images/`, DB lưu đường dẫn tương đối như `/images/vocabulary/words/apple.webp`.
 - Khi xem từng ảnh, thì không có chữ, logo thương hiệu, người thật, nội dung bạo lực hay nhạy cảm.
 - Khi thiếu ảnh, thì giao diện không có khung vỡ hay khoảng trống.
-- Khi công cụ tạo ảnh hết hạn mức, thì dừng lô, giữ phần đã xong và chuyển sang SVG tự vẽ hoặc ảnh có giấy phép cho dùng lại. Không tạo tài khoản hay trả tiền.
+- Khi dùng nhiều công cụ khác nhau, thì ảnh cùng loại vẫn theo chung một phong cách và một mẫu prompt trong `image-style.md`.
+- Khi một công cụ hết hạn mức hoặc chưa đăng nhập, thì dừng lô, giữ phần đã xong và chuyển sang cách khác trong `D-34`. Không tạo tài khoản hay trả tiền.
+- Khi viết prompt, thì không đưa tên, email hay thông tin riêng của chủ và người dùng.
 
 **IMG-01**
+- Khi chọn công cụ, thì đã so ảnh thử cùng một prompt từ các công cụ dùng được; kết quả và lý do ghi trong `image-style.md`.
 - Khi đọc bảng kiểm kê, thì mỗi ảnh đang dùng trong app và trong cấu hình seed có nguồn, giấy phép và kết luận giữ hay thay. Không xác định được nguồn thì thay.
 - Khi xem đợt thử, thì có 8 chủ đề, 10 từ cụ thể và 2 trạng thái rỗng, cùng một phong cách, rõ hình ở 64 px và hợp cả nền sáng và tối.
 - Khi QA xem 20 ảnh, thì ít nhất 18 ảnh đạt; từng ảnh lỗi có lý do. Chưa đạt thì chỉnh prompt và làm lại, chưa chạy lô.
@@ -343,6 +346,42 @@ Bảng xếp theo thứ tự làm. Một FE làm lần lượt, mỗi mục mộ
 - Khi xóa, thì commit chỉ gồm 9 file nêu ở `D-48` và các khóa dịch mà chỉ những file đó dùng.
 - Khi chạy lint, typecheck, test và build, thì đều đạt.
 
+### Bộ nhận diện
+
+UI vẽ, BA chọn, FE nối vào app, QA xem từng ảnh. Quyết định: `D-49`, `D-50`. Ảnh màn hình trống nằm ở IMG-04.
+
+| Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| BRAND-01 | Ba hướng logo để BA chọn | UI | Không | `docs/plans/lumen-complete` | sẵn sàng |
+| BRAND-02 | Logo, favicon và icon app, commit riêng | UI, FE | BRAND-01 được BA chọn, UI-01a | `frontend/packages/uikit/src/components/ui/logo.tsx`, `frontend/apps/web/public`, file icon và `manifest.ts` trong `WEB/app` | chờ |
+| BRAND-03 | Banner trang đăng nhập và chọn ngôn ngữ, commit riêng | UI, FE | BRAND-02, UI-05a | `WEB/features/auth`, `frontend/apps/web/public/images` | chờ |
+| BRAND-04 | Ảnh chia sẻ mạng xã hội | UI, FE | BRAND-02 | `WEB/app/opengraph-image.tsx`, metadata | chờ |
+
+**BRAND-01**
+- Khi xem ba hướng, thì chúng khác nhau về ý tưởng, không chỉ khác màu; mỗi hướng có một câu giải thích.
+- Khi mở file, thì mỗi hướng là SVG tự vẽ, có bản đầy đủ và biểu tượng, hiện trên nền sáng và tối, ở 16, 32 và 192 px, đặt cạnh logo hiện tại.
+- Khi xem ở 16 px và ở một màu, thì vẫn nhận ra hình.
+- Khi so với ứng dụng học ngôn ngữ và thương hiệu tên Lumen đã biết, thì không giống tới mức nhầm lẫn; UI ghi đã so với những bên nào.
+- Khi đọc `ui-direction.md`, thì có phần ngắn về tính cách, màu, kiểu hình và điều nên tránh.
+
+**BRAND-02**
+- Khi kiểm bộ file, thì có bản đầy đủ, biểu tượng, bản cho nền sáng, nền tối và bản một màu, đều là SVG.
+- Khi đổi chế độ sáng hoặc tối, thì logo ở sidebar, đăng nhập và chọn ngôn ngữ vẫn rõ.
+- Khi mở tab trình duyệt, thì favicon đọc được ở 16 px; mỗi loại icon chỉ có một nguồn, không còn cả file tĩnh và file sinh cùng tên.
+- Khi kiểm icon app, thì kích thước thật đúng với kích thước khai báo (icon 192 hiện đang là ảnh 672 px); bản `maskable` riêng, hình nằm trong vùng an toàn.
+- Khi mở manifest, thì chỉ có một manifest, mọi icon tải được và `theme_color` khớp màu thương hiệu. `site.webmanifest` hiện trỏ tới file không tồn tại.
+- Khi giao, thì có ảnh trước và sau; bản cũ được giữ trong `docs/plans/lumen-complete/brand-old/`; revert commit thì trở lại logo cũ.
+
+**BRAND-03**
+- Khi mở trang đăng nhập và trang chọn ngôn ngữ, thì thấy banner cùng phong cách với logo. Ở 375 px, banner là dải ngắn và form thấy được không cần cuộn ở chiều cao 812 px.
+- Khi đổi ngôn ngữ, thì chữ trên banner đổi theo. Chữ là chữ thật, không nằm trong ảnh, và đạt tương phản 4,5:1.
+- Khi đo dung lượng, thì bản lớn tối đa 200 KB, bản nhỏ tối đa 80 KB; trình duyệt chỉ tải bản cần dùng.
+- Khi đọc nội dung, thì không có số liệu, đánh giá hay lời khen bịa.
+
+**BRAND-04**
+- Khi mở ảnh chia sẻ, thì là 1200×630, tối đa 300 KB, có logo mới, tên và một câu mô tả đúng với phạm vi học từ vựng.
+- Khi xem mã nguồn trang tiếng Anh và tiếng Việt, thì thẻ Open Graph và Twitter có tiêu đề, mô tả và ảnh đúng ngôn ngữ.
+
 ## P4. Cổng hoàn thành
 
 | Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
@@ -352,6 +391,28 @@ Bảng xếp theo thứ tự làm. Một FE làm lần lượt, mỗi mục mộ
 
 - **GATE-01:** Khi chạy `pnpm test:e2e` với DB local, thì đạt và không còn test mẫu của Nest.
 - **GATE-02:** Khi QA chạy đủ định nghĩa hoàn thành, thì mỗi mục có kết quả thật kèm lệnh hoặc ảnh chụp.
+
+## Lỗi QA báo
+
+Mọi lỗi đi qua BA trước khi tới dev (`D-51`).
+
+1. QA báo cho BA: bước làm lại, kết quả thật, kết quả mong đợi, commit đang kiểm, bằng chứng. Che thông tin riêng trong ảnh và log.
+2. BA kết luận là lỗi, thiếu đặc tả, trùng hay không phải lỗi. Nếu đặc tả thiếu hoặc sai thì sửa đặc tả trước.
+3. BA thêm dòng vào bảng dưới, ghi mức, vai sửa, AC và thứ tự. Lead chuyển tới đúng dev.
+4. Dev sửa, thêm test bắt được lỗi, báo commit. QA kiểm lại đúng AC và phần liên quan.
+5. Đạt thì đóng. Chưa đạt thì mở lại cùng mã. Mở lại lần thứ ba thì BA xem lại đặc tả và cách sửa trước khi giao tiếp.
+
+| Mức | Nghĩa | Thứ tự |
+| --- | --- | --- |
+| Chặn | Mất dữ liệu, lộ dữ liệu, sai quyền, hoặc không chạy được luồng chính | Làm ngay, dừng việc đang làm của vai đó |
+| Nặng | Chức năng sai, không có cách khác | Trước mục mới tiếp theo của vai đó |
+| Vừa | Sai nhưng có cách khác, hoặc sai giao diện rõ | Gộp vào mục đang đụng cùng file |
+| Nhẹ | Sai nhỏ về hình thức | Trước cổng hoàn thành |
+
+| Mã | Lỗi | Mức | Vai sửa | AC | Mục liên quan | Trạng thái |
+| --- | --- | --- | --- | --- | --- | --- |
+
+Chưa có lỗi nào. Mã bắt đầu từ `BUG-01`; trạng thái là `mới`, `đang sửa`, `chờ kiểm`, `đóng` hoặc `mở lại`.
 
 ## Làm song song
 
@@ -363,7 +424,7 @@ Bảng xếp theo thứ tự làm. Một FE làm lần lượt, mỗi mục mộ
 | BE | FIX-BE-01 → FIX-BE-02 → FIX-BE-03 → FIX-BE-04 | `CTX/iam`, `CTX/vocabulary`, `BE/shared` |
 | FE | FIX-FE-04 → FIX-FE-01 → FIX-FE-02 → FIX-FE-03 → UI-01a → UI-08 | `frontend/` |
 | DATA | SEED-01 → SEED-03 → SEED-04 | `BE/seed.ts`, `BE/seed/`, `BE/scripts/`, `BE/shared/infrastructure/enrichment`, seeder NGSL |
-| UI | IMG-01, chụp ảnh trước cho UI-01a và UI-02 | Tài liệu; code giao diện do FE sửa |
+| UI | BRAND-01, IMG-01, chụp ảnh trước cho UI-01a, UI-02 và BRAND-02 | Tài liệu; code giao diện do FE sửa |
 
 Nếu chỉ có một BE, chen BASE-02 lên trước FIX-BE-03, rồi SEED-02 ngay sau FIX-BE-03. SEED-03 và SEED-04 dựng file, không cần DB, nên DATA không phải chờ.
 
