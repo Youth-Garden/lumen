@@ -1,6 +1,7 @@
 # Lumen test plan
 
 Sources: `spec.md`, `spec-dictation.md`, `spec-progress.md`, `api-contract.md`, `backlog.md`, `ui-direction.md`, `image-style.md`.
+Details: `test-plan-rbac.md`, `test-plan-memory.md`.
 Results go to `qa-report.md`. The state before any fix is in `baseline.md`.
 
 Items marked stopped in `backlog.md` are not tested. The old review-interval formula is out of scope because FSRS replaces it; only "a partly learned word comes back" and "due counts agree" are checked.
