@@ -1,203 +1,210 @@
-# Phong cách ảnh minh họa Lumen (IMG-01)
+# Lumen illustration style (IMG-01)
 
-Ngày 2026-12-24. Vai UI. Theo `D-34`, `D-49` và IMG-01 đến IMG-04 trong `backlog.md`.
-Trạng thái: hướng chính là **SVG vẽ tay**. Đã có đủ 20 ảnh thử; ảnh 07 cần vẽ lại trước khi QA chấm.
+Author: UI, 2026-12-24. Follows `D-34`, `D-49` and IMG-01 to IMG-04 in `backlog.md`.
+Status: **hand-written SVG is the way to make every illustration.** QA passed 19 of the 20 trial images; 18 were needed.
 
-## 1. Kết luận
+## 1. What to draw, and how
 
-| Loại ảnh | Cách làm | Ghi chú |
+| Image | Method | Notes |
 | --- | --- | --- |
-| Từ gọi tên đồ vật, đồ ăn, xe cộ, cây và con vật dễ nhận | SVG | Theo mục 3 |
-| Chủ đề | SVG | Một vật chính, một vật phụ có liên quan rõ |
-| Bìa thư mục | SVG, ghép từ hình của các chủ đề bên trong | Chưa thử. Chừa một phần ba dưới bên trái cho tên thư mục |
-| Trạng thái rỗng | SVG, nền trong suốt | |
-| Logo, favicon, icon | SVG vẽ tay | Theo `D-49` |
-| Vật ở mục 1.1 | Để trống, hoặc ảnh có giấy phép cho dùng lại kèm tác giả | Theo phần dự phòng của `D-34` |
+| Words for objects, food, vehicles, plants and easily recognised animals | SVG | Section 3 |
+| Topics | SVG | One main object, one or two clearly related ones |
+| Folder covers | SVG | Section 4 |
+| Empty states | SVG, transparent background | Section 5 |
+| Logo, favicon, icons | SVG | `D-49`, files in `brand/final/` |
+| Anything in section 1.1 | Leave empty | Or a licensed photo with its author, the fallback in `D-34` |
 
-**Vì sao đổi sang SVG:** Antigravity hết hạn mức ngay trong đợt thử và chưa rõ điều khoản dùng ảnh. SVG đúng mã màu, sửa được từng phần, nhẹ (0,9 đến 2,0 KB mỗi file), không phụ thuộc hạn mức và không vướng điều khoản của công cụ tạo ảnh.
-**Đổi lại:** mỗi ảnh phải vẽ và xem riêng, nên số ảnh phụ thuộc công vẽ, không phụ thuộc hạn mức. Làm theo thứ tự từ có tần suất cao trước.
+Why SVG: exact colours, every part can be edited, small files, no quota and no doubt about the terms of an image tool. The cost is that each image is drawn and checked by hand, so do frequent words first.
 
-### 1.1 Vật không nên vẽ SVG
+### 1.1 Do not draw
 
-| Nhóm | Ví dụ | Vì sao |
+| Group | Examples | Why |
 | --- | --- | --- |
-| Chỉ khác nhau ở chất liệu hoặc bề mặt | wool, cotton, leather, silk, sand | Mảng phẳng không diễn tả được chất liệu |
-| Giống loài gần nhau | trout và salmon, crow và raven | Người học không phân biệt được, dễ học sai |
-| Món ăn không có hình riêng | soup, sauce, rice, porridge | Nhìn giống nhau khi thu nhỏ |
-| Cảm xúc và nét mặt | jealous, proud, nervous | Phong cách này không vẽ nét mặt |
-| Hành động cần nhiều bước hoặc tư thế phức tạp | negotiate, dance, wrestle | Dáng người dễ sai, một khung hình không đủ nghĩa |
-| Địa danh, công trình hoặc sản phẩm có thật | tên thành phố, tượng đài, thương hiệu | Cần đúng chi tiết và có thể vướng quyền |
-| Từ trừu tượng | reason, freedom, quality | Không cần ảnh, theo `D-34` |
+| Differ only by material or surface | wool, cotton, leather, silk, sand | Flat areas cannot show material |
+| Close species | trout and salmon, crow and raven | Learners cannot tell them apart and may learn the wrong word |
+| Food without its own shape | soup, sauce, rice, porridge | They look the same when small |
+| Feelings outside the list in section 1.2 | jealous, proud, nervous, bored | One simple face fits several words |
+| Actions with several steps or complex poses | negotiate, dance, wrestle | Easy to draw wrong, and one frame is not enough |
+| Real places, buildings or products | cities, monuments, brands | Need exact detail and may raise rights issues |
+| Abstract words | reason, freedom, quality | No image needed, by `D-34` |
 
-Phép thử nhanh: mô tả hình bằng một câu mà không nhắc từ đó. Nếu câu đó hợp với hai từ trong bộ thì để trống.
+**Quick test:** describe the drawing in one sentence without the word. If the sentence fits two words in the set, leave the image empty.
 
-### 1.2 Nhận xét bộ 18 ảnh SVG
+### 1.2 Faces
 
-UI xem `svg18/sheet.png` ở 256, 64 và 40 px, trên hai nền. **Đạt về phong cách.** Đây là nhận xét của UI; QA vẫn chấm độc lập theo mục 6.
+People have **no facial features**. This keeps them neutral and in one style.
 
-| Điểm | Nhận xét |
+**Exception: symbol faces.** A plain round face may be used when the feeling itself is the subject. The rule is the same for topics and words.
+
+| Allowed | Not allowed |
 | --- | --- |
-| Đồng bộ | Cùng nền, cùng cách đánh khối, cùng bảng màu. Đặt cạnh nhau trông như một bộ |
-| 64 px | Cả 18 ảnh nhận ra được |
-| 40 px | 02 xe buýt và 16 nhà bếp bị rối vì nhiều chi tiết; các ảnh khác vẫn rõ |
-| Dung lượng | WebP 512 px từ 4,5 đến 10,7 KB, dưới mức cho phép |
+| A circle in one colour with its darker side, two dot eyes and a mouth | Hair, ears, skin colour, neck or body |
+| At most one extra sign: a tear, or a pair of eyebrows | Features on a drawn person |
+| Own drawing with the shapes in this file | Copying an emoji set, which has its own licence |
 
-| Ảnh | Việc cần làm |
-| --- | --- |
-| 07 Thời gian, lý lẽ | **Vẽ lại.** Khối lập phương không gợi ra ý nào. Đổi thành đồng hồ cát và cán cân |
-| 17 doctor | Nên sửa. Mũ phẫu thuật khiến hình nghiêng về "surgeon"; bỏ mũ, để tóc ngắn. Thân bị cắt sát mép dưới, khác các ảnh còn lại |
-| 18 swim | Nên sửa. Cánh tay dài quá so với đầu |
-| 16 kitchen | Chấp nhận. Bỏ bớt núm bếp và tay nắm nếu vẽ lại |
+- **Topics:** one or two faces that contrast, as in `feelings` (happy and sad). That image is approved as it is.
+- **Words:** only `happy`, `sad`, `angry`, `surprised`, `smile` and `cry`. Each must pass the quick test. Two of them must not get nearly the same face: for `happy` and `smile`, or `sad` and `cry`, draw only the one that comes first by frequency.
+- All other feeling words stay empty.
+- Colours: happy and surprised `#ffb422`, sad `#66abff`, angry `#e8504f`. Features `#002757`. The mouth and eyebrows, not the colour, must carry the meaning.
+- Lines in the face are at least 12 units thick on a 512 canvas, so they survive at 64 px.
 
-## 2. So ảnh thử đầu tiên
+Animals may have one or two dot eyes. Objects never have a face.
 
-Cùng một prompt, từ "umbrella". Ảnh ở `C:/Users/Tran Hoang Quan/orca/lumen-image-trial/`, ngoài repo.
+## 2. Why this style was chosen
 
-| Tiêu chí | Antigravity | Claude (SVG) |
+The first trial used one prompt, "umbrella", with two tools.
+
+| Criterion | Antigravity | Claude (SVG) |
 | --- | --- | --- |
-| Rõ ở 64 px và 40 px | Đạt, múi vàng và xanh tách rõ | Đạt, nhưng vòng tròn nền làm chiếc ô nhỏ lại |
-| Đúng vật | Tốt, có mặt trong của ô. Lỗi nhỏ: nước bắn dưới tay cầm dù không có mặt đất | Đúng, đơn giản hơn |
-| Nền sáng | Hợp | Hợp |
-| Nền tối | Là ô vuông sáng, dùng được khi bo góc | Bản thử cũng có nền; bỏ nền được |
-| File gốc | JPEG 1024×1024, 357 KB, nền đặc | SVG 2,1 KB; PNG 1024 px 16 KB |
-| WebP 512×512, chất lượng 82 | 7,2 KB | 5,5 KB |
-| Đồng bộ cả bộ | Chưa biết, mới có một ảnh | Chưa biết, mới có một ảnh |
-| Vật phức tạp | Chưa thử | Tốn công theo từng hình |
+| Clear at 64 and 40 px | Yes | Yes, but a circle behind it made the object small |
+| Right object | Good. Small error: splashes under the handle with no ground | Right, simpler |
+| Light and dark theme | Both work | Both work |
+| Source file | JPEG 1024×1024, 357 KB | SVG, 2.1 KB |
+| WebP 512×512, quality 82 | 7.2 KB | 5.5 KB |
 
-Một ảnh chưa đủ để nói cả bộ đồng nhất. Đợt thử 20 ảnh trả lời câu này.
+Antigravity then ran out of quota after one image, and its terms for using images are not confirmed. The 18 SVG images that followed looked like one set, were recognisable at 64 px and took 4.5 to 10.7 KB as WebP. Copilot has no image tool.
 
-## 3. Phong cách chung
+## 3. Style
 
-- **Hình:** phẳng, mảng màu lớn, góc bo mềm, không viền đen, không bóng đổ, không 3D, không chất liệu giấy hay hạt.
-- **Đánh khối:** mỗi mảng có tối đa một sắc đậm hơn ở bên phải và một vệt sáng ở bên trái. Không chuyển sắc.
-- **Bố cục:** một vật chính ở giữa, chiếm khoảng 65% khung. Tối đa hai chi tiết phụ. Ảnh chủ đề bị cắt tròn nên mọi phần quan trọng nằm trong vòng tròn 75% ở giữa.
-- **Góc nhìn:** ngang hoặc chéo nhẹ, giống nhau trong cả bộ.
-- **Không có:** chữ, số, logo, cờ, người thật, mặt người chi tiết, bạo lực, nội dung nhạy cảm. Cần có người thì vẽ nhân vật đơn giản, không có nét mặt, không gắn nghề với một giới hay màu da.
+- **Shapes:** flat, large colour areas, soft rounded corners. No black outline, shadow, 3D, paper or grain.
+- **Shading:** each area has at most one darker tone on the right and one light mark on the left. No gradients.
+- **Layout:** one main object in the centre, about 65% of the frame, with at most two small details. Topic images are cropped to a circle, so everything important is inside the central circle that covers 75%.
+- **View:** from the side or slightly from above, the same across the set.
+- **Small sizes:** check at 64 and 40 px. If details merge, remove them. A kitchen scene and a bus with many windows were too busy in the trial.
+- **Never:** text, digits, logos, flags, real people, violence, sensitive content. Rows of lines for text and an empty clock face are fine.
+- **People:** do not tie a job to one gender or skin colour. Vary skin colour and body shape between images.
 
-| Vai trò | Màu | Ghi chú |
+| Role | Colour | Notes |
 | --- | --- | --- |
-| Nền ảnh | `#e6f0fd` | Một màu phẳng cho mọi ảnh từ và chủ đề |
-| Chính | `#66abff`, `#2054a8` | Theo token `--primary` và `--primary-strong` |
-| Nhấn | `#ffb422` | Màu ánh sáng, cùng hệ với logo |
-| Phụ | `#2a9d8f` | Cây, nước, vật cần tách khỏi màu xanh dương |
-| Nét tối | `#002757` | Chi tiết nhỏ, thay cho đen |
-| Sáng | `#ffffff` | Mảng sáng trong vật |
+| Background | `#e6f0fd` | One flat colour for all word and topic images |
+| Main | `#66abff`, `#2054a8` | Match `--primary` and `--primary-strong` |
+| Accent | `#ffb422` | The light in the logo |
+| Second | `#2a9d8f` | Plants, water, things that must stand apart from blue |
+| Dark | `#002757` | Small details, instead of black |
+| Light | `#ffffff` | Light areas inside an object |
 
-Vật có màu quen thuộc thì giữ màu thật, ví dụ táo đỏ. Đúng nghĩa quan trọng hơn đúng bảng màu.
-Bộ SVG dùng đúng các mã màu trên. Màu thật của vật và sắc đậm đi kèm:
+An object with a well-known colour keeps it, such as a red apple. The right meaning matters more than the palette.
 
-| Vật | Màu | Sắc đậm |
+| Natural colour | Base | Darker tone |
 | --- | --- | --- |
-| Đỏ (táo, tim) | `#e8504f` | `#c93c42` |
-| Gỗ, bánh, lông vật | `#e3ab70`, `#c9854a` | `#a66633`, `#7a4a28` |
-| Da người | `#d99a6c` | `#c28254` |
-| Xanh dương | `#66abff` | `#4389e0` |
-| Vàng | `#ffb422` | `#e8960c` |
-| Xanh lá | `#2a9d8f` | `#1f7d72` |
+| Red | `#e8504f` | `#c93c42` |
+| Wood, bread, fur | `#e3ab70`, `#c9854a` | `#a66633`, `#7a4a28` |
+| Skin | `#d99a6c` | `#c28254` |
+| Sky blue | `#66abff` | `#4389e0` |
+| Yellow | `#ffb422` | `#e8960c` |
+| Teal | `#2a9d8f` | `#1f7d72` |
 
-Ảnh có người đang dùng cùng một màu da. Khi vẽ nhiều ảnh nghề nghiệp, thay đổi màu da và dáng người giữa các ảnh.
+In the app, word images have `rounded-2xl` corners and topic images are cropped to a circle. No border or box around them. Both themes use the same file.
 
-Trong app: ảnh từ bo góc `rounded-2xl`, ảnh chủ đề cắt tròn. Không thêm viền hay hộp nền. Theme tối dùng cùng file.
+## 4. Folder covers
 
-## 4. Kích thước và dung lượng
+- 1200×675. The card on a phone is about 165×144, so only the middle 64% of the width is visible. Keep the main object inside the middle 60% of the width and the upper 60% of the height.
+- Background `#2054a8`. Keep the lower 40% flat and in that colour, because the white folder name is placed there. White on `#2054a8` has a contrast of 7.3.
+- No light colour and no part of an object under the name. QA measured only 2.5 to 3.8 where text crossed a drawing.
+- The six existing covers passed QA as images. Contrast on the card is handled in IMG-05.
 
-Theo BA. Tất cả là WebP, riêng SVG gốc của trạng thái rỗng giữ lại để sửa.
+## 5. Empty states
 
-| Loại | Kích thước | Tối đa | Nơi lưu trong `frontend/apps/web/public/images/` |
+- `viewBox` 400×300, transparent background, one main object and at most two details.
+- They sit directly on the page, in both themes. **Every shape that forms the outline of the object needs a contrast of at least 3 on `#fcfdfe`, `#f0f2f5`, `#131926` and `#0b0f17`.** Calculate it; do not judge by eye.
+
+| Colour | Lowest, light theme | Lowest, dark theme | Use on the outline |
+| --- | ---: | ---: | --- |
+| `#4389e0` | 3.18 | 4.93 | **Yes** |
+| `#1f7d72` | 4.42 | 3.54 | **Yes** |
+| `#e8504f` | 3.29 | 4.76 | Yes, if red has a meaning |
+| `#c93c42` | 4.45 | 3.52 | Yes, if red has a meaning |
+| `#2a9d8f` | 2.96 | 5.29 | No |
+| `#66abff` | 2.12 | 7.39 | No |
+| `#ffb422` | 1.59 | 9.88 | Small details only; the object must be clear without them |
+| `#2054a8` | 6.47 | 2.42 | No |
+| `#002757`, `#ffffff`, `#e6f0fd` | | | Only inside another shape |
+
+Images 19 and 20 of the trial were recoloured by this rule: `#2054a8` had only 2.4 in the dark theme. They now use `#4389e0` and `#1f7d72`.
+
+## 6. Files
+
+| Image | Size | Maximum | Place in `frontend/apps/web/public/images/` |
 | --- | --- | ---: | --- |
-| Từ | 512×512 | 40 KB | `vocabulary/words/<tu>.webp` |
-| Chủ đề | 512×512 | 60 KB | `vocabulary/topics/<slug>.webp` |
-| Bìa thư mục | 1200×675 | 120 KB | `vocabulary/folders/<slug>.webp` |
-| Trạng thái rỗng | Cạnh dài tối đa 800 | 80 KB | `common/<ten>.webp`, nền trong suốt |
+| Word | 512×512 | 40 KB | `vocabulary/words/<word>.webp` |
+| Topic | 512×512 | 60 KB | `vocabulary/topics/<slug>.webp` |
+| Folder cover | 1200×675 | 120 KB | `vocabulary/folders/<slug>.webp` |
+| Empty state | Longest side 800 | 80 KB | `common/<name>.webp`, transparent |
 
-File SVG là nguồn, lưu trong repo để sửa; app dùng bản WebP xuất ra ở chất lượng 82. Vượt dung lượng thì hình quá nhiều chi tiết, vẽ lại.
-Ước tính theo ảnh thử: 300 từ và 100 chủ đề khoảng 3 đến 8 MB, dưới mức 40 MB.
+- The app uses WebP at quality 82. **Keep every SVG in the repo as the source.** SVG sources are not served to learners.
+- An image over the limit has too much detail; simplify it.
+- Total for new images: at most 40 MB. 300 words and 100 topics are expected to take 3 to 8 MB.
+- Record path, method, description, date, SHA-256 and reviewer in the manifest named in IMG-01.
 
-## 5. Mẫu mô tả hình
+## 7. Checking an image
 
-Phần này viết cho công cụ tạo ảnh. Khi vẽ SVG, dùng cùng nội dung làm đề bài: vật chính, vật phụ, bố cục, màu và điều cấm.
+An image passes when all six are true.
 
-Chỉ thay phần trong `{}`. Không đưa tên app, tên người hay thông tin riêng vào prompt.
+1. Someone who does not know the word can name the object; for a topic, the field.
+2. It is recognisable at 64 px. Check topics after the circle crop.
+3. It has no text, digit, logo, flag or impossible detail.
+4. It is clear on `#fcfdfe` and `#131926`, the `--card` colour of the two themes. Empty states also pass section 5.
+5. Next to the others it has the same background, shading and level of detail.
+6. Size, format and file size are right.
 
-**Từ**
+## 8. The 20 trial images
+
+| # | Type | Name | Drawing |
+| ---: | --- | --- | --- |
+| 1 | Topic | Cooking, Kitchen Tools & Recipes | a cooking pot with a wooden spoon and a carrot |
+| 2 | Topic | Commuting, Vehicles & Transit | a city bus with a small bus stop sign without text |
+| 3 | Topic | Body, Physical Health & Medicine | a stethoscope around a simple heart |
+| 4 | Topic | Seasons, Weather & Landscapes | a sun behind a cloud over two hills |
+| 5 | Topic | Music, Instruments & Fine Arts | an acoustic guitar with a paint palette |
+| 6 | Topic | Supply Chain & Warehousing | stacked boxes on a hand truck |
+| 7 | Topic, abstract | Time, Probability & Reason | an hourglass with a balance scale |
+| 8 | Topic, abstract | Casual Greetings & Social Openers | two overlapping empty speech bubbles and a waving hand |
+| 9 | Word | apple | one red apple with a green leaf |
+| 10 | Word | umbrella | one open umbrella with three rain drops |
+| 11 | Word | bicycle | one bicycle seen from the side |
+| 12 | Word | dog | one sitting dog seen from the side |
+| 13 | Word | key | one door key |
+| 14 | Word | bridge | one arched bridge over a river |
+| 15 | Word | bread | one loaf of bread with two slices |
+| 16 | Word, place | kitchen | a kitchen counter with a stove and a sink |
+| 17 | Word, person | doctor | a faceless figure in a white coat with a stethoscope |
+| 18 | Word, action | swim | a faceless swimmer moving through waves |
+| 19 | Empty state | No words to review | a neat stack of cards with a check mark |
+| 20 | Empty state | No notifications | a resting bell with two small dots |
+
+Images 1 to 18 are in `C:/Users/Tran Hoang Quan/orca/lumen-image-trial/svg18/`, 19 and 20 in `.../claude/`, outside the repo.
+
+UI's notes, for anyone who redraws them: doctor (17) is better without the surgical cap, which suggests "surgeon"; the arm of the swimmer (18) is too long; kitchen (16) and bus (2) have too much detail at 40 px. Image 7 first showed cubes, which meant nothing, and was changed to the drawing above.
+
+## 9. Describing an image
+
+Write the drawing in one sentence before starting: main object, related objects, layout. For an image tool, use this prompt and replace only the parts in `{}`. Never include the app's name, a person's name or private information.
 
 ```text
-Flat modern illustration representing the English word "{word}" meaning {short meaning}: {one concrete scene}. One clear subject centered, filling about 65% of the frame, soft rounded shapes, large flat color areas, no outlines, no shadows, no gradients. Palette: sky blue #66abff, deep blue #2054a8, warm yellow #ffb422, teal #2a9d8f, navy #002757 for small details, white; keep the object's natural color when it matters. Plain solid background #e6f0fd, no texture. No text, no letters, no numbers, no logo, no flags, no realistic people, no faces. Square 1:1.
+Flat modern illustration of {one concrete scene}, for the English {word or topic} "{name}" meaning {short meaning}. One clear subject centered, filling about 65% of the frame, soft rounded shapes, large flat color areas, no outlines, no shadows, no gradients. Palette: sky blue #66abff, deep blue #2054a8, warm yellow #ffb422, teal #2a9d8f, navy #002757 for small details, white; keep the object's natural color when it matters. Plain solid background #e6f0fd, no texture. No text, no letters, no numbers, no logo, no flags, no realistic people, no faces. Square 1:1.
 ```
 
-**Chủ đề**
+For a topic add: "Keep everything important inside the central circle that covers 75% of the frame."
 
-```text
-Flat modern illustration for a vocabulary topic about {topic in plain words}: {one main object} with {one or two small related objects}. Keep everything important inside the central circle that covers 75% of the frame, because the image is cropped to a circle. Soft rounded shapes, large flat color areas, no outlines, no shadows, no gradients. Palette: sky blue #66abff, deep blue #2054a8, warm yellow #ffb422, teal #2a9d8f, navy #002757 for small details, white. Plain solid background #e6f0fd, no texture. No text, no letters, no numbers, no logo, no flags, no realistic people, no faces. Square 1:1.
-```
+## 10. Images the app uses today
 
-**Bìa thư mục**
+Sources were looked for in git history, file metadata and repo documents. By BA's rule, an image without a known source is replaced.
 
-```text
-Flat modern wide illustration about {folder theme in plain words}: {two or three related objects} grouped in the upper right. Keep the lower left third simple and empty, because white text is placed there. Soft rounded shapes, large flat color areas, no outlines, no gradients. Palette: deep blue #2054a8 as the main background, sky blue #66abff, warm yellow #ffb422, teal #2a9d8f, white. No text, no letters, no numbers, no logo, no flags, no realistic people, no faces. Wide 16:9.
-```
-
-**Trạng thái rỗng:** Claude vẽ SVG, `viewBox` 400×300, nền trong suốt, một vật chính và tối đa hai chi tiết. Chỉ dùng màu ở mục 3, không dùng `#002757` hay `#ffffff` làm mảng tiếp giáp nền trang vì sẽ chìm ở một trong hai theme.
-
-## 6. Đợt thử 20 ảnh
-
-Chủ đề lấy từ cấu hình seed, có cả hai chủ đề trừu tượng vì đó là loại dễ hỏng nhất.
-Phần "Hình" được điền vào mẫu ở mục 5.
-
-| # | Loại | Tên | Hình (tiếng Anh, đưa vào prompt) | Cách làm |
-| ---: | --- | --- | --- | --- |
-| 1 | Chủ đề | Cooking, Kitchen Tools & Recipes | a cooking pot with a wooden spoon and a carrot | SVG |
-| 2 | Chủ đề | Commuting, Vehicles & Transit | a city bus with a small bus stop sign without text | SVG |
-| 3 | Chủ đề | Body, Physical Health & Medicine | a stethoscope around a simple heart | SVG |
-| 4 | Chủ đề | Seasons, Weather & Landscapes | a sun behind a cloud over two hills | SVG |
-| 5 | Chủ đề | Music, Instruments & Fine Arts | an acoustic guitar with a paint palette | SVG |
-| 6 | Chủ đề | Supply Chain & Warehousing | stacked boxes on a hand truck | SVG |
-| 7 | Chủ đề, trừu tượng | Time, Probability & Reason | an hourglass with a balance scale | SVG |
-| 8 | Chủ đề, trừu tượng | Casual Greetings & Social Openers | two overlapping empty speech bubbles and a waving hand | SVG |
-| 9 | Từ | apple | one red apple with a green leaf | SVG |
-| 10 | Từ | umbrella | one open umbrella with three rain drops | SVG |
-| 11 | Từ | bicycle | one bicycle seen from the side | SVG |
-| 12 | Từ | dog | one sitting dog seen from the side | SVG |
-| 13 | Từ | key | one door key | SVG |
-| 14 | Từ | bridge | one arched bridge over a river | SVG |
-| 15 | Từ | bread | one loaf of bread with two slices | SVG |
-| 16 | Từ, nơi chốn | kitchen | a kitchen counter with a stove and a sink | SVG |
-| 17 | Từ, người | doctor | a simple faceless figure in a white coat with a stethoscope | SVG |
-| 18 | Từ, hành động | swim | a simple faceless swimmer moving through waves | SVG |
-| 19 | Rỗng | Không có từ cần ôn | một chồng thẻ đã xếp gọn, dấu tích và mặt trời nhỏ | SVG |
-| 20 | Rỗng | Chưa có thông báo | một chiếc chuông đang nghỉ và hai chấm sáng | SVG |
-
-Khi chạy lô, DATA đối chiếu mười từ trên với bộ từ đã nạp; từ nào không có thì ảnh chỉ dùng cho đợt thử.
-
-**Đã có:** ảnh 1 đến 18 ở `lumen-image-trial/svg18/`, ảnh 19 và 20 ở `lumen-image-trial/claude/`. Mỗi ảnh có SVG và WebP. Ghi đường dẫn, cách làm, mô tả hình, ngày, SHA-256 và người đã xem vào manifest theo IMG-01.
-
-**QA chấm từng ảnh, đạt khi đủ cả sáu ý.** Cả đợt đạt khi có ít nhất 18/20.
-1. Người không biết trước từ vẫn nói được vật trong ảnh; với chủ đề, nói được lĩnh vực.
-2. Nhận ra ở 64 px. Ảnh chủ đề kiểm sau khi cắt tròn.
-3. Không có chữ, số, logo, cờ hay chi tiết vô lý.
-4. Đặt trên `#fcfdfe` và `#131926` (màu `--card` hai theme) đều rõ.
-5. Đặt cạnh các ảnh khác thì cùng nền, cùng kiểu mảng màu, cùng độ chi tiết.
-6. Đúng kích thước, định dạng và dung lượng.
-
-## 7. Kiểm kê ảnh đang dùng
-
-Nguồn được tìm trong lịch sử git, metadata của file và tài liệu repo. Ảnh PNG không có metadata về tác giả hay công cụ, commit không ghi nguồn. Theo quy tắc của BA, không rõ nguồn thì thay.
-
-| Ảnh | Dùng ở | Nguồn, giấy phép | Kết luận |
+| Image | Used in | Source, licence | Decision |
 | --- | --- | --- | --- |
-| `logo.png`, `icons/icon-192x192.png`, `icons/icon-512x512.png` (ba file giống hệt nhau, 672 px) | Logo, favicon, manifest, ảnh chia sẻ | Không rõ | Thay ở BRAND-02 |
-| `images/common/completed.png` | Cuối phiên học | Không rõ | Thay |
-| `images/common/empty-state.png` | Trang không tìm thấy | Không rõ | Thay |
-| `images/common/error-state.png` | Trang lỗi | Không rõ | Thay |
-| `images/common/streak.png`, `streak-freeze.png`, `longest-streak.png` | Chuỗi ngày học | Không rõ | Thay |
-| `images/plants/*` (7 file) | Mức nhớ của từ | Không rõ | Thay cả bộ cùng lúc, giữ ý "hạt thành cây" |
-| `home/how-it-works/step1.svg` đến `step4.svg` | Không nơi nào dùng | Không rõ | Xóa |
-| 98 URL Cloudinary trong `ngsl-datasets.config.ts` | Bìa thư mục và chủ đề hệ thống | 96 file tên `photo_<mã>` theo kiểu Unsplash, 2 file `topic_fallback`. Không ghi tác giả | Thay ở IMG-02 |
-| 4 URL Unsplash trong `ngsl-seeder.service.ts` | Bìa thư mục | Unsplash, không ghi tác giả | Thay ở IMG-02 |
-| 12 URL Unsplash trong `material-data.ts` | Bài nghe chép | Unsplash, không ghi tác giả | Thay khi làm bộ dữ liệu nghe chép |
-| Ảnh bìa và ảnh đại diện từ `api.dicebear.com` (`packages/utils/src/avatar.ts`) | Thư mục tự tạo, người dùng chưa có ảnh | DiceBear; giấy phép tùy từng kiểu, chưa kiểm | Thay hoặc tự phục vụ: ngắt mạng ngoài thì mất ảnh, và mã thư mục bị gửi ra dịch vụ ngoài. Cần BA thêm việc |
-| Cờ, logo Google, icon | Toàn app | Bộ icon trong `packages/uikit` | Giữ, không phải ảnh minh họa |
+| `logo.png`, `icons/icon-192x192.png`, `icons/icon-512x512.png` (three identical files, 672 px) | Logo, favicon, manifest, share image | Unknown | Replace in BRAND-02 |
+| `images/common/completed.png` | End of a session | Unknown | Replace |
+| `images/common/empty-state.png` | Page not found | Unknown | Replace |
+| `images/common/error-state.png` | Error page | Unknown | Replace |
+| `images/common/streak.png`, `streak-freeze.png`, `longest-streak.png` | Streak | Unknown | Replace |
+| `images/plants/*` (7 files) | Memory level of a word | Unknown | Replace all together; keep the idea of a seed growing into a plant |
+| `home/how-it-works/step1.svg` to `step4.svg` | Nowhere | Unknown | Delete |
+| 98 Cloudinary URLs in `ngsl-datasets.config.ts` | System folder covers and topics | 96 files named `photo_<id>` like Unsplash, 2 `topic_fallback`. No author | Replace in IMG-02 |
+| 4 Unsplash URLs in `ngsl-seeder.service.ts` | Folder covers | Unsplash, no author | Replace in IMG-02 |
+| 12 Unsplash URLs in `material-data.ts` | Dictation lessons | Unsplash, no author | Replace with the dictation data set |
+| Covers and avatars from `api.dicebear.com` (`packages/utils/src/avatar.ts`) | Learners' folders, people without a photo | DiceBear; licence depends on the style, not checked | Replace in IMG-05 |
+| Flags, Google logo, icons | Whole app | Icon set in `packages/uikit` | Keep; not illustrations |
 
-## 8. Ghi với người dùng
+## 11. Telling learners
 
-Trang "Nguồn dữ liệu" có câu: "Ảnh minh họa từ vựng được tạo bằng AI." Bản tiếng Anh: "Vocabulary illustrations are AI-generated."
+The "Data sources" page says: "Ảnh minh họa từ vựng được tạo bằng AI." In English: "Vocabulary illustrations are AI-generated."
