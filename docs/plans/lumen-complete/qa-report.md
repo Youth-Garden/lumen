@@ -108,7 +108,46 @@ For BUG-18 the expired token was simulated by answering 401 to the old access to
 - All 35 topic images pass at 96, 64 and 40 px on both themes. They were checked in a rendered copy of the card, not in the app.
 - `describing`, `objects` and `grammar` were redrawn and pass again.
 - Word images: 235 of 301 existed on 2026-12-24 and all 235 were viewed. 224 pass. These 11 need another drawing: `sea`, `ocean`, `coat`, `seed`, `tunnel`, `hair`, `pasta`, `blanket`, `tray`, `football`, `brain`.
-- Images appear only on the word card and in the answer feedback, so no multiple-choice question depends on one. Wrong options are picked at random from the same topic; a future image question must keep pairs such as `hand` and `finger` apart.
+- Images appear only on the word card and in the answer feedback, so no multiple-choice question depends on one. Wrong options are picked at random from the same topic; a future image question must keep the words of one group below apart.
+
+### Words whose images are easy to confuse
+
+In each group one object is part of another, is a kind of another, or looks almost the same. Two words of one group must not be options of the same image question. Redrawing does not solve this. The list covers words whose images exist, plus `screen`, `telephone`, `basketball` and `baseball`; it is completed when all 301 are graded.
+
+- `hand`, `finger`, `thumb`, `arm`, `glove`
+- `foot`, `toe`, `leg`, `knee`
+- `mouth`, `tooth`, `tongue`
+- `coffee`, `tea`, `cup`
+- `soup`, `rice`, `salad`, `sugar`, `bowl`
+- `house`, `roof`
+- `desk`, `table`
+- `lamp`, `bulb`
+- `clock`, `watch`
+- `wheel`, `tire`
+- `computer`, `laptop`, `keyboard`, `screen`
+- `boat`, `ship`, `ferry`
+- `car`, `taxi`
+- `coat`, `jacket`, `raincoat`
+- `hat`, `cap`
+- `insect`, `ant`, `bee`, `butterfly`, `mosquito`
+- `fruit`, `apple`, `banana`, `orange`
+- `vegetable`, `potato`, `tomato`, `corn`
+- `bird`, `duck`, `chicken`, `penguin`
+- `fish`, `shark`
+- `forest`, `tree`
+- `branch`, `leaf`
+- `flower`, `rose`, `garden`, `vase`
+- `sea`, `ocean`, `beach`
+- `valley`, `mountain`, `river`, `lake`
+- `curtain`, `window`
+- `castle`, `tower`
+- `ball`, `football`, `basketball`, `baseball`
+- `bag`, `backpack`, `suitcase`
+- `smartphone`, `telephone`
+- `bread`, `sandwich`, `bakery`
+- `bedroom`, `bed`
+- `kitchen`, `oven`, `sink`
+- `fence`, `gate`, `garden`
 
 ## Not verified
 
