@@ -196,6 +196,9 @@ Interface in Vietnamese and English through i18n. Content forms show English and
 - Sections: word and pronunciation, definitions with examples, synonyms and antonyms per definition, image and audio, folders that contain it.
 - Definitions and examples can be added, edited, removed and reordered with up and down buttons.
 - A field that has a source shows it. Changing the field shows "The source will be removed".
+- **Own pronunciation (`D-95`).** Every definition after the first has a switch "This meaning sounds different". On, it shows IPA and audio, US and UK, sent as `definitions[].pronunciation`; off sends `null`. The first definition has no switch. If moving puts a definition with its own pronunciation first, the form says so and does not save, because the server refuses it.
+- **Effect on the seed (`D-89`).** When a change will add the word to `vocab_seed_exclusions` as `CONTENT`, one line above the save bar says that Lumen no longer adds meanings or examples to this word by itself. The app cannot undo this.
+- The status and the reject reason are shown for each definition and for each example, because each has its own.
 - Leaving with unsaved changes asks first.
 
 **Review queue** `/vocabulary/review` (`vocabulary.review`)
@@ -215,6 +218,7 @@ Interface in Vietnamese and English through i18n. Content forms show English and
 **Images and audio** `/media` (`media.read`)
 
 - Two tabs. Search by file name; filter used or unused; sort by date or size.
+- Before uploading, the person chooses what the files are for (`preset`). Only the presets they may use are listed; with one, it is shown as text.
 - Upload one or several files, each with its own progress and error. Details show where the file is used.
 - Lists files uploaded through the admin app. Seed files in the repo are not listed.
 
@@ -235,14 +239,14 @@ Interface in Vietnamese and English through i18n. Content forms show English and
 | --- | --- | --- |
 | Account | `user.read` | Name, avatar, masked email, sign-in method, joined, time zone, lock state and reason |
 | Contact | `user.read-contact` | Full email and phone after pressing "Show contact details"; hidden again on leaving. Each press is logged |
-| Learning | `user.read-progress` | Streak, XP, words by stage, words due, study days in the last 30 days. No answers, no private folders |
+| Learning | `user.read-progress` | Streak, XP, words by memory level 1 to 5, words due, study days in the last 30 days. No answers, no private folders |
 | Actions | `user.update`, `user.lock`, `user.revoke-sessions` | Correct the name, remove the avatar, lock or unlock, sign out everywhere |
 
-A staff account is marked "Staff". Only an admin sees actions on it.
+A staff account is marked "Staff". Only an admin sees actions on it, and nobody sees "Lock" on their own account. An account without a name shows "No name" with the masked email, also in dialogs.
 
 ### D. Access
 
-- **Roles** `/roles` (`role.read`): role list and permission table grouped by resource. Saving first shows what is added and removed and how many people are affected. Turning on any action also turns on the matching `read` permission in the form. Below 768 px the permissions are a read-only list, with one line saying that editing needs a wider screen.
+- **Roles** `/roles` (`role.read`): role list and permission table grouped by resource. Saving first shows what is added and removed and how many people are affected. Turning on any action also turns on the matching `read` permission in the form. Below 768 px the permissions are a read-only list, with one line saying that editing needs a wider screen, and roles cannot be created, renamed or deleted. Unsaved changes made before narrowing are kept, one line gives their number, and other roles can still be read.
 - **Staff** `/staff` (`role.read`): people with roles, assign by email, remove. The person's own row has no action.
 - **Audit log** `/audit` (`audit.read`): filters actor, action, target type, time. A row opens the before and after values. A `batchId` link shows the whole bulk action.
 
@@ -259,9 +263,9 @@ Marketing sees audience sizes, never people. A size under 5 is shown as "fewer t
 | `ACTIVE` | Studied in the last 7 days |
 | `INACTIVE` | Joined more than 7 days ago and has not studied in the last 7 days |
 
-**Campaigns** `/campaigns`: name, start, end, audience, goal note. A campaign groups banners and broadcasts and shows their combined results. Pausing a campaign hides its banners and stops its unsent broadcasts.
+**Campaigns** `/campaigns`: name, start, end, audience, goal note. A campaign groups banners and broadcasts and shows their combined results. An item in a campaign shows the campaign's audience as text, without a choice. Pausing a campaign hides its banners and stops its unsent broadcasts.
 
-**Banners** `/banners`: title, text, button label, button target, image, start, end, priority. Preview in both languages at phone and desktop width. The learner's overview shows at most one banner: highest priority, then latest start. Closing it hides it on that device.
+**Banners** `/banners`: title, text, button label, button target, image, start, end, priority. Preview in both languages at phone and desktop width. The learner's overview shows at most one banner: highest priority, then latest start. Closing it hides it on that device. A banner that has been published shows its views and clicks.
 
 **Notifications** `/broadcasts`: title and text in both languages, audience, send now or at a time. The confirm dialog shows the audience size. After sending it cannot be edited or recalled.
 
@@ -288,8 +292,8 @@ Someone with neither permission lands on their first allowed screen.
 | Key | Type | Default | Effect |
 | --- | --- | --- | --- |
 | `registrationOpen` | boolean | `true` | When off, an unknown email or Google account cannot create an account; existing people sign in as usual |
-| `supportEmail` | email or null | `null` | Shown on the locked-account message |
-| `maintenanceNotice` | I18nString or null | `null` | Strip at the top of the learner app, up to 200 characters |
+| `supportEmail` | email or null | `null` | Shown as a link in Settings, Help and the locked-account message (EXP-07) |
+| `maintenanceNotice` | I18nString or null | `null` | Strip at the top of the learner app, up to 200 characters. Both languages, or neither |
 
 Secrets and environment variables never appear here.
 
@@ -303,8 +307,10 @@ Secrets and environment variables never appear here.
 - Columns: `term`, `phoneticUs`, `phoneticUk`, `cefrLevel`, `partOfSpeech`, `definitionEn`, `definitionVi`, `exampleEn`, `exampleVi`, `synonyms`, `antonyms`. `term`, `partOfSpeech`, `definitionEn` and `definitionVi` are required. Synonyms and antonyms are separated by `;`.
 - **Only new words are added.** A word that already exists is listed as skipped and is not changed.
 - The person states where the Vietnamese comes from: "AI-written" (default), which goes to the review queue, or "Written or checked by a person", which needs `vocabulary.review`.
+- A synonym or antonym must be in the word bank or in the same file; otherwise the row is invalid.
 - Any invalid row blocks the import. The preview lists row, column and reason.
-- Optional target folder and topic.
+- When the file has no new word, the preview says so and offers no import.
+- Optional target folder and topic, shown only with `folder.update`.
 
 ## Rules for content data
 
@@ -424,7 +430,7 @@ Order in the arrays is the display order. `VOCAB_WORD_ALREADY_EXISTS` exists tod
 | `GET /admin/vocabulary/reviews` | `vocabulary.review` | `status` = `AI_UNREVIEWED` (default) or `AI_REJECTED`, `level[]`, `folderId`, `search` | List of definitions | 400 |
 | `POST /admin/vocabulary/reviews` | `vocabulary.review` | `{ decision, reason, items }` | `{ changed, unchanged }` | 409 `VOCAB_REVIEW_CONFLICT` with the ids |
 
-- A definition is listed when it, or any of its examples, has the status. It returns `{ definitionId, word: { id, term, phoneticUs, phoneticUk, cefrLevel }, partOfSpeech, definition, source, translationStatus, reviewReason, examples[] }`. Order: frequency rank, word, definition order.
+- A definition is listed when it, or any of its examples, has the status. It returns `{ definitionId, word: { id, term, phoneticUs, phoneticUk, cefrLevel }, partOfSpeech, definition, pronunciation, source, translationStatus, reviewReason, examples[] }`. Order: frequency rank, word, definition order. When `pronunciation` is not null, the screen shows it instead of the IPA of the word (`D-95`).
 - `decision`: `APPROVE`, `REJECT`, `REOPEN`. `reason` is required for `REJECT` only: `WRONG_MEANING`, `UNNATURAL`, `EXAMPLE_MISMATCH`, `SPELLING`.
 - `items`: 1 to 300 of `{ type: 'DEFINITION' | 'EXAMPLE', id, seen: { en, vi }, vi? }`. `seen` is the text on screen. If any stored text differs from `seen`, nothing changes. `vi` replaces the Vietnamese when approving or reopening; 1–1,000 characters for a definition, 1–500 for an example.
 - `REOPEN` returns an item to `AI_UNREVIEWED`; undo uses it with the previous `vi`. An item with status `SOURCED` or `null` answers 400.
@@ -491,7 +497,7 @@ Order in the arrays is the display order. `VOCAB_WORD_ALREADY_EXISTS` exists tod
 | `GET /admin/users` | `user.read` | `search`, `status` = `ACTIVE`, `LOCKED`, `joinedFrom`, `joinedTo`, `sort` = `createdAt`, `fullName` | `{ id, fullName, avatarUrl, maskedEmail, createdAt, isLocked, isStaff }` | 400 |
 | `GET /admin/users/:id` | `user.read` | | The same and `authProvider`, `timeZone`, `lockedAt`, `lockedReason` | 404 `AUTH_USER_NOT_FOUND` |
 | `POST /admin/users/:id/contact-views` | `user.read-contact` | | `{ email, phone }` | 404 |
-| `GET /admin/users/:id/progress` | `user.read-progress` | | `{ currentStreak, longestStreak, totalXpEarned, wordsByStage, dueToday, studyDays[] }` | 404 |
+| `GET /admin/users/:id/progress` | `user.read-progress` | | `{ currentStreak, longestStreak, totalXpEarned, memoryLevels, dueToday, studyDays[] }` | 404 |
 | `PUT /admin/users/:id` | `user.update` | `fullName?`, `removeAvatar?` | none | 404; 403 `IAM_PRIVILEGE_EXCEEDED` |
 | `POST /admin/users/:id/lock` | `user.lock` | `reason` = `ABUSE`, `SECURITY`, `USER_REQUEST`, `OTHER` | none | 403 `IAM_SELF_LOCK`; 403 `IAM_PRIVILEGE_EXCEEDED`; 409 `IAM_LAST_ADMIN` |
 | `DELETE /admin/users/:id/lock` | `user.lock` | | none | 404; 403 `IAM_PRIVILEGE_EXCEEDED` |
@@ -499,6 +505,8 @@ Order in the arrays is the display order. `VOCAB_WORD_ALREADY_EXISTS` exists tod
 
 - `maskedEmail`: first character, `***`, and the domain: `h***@gmail.com`. Search containing `@` matches the whole email only, ignoring case; other text matches the name only. No response has IP, user agent or tokens.
 - Contact is a `POST` because it writes to the audit log. It is never cached.
+- `memoryLevels` has the shape and the levels of `GET /words/overview`, so staff and learner see the same words for the same thing.
+- `fullName`: 1–100 after trimming, never emptied. `removeAvatar` also deletes the stored file, as in AC-573 of `spec-experience.md`.
 - Locking follows the locked transaction in `spec-rbac.md`, deletes the person's sessions and is repeatable without a second audit row.
 - Revoking deletes all sessions. Access tokens carry the session id, so they stop working at once (`D-161` in `spec-experience.md`).
 
@@ -546,7 +554,7 @@ Learner APIs:
 | `POST /admin/vocabulary/imports` | `vocabulary.import` | multipart: `file`, `checksum`, `translationOrigin` = `AI`, `HUMAN`, `folderId?`, `topicId?` | `{ created, skipped }` | 400 `IMPORT_HAS_ERRORS`; 409 `IMPORT_FILE_CHANGED`; 403 |
 | `GET /admin/vocabulary/words/export` | `vocabulary.export` | Word list filters | `text/csv`, not wrapped | 400 |
 
-- Days are in `Asia/Ho_Chi_Minh` for new learners; study numbers use the learner's `localDate`. Counts come from active review log rows, without `INTRO` rows. A daily value from 1 to 4 people is returned as `null` with `isSmall`.
+- Days are in `Asia/Ho_Chi_Minh` for new learners; study numbers use the learner's `localDate`. Counts come from active review log rows, without `INTRO` rows. A number of people from 1 to 4, daily or total, is returned as `null` with `isSmall`. A hidden day of new learners can be worked out from the total; accepted, because it says nothing about who they are.
 - With `registrationOpen` off, first sign-in answers 403 `AUTH_REGISTRATION_CLOSED`, after the code or Google token has been checked.
 - Import reads the file twice, once for the preview and once for the write, and keeps nothing on the server between them. The write is one transaction. Adding to a folder also needs `folder.update`.
 - Export starts with a UTF-8 byte order mark so Excel shows Vietnamese. A cell starting with `=`, `+`, `-`, `@`, tab or carriage return gets a leading `'`; import removes that mark. Export writes one audit row with the filter and the count.
@@ -579,7 +587,7 @@ Learner APIs:
 - AC-264: When walking through all pages with equal sort values, then every row appears exactly once.
 - AC-265: When selecting rows on two pages, then both stay selected; changing a filter clears them.
 - AC-266: When loading, empty, without results, or failing, then the four states are different and match the table above.
-- AC-267: When the width is 375 px, then all data and permitted actions are reachable with no sideways page scroll. Editing a role's permissions is the only exception (`D-143`).
+- AC-267: When the width is 375 px, then all data and permitted actions are reachable with no sideways page scroll. Creating, editing and deleting a role are the only exception (`D-143`).
 - AC-268: When using only the keyboard, then search, filter, sort, select, page and open all work, with visible focus.
 - AC-269: When asking for `limit=101`, then the answer is 400.
 
@@ -604,6 +612,8 @@ Learner APIs:
 - AC-283: When more learners study the word between opening the dialog and confirming, then the answer is 409 `VOCAB_DELETE_IMPACT_CHANGED`.
 - AC-284: When a Content account calls a delete API directly, then the answer is 403.
 - AC-285: When saving fails halfway, then the word is exactly as before.
+- AC-358: When a second definition gets its own IPA and is saved, then the word's own IPA does not change. When that definition is moved to the first place, then the form explains it and nothing is saved.
+- AC-359: When the English of a definition with a `sourceRef` is changed, or such a definition or example is deleted, then the line about the seed appears before saving. When only the Vietnamese is changed, then it does not.
 - AC-286: When leaving the editor with unsaved changes, then the app asks first.
 
 ### Review (ADMIN-02)
@@ -636,6 +646,7 @@ Learner APIs:
 - AC-306: When deleting a file in use, then the answer is 409 `MEDIA_IN_USE` and its uses are listed.
 - AC-307: When one of five uploads fails, then the other four are kept and the failed one can be retried.
 - AC-308: When a Marketing account uploads with a preset other than `BANNER_IMAGE`, then the answer is 403.
+- AC-360: When uploading without having chosen what the files are for, then nothing is sent. A Marketing account sees only the banner image.
 - AC-309: When sending an image address that is neither current nor in the library, then the answer is 400 `MEDIA_NOT_ALLOWED`.
 - AC-310: When running with `MEDIA_STORAGE=local`, then no outside service is called.
 
@@ -661,6 +672,7 @@ Learner APIs:
 ### Roles and audit screens (ADMIN-03)
 
 - AC-323: When saving a role, then the dialog lists added and removed permissions and the number of people affected.
+- AC-361: When a window with unsaved role changes is narrowed, then their number is shown and another role can be opened and read without losing them.
 - AC-324: When opening `ADMIN`, then it is read-only.
 - AC-355: When opening a role at 375 px, then every granted permission can be read and no edit control is shown. When a window with unsaved changes becomes narrow, the changes are kept and return when it is wide again.
 - AC-356: When using the staff screen at 375 px, then a role can be assigned to and removed from a person.
@@ -674,6 +686,8 @@ Learner APIs:
 - AC-329: When the button target is `https://evil.test`, `//evil.test` or `/\evil.test`, then the answer is 400.
 - AC-330: When a banner is a draft, paused, outside its dates, or in a paused campaign, then learners do not get it.
 - AC-331: When two banners are running, then the learner gets the one with higher priority, and only if they are in its audience.
+- AC-362: When a banner or notification is in a campaign, then its form shows the audience of the campaign and offers no other.
+- AC-363: When a published banner has not reached its start, then it is marked "Upcoming", not "Running"; after its end, "Ended".
 - AC-332: When a learner closes a banner, then it stays hidden on that device after a reload.
 - AC-333: When sending is pressed twice, or two servers run the scheduler, then each person gets one notification.
 - AC-334: When the server stops in the middle of sending, then sending finishes after restart with no duplicate.
@@ -695,6 +709,7 @@ Learner APIs:
 - AC-344: When previewing a file, then nothing is written to the database.
 - AC-345: When any row is wrong, then the preview gives its row, column and reason, and importing answers 400.
 - AC-346: When importing a word that exists, then it is unchanged and listed as skipped.
+- AC-364: When an account has no `vocabulary.review` or no `folder.update`, then the "Written or checked by a person" choice or the folder choice is absent, and sending it answers 403.
 - AC-347: When importing the same file twice, then the second run creates nothing.
 - AC-348: When the file differs from the previewed one, then the answer is 409 `IMPORT_FILE_CHANGED`.
 - AC-349: When importing as AI-written, then every Vietnamese text is in the review queue.
@@ -761,7 +776,7 @@ Learner APIs:
 | D-140 | Import only adds new words | Overwriting curated words from a file cannot be undone | Add an update mode with a diff |
 | D-141 | A revoked session stops at once, through the session id in the access token (`D-161`, EXP-04-BE) | Waiting 15 minutes is too long for a stolen account | Drop the check |
 | D-142 | A person's translation counts as reviewed | It was written by a real person, which is what `D-30` asks | Send it to the queue |
-| D-143 | A role's permissions cannot be edited below 768 px. Everything else can, including removing a role from a person and locking an account | A wrong tap in a long permission list affects everyone with that role at once, and roles rarely change. Urgent actions on one person still work on a phone | Design a phone layout for the list |
+| D-143 | A role cannot be created, edited or deleted below 768 px. Everything else can, including removing a role from a person and locking an account | A wrong tap in a long permission list affects everyone with that role at once, and roles rarely change. Urgent actions on one person still work on a phone | Design a phone layout for the list |
 
 ## Work items
 

@@ -2,7 +2,7 @@
 
 Author: UI, 2026-12-24. Every text in the new mockups that is not yet in a spec, in the dictionaries of the web app, or in an earlier mockup. BA approves or changes them here; FE copies only approved texts. Sample data, such as lesson and folder names, is left out.
 
-**Status:** the five sections from "End of session" to "Reading pages" are approved by BA on 2026-12-24. Sections added later wait until BA adds them to this line. Where a mockup differs, this file wins; the mockup need not be redrawn for wording.
+**Status:** the five sections from "End of session" to "Reading pages" are approved by BA on 2026-12-24. The six admin sections, and "Admin: changes to the earlier screens", are approved by BA on 2026-12-24. Sections added later wait until BA adds them to this line. Where a mockup differs, this file wins; the mockup need not be redrawn for wording.
 
 - `{count}` and other names in braces are ICU arguments, never fixed numbers. English forms separated by `/` are the singular and the plural.
 - Badge names and descriptions come from the data (SEED-08), so they are not listed here.
@@ -126,42 +126,48 @@ Author: UI, 2026-12-24. Every text in the new mockups that is not yet in a spec,
 | Không tìm thấy | Not found |
 | Việc học | Learning |
 | Không tải được phần này. | Could not load this part. |
-| ngày chuỗi hiện tại | day/days current streak |
-| ngày chuỗi dài nhất | day/days longest streak |
-| từ cần ôn hôm nay | word/words due today |
+| Chuỗi hiện tại | Current streak |
+| {count} ngày | {count} day / days |
+| Chuỗi dài nhất | Longest streak |
+| XP đã kiếm | XP earned |
+| Từ đến hạn hôm nay | Words due today |
 | Từ theo độ nhớ | Words by memory level |
-| Học {count} trong 30 ngày qua | Studied on {count} of the last 30 days |
+| Học {count} trong {days} ngày qua | Studied on {count} of the last {days} days |
 | Tất cả người học | All learners |
 | Không tìm thấy người này | Person not found |
 | Tài khoản có thể đã bị xóa. | The account may have been deleted. |
 | Sửa hồ sơ | Edit profile |
 | Đây là tài khoản nhân sự. Chỉ quản trị viên được thay đổi. | This is a staff account. Only an administrator can change it. |
-| Chưa có | None |
+| Chưa có | Not provided |
 | Đăng nhập bằng | Signs in with |
 | Tham gia | Joined |
-| Khóa từ | Locked since |
-| Lần xem này đã được ghi vào nhật ký. Thông tin sẽ ẩn khi bạn rời trang. | This view is in the audit log. The details are hidden again when you leave the page. |
+| Ngày khóa | Locked on |
+| Lý do | Reason |
+| Múi giờ | Time zone |
+| Lần xem này đã được ghi vào nhật ký thao tác. Thông tin sẽ ẩn khi bạn rời trang. | This view is recorded in the audit log. The details are hidden again when you leave the page. |
 | Xem thông tin liên hệ | Show contact details |
-| Mỗi lần xem được ghi vào nhật ký. | Each view is recorded in the audit log. |
+| Mỗi lần xem được ghi vào nhật ký thao tác. | Each view is recorded in the audit log. |
 | Truy cập | Access |
 | Đăng xuất mọi thiết bị | Sign out everywhere |
 | Đã hiện thông tin liên hệ | Contact details shown |
 | Đăng xuất {name} khỏi mọi thiết bị? | Sign {name} out everywhere? |
 | Người này cần đăng nhập lại. Tiến độ học không thay đổi. | They need to sign in again. Their progress does not change. |
 | Đã đăng xuất mọi thiết bị | Signed out everywhere |
-| Tên hiển thị | Display name |
+| Họ và tên | Full name |
 | Gỡ ảnh đại diện | Remove the picture |
 | Đã lưu hồ sơ | Profile saved |
+| Chưa có tên | No name |
+| Ảnh sẽ bị gỡ khỏi hồ sơ và không khôi phục được. | The picture is removed from the profile and cannot be restored. |
 
 ## Admin: dictation lesson
 
 | Vietnamese | English |
 | --- | --- |
 | Bài nghe chép | Dictation lesson |
-| Bản dịch AI, chờ duyệt | AI translation, waiting for review |
+| AI, chờ duyệt | AI, to review |
 | Duyệt cả bài | Approve the lesson |
 | Bạn chỉ có quyền xem màn này. | You can only view this screen. |
-| Có {count} chỗ cần sửa | {count} thing/things to fix |
+| Có {count} chỗ cần sửa | {count} thing / things to fix |
 | Câu {index}: nhập bản dịch | Sentence {index}: enter a translation |
 | Giới thiệu | About |
 | Tên tiếng Việt | Vietnamese title |
@@ -184,13 +190,15 @@ Author: UI, 2026-12-24. Every text in the new mockups that is not yet in a spec,
 | Tiêu đề | Title |
 | Chữ trên nút | Button label |
 | Mọi người học | All learners |
-| Mới tham gia trong 7 ngày | Joined in the last 7 days |
-| Có học trong 7 ngày qua | Studied in the last 7 days |
-| Tham gia hơn 7 ngày và không học trong 7 ngày qua | Joined over 7 days ago, no study in the last 7 days |
-| dưới 5 người | fewer than 5 people |
+| Tham gia trong {days} ngày qua | Joined in the last {days} days |
+| Có học trong {days} ngày qua | Studied in the last {days} days |
+| Tham gia hơn {days} ngày trước và không học trong {days} ngày qua | Joined over {days} days ago and has not studied in the last {days} days |
+| {count} người | {count} person / people |
+| dưới {min} người | fewer than {min} people |
 | tiếng Việt | Vietnamese |
 | tiếng Anh | English |
 | Trang mở ra khi bấm | Page it opens |
+| Trang mở ra khi bấm (không bắt buộc) | Page it opens (optional) |
 | Chỉ nhận trang trong Lumen, bắt đầu bằng một dấu /. | Use a page inside Lumen, starting with one /. |
 | Một trang trong Lumen, ví dụ /dictation. | A page inside Lumen, such as /dictation. |
 | Xem trước | Preview |
@@ -198,36 +206,52 @@ Author: UI, 2026-12-24. Every text in the new mockups that is not yet in a spec,
 | Cỡ màn hình | Screen size |
 | Máy tính | Computer |
 | Điện thoại | Phone |
+| Bản nháp | Draft |
+| Sắp hiện | Upcoming |
 | Đang hiện | Running |
+| Đã kết thúc | Ended |
 | Đang dừng | Paused |
 | Đã hẹn giờ | Scheduled |
+| Đang gửi | Sending |
 | Đã gửi | Sent |
 | Hiện lại | Show again |
 | Đăng banner | Publish |
 | Hủy lịch gửi | Cancel the schedule |
+| Bắt đầu | Starts |
 | Kết thúc | Ends |
+| Thời điểm kết thúc phải sau thời điểm bắt đầu. | The end must be after the start. |
 | Người xem | Audience |
 | Không thuộc chiến dịch nào | No campaign |
+| Theo chiến dịch đã chọn. | Set by the chosen campaign. |
 | Độ ưu tiên | Priority |
-| Khi có nhiều banner, số lớn hơn được hiện. | When several banners run, the highest number shows. |
+| Từ {min} đến {max}. Khi nhiều banner cùng chạy, banner có số lớn nhất được hiện. | From {min} to {max}. When several banners run, the one with the highest number shows. |
 | Thông báo đã gửi nên không sửa hay thu hồi được. | This notification has been sent, so it cannot be edited or recalled. |
+| Sẽ gửi lúc {time}, {date}. Hủy lịch gửi để sửa. | Goes out at {time} on {date}. Cancel the schedule to edit it. |
 | Người nhận | Audience |
 | Đã gửi cho | Sent to |
-| Hiện có | Size now |
+| Số người hiện tại | Current size |
 | Đăng banner này? | Publish this banner? |
+| Banner hiện từ {time}, {date} cho nhóm “{audience}” ({size}). | It shows from {time} on {date} to “{audience}” ({size}). |
 | Sau khi đăng, mỗi lần lưu sẽ đổi ngay banner người học đang thấy. | After publishing, every save changes what learners see right away. |
 | Đã đăng banner | Banner published |
+| Gửi | Send |
 | Gửi thông báo? | Send this notification? |
 | Thời điểm gửi | When to send |
 | Gửi ngay | Send now |
 | Hẹn giờ | Schedule |
 | Giờ gửi | Time |
+| Chọn thời điểm từ {minutes} phút đến {days} ngày kể từ bây giờ. | Choose a time from {minutes} minute / minutes to {days} days from now. |
 | Sau khi gửi thì không sửa hay thu hồi được. | After sending it cannot be edited or recalled. |
 | Hẹn giờ gửi | Schedule |
 | Đang gửi thông báo | Sending the notification |
 | Đã hẹn giờ gửi | Notification scheduled |
 | Đã dừng banner | Banner paused |
 | Đã hủy lịch gửi | Schedule cancelled |
+| Lưu thay đổi trước khi đăng. | Save your changes before publishing. |
+| Lưu thay đổi trước khi gửi. | Save your changes before sending. |
+| Xóa bản nháp | Delete the draft |
+| Lượt xem | Views |
+| Lượt bấm | Clicks |
 
 ## Admin: overview
 
@@ -237,10 +261,10 @@ Author: UI, 2026-12-24. Every text in the new mockups that is not yet in a spec,
 | Người đang học | Active learners |
 | Từ bắt đầu học | Words started |
 | Từ đã ôn | Words reviewed |
-| dưới 5 | fewer than 5 |
+| dưới {min} | fewer than {min} |
 | {days} ngày trước đó: {previous} | Previous {days} days: {previous} |
 | theo ngày | per day |
-| Vạch chéo: từ 1 đến 4 người, không hiện số chính xác. | Striped: 1 to 4 people, the exact number is not shown. |
+| Vạch chéo: từ 1 đến {max} người, không hiện số chính xác. | Striped: 1 to {max} people, the exact number is not shown. |
 | Số liệu theo ngày | Numbers per day |
 | Xem biểu đồ | Show charts |
 | Xem bảng | Show table |
@@ -252,6 +276,9 @@ Author: UI, 2026-12-24. Every text in the new mockups that is not yet in a spec,
 | Từ thiếu âm thanh | Words without audio |
 | Từ thiếu ảnh | Words without an image |
 | Từ thiếu ví dụ | Words without examples |
+| Khoảng thời gian | Period |
+| {days} ngày | {days} days |
+| Kiểm tra kết nối rồi thử lại. | Check your connection and try again. |
 
 ## Admin: settings
 
@@ -267,50 +294,88 @@ Author: UI, 2026-12-24. Every text in the new mockups that is not yet in a spec,
 | Dòng thông báo chung | Notice for everyone |
 | Hiện trên đầu ứng dụng học cho mọi người. Để trống cả hai ô để tắt. | Shown at the top of the learner app for everyone. Leave both fields empty to turn it off. |
 | Lưu thông báo | Save notice |
-| Dừng nhận người mới? | Stop accepting new people? |
-| Người chưa có tài khoản sẽ không đăng ký được. Người đã có tài khoản không bị ảnh hưởng. | People without an account cannot sign up. Existing people are not affected. |
+| Dừng đăng ký? | Close registration? |
+| Người mới sẽ không tạo được tài khoản. Người đã có tài khoản vẫn đăng nhập như thường. | New people will not be able to create an account. Existing people sign in as usual. |
 | Dừng đăng ký | Close registration |
 | Đã dừng đăng ký | Registration closed |
 | Đã mở đăng ký | Registration opened |
+| Nhập cả hai ngôn ngữ, hoặc để trống cả hai. | Fill in both languages, or leave both empty. |
 
 ## Admin: import
 
 | Vietnamese | English |
 | --- | --- |
 | Chọn file CSV hoặc kéo thả vào đây | Choose a CSV file or drop it here |
-| Tối đa 5 MB và 5.000 dòng, mã hóa UTF-8 | Up to 5 MB and 5,000 rows, UTF-8 |
+| Tối đa {size} MB và {rows} dòng, mã hóa UTF-8 | Up to {size} MB and {rows} rows, UTF-8 |
+| File lớn hơn {size} MB hoặc có hơn {rows} dòng. | The file is over {size} MB or has more than {rows} rows. |
 | Chọn file khác | Choose another file |
+| Thiếu từ | The word is missing |
+| Thiếu loại từ | The part of speech is missing |
+| Thiếu định nghĩa tiếng Anh | The English definition is missing |
 | Thiếu nghĩa tiếng Việt | The Vietnamese meaning is missing |
+| Dài quá {max} ký tự | Longer than {max} characters |
 | “{value}” không phải trình độ. Dùng A1 đến C2. | “{value}” is not a level. Use A1 to C2. |
-| “{value}” không phải từ loại | “{value}” is not a part of speech |
+| “{value}” không phải loại từ | “{value}” is not a part of speech |
+| Không có từ “{value}” trong kho từ hoặc trong file | “{value}” is not in the word bank or the file |
 | Cần có các cột | Required columns |
+| File thiếu cột: {columns}. | The file has no column: {columns}. |
 | Tải file mẫu | Download a template |
 | Không đọc được file này. Lưu lại dưới dạng CSV, mã hóa UTF-8, rồi thử lại. | This file could not be read. Save it as CSV in UTF-8 and try again. |
 | Đang kiểm tra file | Checking the file |
-| Đã thêm {count} từ | {count} word/words added |
-| Bỏ qua {count} từ đã có. Nghĩa tiếng Việt đang chờ duyệt. | {count} existing word was/words were skipped. The Vietnamese is waiting for review. |
+| Đã thêm {count} từ | {count} word / words added |
+| Đã bỏ qua {count} từ đã có. | {count} existing word was / words were skipped. |
+| Nghĩa tiếng Việt đang chờ duyệt. | The Vietnamese is waiting for review. |
 | Đi tới duyệt nội dung | Go to review |
 | Xem danh sách từ | See the words |
-| dòng có lỗi | row/rows with errors |
-| từ mới hợp lệ | valid new word/words |
+| dòng có lỗi | row / rows with errors |
+| từ mới hợp lệ | valid new word / words |
 | Chưa có gì được thêm. Sửa các dòng dưới đây trong file rồi chọn lại. | Nothing has been added. Fix these rows in the file and choose it again. |
 | Lỗi trong file | Errors in the file |
+| Đang hiện {shown} trên {total} mục. | Showing {shown} of {total}. |
 | Dòng | Row |
 | Cột | Column |
 | File đã thay đổi sau khi xem trước. Hãy chọn lại file. | The file changed after the preview. Choose it again. |
-| từ mới | new word/words |
-| từ đã có, sẽ bỏ qua | existing word/words, skipped |
-| Xem {count} từ sẽ bỏ qua | Show the {count} skipped word/words |
+| từ mới | new word / words |
+| từ đã có, sẽ bỏ qua | existing word / words, skipped |
+| Mọi từ trong file đều đã có. Không có gì để thêm. | Every word in the file already exists. There is nothing to add. |
+| Xem {count} từ sẽ bỏ qua | Show the {count} skipped word / words |
 | Nghĩa tiếng Việt từ đâu? | Where does the Vietnamese come from? |
 | AI viết | AI-written |
 | Vào hàng chờ duyệt. | Goes to the review queue. |
 | Người viết hoặc đã có người kiểm tra | Written or checked by a person |
 | Không cần duyệt lại. | Needs no further review. |
 | Thư mục (không bắt buộc) | Folder (optional) |
-| Không thêm | None |
+| Không thêm | Do not add |
 | Chủ đề (không bắt buộc) | Topic (optional) |
 | Chọn thư mục trước | Choose a folder first |
 | Đang thêm từ | Adding the words |
 | Chỉ thêm từ mới. Từ đã có sẽ được giữ nguyên. | Only new words are added. Existing words stay as they are. |
-| {added} từ mới, {skipped} từ sẽ bỏ qua | {added} new word/words, {skipped} skipped |
+| {added} từ mới, {skipped} từ sẽ bỏ qua | {added} new word / words, {skipped} skipped |
+| Thêm {count} từ | Add {count} word / words |
 | Không chọn | None |
+
+## Admin: changes to the earlier screens
+
+The word, review, folder, media, staff and role mockups were drawn before this file. Their texts stay as drawn, except these. The reasons are in `admin-review.md`.
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Every CEFR level: "Cấp", "Mọi cấp", "Đổi cấp", "Cấp CEFR" | Trình độ · Mọi trình độ · Đổi trình độ · Trình độ CEFR | Level · All levels · Change level · CEFR level |
+| Estimated level and its button | Trình độ ước lượng · Xác nhận trình độ này | Estimated level · Confirm this level |
+| Read only, every screen | Bạn chỉ có quyền xem màn này. | You can only view this screen. |
+| List failed to load | Không tải được danh sách | Could not load the list |
+| Errors when saving a word | Có {count} chỗ cần sửa | {count} thing / things to fix |
+| Rejected, in the review queue | Bị từ chối | Rejected |
+| Permission `user.revoke-sessions` | Đăng xuất mọi thiết bị | Sign out everywhere |
+| Status of a translation without a known origin | Chưa rõ nguồn | Origin unknown |
+| Export button | Xuất file | Export |
+| Word editor: a meaning that sounds different | Nghĩa này đọc khác | This meaning sounds different |
+| Under that switch | Chỉ nhập phần bạn biết chắc. Phần để trống sẽ không hiện cho người học. | Enter only what you are sure of. Learners do not see an empty part. |
+| The first meaning | Nghĩa đầu tiên luôn dùng phát âm của từ. | The first meaning always uses the pronunciation of the word. |
+| Saving with such a meaning in first place | Nghĩa đầu tiên không được có phát âm riêng. Chuyển nghĩa khác lên đầu, hoặc sửa phát âm của từ rồi tắt “Nghĩa này đọc khác”. | The first meaning cannot have its own pronunciation. Move another meaning to the top, or change the pronunciation of the word and turn off “This meaning sounds different”. |
+| Before saving, when sourced English is changed or a sourced meaning or example is deleted | Sau khi lưu, Lumen không tự thêm nghĩa hay ví dụ mới cho từ này nữa. | After you save, Lumen no longer adds new meanings or examples to this word by itself. |
+| Vietnamese text changed | Sau khi lưu, bản dịch này được tính là đã duyệt. | After you save, this translation counts as reviewed. |
+| Remove audio | Bỏ âm thanh | Remove audio |
+| Upload: what the files are for | Dùng cho | Use for |
+| Choices | Ảnh của từ · Ảnh chủ đề · Ảnh bìa thư mục · Ảnh banner | Word image · Topic image · Folder cover · Banner image |
+| Role changes not saved, narrow screen | Có {count} thay đổi chưa lưu. Mở rộng cửa sổ để lưu hoặc bỏ. | {count} unsaved change / changes. Widen the window to save or discard. |
