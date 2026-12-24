@@ -834,7 +834,7 @@ On a network error, 401 or 5xx, the client keeps the results and sends them agai
 
 # Access control (RBAC)
 
-The full contract is in `spec-rbac.md`, "API contract", and is binding: permissions, roles, role assignments, audit log, `GET /api/iam/me/access`, the new `AUTH_ACCOUNT_LOCKED` error, and the removal of `role` from user data. The access declaration of every existing endpoint is in the same file. The study endpoints above are `SignedIn`.
+The full contract is in `spec-rbac.md`, "API contract", and is binding: permissions, roles, role assignments, audit log, `GET /api/iam/me/access`, the new `AUTH_ACCOUNT_LOCKED` error, and the removal of `role` from user data. The access declaration of every existing endpoint is in the same file. In the audit log, `action` is `role.assign` when a role is given to a person and `role.unassign` when it is removed. The study endpoints above are `SignedIn`.
 
 ---
 

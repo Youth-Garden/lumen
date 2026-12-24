@@ -402,3 +402,5 @@ The changes in `admin-review.md` needed these, and no text above covers them.
 | Vocabulary, sort | Theo chữ cái · Từ phổ biến trước · Theo trình độ · Mới sửa trước | Alphabetical · Most common first · By level · Recently edited first |
 | Vocabulary, menu on phones | Nhập và xuất file | Import and export |
 | Filter button, for screen readers | Bộ lọc, đang dùng {count} | Filters, {count} active |
+| Audit log, `role.assign` | {actor} đã gán vai “{role}” cho một người | {actor} gave a person the role “{role}” |
+| Audit log, `role.unassign` | {actor} đã gỡ vai “{role}” của một người | {actor} removed the role “{role}” from a person |

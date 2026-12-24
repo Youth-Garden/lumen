@@ -228,7 +228,7 @@ Unique (`userId`, `roleId`). `created_by` is the person who assigned it.
 | `created_at` | timestamp | Indexed with `id` for a stable order |
 | `actorType` | varchar(20) | `USER`, or `SYSTEM` for a server command |
 | `actorId` | uuid, nullable | No foreign key, so it survives account deletion. Indexed |
-| `action` | varchar(80) | Such as `vocabulary.update`, `role.assign` |
+| `action` | varchar(80) | Such as `vocabulary.update`, `role.assign`, `role.unassign`. Often the permission code, but not always, see "Audit log" |
 | `targetType` | varchar(40) | Such as `WORD`, `ROLE`, `USER`. Index on (`targetType`, `targetId`) |
 | `targetId` | uuid, nullable | |
 | `targetLabel` | varchar(255), nullable | The word, the role name... Always `null` when the target is a person |
@@ -283,6 +283,7 @@ The command prints the database host and name before writing, never the connecti
 - **Same transaction:** the change and its entry are both saved or both not. Put the writer interface in `BE/shared`, taking the running transaction's `EntityManager`; the implementation lives in `CTX/iam`.
 - **Before and after:** changed fields only, taken from an **allow list** per target type, so a new field never leaks into the log by itself. On create, `before` is `null`; on delete, `after` is `null`. Strings over 2,000 characters are cut and end with `…`.
 - **Never recorded:** email, phone, full name, avatar, IP, sign-in codes, tokens, secrets. When a learner's field changes, record only `{ "fullName": "[changed]" }`.
+- **Roles of a person:** giving a role is `role.assign`, with the role in `after`; removing one is `role.unassign`, with the role in `before`. Both need the permission `role.assign`; there is no permission `role.unassign`. The target is the person (`USER`). Two names let the `action` filter find removals.
 - **Bulk:** one row per target, sharing `batchId`.
 - **Retention:** nothing is deleted automatically in this phase.
 - A request refused for lack of permission (403) goes to the server log only: user id, endpoint, missing permission. A request refused with 401, including from a locked account, is not logged this way: it stops before permissions are checked.
@@ -361,7 +362,7 @@ Conventions are in `api-contract.md`. Common errors added for every API:
 ### DELETE /api/admin/role-assignments/:userId/:roleId
 
 - **Access:** `role.assign`.
-- **Response 200:** no data. If there is no such assignment it is still 200 and no audit entry is written.
+- **Response 200:** no data. If there is no such assignment it is still 200 and no audit entry is written. A real removal is recorded as `role.unassign`.
 - **Errors:** 403 `IAM_SELF_ROLE_CHANGE`; 403 `IAM_PRIVILEGE_EXCEEDED`; 409 `IAM_LAST_ADMIN`.
 
 ### GET /api/admin/audit-logs
