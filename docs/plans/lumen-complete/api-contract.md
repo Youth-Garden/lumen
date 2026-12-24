@@ -817,7 +817,7 @@ On a network error, 401 or 5xx, the client keeps the results and sends them agai
 
 ## PUT /api/iam/time-zone
 
-**Request:** `timeZone` (IANA name, at most 64 characters; offsets such as `+07:00` are refused), `mode` (`AUTO`, `MANUAL`). **Response 200:** the saved values. **Errors:** 400 `VALIDATION_ERROR`.
+**Request:** `timeZone` (IANA name, at most 64 characters; offsets such as `+07:00` are refused), `mode` (`AUTO`, `MANUAL`). **Response 200:** `{ timeZone, mode }`, the saved values. **Errors:** 400 `VALIDATION_ERROR`. **Access:** signed in, own account.
 
 `GET /api/iam/me` also returns `timeZone` and `timeZoneMode`.
 
@@ -828,7 +828,7 @@ On a network error, 401 or 5xx, the client keeps the results and sends them agai
 | `GET /words/overview` | `memoryLevels` and learned counts use the new levels and count a word once. `frequentlyMissedWords` comes from the review log |
 | `GET /words/folders`, `/folders/:id`, `/folders/:id/topics` | `learnedCount` and `dueCount` keep their names and use the new rules |
 | `GET /words/folders/:id/words` | Each word has `memory` instead of the old fields |
-| `GET /progress/dashboard`, `/progress/heatmap`, `/progress/activities` | Same shape; days follow the learner's time zone |
+| `GET /progress/dashboard`, `/progress/heatmap`, `/progress/activities` | Same shape; days follow the learner's time zone. In the dashboard, `lastActivityDate` is the first moment of the last active day in the account's `timeZone`, or `null`. To get the day, FE converts it with that `timeZone`, not the browser's |
 
 ---
 

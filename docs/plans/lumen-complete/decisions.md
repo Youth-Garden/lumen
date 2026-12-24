@@ -675,6 +675,12 @@ Corrections to the mockup:
 - **Why:** one person runs the command by hand with the app stopped. QA saw one run stop with a duplicate key error while the data stayed correct, and running again is safe.
 - **To reverse:** take a Postgres advisory lock at the start of the command, as the migration command does.
 
+### D-182. Is the last active day stored as a day or a moment? (MEM-04)
+
+- **Choice:** as a day. `learning_profiles.lastActivityDate` becomes a `date` in migration `0005`. The dashboard API still returns a moment: the start of that day in the account's time zone.
+- **Why:** a stored moment falls on another day after the time zone changes, so one day could count twice in the streak. Keeping the API value a moment does not break the current web app.
+- **To reverse:** the SQL at the top of `0005`. The time of day is lost, but nothing uses it.
+
 ### D-99. How are the gaps found while writing the privacy page closed?
 
 BA-2 compared the page with the code and found seven gaps (`content/privacy-evidence.md`).

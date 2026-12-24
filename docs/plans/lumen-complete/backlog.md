@@ -263,8 +263,8 @@ Specs: `spec-memory.md` (BA), `spec-rbac.md` (BA-2). Done before any new feature
 | MEM-01 | Add `ts-fsrs`, state and log tables, the scheduler class, and the comparison with the original library | BE | None | `CTX/vocabulary/domain`, `CTX/vocabulary/infrastructure/entities`, `backend/migrations`, `backend/package.json` | done (QA, `b1fdb89`); AC-147 is checked with BASE-03 |
 | MEM-02 | APIs for the study queue, recording reviews, undo, reset and daily limits; replace every query on the old levels | BE | MEM-01, MEM-04, FEAT-09 | `CTX/vocabulary` | waiting · BE 1 |
 | MEM-03 | Command to convert old progress and command to go back | BE | MEM-01 | `CTX/vocabulary`, `BE/scripts` | built (`b1fdb89`), AC-179 to AC-184 pass; done when BUG-25 is fixed |
-| MEM-04 | User time zone; study day, streak and heatmap follow it | BE | FEAT-04, RBAC-BE-02 (both change `iam_users`) | `CTX/iam`, `CTX/progress`, `BE/shared/utils`, `backend/migrations` | waiting · BE 2 |
-| MEM-05 | Study session with ratings, sending again after a lost connection, undo, daily limit settings; remove level calculation from FE | UI, FE | MEM-02 | `WEB/features/study`, `WEB/services/study`, `WEB/features/vocabulary`, `WEB/features/settings` | waiting · FE 2 |
+| MEM-04 | User time zone; study day, streak and heatmap follow it | BE | FEAT-04, RBAC-BE-02 (both change `iam_users`) | `CTX/iam`, `CTX/progress`, `BE/shared/utils`, `backend/migrations` | built (`5aea889`), waiting for QA |
+| MEM-05 | Study session with ratings, sending again after a lost connection, undo, daily limit and time zone settings, sending the device time zone (AC-177); remove level calculation from FE | UI, FE | MEM-02 | `WEB/features/study`, `WEB/services/study`, `WEB/features/vocabulary`, `WEB/features/settings` | waiting · FE 2 |
 | MEM-06 | Independent check of the algorithm, conversion, midnight and time zones | QA | MEM-02, MEM-03 | QA report | waiting |
 | RBAC-01 | Spec for permissions, roles and the audit log | BA-2 | None | `spec-rbac.md` | done (`0217859`) |
 | RBAC-BE-01 | Check that Google tokens were issued to Lumen, and the token type | BE | None | `google-auth.service.ts`, `google-login.handler.ts`, `jwt.strategy.ts` | done (QA, `60f266d`; Google was simulated, a real Google sign-in is not checked) |
@@ -280,14 +280,16 @@ AC per item:
 | MEM-01 | AC-141 to AC-147 |
 | MEM-02 | AC-148 to AC-172, AC-185 (`D-180`), AC-194, AC-512, AC-534 to AC-538, AC-122, AC-123; the backend part of AC-195, AC-197 and AC-198 |
 | MEM-03 | AC-179 to AC-184, AC-577 to AC-579 (BUG-25) |
-| MEM-04 | AC-173 to AC-178, AC-511, AC-539 to AC-541 |
-| MEM-05 | AC-186 to AC-191, AC-195 to AC-198, AC-543, AC-544, AC-124; screens in `study-ui.md` |
+| MEM-04 | AC-173 to AC-176, AC-178, AC-511, AC-539 to AC-541 |
+| MEM-05 | AC-177, AC-186 to AC-191, AC-195 to AC-198, AC-543, AC-544, AC-124; screens in `study-ui.md` |
 | MEM-06 | All of the above, following "How QA checks the algorithm" |
 | RBAC-BE-01 to RBAC-FE-01 | AC-200 to AC-246 in `spec-rbac.md` |
 
 MEM-04 lets the progress context record an activity on a given past day, with the streak rule for late days. MEM-02 decides which reviews count (72 hours) and passes their time and day.
 
-MEM-02 and MEM-05 are merged at the same time, because the old APIs are removed without aliases. MEM-02 adds endpoints, so it must declare permissions as in `spec-rbac.md` if RBAC-BE-02 was merged first.
+AC-177 is the first commit of MEM-05 (FE 2). It needs only MEM-04, so it may be merged before the rest: until then every account stays on `Asia/Ho_Chi_Minh`. It changes `use-auth-updater.ts` and `services/auth`.
+
+The rest of MEM-05 is merged at the same time as MEM-02, because the old APIs are removed without aliases. MEM-02 adds endpoints, so it must declare permissions as in `spec-rbac.md` if RBAC-BE-02 was merged first.
 
 ### Admin app
 
@@ -536,6 +538,7 @@ Today the same fact appears several times: the streak is passed to four cards, t
 - AC-546: When new words are paused because of overdue reviews, then the next step shows the AC-543 text, with no number of new words and no button to learn them.
 - AC-547: When the daily goal is reached but reviews are still offered today, then reviewing stays the main task and only the goal is ticked. "Done for today" appears only when neither a review nor a new word is offered.
 - AC-548: When the study queue and forecast APIs do not exist yet, then "Coming up" is absent and the next step has no number of words. No made-up or zero value takes their place.
+- AC-580: When the browser is in another time zone than the account (`Asia/Ho_Chi_Minh` on the account, `America/New_York` in the browser, and the reverse), then today, this week, the heatmap, the study chart, the goal of each day and the last active day are those of the account's `timeZone`. `date` values from the API are shown as they are. The current code uses the browser's day in `streak-tracker.utils.ts`, `weekly-study-chart.utils.ts` and `heatmap-calendar.tsx`.
 - AC-549: When opening the page in either language, then the menu, page title, tab title and search palette all say "Hôm nay" / "Today". Admin pages keep their names, and the address is unchanged.
 
 **UI-12a. Icon set**

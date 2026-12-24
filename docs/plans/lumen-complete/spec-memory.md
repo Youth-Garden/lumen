@@ -152,9 +152,10 @@ These are the intervals of the old levels, so converted words keep their level. 
 ### Time zone and day
 
 - The learner's time zone is an IANA name such as `Asia/Ho_Chi_Minh`, stored on the account. Existing accounts get `Asia/Ho_Chi_Minh`.
-- In automatic mode, the default, the web app sends the device's time zone when it differs from the stored one. In manual mode only the learner changes it.
+- In automatic mode, the default, the web app sends the device's time zone when it differs from the stored one, once each time the app opens. If sending fails, the app works as usual and tries again at the next opening. In manual mode only the learner changes it.
 - The same day is used for due words, daily limits, streak, daily goal and heatmap. The leaderboard week keeps the rule in `D-62`, because everyone shares one ranking.
 - All new time columns are `timestamptz`. Each log row stores the learner's local date at the time of the review, so changing the time zone never moves past reviews to another day.
+- The last active day of a streak is stored as a day, not a moment (`D-182`).
 - Due times do not change when the time zone changes. Only the day they fall in does.
 
 ### Daily limits
@@ -260,7 +261,7 @@ Indexes: (`userId`, `wordId`, `reviewedAt`) and (`userId`, `localDate`). When a 
 
 **`vocab_memory_conversions`**: when the conversion ran, `configId`, and its counts.
 
-Migration `0005` (MEM-04): `iam_users.timeZone` varchar(64) not null default `Asia/Ho_Chi_Minh`; `iam_users.timeZoneMode` varchar(6) default `AUTO`; `activities.localDate` date, filled from the date shown today.
+Migration `0005` (MEM-04): `iam_users.timeZone` varchar(64) not null default `Asia/Ho_Chi_Minh`; `iam_users.timeZoneMode` varchar(6) default `AUTO`; `activities.localDate` date, filled from the date shown today; `learning_profiles.lastActivityDate` changes from timestamp to `date`. Stop the old version before running it. The SQL to go back is at the top of the file.
 
 `vocab_user_progress` stays in the database, read-only, as the backup for going back. No application code reads it.
 
@@ -353,7 +354,7 @@ There is no review history, so the exact FSRS state cannot be known. The library
 - AC-174: When the time zone changes, then past activity stays on its day, due times do not change, and today's count of new words is kept if the local date is the same.
 - AC-175: When the day has 23 or 25 hours (`America/New_York`, 2026-03-08 and 2026-11-01) or starts at 01:00 (`Africa/Cairo`, 2026-04-24), then the day's limits are right, with no missing or double day.
 - AC-176: When the time zone name is unknown or is an offset such as `+07:00`, then the answer is 400.
-- AC-177: When the device zone differs in automatic mode, then the stored zone is updated once when the app opens. In manual mode it is not.
+- AC-177 (web app, built in MEM-05): When the device zone differs in automatic mode, then the stored zone is updated once when the app opens. In manual mode it is not.
 - AC-178: When migration `0005` runs on existing data, then the heatmap and streak show the same days as before.
 
 ### Conversion and going back (MEM-03)
