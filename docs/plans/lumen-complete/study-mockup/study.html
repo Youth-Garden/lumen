@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study session | Lumen</title>
+<link rel="stylesheet" href="../admin-mockup/admin.css">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="../admin-mockup/admin.js"></script>
+<script>
+// Sample data. Intervals are seconds, as in nextIntervals of the study queue.
+const MIN = 60, DAY = 86400;
+const deck = [
+  { term: 'agreement', ipa: '/əˈɡriː.mənt/', pos: 'noun', meaning: 'thỏa thuận', en: 'a decision made together', ex: 'We signed an agreement last week.', level: 3, next: [10 * MIN, 3 * DAY, 8 * DAY, 21 * DAY] },
+  { term: 'borrow', ipa: '/ˈbɒr.əʊ/', pos: 'verb', meaning: 'mượn', en: 'to take and give back later', ex: 'Can I borrow your pen?', level: 1, next: [10 * MIN, 15 * MIN, DAY, 4 * DAY] },
+  { term: 'bridge', ipa: '/brɪdʒ/', pos: 'noun', meaning: 'cây cầu', en: 'a road over a river', ex: 'The bridge is closed today.', level: 5, next: [10 * MIN, 41 * DAY, 99 * DAY, 365 * DAY] },
+];
+const states = ['front', 'back', 'offline', 'intro', 'intro-back', 'typing', 'wrong', 'backlog-info', 'new-limit', 'review-limit', 'backlog', 'both', 'none', 'new-off', 'finished', 'finished-more', 'loading', 'error', 'undo-failed', 'settings', 'settings-error', 'levels'];
+let state = query.get('state') || 'front', index = 0, flipped = false, last = null, waiting = 0, flippedAt = 0, regraded = new Set(), notice = '';
+const ratings = () => [['again', t('Quên', 'Again')], ['hard', t('Khó', 'Hard')], ['good', t('Nhớ', 'Good')], ['easy', t('Dễ', 'Easy')]];
+const pageTitle = () => t('Phiên học', 'Study session');
+const unit = (value, name) => new Intl.NumberFormat(lang, { style: 'unit', unit: name, unitDisplay: 'long', maximumFractionDigits: 1 }).format(value);
+function interval(seconds) {
+  if (seconds < 3600) return unit(Math.max(1, Math.round(seconds / 60)), 'minute');
+  if (seconds < DAY) return unit(Math.round(seconds / 3600), 'hour');
+  const days = Math.round(seconds / DAY);
+  if (days < 30) return unit(days, 'day');
+  if (days < 365) return unit(Math.round(days / 3.044) / 10, 'month');
+  return unit(1, 'year');
+}
+const key = (name) => `<kbd class="kbd-only">${name}</kbd>`;
+const undoButton = () => `<button class="btn ghost" id="undo">${icon('undo')}${t('Hoàn tác', 'Undo')} ${key('Z')}</button>`;
+const strip = (body = '', action = '') => `<div class="strip" role="status">${body ? `<p>${body}</p>` : ''}${action}</div>`;
+function lastStrip() {
+  if (notice) return strip(notice, last ? undoButton() : '');
+  return last ? strip(`<b lang="en">${last.term}</b>: ${last.label}${last.interval ? `, ${last.interval}` : ''}`, undoButton()) : strip();
+}
+function bar(percent) {
+  return `<header class="top"><div><button class="icon" id="close" aria-label="${t('Thoát phiên học', 'Leave session')}">${icon('x')}</button></div>
+    <div><div class="track" role="progressbar" aria-label="${t('Tiến độ phiên học', 'Session progress')}" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"><i style="width:${percent}%"></i></div></div>
+    <div>${waiting ? `<span class="offline" title="${t('Kết quả chờ gửi', 'Results waiting to be sent')}">${icon('alert')}<span class="num"><span class="sr">${t('Mất mạng, số kết quả chờ gửi:', 'Offline, results waiting:')}</span> ${waiting}</span><span class="hide-m">${t('chờ gửi', 'waiting')}</span></span>` : ''}
+      <button class="btn ghost" data-do="lang" aria-label="${t('Đổi ngôn ngữ', 'Change language')}">${lang.toUpperCase()}</button><button class="icon hide-m" data-do="theme" aria-label="${t('Đổi giao diện sáng tối', 'Toggle theme')}">${icon(theme === 'light' ? 'moon' : 'sun')}</button><button class="icon" id="gear" aria-label="${t('Cài đặt học tập', 'Study settings')}">${icon('sliders')}</button></div></header>`;
+}
+const face = (word, back) => `<div class="flash" id="card">${back
+  ? `<p class="sub"><i>${word.pos}</i></p><p class="meaning">${t(word.meaning, word.en)}</p><p class="sub" lang="en">${word.ex}</p>`
+  : `<h1 class="word" lang="en">${word.term}</h1><button class="btn ghost" data-audio>${icon('volume')}<b>US</b><span class="ipa sub">${word.ipa}</span></button><button class="btn ghost" data-audio>${icon('volume')}<b>UK</b><span class="ipa sub">${word.ipa}</span></button>`}</div>`;
+const plant = (word) => `<button class="btn ghost" id="plant"><span class="level">${t('Cấp', 'Level')} ${word.level}</span></button>`;
+function flashcard(word, intro) {
+  const back = flipped;
+  const answer = !back ? `<button class="btn pri big" id="show">${t('Hiện nghĩa', 'Show answer')} ${key('Space')}</button>`
+    : intro ? `<div class="two"><button class="grade easy" data-intro="known"><span class="l">${key('1')}${t('Đã biết từ này', 'Already known')}</span></button><button class="grade good" data-intro="learn"><span class="l">${key('2')}${t('Học từ này', 'Learn this word')}</span></button></div>`
+    : `<div class="rate" role="group" aria-label="${t('Bạn nhớ từ này thế nào?', 'How well did you remember?')}">${ratings().map(([id, label], position) => `<button class="grade ${id}" data-rate="${position}"><span class="l">${key(position + 1)}${label}</span>${regraded.has(word.term) ? '' : `<span class="t">${interval(word.next[position])}</span>`}</button>`).join('')}</div>`;
+  return `<div class="wrap">${lastStrip()}<div class="title"><span>${intro ? t('Từ mới', 'New word') : t('Thẻ ghi nhớ', 'Flashcards')}</span>${intro ? "" : plant(word)}</div>${face(word, back)}<div class="answer">${answer}</div></div>`;
+}
+const image = (name) => `<img src="${name}.svg" alt="">`;
+const ending = (picture, heading, body, buttons, extra = '') => `<div class="end">${extra}${picture ? image(picture) : ''}<h1 tabindex="-1">${heading}</h1>${body.map((line) => `<p>${line}</p>`).join('')}<div class="btns">${buttons.map(([label, id], position) => `<button class="btn ${position ? '' : 'pri'}" data-go="${id}">${label}</button>`).join('')}</div></div>`;
+function endings() {
+  const more = [t('Học thêm', 'Study more'), 'back'], done = [t('Xong', 'Done'), 'front'];
+  return {
+    'new-limit': () => ending('empty-due', t('Bạn đã học đủ 10 từ mới hôm nay', 'You have learned your 10 new words today'), [t('Từ mới tiếp theo sẽ có vào ngày mai.', 'More new words will be ready tomorrow.')], [done, more]),
+    'review-limit': () => ending('empty-due', t('Bạn đã ôn đủ 100 từ hôm nay', 'You have reviewed 100 words today'), [t('Còn 200 từ đến hạn, sẽ chia ra các ngày tới. Bạn không mất tiến độ.', '200 due words are left. They are spread over the next days and you keep your progress.')], [done, [t('Ôn thêm', 'Study more'), 'back']]),
+    backlog: () => ending('empty-due', t('Từ mới đang tạm dừng', 'New words are paused'), [t('Bạn có 300 từ đến hạn, nhiều hơn mức 100 từ mỗi ngày. Ôn bớt trước thì dễ nhớ hơn.', 'You have 300 due words, more than your 100 per day. Reviewing some first makes them easier to keep.')], [[t('Ôn từ đến hạn', 'Review due words'), 'front'], [t('Vẫn học từ mới', 'Study new words anyway'), 'intro']]),
+    both: () => ending('empty-due', t('Hôm nay bạn đã học đủ', 'You are done for today'), [t('Đã ôn 100 từ và học 10 từ mới. Còn 40 từ đến hạn cho các ngày tới.', '100 words reviewed and 10 new words learned. 40 due words are left for the next days.')], [done, more]),
+    none: () => ending('empty-due', t('Không có từ cần ôn', 'Nothing to review'), [t('Các từ của bạn chưa đến lúc ôn lại.', 'Your words are not due yet.')], [[t('Học từ mới', 'Learn new words'), 'intro'], [t('Ôn trước hạn', 'Review early'), 'front']]),
+    'new-off': () => ending('empty-due', t('Bạn đang tắt từ mới', 'New words are turned off'), [t('Giới hạn từ mới mỗi ngày đang là 0.', 'Your daily limit for new words is 0.')], [[t('Đổi giới hạn', 'Change the limit'), 'settings'], more]),
+    finished: () => ending('empty-due', t('Đã hoàn thành phiên học', 'Session finished'), waiting ? [t(`${waiting} kết quả đang giữ trên máy này và sẽ được gửi khi có mạng.`, `${waiting} results are kept on this device and will be sent when you are back online.`)] : [], [done], lastStrip()),
+    'finished-more': () => ending('empty-due', t('Đã hoàn thành phiên học', 'Session finished'), [t('Bạn đã học đủ 10 từ mới hôm nay.', 'You have learned your 10 new words today.')], [done, more], lastStrip()),
+    error: () => ending('', t('Chưa tải được từ để học', 'Could not load your words'), [t('Kiểm tra kết nối rồi thử lại.', 'Check your connection and try again.')], [[t('Thử lại', 'Try again'), 'front'], [t('Thoát', 'Leave'), 'front']]),
+  };
+}
+const typing = (wrong) => `<div class="wrap">${lastStrip()}<div class="title"><span>${t('Nhập từ', 'Type the word')}</span>${plant(deck[1])}</div><p class="meaning" style="font-size:22px;font-weight:700;text-align:center;margin-top:32px"><i class="sub" style="font-weight:400;font-size:14px">(verb)</i> ${t('mượn', deck[1].en)}</p><input class="typed" id="typed" lang="en" aria-label="${t('Nhập từ tiếng Anh', 'Type the English word')}" value="${wrong ? 'borow' : ''}" autocomplete="off" spellcheck="false"><div class="two"><button class="btn big">${t('Gợi ý (3)', 'Hint (3)')} ${key('Shift')}</button><button class="btn pri big">${t('Kiểm tra', 'Check')} ${key('Enter')}</button></div></div>
+  ${wrong ? `<section class="drawer" role="dialog" aria-labelledby="ft"><h2 id="ft" class="bad-t">${icon('x')}${t('Không chính xác', 'Not correct')}</h2><p>${t('Đáp án đúng:', 'Correct answer:')} <b class="ok" lang="en">borrow</b></p><p class="sub">${t('Từ này sẽ quay lại trong phiên học.', 'This word will come back in this session.')}</p><button class="btn pri big" data-go="back">${t('Tiếp tục', 'Continue')} ${key('Space')}</button><button class="btn ghost" data-go="typing">${icon('undo')}${t('Hoàn tác, gõ lại', 'Undo and retype')} ${key('Z')}</button></section>` : ''}`;
+const loading = () => `<div class="wrap" aria-busy="true"><span class="sr" role="status">${t('Đang tải', 'Loading')}</span>${strip()}<div class="title"><div class="sk" style="width:120px"></div></div><div class="flash" style="cursor:default"><div class="sk" style="width:180px;height:32px"></div><div class="sk" style="width:120px"></div></div><div class="answer"><div class="sk" style="height:52px;border-radius:18px"></div></div></div>`;
+function settings(bad) {
+  const row = (id, label, hint, value, min, max, error) => `<div class="row"><label for="${id}"><b style="font-weight:600">${label}</b></label><input id="${id}" type="number" inputmode="numeric" min="${min}" max="${max}" value="${value}" aria-describedby="${id}-h" ${error ? 'aria-invalid="true"' : ''}><p class="small ${error ? 'err' : 'sub'}" id="${id}-h">${error || hint}</p></div>`;
+  return `<dialog id="set" aria-labelledby="st"><h2 id="st">${t('Giới hạn mỗi ngày', 'Daily limits')}<button class="icon" data-do="close" aria-label="${t('Đóng', 'Close')}">${icon('x')}</button></h2><form method="dialog" class="set">
+    ${row('new', t('Từ mới', 'New words'), t('Từ 0 đến 100. Số 0 là tắt từ mới.', '0 to 100. Zero turns new words off.'), 10, 0, 100)}
+    ${row('rev', t('Từ ôn lại', 'Reviews'), t('Từ 10 đến 1.000.', '10 to 1,000.'), bad ? 5 : 100, 10, 1000, bad ? t('Nhập số từ 10 đến 1.000.', 'Enter a number from 10 to 1,000.') : '')}
+    <div><label style="display:flex;gap:12px;align-items:center"><input type="checkbox" id="auto" checked><b style="font-weight:600">${t('Múi giờ theo thiết bị này', 'Use the time zone of this device')}</b></label><p class="small sub" id="zone" style="margin-top:4px">${t('Đang dùng: Asia/Ho_Chi_Minh. Ngày học mới bắt đầu lúc 00:00.', 'Now: Asia/Ho_Chi_Minh. A new study day starts at 00:00.')}</p><select class="sel" id="tz" aria-label="${t('Múi giờ', 'Time zone')}" hidden style="margin-top:8px"><option>Asia/Ho_Chi_Minh</option><option>Asia/Tokyo</option><option>Europe/London</option></select></div>
+    <button class="btn pri big" id="save">${t('Lưu', 'Save')}</button></form></dialog>`;
+}
+const levels = () => `<dialog id="set" aria-labelledby="st"><h2 id="st">${t('Cây lớn lên thế nào?', 'How the plant grows')}<button class="icon" data-do="close" aria-label="${t('Đóng', 'Close')}">${icon('x')}</button></h2><p class="sub" style="margin-top:8px">${t('Bạn nhớ càng chắc thì từ càng lâu mới quay lại. Lumen tự tính ngày ôn cho từng từ.', 'The better you remember a word, the later it comes back. Lumen works out the day for each word.')}</p><table class="lv"><thead><tr><th scope="col">${t('Cấp', 'Level')}</th><th scope="col">${t('Lần ôn sau', 'Next review')}</th></tr></thead><tbody>${[['1. ' + t('Mới học', 'Learning'), t('Dưới 1 ngày', 'Under 1 day')], ['2. ' + t('Bắt đầu nhớ', 'Familiar'), t('1 đến 2 ngày', '1 to 2 days')], ['3. ' + t('Nhớ lâu', 'Remembered'), t('3 đến 6 ngày', '3 to 6 days')], ['4. ' + t('Thuộc lòng', 'Proficient'), t('7 đến 29 ngày', '7 to 29 days')], ['5. ' + t('Thông thạo', 'Mastered'), t('Từ 30 ngày', '30 days or more')]].map(([name, time]) => `<tr><td>${name}</td><td>${time}</td></tr>`).join('')}</tbody></table><p class="small sub" style="margin-top:12px">${t('Quên một từ thì cây về cấp 1 rồi lớn lại khi bạn ôn đúng. Cây héo nghĩa là từ đã đến hạn ôn.', 'If you forget a word, its plant goes back to level 1 and grows again as you review. A wilted plant means the word is due.')}</p></dialog>`;
+
+function setup() {
+  index = 0; last = null; waiting = 0; notice = ''; regraded = new Set(); flipped = ['back', 'offline', 'intro-back', 'settings', 'settings-error', 'levels', 'undo-failed'].includes(state);
+  if (['back', 'offline', 'typing', 'undo-failed', 'finished', 'finished-more'].includes(state)) { last = { term: 'habit', label: ratings()[2][1], interval: interval(5 * DAY), from: 0 }; }
+  if (state === 'offline') { waiting = 3; notice = t('Mất mạng. Bạn cứ học tiếp, kết quả được giữ trên máy này.', 'You are offline. Keep going, results are kept on this device.'); }
+  if (state === 'undo-failed') notice = t('Chưa hoàn tác được. Hãy thử lại.', 'Could not undo. Try again.');
+  if (state === 'backlog-info') notice = t('Hôm nay chỉ ôn từ cũ vì còn 300 từ đến hạn.', 'Reviews only today, because 300 words are due.');
+}
+function shell() {
+  document.documentElement.dataset.theme = theme; document.documentElement.lang = lang; document.title = `${pageTitle()} | Lumen`;
+  const word = deck[index % deck.length], end = endings()[state], intro = state.startsWith('intro');
+  const body = end ? end() : state === 'loading' ? loading() : state === 'typing' || state === 'wrong' ? typing(state === 'wrong') : flashcard(word, intro);
+  $('#app').innerHTML = `${bar(end ? 100 : Math.round((index / deck.length) * 100))}<main id="main">${body}</main>
+    ${query.get('clean') ? '' : `<div class="mock"><label>Mockup: ${t('trạng thái', 'state')} <select id="view">${states.map((name) => `<option ${name === state ? 'selected' : ''}>${name}</option>`).join('')}</select></label></div>`}<div id="live" class="sr" aria-live="polite"></div>${state === 'levels' ? levels() : settings(state === 'settings-error')}`;
+  if ($('#view')) $('#view').onchange = (event) => { state = event.target.value; setup(); shell(); };
+  $('#gear').onclick = () => $('#set').showModal();
+  $('#auto')?.addEventListener('change', (event) => { $('#tz').hidden = event.target.checked; });
+  if (['settings', 'settings-error', 'levels'].includes(state)) $('#set').showModal();
+  $('#card')?.addEventListener('click', (event) => { if (!event.target.closest('button')) flip(); });
+  $('#show')?.addEventListener('click', flip); $('#undo')?.addEventListener('click', undo);
+  document.querySelectorAll('[data-rate]').forEach((button) => { button.onclick = () => rate(+button.dataset.rate); });
+  document.querySelectorAll('[data-intro]').forEach((button) => { button.onclick = () => { state = button.dataset.intro === 'learn' ? 'typing' : 'back'; setup(); shell(); }; });
+  document.querySelectorAll('[data-go]').forEach((button) => { button.onclick = () => { state = button.dataset.go; setup(); shell(); }; });
+}
+const canRate = () => flipped && Date.now() - flippedAt > 250;
+function flip() { flipped = !flipped; flippedAt = Date.now(); shell(); (flipped ? $('.rate button, [data-intro]') : $('#show'))?.focus({ focusVisible: false }); }
+function rate(position) {
+  if (!canRate()) return;
+  const word = deck[index % deck.length];
+  last = { term: word.term, label: ratings()[position][1], interval: regraded.has(word.term) ? '' : interval(word.next[position]), from: index, had: regraded.has(word.term) };
+  regraded.add(word.term); notice = ''; if (waiting) waiting += 1; index += 1; flipped = false;
+  if (index >= deck.length) state = 'finished';
+  shell(); say(`${last.term}: ${last.label}`); ($('#show') || $('.end h1'))?.focus({ focusVisible: false });
+}
+function undo() {
+  if (!last) return; const { term, from, had } = last;
+  if (!had) regraded.delete(term); if (waiting) waiting -= 1;
+  index = from; state = 'back'; last = null; notice = ''; flipped = true; flippedAt = Date.now(); shell(); say(`${t('Đã hoàn tác', 'Undone')}: ${term}`); $('.rate button')?.focus({ focusVisible: false });
+}
+document.addEventListener('keydown', (event) => {
+  if (document.querySelector('dialog[open]') || event.ctrlKey || event.metaKey || event.altKey || event.repeat || /INPUT|SELECT|TEXTAREA/.test(event.target.tagName)) return;
+  if (event.key.toLowerCase() === 'z') { event.preventDefault(); undo(); return; }
+  if (event.code === 'Space' && !event.target.closest('button') && $('#card')) { event.preventDefault(); flip(); return; }
+  if (/^[1-4]$/.test(event.key)) (document.querySelectorAll('[data-rate], [data-intro]')[event.key - 1])?.click();
+});
+setup(); shell();
+</script>
+</body>
+</html>

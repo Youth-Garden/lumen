@@ -1,0 +1,40 @@
+/* Tokens, buttons, fields and dialogs come from ../admin-mockup/admin.css */
+body{background:var(--background)}
+#app{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.top{display:grid;grid-template-columns:1fr minmax(0,440px) 1fr;gap:12px;padding:0 24px}
+.top>div{display:flex;align-items:center;gap:4px}.top>div:last-child{justify-content:flex-end}
+.track{height:10px;border-radius:99px;background:var(--muted);overflow:hidden;width:100%}
+.track i{display:block;height:100%;border-radius:99px;background:var(--primary-strong);transition:width .3s}
+main{display:flex;flex-direction:column;align-items:center;padding:0 16px 24px}
+.wrap{width:100%;max-width:500px;display:flex;flex-direction:column}
+.strip{min-height:44px;display:flex;align-items:center;gap:8px;color:var(--muted-foreground)}
+.strip p{flex:1;min-width:0}.strip b{color:var(--foreground);font-weight:600}
+.title{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:18px;font-weight:700}
+.level{font-size:12px;font-weight:600;color:var(--muted-foreground)}
+.flash{height:min(370px,calc(100dvh - 330px));min-height:240px;background:var(--card);border-radius:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;cursor:pointer;overflow-y:auto}
+.flash .word{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.flash .meaning{font-size:20px;font-weight:700}
+.answer{margin-top:16px;min-height:76px}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grade{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:8px 4px;border-radius:18px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.grade:hover{background:color-mix(in srgb,var(--c) 15%,transparent)}.grade:active{background:color-mix(in srgb,var(--c) 20%,transparent)}
+.grade .l{display:flex;gap:6px;align-items:center;font-size:16px}.grade .t{font-size:12px;font-weight:500;white-space:nowrap}
+.grade.again{--c:var(--destructive)}.grade.hard{--c:var(--warning)}.grade.good{--c:var(--success)}.grade.easy{--c:var(--info)}
+.big{width:100%;height:52px;border-radius:18px;font-size:16px}
+.end{max-width:440px;width:100%;margin:auto;display:grid;gap:10px;justify-items:center;text-align:center;padding:16px 0}
+.end img{width:200px;height:150px}.end h1{font-size:24px;text-wrap:balance}.end p{color:var(--muted-foreground);text-wrap:pretty}
+.end .btns{display:grid;gap:8px;width:100%;max-width:320px;margin-top:12px}.end .btns .btn{height:48px;font-size:16px}
+.end .strip{width:100%}
+.choice{display:grid;gap:8px;margin-top:16px}.choice .btn{height:52px;justify-content:flex-start;font-size:16px;font-weight:500;background:var(--card)}
+.typed{height:64px;border-radius:18px;font-size:24px;text-align:center;width:100%;border:1px solid var(--input);background:var(--card);font-weight:700;margin:24px 0 12px}
+.drawer{position:fixed;inset:auto 0 0;margin:0 auto;max-width:672px;background:var(--popover);border-radius:24px 24px 0 0;box-shadow:var(--shadow);padding:20px 24px 24px;display:grid;gap:12px}
+.drawer h2{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700}
+.ok{color:var(--success)}.bad-t{color:var(--destructive)}
+.offline{display:inline-flex;align-items:center;gap:6px;color:var(--warning);font-weight:600;font-size:12px;white-space:nowrap}
+.set{display:grid;gap:18px;margin-top:16px}.set .row{display:grid;grid-template-columns:1fr 112px;gap:4px 16px;align-items:center}
+.set .row .small{grid-column:1/-1}.set input[type=number]{height:44px;border-radius:14px;border:1px solid var(--input);background:var(--card);padding:0 12px;font-size:16px;width:100%}
+.set input[aria-invalid=true]{border-color:var(--destructive)}.set .err{color:var(--destructive)}
+.set .sel{width:100%;height:44px;font-size:16px}
+.lv{width:100%;margin-top:12px}.lv td,.lv th{height:40px;padding:4px 8px}
+@media(max-width:767px){.top{grid-template-columns:auto minmax(0,1fr) auto;padding:0 8px}.flash .word{font-size:32px}.kbd-only{display:none!important}.end .btns{max-width:none}}
