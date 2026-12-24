@@ -428,8 +428,8 @@ The owner allows the team to make its own images. Decision: `D-34`.
 | Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
 | IMG-01 | List the old images, settle the style, trial of 20 images | UI | None | `docs/plans/lumen-complete` | done (QA: 19/20 images pass) |
-| IMG-02 | Topic images and system folder covers | IMAGE draws, DATA attaches them to the data set | IMG-01, SEED-03 | `frontend/apps/web/public/images/vocabulary`, `BE/seed/` | ready |
-| IMG-03 | Images for 300 concrete words | IMAGE draws, DATA attaches them to the data set | IMG-02 | Same as above | waiting |
+| IMG-02 | Topic images and system folder covers | IMAGE draws, DATA attaches them to the data set | IMG-01, SEED-03 | `frontend/apps/web/public/images/vocabulary`, `BE/seed/` | images done (QA: all 35 topics and 6 covers pass); DATA attaches them with SEED-05, then QA looks at them in the app |
+| IMG-03 | Images for 300 concrete words | IMAGE draws, DATA attaches them to the data set | IMG-02 | Same as above | images done (QA: all 301 pass, with alt text); DATA attaches them with SEED-05, then QA looks at them in the app |
 | IMG-05 | Covers for folders users create, without calling dicebear.com | UI, FE | None | `WEB/features/vocabulary/utils/folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | ready · FE 2 |
 | IMG-04 | Empty states and old images of unclear origin | UI, FE | IMG-01 | `frontend/apps/web/public/images/common`, `frontend/apps/web/public/images/plants`, places in `WEB/` that use the images | waiting |
 
@@ -449,12 +449,12 @@ The owner allows the team to make its own images. Decision: `D-34`.
 - When looking at the trial, then it has 8 topics, 10 concrete words and 2 empty states, in one style, clear at 64 px and suited to light and dark backgrounds.
 - When QA looks at the 20 images, then at least 18 pass; each failed image has a reason. Otherwise the prompt is adjusted and the trial repeated before running a batch.
 
-**IMG-02** (6 folder covers and all 35 topic images passed by QA on a mockup: round frames of 96, 64 and 40 px, light and dark. `describing`, `objects` and `grammar` are getting small corrections. Still to do: look at them in the app once they are in the repo)
+**IMG-02** (6 folder covers and all 35 topic images passed by QA on a mockup: round frames of 96, 64 and 40 px, light and dark. Still to do: attach them with SEED-05, then look at them in the app)
 - When a topic image is shown anywhere, then the topic name is visible as text next to it, at every width. The images for `states`, `qualities`, `adverbs`, `common` and `grammar` cannot be understood without the name.
 - When opening the topic grid and the system folder grid, then every tile has an image that fits its content.
 - When searching the vocabulary seed configuration, then no Unsplash, Pixabay or Cloudinary URL remains: 98 URLs in `ngsl-datasets.config.ts` and 4 in `ngsl-seeder.service.ts`.
 
-**IMG-03**
+**IMG-03** (all 301 images, `handoff.json` and the 336 alt texts of words and topics passed by QA. Still to do: attach them with SEED-05, then look at them in the app)
 - When choosing words, then only words naming a thing, person, place or easily pictured action are taken, A1 and A2 first. Abstract words are left empty.
 - When QA takes 30 random images, then at least 29 match the word's first definition.
 - When 300 words are done and quota and size allow, then more may be made under the same rules. The extra part does not block the completion gate.
@@ -792,3 +792,4 @@ Not part of this phase; reasons in `D-01`: placement test, grammar, reading, moc
 - Words whose images are easily confused never appear in the same question, neither as the answer nor as wrong options. Examples: `hand`/`finger`/`thumb`/`arm`, `coffee`/`tea`/`cup`, `clock`/`watch`, `boat`/`ship`/`ferry`, `sea`/`ocean`, `coat`/`jacket`/`raincoat`, `ball`/`football`, `castle`/`tower`.
 - The groups are kept as data, not in the question code. QA's full list from the image check belongs in `qa-report.md`; new images are checked against it.
 - When too few safe wrong options remain in the topic, the question uses text instead.
+- AC-581: When a question asks which word an image shows, then the image's stored alt text is not used before the answer, neither in `alt` nor in a label, title or file address read out by a screen reader, because 285 of the 301 alt texts contain the word. The image gets a neutral text that does not give the answer, and the same question can be answered from a text clue, such as the definition. After the answer, the stored alt text may be used.
