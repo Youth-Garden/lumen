@@ -1,6 +1,6 @@
-# Mốc ban đầu của Lumen
+# Lumen baseline
 
-QA đo ngày 24/12/2026 trên Windows 11, Node 24, pnpm 9.4.0, Docker 29.5.2. Mọi kết quả chỉ đúng cho ba commit sau:
+The state of the app before any fix. Measured by QA on 2026-12-24 on Windows 11, Node 24, pnpm 9.4.0, Docker 29.5.2. Every result is true only for these commits:
 
 | Repo | Commit |
 | --- | --- |
@@ -8,166 +8,165 @@ QA đo ngày 24/12/2026 trên Windows 11, Node 24, pnpm 9.4.0, Docker 29.5.2. M�
 | backend | `0cebe0b` |
 | frontend | `e417bc4` |
 
-Kết luận: app build và chạy được, nhưng có ba lỗi chặn. Lệnh seed hỏng, API trả 401 khi web và API cùng host `localhost`, và tìm từ luôn trả 500. Các lỗi này đã báo BA; BUG-01 có bản sửa ở backend `428856b`, kết quả kiểm lại ghi ở báo cáo riêng, không nằm trong mốc này.
+The app builds and runs, with three blockers: the seed command fails, the API answers 401 when web and API share the host `localhost`, and word search always answers 500. Later results are in `qa-report.md`; bug status is in `backlog.md`.
 
-## Môi trường
+## Environment
 
-| Thành phần | Địa chỉ | Ghi chú |
+| Part | Address | Notes |
 | --- | --- | --- |
-| Postgres 15 | `127.0.0.1:55432`, user `lumen` | container `lumen_complete_postgres` |
-| Redis 7 | `127.0.0.1:56379` | container `lumen_complete_redis`; DB QA dùng số 1 |
-| Web bản mốc | `http://localhost:13000` | bản clone QA |
-| API bản mốc | `http://127.0.0.1:18080` | bản clone QA, Swagger ở `/api/docs` |
-| App của đội | web 3000, API 8080 | dành cho dev |
+| Postgres 15 | `127.0.0.1:55432`, user `lumen` | Container `lumen_complete_postgres` |
+| Redis 7 | `127.0.0.1:56379` | Container `lumen_complete_redis`; the baseline uses database 1 |
+| Baseline web | `http://localhost:13000` | QA clone |
+| Baseline API | `http://127.0.0.1:18080` | QA clone, Swagger at `/api/docs` |
+| Team app | web 3000, API 8080 | For developers |
 
-| Database | Dùng cho |
+| Database | Used for |
 | --- | --- |
-| `lumen_complete` | dev của đội; còn dữ liệu dở của lần seed hỏng |
-| `lumen_qa` | bản mốc của QA, UI đang dùng để chụp ảnh |
-| `lumen_data` | DATA dùng riêng |
+| `lumen_complete` | Team development; has leftovers from the failed seed |
+| `lumen_qa` | Baseline |
+| `lumen_data` | DATA only |
 
-App bản mốc chạy từ `C:/Users/Tran Hoang Quan/orca/lumen-qa`, tách khỏi worktree của đội. File `.env` đã được git bỏ qua, chỉ trỏ tới Postgres và Redis local. Khóa của dịch vụ ngoài là giá trị giả.
+The baseline runs from `C:/Users/Tran Hoang Quan/orca/lumen-qa`, apart from the team worktree. `.env` is ignored by git and points only to local Postgres and Redis. Keys of external services are fake.
 
-Web bản mốc gọi API qua `127.0.0.1` thay vì `localhost` để tránh QA-B02. Không có cách tránh này thì không kiểm được các màn cần đăng nhập.
+The baseline web calls the API through `127.0.0.1` instead of `localhost` to avoid QA-B02. Without this, no screen behind sign-in can be tested.
 
-## Khởi động lại
+## Starting it again
 
-1. Bật database: `docker start lumen_complete_postgres lumen_complete_redis`
-2. Bật API: vào `C:/Users/Tran Hoang Quan/orca/lumen-qa/backend`, chạy `node dist/main`.
-3. Bật web: vào `C:/Users/Tran Hoang Quan/orca/lumen-qa/frontend`, chạy `pnpm --filter web dev -p 13000`.
-4. Kiểm: mở `http://127.0.0.1:18080/api/docs` và `http://localhost:13000/en/login`.
+1. Databases: `docker start lumen_complete_postgres lumen_complete_redis`
+2. API: in `C:/Users/Tran Hoang Quan/orca/lumen-qa/backend`, run `node dist/main`.
+3. Web: in `C:/Users/Tran Hoang Quan/orca/lumen-qa/frontend`, run `pnpm --filter web dev -p 13000`.
+4. Check `http://127.0.0.1:18080/api/docs` and `http://localhost:13000/en/login`.
 
-Mỗi lệnh ở bước 2 và 3 giữ một cửa sổ terminal riêng. Lần mở đầu tiên của mỗi trang mất khoảng 7–14 giây để biên dịch. Tài khoản test ghi ở `lumen-qa-tools/ACCOUNTS.md`, ngoài git.
+Steps 2 and 3 each keep a terminal open. The first visit to a page takes 7 to 14 seconds to compile. Test accounts are in `lumen-qa-tools/ACCOUNTS.md`, outside git.
 
-Dựng từ đầu:
+From nothing:
 
-1. Backend: `pnpm install --frozen-lockfile`, tạo `.env` từ `.env.example`, rồi `pnpm build`.
-2. Frontend: đặt `npm_config_virtual_store_dir_max_length=40` nếu đường dẫn dài, rồi `pnpm install --frozen-lockfile`.
-3. Chạy `pnpm build` trong `frontend/packages/shared-api` trước khi typecheck, test hoặc chạy web.
-4. Tạo `frontend/apps/web/.env.local` từ `apps/web/.env.example`.
+1. Backend: `pnpm install --frozen-lockfile`, create `.env` from `.env.example`, then `pnpm build`.
+2. Frontend: set `npm_config_virtual_store_dir_max_length=40` if the path is long, then `pnpm install --frozen-lockfile`.
+3. Run `pnpm build` in `frontend/packages/shared-api` before type checking, testing or running the web app.
+4. Create `frontend/apps/web/.env.local` from `apps/web/.env.example`.
 
-## Kết quả từng lệnh
+## Result of each command
 
-| Lệnh | Kết quả | Chi tiết |
+| Command | Result | Details |
 | --- | --- | --- |
-| BE `pnpm install --frozen-lockfile` | Đạt | 27 giây |
-| FE `pnpm install --frozen-lockfile` | Đạt | 44 giây |
-| BE `format:check` | Lỗi | 321 file, gần như toàn bộ do git đổi sang CRLF. Bỏ qua kiểu xuống dòng thì còn 1 file: `seed-word-relations.ts` |
-| FE `format:check` | Lỗi | 515 file, cùng lý do. Còn 5 file lỗi thật: `topic-detail-page.tsx`, `page-title.tsx`, `use-session-storage.spec.ts`, `use-continuous-retry.ts`, `card.tsx` |
-| BE eslint, không `--fix` | Lỗi | 1 lỗi `prefer-const` ở `learning-profile.aggregate.ts:124` |
-| FE lint | Đạt | |
-| BE `tsc` | Đạt | |
-| FE `tsc` ngay sau khi cài | Lỗi | 68 lỗi vì `@lumen/shared-api` chưa build |
-| FE `tsc` sau khi build shared-api | Đạt | |
-| BE `pnpm test` | Đạt | 17 bộ, 67 test |
-| FE `pnpm test` | Đạt | 43 file, 168 test; đo sau khi build shared-api |
-| BE `pnpm build` | Đạt | |
-| FE `pnpm build` trong worktree | Lỗi | không tìm thấy `@radix-ui/react-dismissable-layer`; đường dẫn thật dài 257–272 ký tự |
-| FE `pnpm build` sau khi rút ngắn đường dẫn | Đạt | có cảnh báo chưa đặt `metadataBase` |
-| BE `test:e2e` | Lỗi | jest không đọc được `uuid@14` dạng ESM; file test là mẫu mặc định của Nest |
-| `pnpm seed` | Lỗi | mã thoát 1, SQL 22P02. Chỉ chạy một lần, trên `lumen_complete` |
-| `pnpm seed:ngsl` | Lỗi | cùng lỗi SQL, tiến trình treo và phải dừng tay |
-| `seed:relations` | Chưa chạy | bị cấm chạy sau khi thấy seed xóa dữ liệu |
-| Migration `0001`, `0002` | Chưa chạy | bảng của bản mốc do `synchronize` tạo, 19 bảng |
+| BE `pnpm install --frozen-lockfile` | Pass | 27 seconds |
+| FE `pnpm install --frozen-lockfile` | Pass | 44 seconds |
+| BE `format:check` | Fail | 321 files, almost all because git changed line endings to CRLF. Without that, 1 file: `seed-word-relations.ts` |
+| FE `format:check` | Fail | 515 files, same reason. 5 real ones: `topic-detail-page.tsx`, `page-title.tsx`, `use-session-storage.spec.ts`, `use-continuous-retry.ts`, `card.tsx` |
+| BE eslint without `--fix` | Fail | 1 `prefer-const` error at `learning-profile.aggregate.ts:124` |
+| FE lint | Pass | |
+| BE `tsc` | Pass | |
+| FE `tsc` right after install | Fail | 68 errors because `@lumen/shared-api` is not built |
+| FE `tsc` after building shared-api | Pass | |
+| BE `pnpm test` | Pass | 17 suites, 67 tests |
+| FE `pnpm test` | Pass | 43 files, 168 tests, after building shared-api. Runs only the web tests, not `packages/hooks` |
+| BE `pnpm build` | Pass | |
+| FE `pnpm build` in the worktree | Fail | `@radix-ui/react-dismissable-layer` not found; the real path is 257 to 272 characters long |
+| FE `pnpm build` with a shorter path | Pass | Warns that `metadataBase` is not set |
+| BE `test:e2e` | Fail | jest cannot read the ESM build of `uuid@14`; the test file is Nest's default sample |
+| `pnpm seed` | Fail | Exit code 1, SQL 22P02. Run once, on `lumen_complete` |
+| `pnpm seed:ngsl` | Fail | Same SQL error; the process hangs and had to be stopped |
+| `seed:relations` | Not run | Forbidden after the seed was seen deleting data |
+| Migrations `0001`, `0002` | Not run | The 19 baseline tables were created by `synchronize` |
 
-## Số liệu dữ liệu
+## Data
 
-Seed hỏng giữa chừng nên không đo được số từ và tỉ lệ thiếu trường.
+The seed failed halfway, so the number of words and the share of missing fields could not be measured.
 
-| Bảng trong `lumen_complete` sau seed | Số dòng |
+| Table in `lumen_complete` after the seed | Rows |
 | --- | --- |
-| Từ, bộ từ, chủ đề, thẻ, hồ sơ học | 0 |
-| Người dùng | 11 |
-| Huy hiệu | 8 |
-| Bài nghe / đoạn lời | 12 / 48 |
+| Words, word sets, topics, cards, learning profiles | 0 |
+| Users | 11 |
+| Badges | 8 |
+| Dictation materials / transcript lines | 12 / 48 |
 
-`lumen_qa` chỉ có dữ liệu nhỏ QA chèn bằng SQL: 1 bộ hệ thống, 2 chủ đề, 12 từ. Không dùng số này để đánh giá nội dung.
+`lumen_qa` has only a small set inserted with SQL: 1 system set, 2 topics, 12 words. Do not use it to judge content.
 
-Đọc code seeder còn thấy: nghĩa được ghi bằng chính từ đó, từ loại luôn là "n.", file `toeic-600.json` không có trong repo và danh sách từ tải từ trang ngoài lúc chạy.
+Reading the seeder also showed: the meaning is the word itself, the part of speech is always "n.", `toeic-600.json` is not in the repo, and the word list is downloaded from another site at run time.
 
-## Lỗi chặn
+## Blockers
 
-| Mã | Lỗi | Cách tái hiện và bằng chứng | Vai |
+| Code | Bug | Steps and evidence | Role |
 | --- | --- | --- | --- |
-| QA-B01 | Seed hỏng sau khi đã xóa người dùng và tiến độ | Chạy `pnpm seed`: bước 2 của `ngsl-seeder.service.ts` so `fc.topic = ''` trên cột jsonb, lỗi 22P02. `seed:ngsl` còn treo | DATA |
-| QA-B02 (BUG-01) | API trả 401 khi web và API cùng host `localhost` | Gọi `/api/iam/me` với Bearer đúng: 200. Thêm cookie `jwta=true`: 401. Trên web: 27 lần 401 và 5 lần làm mới phiên trong 9 giây; tổng quan hiện toàn số 0, không báo lỗi | BE |
-| QA-B03 | Tìm từ luôn trả 500 | `GET /api/vocabulary/words?search=app` trên DB do `synchronize` tạo: thiếu extension `pg_trgm`. Ô tìm kiếm nhanh hỏng theo | BE |
+| QA-B01 | The seed fails after deleting users and progress | Run `pnpm seed`: step 2 of `ngsl-seeder.service.ts` compares `fc.topic = ''` on a jsonb column, error 22P02. `seed:ngsl` also hangs | DATA |
+| QA-B02 (BUG-01) | The API answers 401 when web and API share the host `localhost` | `/api/iam/me` with a correct Bearer token: 200. With the cookie `jwta=true` as well: 401. In the web app: 27 answers of 401 and 5 refreshes in 9 seconds; the overview shows only zeros and no error | BE |
+| QA-B03 | Word search always answers 500 | `GET /api/vocabulary/words?search=app` on a database made by `synchronize`: the `pg_trgm` extension is missing | BE |
 
-## Lỗi nặng
+## Major bugs
 
-| Mã | Lỗi | Cách tái hiện và bằng chứng | Vai |
+| Code | Bug | Steps and evidence | Role |
 | --- | --- | --- | --- |
-| QA-H01 | Không lưu được hồ sơ | Cài đặt → sửa tên → Lưu: `POST /api/iam/profile` trả 404, toast hiện "Cannot POST /api/iam/profile". `PUT` thì chạy | FE |
-| QA-H02 | Đặt lại từ không về 0 | Gửi đúng payload của web: cấp 5 thành 4. Thêm cờ đặt lại thì về 0 | FE |
-| QA-H03 | Ghi được vào bộ từ riêng của người khác | A thêm thẻ vào bộ riêng của B: 201 | BE |
-| QA-H04 | Người dùng thường sửa được từ dùng chung | Tài khoản USER tạo, sửa, xóa từ: 201, 200, 200 | BE |
-| QA-H05 | Lộ nội dung bộ từ riêng | A đọc danh sách từ của bộ thuộc B: 200. `/due?includeNew=true` trả cả bộ của B. A ôn được thẻ của B: 201 | BE |
-| QA-H06 | Tạo từ làm mất nghĩa và ví dụ | `POST /api/vocabulary/words` có nghĩa, ví dụ: trả 201 nhưng DB không có dòng nào; trường phát âm US, UK cũng bị bỏ | BE |
-| QA-H07 | Không dùng được trên điện thoại | Rộng 375 px: thanh bên mở sẵn, nội dung còn 95 px, ở mọi màn đã xem. Thu thanh bên lại, khung `main-layout` vẫn bị cắt 125 px | FE, UI |
-| QA-H08 | Mất XP khi nộp nhiều thẻ | Nộp 8 thẻ đúng một lượt: có 8 hoạt động nhưng hồ sơ chỉ tăng 5 XP | BE |
-| QA-H09 | Từ học dở không quay lại | Từ mới học tới bước 1, hoặc từ vừa đặt lại, không còn trong hàng đợi học | BE |
-| QA-H10 | Bản đồ hoạt động lệch một ngày | Học ngày 24/12, máy chủ ở múi giờ +07: API trả ngày 23/12 | BE |
-| QA-H11 | Dữ liệu sai trả 500 thay vì 400 | id không phải UUID, `sortBy` lạ, thẻ trùng trong một lượt nộp, body nghe chép trống. Bốn yêu cầu tạo cùng một thẻ: 1 lần 201, 3 lần 500 | BE |
-| QA-H12 | Web gọi API không tồn tại | `folders/:id/flashcards` và `flashcards/due` trả 404 | FE |
-| QA-H13 | Nộp kết quả thiếu `isCorrect` vẫn được nhận | `review-batch` trả 201 | BE |
+| QA-H01 | The profile cannot be saved | Settings, change the name, Save: `POST /api/iam/profile` answers 404 and a message shows "Cannot POST /api/iam/profile". `PUT` works | FE |
+| QA-H02 | Resetting a word does not return it to 0 | With the web app's request, level 5 becomes 4. With the reset flag it becomes 0 | FE |
+| QA-H03 | Writing into another person's word set | A adds a card to B's private set: 201 | BE |
+| QA-H04 | A normal user can change shared words | A USER creates, updates and deletes a word: 201, 200, 200 | BE |
+| QA-H05 | Private word sets are exposed | A reads the words of B's set: 200. `/due?includeNew=true` returns B's set too. A can review B's card: 201 | BE |
+| QA-H06 | Creating a word loses its meanings and examples | `POST /api/vocabulary/words` with both: 201, but no rows in the database. US and UK pronunciation fields are dropped too | BE |
+| QA-H07 | Not usable on a phone | At 375 px the sidebar is open and content has 95 px left, on every screen seen. With the sidebar collapsed, `main-layout` is still cut by 125 px | FE, UI |
+| QA-H08 | XP is lost when several cards are sent | 8 correct cards in one request: 8 activities, but the profile gains only 5 XP | BE |
+| QA-H09 | Partly learned words do not come back | A new word at step 1, or a word just reset, is no longer in the queue | BE |
+| QA-H10 | The heatmap is one day off | Study on 24 December, server at +07: the API returns 23 December | BE |
+| QA-H11 | Bad data answers 500 instead of 400 | An id that is not a UUID, an unknown `sortBy`, a card twice in one request, an empty dictation body. Four requests creating the same card: one 201, three 500 | BE |
+| QA-H12 | The web app calls APIs that do not exist | `folders/:id/flashcards` and `flashcards/due` answer 404 | FE |
+| QA-H13 | A result without `isCorrect` is accepted | `review-batch` answers 201 | BE |
 
-## Lỗi nhẹ
+## Medium and minor bugs
 
-| Mã | Lỗi | Vai |
+| Code | Bug | Role |
 | --- | --- | --- |
-| QA-L01 | `created_by`, `updated_by` luôn trống; `/iam/me` không trả số điện thoại; gửi avatar trống trả 400 | BE |
-| QA-L02 | Nhận họ tên trống hoặc 5000 ký tự, tên bộ từ trống hoặc 3000 ký tự, `limit=100000` | BE |
-| QA-L03 | A xóa bộ của B trả 403; hợp đồng API ghi 404 | BE |
-| QA-L04 | Từ trả lời đúng một lần vẫn nằm trong "Hay sai" với tỉ lệ lỗi 95–96%, vì tỉ lệ được tính từ độ thuộc | BE |
-| QA-L05 | Người dùng thường gọi tới được `POST /notifications/debug` | BE |
-| QA-L06 | Gửi email lỗi nhưng API vẫn trả 201 và báo đã gửi mã; thiếu 4 mẫu email | BE |
-| QA-L07 | Mã OTP sinh bằng `Math.random`; chỉ giới hạn theo IP, không giới hạn số lần thử. Phần sinh mã là đọc code | BE |
-| QA-L08 | Tài khoản chưa học gì vẫn hiện "Practice completed today" | FE |
-| QA-L09 | Chủ đề không tồn tại hiện trang trống, không báo không tìm thấy | FE |
-| QA-L10 | Tiêu đề tab và lỗi tên bộ từ luôn là tiếng Anh | FE |
-| QA-L11 | Nút chuông, nút đóng không có tên cho trình đọc màn hình; thẻ bộ từ và chủ đề bấm được nhưng không phải nút hay liên kết | FE |
-| QA-L12 | Console ghi "API Error: [object Object]", không có nội dung lỗi | FE |
-| QA-L13 | Ảnh bìa và avatar tải từ dicebear.com | FE, UI |
-| QA-L14 | `callbackUrl` được chuyển tiếp không kiểm tra; mới đọc code, chưa thử | FE |
+| QA-L01 | `created_by` and `updated_by` are always empty; `/iam/me` has no phone number; an empty avatar answers 400 | BE |
+| QA-L02 | Accepted: an empty or 5,000-character full name, an empty or 3,000-character set name, `limit=100000` | BE |
+| QA-L03 | A deletes B's set: 403, while the API contract says 404 | BE |
+| QA-L04 | A word answered correctly once is still "often missed" with an error rate of 95 to 96%, because the rate comes from the mastery score | BE |
+| QA-L05 | A normal user can call `POST /notifications/debug` | BE |
+| QA-L06 | When sending email fails, the API still answers 201 and says the code was sent; 4 email templates are missing | BE |
+| QA-L07 | One-time codes come from `Math.random` (found by reading code); limits are per IP only, not per number of attempts | BE |
+| QA-L08 | An account that has not studied shows "Practice completed today" | FE |
+| QA-L09 | A topic that does not exist shows an empty page instead of not found | FE |
+| QA-L10 | The tab title and the set name error are always in English | FE |
+| QA-L11 | The bell and close buttons have no name for screen readers; set and topic cards can be clicked but are not buttons or links | FE |
+| QA-L12 | The console logs "API Error: [object Object]" without the error itself | FE |
+| QA-L13 | Cover images and avatars load from dicebear.com | FE, UI |
+| QA-L14 | `callbackUrl` is passed on without a check; read in code, not tried | FE |
 
-## README và tài liệu sai
+## Errors in the README and documents
 
-- Không có lệnh `db:up`.
-- README ghi API ở cổng 3000, `.env.example` là 8080; cổng 3000 trùng với web.
-- Swagger ở `/api/docs`, không phải `/docs`.
-- Thiếu bước build `shared-api` và bước tạo file môi trường cho web.
-- Tài liệu còn nói token nằm trong cookie, dùng `ts-fsrs`, có thanh toán và CI ở repo gốc; code không như vậy.
+- There is no `db:up` command.
+- The README puts the API on port 3000, `.env.example` on 8080; port 3000 is also the web port.
+- Swagger is at `/api/docs`, not `/docs`.
+- Building `shared-api` and creating the web environment file are not mentioned.
+- The documents still say that tokens are in cookies, `ts-fsrs` is used, and there are payments and CI in the root repo. The code is not like that.
 
-## Các luồng đã đi qua trên trình duyệt
+## Flows tried in the browser
 
-| Luồng | Kết quả |
+| Flow | Result |
 | --- | --- |
-| Chọn ngôn ngữ, đăng nhập bằng OTP, email sai, mã sai | Đạt |
-| Tổng quan, từ vựng, bộ từ, chủ đề, chi tiết từ | Mở được, có dữ liệu |
-| Flashcard: lật, chấm, Escape, lưu và thoát | Đạt, `review-batch` 201 |
-| Học từ mới | Mở và lật được; chưa đi hết một phiên |
-| Tạo bộ từ, bấm lưu hai lần liên tiếp | Đạt, chỉ tạo một bộ |
-| Sửa hồ sơ | Lỗi QA-H01 |
-| Tìm nhanh | Mở được, tìm từ lỗi QA-B03 |
-| Bộ từ không tồn tại, trang không tồn tại | Hiện trang không tìm thấy |
-| Giao diện vi/en, sáng/tối, rộng/hẹp | 64 ảnh; màn rộng không tràn, màn hẹp lỗi QA-H07 |
+| Choose a language, sign in with a code, wrong email, wrong code | Pass |
+| Overview, vocabulary, sets, topics, word details | Open, with data |
+| Flashcards: flip, grade, Escape, save and leave | Pass, `review-batch` 201 |
+| Learn new words | Opens and flips; a whole session was not finished |
+| Create a set, press save twice | Pass, one set |
+| Edit the profile | Fails, QA-H01 |
+| Quick search | Opens; the word search fails with QA-B03. Added later: typed text sends no request at all (QA-N06, BUG-17), which the baseline missed |
+| Set or page that does not exist | Not-found page |
+| Vietnamese and English, light and dark, wide and narrow | 64 pictures; no overflow when wide, QA-H07 when narrow |
 
-Trình duyệt dùng để kiểm có tiện ích Dark Reader. Tiện ích này làm giao diện sáng thành tối và sinh lỗi hydration trong console; hai hiện tượng đó không tính là lỗi app. Ai chụp ảnh bằng trình duyệt này cần khóa Dark Reader trên trang trước.
+The browser used here has the Dark Reader extension. It turns the light theme dark and causes hydration errors in the console; neither is an app bug. Lock Dark Reader on the page before taking pictures with this browser.
 
-## Thử phá tự do
+## Free-form pass
 
-- Đầu vào: chuỗi rỗng, chuỗi rất dài, emoji, tiếng Việt, UUID sai, `sortBy` chứa SQL, `limit` rất lớn.
-- Quyền: tài khoản A đọc, sửa, xóa, ôn dữ liệu của B; USER gọi API của quản trị.
-- Lặp và đồng thời: bốn yêu cầu tạo cùng thẻ, thẻ trùng trong một lượt, bấm lưu hai lần.
-- OTP: sáu lần sai liên tiếp trả 401, sau đó 429.
+- Input: empty and very long strings, emoji, Vietnamese, wrong UUIDs, SQL in `sortBy`, a very large `limit`.
+- Permissions: A reads, changes, deletes and reviews B's data; a USER calls admin APIs.
+- Repeated and concurrent: four requests for the same card, a card twice in one request, save pressed twice.
+- Sign-in codes: six wrong codes answer 401, then 429.
 
-Lỗi tìm được đã ghi ở các bảng trên.
+The bugs found are in the tables above.
 
-## Chưa kiểm
+## Not tested in the baseline
 
-- Gửi email thật, đăng nhập Google, R2, Cloudinary: chưa kiểm với dịch vụ thật.
-- Mất mạng khi đang học, token hết hạn, mở hai tab: kịch bản chạy chưa ra kết luận.
-- Đổi ngôn ngữ và giao diện ngay trong Cài đặt, hộp thoại mục tiêu ngày, xóa bộ từ trên web, nội dung thông báo.
-- Hai nghi vấn mục 9 chưa có bằng chứng trên trình duyệt: thao tác xóa bộ từ hiện kết quả trước khi máy chủ trả lời, và số lần web gọi lại khi gặp lỗi 4xx.
-- Âm thanh phát âm: yêu cầu tới dictionaryapi.dev lỗi trên trình duyệt kiểm, chưa rõ do mạng hay do nguồn.
-- Bản mốc chạy web ở chế độ dev, chưa kiểm bản production.
+- Real email, Google sign-in, R2 and Cloudinary.
+- Losing the connection while studying, an expired token, two tabs: the scripts gave no conclusion. Later results are in `qa-report.md`.
+- Changing language and theme in Settings, the daily goal dialog, deleting a set in the web app, notification contents.
+- Pronunciation audio: requests to dictionaryapi.dev failed in the test browser; whether the network or the source is at fault is unknown.
+- The baseline web ran in development mode; the production build was not tested.
