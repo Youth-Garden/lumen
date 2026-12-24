@@ -815,6 +815,17 @@ The full contract is in `spec-rbac.md`, "API contract", and is binding: permissi
 
 ---
 
+# Admin app
+
+The full contract is in `spec-admin.md`, "API contract", and is binding: every `/api/admin/*` endpoint, the shared list, selection and version rules, the banner and settings APIs used by the learner app, and the storage tables. Two additions:
+
+- When ADM-BE-01 ships, `POST`, `PUT` and `DELETE /api/vocabulary/words` are **removed**. The web app does not call them. The admin versions answer 409 `VOCAB_WORD_ALREADY_EXISTS`, not 400.
+- `vocab_seed_exclusions.kind` has a fifth value, `CONTENT`, with the lower-cased term as key (`D-89`).
+
+Learner APIs that return definitions or examples hide rejected Vietnamese text from ADM-BE-02 on: a rejected example is left out, and a rejected definition has an empty `vi`.
+
+---
+
 ## Changes (date, reason, who must update)
 
 | Date | Change | Reason | Who updates |
@@ -844,3 +855,4 @@ The full contract is in `spec-rbac.md`, "API contract", and is binding: permissi
 | 2026-12-24 | New study queue, reviews, undo, reset, settings and time zone APIs; `memory` replaces the old progress fields; `/due` and the two review APIs are removed | MEM-02, MEM-04 | BE, FE, QA |
 | 2026-12-24 | Sending reviews and undoing also return `nextIntervals`; the queue has a new mode `NEW` | A word graded again in one session needs fresh intervals; during a backlog, due words would fill every place before new words | BE, FE, UI, QA |
 | 2026-12-24 | RBAC contract added by reference to `spec-rbac.md`; `role` leaves user data; words need `vocabulary.*` permissions instead of `ADMIN` | RBAC-BE-02 | BE, FE, QA |
+| 2026-12-24 | Admin contract added by reference to `spec-admin.md`; the three word write APIs are removed; rejected text is hidden from learners | ADM-BE-01, ADM-BE-02 | BE, FE, DATA, QA |

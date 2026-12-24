@@ -4,7 +4,7 @@ Ngày chốt: 2026-12-24. Người chốt: BA, theo ủy quyền của chủ d�
 
 Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc định do Research đề xuất. Đội vẫn làm theo các mục này cho đến khi chủ đổi. Chủ cũng nên xem lại `D-02`, `D-50` và `D-63`.
 
-`D-100` to `D-149` belong to BA-2: RBAC decisions are in `spec-rbac.md`, admin decisions in `spec-admin.md`. BA accepts `D-100` to `D-111`; `D-103` replaces `D-08`.
+`D-100` to `D-149` belong to BA-2: RBAC decisions are in `spec-rbac.md`, admin decisions in `spec-admin.md`. BA accepts `D-100` to `D-111` and `D-120` to `D-142`. `D-150` to `D-179` are BA-2's decisions on the learner experience, in `spec-experience.md`.
 
 ## Phạm vi
 
@@ -55,11 +55,15 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 
 ### D-08. Ai được sửa kho từ chung?
 
+**Replaced** by `D-103` (permissions instead of the `ADMIN` role) and `D-123` (words are changed only through `/api/admin/vocabulary/words`). The text below applies until ADM-BE-01 ships.
+
 - **Chọn:** chỉ `ADMIN`. Khi có RBAC thì đổi thành quyền theo hành động; `@Roles(ADMIN)` giữ nguyên tới lúc đó.
 - **Vì sao:** một người dùng thường có thể xóa từ của mọi người.
 - **Đảo lại:** gỡ `@Roles` ở ba API.
 
 ### D-09. Ai được thêm thẻ vào thư mục?
+
+**Partly replaced** by `spec-admin.md`: staff with `folder.*` or `topic.*` edit system folders through the admin APIs, not only the seed. The learner APIs keep this rule for everyone, staff included.
 
 - **Chọn:** chỉ người tạo thư mục. `ADMIN` không có ngoại lệ; thư mục hệ thống được cập nhật bằng seed.
 - **Vì sao:** cùng quy tắc với gỡ thẻ, sửa và xóa thư mục.
@@ -96,6 +100,8 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 - **Đảo lại:** gỡ phần kiểm tra ở DTO và tham số đường dẫn.
 
 ### D-39. Người tạo thư mục hệ thống có được sửa không?
+
+**Partly replaced**, same as `D-09`: kept in the learner APIs, while the admin APIs follow permissions.
 
 - **Chọn:** không. Mọi người đều nhận `isSystem: true` và bị 403.
 - **Vì sao:** đúng D-09. Người dùng không tự đặt được `category`, nên không ai mất quyền với thư mục riêng.
@@ -215,6 +221,16 @@ Full rules: `spec-memory.md`.
 - **Choice:** until the account is deleted. Undone and reset rows are marked, not removed.
 - **Why:** training parameters later needs the full history.
 - **To reverse:** add a cleanup job.
+
+## Seed and admin edits
+
+### D-89. How does the seed avoid undoing an admin's work on one word?
+
+- **Choice:** two rules added to `spec-admin.md`.
+  1. When an admin deletes a definition or example that came from the seed, or rewrites its English, one row with kind `CONTENT` and the lower-cased term goes into `vocab_seed_exclusions`. The seed then adds no definition or example to that word. It may still update the ones left, by the status rules.
+  2. When an admin created the word (`created_by` is set), the seed leaves the whole word alone.
+- **Why:** the seed finds a definition by `sourceRef`. A deleted one is gone, and rewriting the English empties `sourceRef`, so the next seed would add the old text again. A word created by an admin has no sources, which looks the same as an old word the seed is meant to fix.
+- **To reverse:** delete the row, then run the seed again.
 
 ## Learner experience
 
@@ -445,6 +461,8 @@ Full rules: `spec-memory.md`.
 ## Rà lại phần BE đã làm (backend `d19f5c4`)
 
 ### D-59. `ADMIN` sửa một trường đã có nguồn thì sao?
+
+**Extended** by `spec-admin.md` to definitions, examples, folders and topics. The limit below is closed by `D-131`: the editor can confirm an estimated level.
 
 - **Chọn:** đồng ý với BE. Đổi cấp CEFR, IPA hoặc âm thanh thì bỏ nguồn cũ của đúng trường đó, và cấp mới không còn là ước lượng. Gửi lại đúng giá trị cũ thì giữ nguyên nguồn. Seed nạp lại không ghi đè giá trị `ADMIN` đã sửa.
 - **Vì sao:** giữ nguồn cũ là ghi công sai. Khi giá trị không đổi thì chưa có ai xác nhận lại nó.
