@@ -18,7 +18,7 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | ENG-BE-01 (queue and counts), ENG-BE-02 | BE `5495a4e` | Pass |
 | FEAT-04, backend | BE `5495a4e` | Pass |
 | FIX-FE-01 | FE `ed15d75` | Pass |
-| FIX-FE-02 | FE `ed15d75` | AC-08, 10, 11 pass; AC-09, 12, 13 not tested yet |
+| FIX-FE-02 | FE `356b7ea` | AC-08, 10, 11 pass; AC-09, 12, 13 not tested yet |
 | FIX-FE-03 | FE `ed15d75` | Pass |
 | FIX-FE-04 | FE `ed15d75` | Pass |
 | RBAC-BE-01 | BE `60f266d` | Pass with a fake Google service |
@@ -28,14 +28,18 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | BUG-14 | BE `92a3990` | Pass |
 | RBAC-BE-02 | BE `92a3990` | Pass |
 | BUG-21, backend | BE `92a3990` | Pass with a fake email service; the page language waits for FE |
-| BUG-18 | FE `8eba501` | Pass |
-| BUG-17 | FE `d5e6456` | AC-500 and AC-542 pass in quick search. The word list page has no URL yet, so only its unit tests cover it |
+| BUG-18 | FE `356b7ea` | Pass |
+| BUG-06, sign-in page; BUG-08, 09, 11, 12, 19, 22; BUG-21, web part | FE `356b7ea` | Pass; Google and email are fake services |
+| RBAC-FE-01; FEAT-01, web part; ADM-FE-01 | FE `356b7ea` | Pass |
+| UI-08, UI-01b, UI-02 | FE `356b7ea` | Pass; the low contrast left belongs to UI-06, 07, 09 and 11 |
+| UI-12a | FE `356b7ea` | AC-522 to 524 and 528 pass. The bundle size (AC-526) and the before and after images (AC-529) were not found |
+| BUG-17 | FE `356b7ea` | AC-500 and AC-542 pass in quick search. The word list page has no URL yet, so only its unit tests cover it |
 | FEAT-01, backend | BE `60f266d` | Pass |
 | FEAT-09 | BE `60f266d` | Pass |
 | MEM-01 | BE `b1fdb89` | Pass; AC-147 waits for BASE-03 |
 | MEM-03 | BE `b1fdb89` | Fail: BUG-25. AC-185 belongs to MEM-02 (`D-180`) |
 | SEED-12-BE | BE `b1fdb89` | Pass; loading the seed again waits for SEED-05 |
-| UI-01a | FE `ed15d75` | 1440 px looks right in both themes and languages; contrast in the browser not measured yet |
+| UI-01a | FE `356b7ea` | Pass |
 
 ## Checks on whole commits
 
@@ -50,6 +54,7 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | BE `b1fdb89` | Same ESLint error; the rest is clean. 47 suites, 403 tests pass. Integration: 8 suites, 52 tests pass |
 | BE `92a3990` | tsc, ESLint, build clean. 466 of 467 unit, 71 integration, 27 end-to-end tests pass. Prettier and one email test fail on a Windows checkout only, because Git writes CRLF; both pass on an LF copy |
 | FE `8eba501` | Lint, tsc, format, build clean. 72 files, 420 tests pass |
+| FE `356b7ea` | Lint, tsc, format, build clean. 76 files, 443 tests pass |
 
 ## BUG-01: the `jwta` cookie broke sign-in
 
@@ -123,6 +128,18 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 - **BUG-18:** second tab 0, 2 and 12 seconds later, then a second expiry: one refresh each, both tabs stay signed in. Twelve expiries with both tabs at the same moment: one refresh each. Sign-out, another account, an invalid token and sign-out during a slow refresh all behave as in AC-505 and AC-506. On `d5e6456` one of two runs at 0 seconds sent two refreshes; nobody was signed out.
 - **BUG-18, lost connection:** with the refresh unreachable or answering 503, nobody is signed out (checked on `d5e6456`).
 
+## Frontend `356b7ea`
+
+Backend `92a3990`, production build.
+
+- **Sign-in page:** both languages, 1280 and 375 px. A failed email keeps the email step with one message. A locked account gets one message by code and by Google. Eleven bad return addresses end at the overview; a good one is kept, also on a new device. No address, code or body in the console.
+- **BUG-22:** no request to Google on five signed-in pages in each language.
+- **FEAT-01:** rename, clear the description, four kinds of bad value, a failed save, remove a word, empty folder and system folder. 26 of 26.
+- **BUG-19:** the folder list, folder choice and due list with 403, 500 and no network: error and retry. Data on screen stays when a reload fails. The dialogs that list folders and the word list are covered by unit tests only.
+- **UI-08:** seven pages at 375 px in both themes and languages; two whole study sessions; the menu; 768 px.
+- **Memory:** 20 reloads and 60 page changes leave the heap at 23 MB.
+- **Images:** the 35 topic and 301 word files have the approved sha256.
+
 ## Bugs found
 
 | Bug | What happens | Severity | Tested on |
@@ -141,6 +158,11 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | BUG-26 (QA-N12) | Signing out does not end the session on the server: the web app sends no refresh token, so the old one still gets new tokens | Major | FE `8eba501` |
 | BUG-27 (QA-N13) | When the API cannot be reached, "Log out" shows "Network Error" and the person stays signed in | Medium | FE `8eba501` |
 | BUG-28 (QA-N14) | JSON with 200,000 nested lists makes two public sign-in endpoints answer 500; the server keeps running | Minor | BE `92a3990` |
+| QA-N15 | When a session expires, "Invalid email or OTP" shows before the right message | Medium | FE `356b7ea` |
+| QA-N16 | Errors from the API show in English on the Vietnamese pages, for example a wrong sign-in code | Medium | FE `356b7ea` |
+| QA-N17 | In Settings at 375 px a long email leaves its card and is cut | Minor | FE `356b7ea` |
+| QA-N18 | An address with `%25` answers 500; a topic with `%` in its name cannot be opened from quick search | Minor | FE `356b7ea` |
+| QA-N19 | At `/overview` the sidebar marks no item | Minor | FE `356b7ea` |
 
 For BUG-18 the expired token was simulated by answering 401 to the old access token; the refresh itself used the real server.
 
