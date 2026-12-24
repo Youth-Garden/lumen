@@ -137,7 +137,7 @@ Nền nhạt đậm tới 20% (hover, nhấn), thấp nhất trên bốn nền `
 
 ## 4. Gói commit cho FE
 
-**Thứ tự làm (BA chốt):** UI-01a → UI-08 → UI-10 → UI-01b → UI-02 → UI-03 → UI-09 → UI-04 → UI-05a → UI-05b → UI-06 → UI-07.
+**Thứ tự làm (BA chốt):** UI-01a → UI-08 → UI-10 → UI-01b → UI-02 → UI-12a → UI-11 → UI-03 → UI-09 → UI-12b → UI-05a → UI-05b → UI-06 → UI-07.
 Số gói bên dưới chỉ là tên để `backlog.md` tham chiếu, không phải thứ tự.
 
 Mỗi gói là một commit trong submodule `frontend`, nhánh `lumen-complete`. Kiểm chung cho mọi gói:
@@ -251,7 +251,9 @@ AC:
 
 Nên làm trước Gói 7, vì tổng quan mới phải kiểm ở 375 px.
 
-### Gói 7. UI-04: tổng quan một việc chính
+### Gói 7. UI-11: tổng quan một việc chính
+
+**Replaced.** Build UI-11 from `dashboard-ui.md` and AC-513 to AC-521 in `backlog.md`. The text below is the old plan, kept for reference.
 
 | File | Đổi |
 | --- | --- |
