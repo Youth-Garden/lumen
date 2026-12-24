@@ -247,6 +247,7 @@ AC:
 - Khi mở mọi trang chính ở 375 px, tiếng Anh và tiếng Việt, thì `scrollWidth` của tài liệu và của `#main-content` đều không vượt chiều rộng hiển thị, nội dung rộng ít nhất 340 px. Chỉ đo tài liệu là không đủ: bản hiện tại đã qua phép đo đó.
 - Khi mở menu bằng bàn phím, thì Escape đóng được và mục đang ở được đánh dấu.
 - Khi xem ở 1440 px, thì bố cục như trước.
+- Khi vào phiên học ở 375 px, thì chữ "Ẩn phím tắt" không đè lên thanh tiến độ (`study-header.tsx`) và nội dung có lề hai bên ít nhất 16 px. Hiện cả hai đều lỗi, xem `study-choice--*--375.jpg`.
 
 Nên làm trước Gói 7, vì tổng quan mới phải kiểm ở 375 px.
 
@@ -402,7 +403,7 @@ Tên file: `<man>--<theme>--<rong>.jpg`. Mỗi màn có `light`, `dark` và rộ
 | `due` | `/vocabulary/due` | x | | **Thiếu dữ liệu:** chỉ có trạng thái rỗng, chưa có từ đến hạn |
 | `study-front`, `study-back` | Thẻ ghi nhớ, trước và sau khi lật | | x | Đủ |
 | `study-wrong` | Khung phản hồi khi sai (câu nhập từ) | x | x | Đủ |
-| `study-choice`, `study-correct` | Câu trắc nghiệm; khung phản hồi khi đúng | x | x | **Chưa chụp**, công cụ chụp tạm hết phiên; chụp bù trên bản mốc |
+| `study-choice`, `study-correct` | Câu trắc nghiệm; khung phản hồi khi đúng | x | x | Đủ |
 | `study-completed` | Cuối phiên | x | x | Đủ, không có danh sách từ sai |
 | `delete-folder` | Hộp xác nhận xóa thư mục của mình | | x | Đủ |
 | `notifications` | Mở chuông | | x | **Thiếu dữ liệu:** chưa có thông báo chưa đọc, không thấy chấm số |
