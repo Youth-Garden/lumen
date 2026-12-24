@@ -198,6 +198,16 @@ Nguyên nhân: `iam-email.service.ts` gửi ngầm rồi trả về ngay, lỗi 
 - AC-134 (BUG-12): Khi `callbackUrl` là địa chỉ ngoài, bắt đầu bằng `//`, có `\\` ở đầu, hoặc dạng `javascript:`, kể cả khi đã mã hóa, thì sau đăng nhập về tổng quan. Áp dụng cho cả mã email và Google.
 - AC-135 (BUG-12): Khi mở `/vi/vocabulary/due` lúc chưa đăng nhập, thì đăng nhập xong về đúng trang đó, đúng một tiền tố ngôn ngữ và giữ tham số trên địa chỉ.
 
+### BUG-13 đến BUG-15: lỗi backend từ đợt kiểm `d19f5c4`
+
+- AC-136 (BUG-13): Khi `ADMIN` thêm hoặc sửa từ mà `term` trống, chỉ có khoảng trắng hoặc dài hơn 100 ký tự sau khi làm sạch, thì trả 400 `VALIDATION_ERROR` có lỗi ở ô `term` và không ghi gì.
+- AC-137 (BUG-13): Khi đã có `qa zebra` mà thêm ` qa  zebra `, thì bị từ chối như trùng từ. Khi thêm ` new term `, thì lưu `new term`.
+- AC-138 (BUG-13): Khi kiểm bộ dữ liệu của SEED-03, thì mọi `term` đạt cùng quy tắc.
+- AC-139 (BUG-14): Khi bất kỳ chuỗi nào trong body, query hoặc đường dẫn có ký tự NUL (`\u0000`), thì mọi API trả 400 `VALIDATION_ERROR`, không trả 500. Sửa ở một nơi dùng chung, không sửa từng DTO.
+- AC-140 (BUG-15): Khi thư mục bị xóa trong lúc đang thêm thẻ vào đó, thì yêu cầu thêm thẻ trả 404 `VOCAB_FOLDER_NOT_FOUND`, không còn thẻ mồ côi. Chỉ đổi đúng lỗi khóa ngoại của thư mục thành 404; lỗi DB khác vẫn là 500.
+
+BUG-16 (ôn cùng lúc, gửi trùng): xem `spec-memory.md`.
+
 ### Sửa từ đã có nguồn (SEED-02)
 
 - AC-83: Khi `ADMIN` đổi cấp CEFR, IPA hoặc âm thanh, thì nguồn cũ của đúng trường đó bị bỏ, nguồn của trường khác giữ nguyên; cấp mới có `cefrLevelEstimated` là `false`. Gửi lại đúng giá trị cũ thì nguồn và nhãn ước lượng không đổi.

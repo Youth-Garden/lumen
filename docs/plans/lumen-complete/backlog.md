@@ -1,7 +1,17 @@
 # Backlog hoàn thiện Lumen
 
 Mốc code: root `54168d1`, backend `0cebe0b`, frontend `e417bc4`. Cập nhật 2026-12-24.
-Lead chạy theo thứ tự P0 → P4. Quyết định của BA nằm trong `decisions.md`.
+Quyết định của BA nằm trong `decisions.md`.
+
+**Thứ tự từ 2026-12-24, sau khi chủ mở rộng phạm vi:**
+
+1. RBAC (`RBAC-*`) và thuật toán ghi nhớ (`MEM-*`), ở mục "P1. Quyền và ghi nhớ".
+2. Phần Content của trang quản trị (`ADMIN-01`, `ADMIN-02`), để duyệt dữ liệu mẫu.
+3. Các phần quản trị khác và trải nghiệm người học (`EXP-*`).
+
+Sửa lỗi, dữ liệu mẫu, giao diện và các mục P2 đang dở vẫn chạy song song.
+
+**Đã bị thay thế, không làm nữa:** cột đếm số lần sai của BUG-05; ENG-FE-01 bản cũ (gộp vào MEM-05); mọi sửa đổi thêm vào công thức cấp độ và hạn ôn hiện tại. ENG-BE-01 giữ nguyên làm mốc chuyển tiến độ và quay lại.
 
 Trạng thái: `sẵn sàng` (làm được ngay), `chờ` (chờ mục ở cột phụ thuộc), `khung` (chưa đủ thông tin để giao), `đang làm`, `chờ QA` (đã có commit, QA chưa xác nhận), `xong` (QA đã xác nhận).
 Mục ở `chờ QA` là đủ để mục phụ thuộc bắt đầu. QA tìm thấy lỗi thì lỗi đó đi theo bảng "Lỗi QA báo".
@@ -14,10 +24,15 @@ Lumen hoàn thành khi tất cả điều dưới đây đúng, đo trên một 
 
 1. Làm theo README từ đầu đến cuối thì cài được, chạy migration, build và mở được cả FE lẫn BE, không cần bước nào ngoài tài liệu.
 2. Lint, format, typecheck và toàn bộ test của FE và BE đạt; không có test bị bỏ qua hoặc nới lỏng. Mốc ban đầu theo hồ sơ dự án: FE 168 test, BE 67 test.
-3. Mọi mục P0 đến P3, trừ `SEED-11` và phần ảnh vượt 300 từ của `IMG-03`, ở trạng thái `xong` và QA xác nhận từng AC, gồm cả trường hợp lỗi và không có quyền.
+3. Mọi mục P0 đến P3, gồm cả `MEM-*`, `RBAC-*`, `ADMIN-*`, `EXP-*`, trừ `SEED-11` và phần ảnh vượt 300 từ của `IMG-03`, ở trạng thái `xong` và QA xác nhận từng AC, gồm cả trường hợp lỗi và không có quyền.
 4. Dữ liệu mẫu đạt mọi AC từ `SEED-03` đến `SEED-08`, và mẫu kiểm ở `SEED-10` có tối đa 3% lỗi; chạy lại seed không tạo bản trùng và không đổi dữ liệu người dùng. `SEED-11` không chặn cổng này.
-5. Các luồng chính chạy trọn trên trình duyệt, không có lỗi mới ở console và server: đăng nhập, chọn ngôn ngữ, xem tổng quan, học từ mới, ôn từ, quản lý thư mục, nghe chép, cài đặt.
+5. Các luồng chính chạy trọn trên trình duyệt ở 375 px và 1440 px, tiếng Việt và tiếng Anh, không có lỗi mới ở console và server:
+   - Người học: đăng ký, làm quen, chọn mục tiêu, học từ mới, ôn đúng lịch, xem tiến bộ, nhắc học, nghe chép, quản lý thư mục, hồ sơ, xuất và xóa dữ liệu cá nhân.
+   - Quản trị: mỗi vai Admin, CS, Content, Marketing làm trọn việc của mình và bị chặn ở việc không có quyền, kiểm cả khi gọi thẳng API.
 6. Không còn dữ liệu giả hoặc TODO chưa ghi lại. Mọi lỗi mức Chặn, Nặng và Vừa đã đóng; lỗi Nhẹ còn lại được liệt kê. Mục nào kẹt thì nêu rõ và dự án chưa được báo là hoàn thành.
+7. Lịch ôn khớp từng bước với thư viện `ts-fsrs` gốc; chuyển tiến độ cũ không làm mất tiến độ và đã thử quay lại được; kiểm mốc nửa đêm và đổi múi giờ đạt.
+8. Mọi endpoint có khai báo quyền; không ai tự nâng quyền hay xóa được quản trị viên cuối cùng; mọi thao tác ghi của quản trị có nhật ký.
+9. Có hướng dẫn cho người học và cho từng vai quản trị.
 
 ## Hiện trạng so với tài liệu
 
@@ -25,7 +40,8 @@ Lumen hoàn thành khi tất cả điều dưới đây đúng, đo trên một 
 | --- | --- |
 | Đăng nhập OTP, Google, phiên | Có. Lưu hồ sơ đang hỏng |
 | Kho từ, thư mục, tìm kiếm nhanh | Có. Thiếu giao diện sửa thư mục và gỡ từ; lộ thư mục riêng |
-| Học và ôn theo SRS | Có. Từ học dở không quay lại; quy tắc "đến hạn mới tính" chưa có |
+| Học và ôn theo SRS | Có, theo quy tắc cấp độ tự viết. Sẽ thay bằng FSRS (`MEM-*`) |
+| Trang quản trị, phân quyền chi tiết | Chưa có. Chỉ có vai `USER` và `ADMIN` |
 | Chuỗi ngày, mục tiêu ngày, bản đồ hoạt động | Có. Ôn nhiều thẻ có thể mất XP; truy vấn bản đồ sai tên cột |
 | Bảng xếp hạng, huy hiệu, hoạt động gần đây | Có API, chưa có giao diện |
 | Mua lượt đóng băng chuỗi | Có API, chưa có giao diện, chưa chặn mức tối đa |
@@ -38,7 +54,7 @@ Lumen hoàn thành khi tất cả điều dưới đây đúng, đo trên một 
 | Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
 | BASE-01 | Dựng môi trường local và ghi mốc | QA | Không | Không sửa code | xong (`ca8fa59`) |
-| BASE-02 | Migration đủ để dựng DB trống | BE | Postgres local từ BASE-01 | `backend/migrations`, `BE/shared/infrastructure/database`, `backend/package.json` | chờ QA (`1d0a064`) |
+| BASE-02 | Migration đủ để dựng DB trống | BE | Postgres local từ BASE-01 | `backend/migrations`, `BE/shared/infrastructure/database`, `backend/package.json` | xong (`1d0a064`) |
 | BASE-03 | README, cổng và biến môi trường khớp code | BE | BASE-02 | `README.md`, `backend/README.md`, `backend/.env.example`, `frontend/README.md`, `frontend/apps/web/README.md`, `frontend/apps/web/.env.example`, `documents/srs-specification.md`, `backend/Dockerfile`, `backend/package.json`, `validation.schema.ts` | sẵn sàng · BE 2 |
 | BASE-04 | Lint và format sạch | BE, FE | Không | BE: `learning-profile.aggregate.ts`, `seed-word-relations.ts`; FE: 5 file Prettier báo | chờ QA (BE `bbf2b5c`, FE `5d579bf`) |
 
@@ -62,9 +78,10 @@ Lumen hoàn thành khi tất cả điều dưới đây đúng, đo trên một 
 - Khi đọc README, thì phần đăng nhập ghi đúng là token trả trong body và gửi bằng header Bearer, không còn nói máy chủ đặt cookie.
 - Khi đọc README, thì bước `pnpm db:migrate` nằm trước bước khởi động, kèm lưu ý chạy lại sau mỗi migration mới và cách xử lý DB local cũ.
 - Khi sao chép file env mẫu và chạy theo README, thì FE ở cổng 3000 gọi được BE ở cổng 8080.
-- Khi đọc README, thì không còn nhắc `ts-fsrs`, Billing, Grammar, Reading, TOEIC, Quiz, `middleware.ts` hay CI đã gỡ như thể đang có; đường dẫn Swagger là `/api/docs`.
+- Khi đọc README, thì phần thuật toán ôn ghi FSRS qua `ts-fsrs`; không còn nhắc Billing, Grammar, Reading, TOEIC, Quiz, `middleware.ts` hay CI đã gỡ như thể đang có; đường dẫn Swagger là `/api/docs`.
 - Khi build image từ `backend/Dockerfile`, thì trong image có đủ thư mục `migrations`, và chạy được migration trên DB trống bằng một lệnh ghi trong README, không cần cài thêm gì. Chép thư mục thôi chưa đủ: `db:migrate` dùng `ts-node`, gói này bị `pnpm prune --prod` gỡ, nên image phải chạy bản đã biên dịch trong `dist`.
 - Khi container khởi động, thì không tự chạy migration.
+- Khi build image, thì cả hai giai đoạn dùng Node 24, và `package.json` có `engines.node` là `>=24`. `ts-fsrs` 6.0.1 bắt buộc Node 24 trở lên; Dockerfile hiện dùng Node 20.
 - Khi không đặt `PORT`, thì app chạy ở 8080; giá trị mặc định trong `validation.schema.ts` (hiện là 3000) và `EXPOSE` trong Dockerfile đều là 8080.
 - Khi làm theo README từ checkout sạch, thì có bước build `shared-api` và bước tạo file môi trường cho web trước khi chạy hoặc kiểm tra FE.
 - Khi làm theo README mà không có tài khoản Resend, thì vẫn đăng nhập được ở local theo AC-126.
@@ -85,10 +102,10 @@ Nguồn, số đo và luật kiểm tra: báo cáo `lumen-seed-and-style.md` c�
 | Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
 | SEED-01 | Gỡ phần nguy hiểm của seed cũ và khóa API key | DATA | Không | `BE/seed.ts`, `BE/scripts/`, `BE/shared/infrastructure/enrichment`, `backend/package.json`, `backend/.env.example` | chờ QA (`70d5686`) |
-| SEED-02 | Cột mới cho nghĩa, ví dụ, nguồn | BE | BASE-02, FIX-BE-03 | `backend/migrations`, `CTX/vocabulary` | chờ QA (`ac7116b`) |
+| SEED-02 | Cột mới cho nghĩa, ví dụ, nguồn | BE | BASE-02, FIX-BE-03 | `backend/migrations`, `CTX/vocabulary` | xong (`ac7116b`) |
 | SEED-03 | Bộ dữ liệu 5.693 từ, chưa có tiếng Việt | DATA | SEED-01 | `BE/seed/`, `BE/scripts/` | đang làm |
 | SEED-04 | Nghĩa Việt và câu ví dụ có dịch | DATA | SEED-03 | `BE/seed/` | chờ |
-| SEED-05 | Nạp bộ dữ liệu vào DB, chạy lại an toàn | DATA | SEED-02, SEED-03 | `BE/seed.ts`, `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | chờ |
+| SEED-05 | Nạp bộ dữ liệu vào DB, chạy lại an toàn | DATA | SEED-02, SEED-03, FEAT-09 | `BE/seed.ts`, `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | chờ |
 | SEED-06 | Âm thanh US và UK | DATA | SEED-03 | `BE/seed/`, `BE/scripts/` | chờ |
 | SEED-07 | 30 bài nghe chép | DATA | SEED-01 và SEED-06 (nghe thử giọng) để soạn; FEAT-02 để nạp | `BE/seed/`, `frontend/apps/web/public/audio/dictation` | chờ |
 | SEED-08 | Huy hiệu và dữ liệu demo hợp lệ | DATA | SEED-05, FEAT-04 | `BE/seed/` | chờ |
@@ -169,10 +186,10 @@ AC đầy đủ ở `spec.md`; hợp đồng ở `api-contract.md`.
 
 | Mã | Việc | Vai | AC | Phụ thuộc | Thư mục đụng tới | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
-| FIX-BE-01 | Hồ sơ: gỡ giá trị bằng `null`, trả `phone`, giới hạn | BE | 02–03, 05–06, 36 | Không | `CTX/iam` | chờ QA (`cb5ac08`) |
-| FIX-BE-02 | Thêm thẻ và sửa kho từ đúng quyền | BE | 20–22, 30, 32, 34–35, 37 | Không | `CTX/vocabulary/application/commands`, `CTX/vocabulary/presentation` | chờ QA (`d1011b3`) |
-| FIX-BE-03 | Không lộ thư mục riêng, giới hạn `limit` | BE | 23–25, 30–31, 33 | FIX-BE-02 | `CTX/vocabulary`, `BE/shared/presentation/dtos` | chờ QA (`a488366`) |
-| FIX-BE-04 | `createdBy`, `updatedBy`; bỏ đường dẫn trùng | BE | 26–29 | FIX-BE-02 | `BE/shared`, `CTX/vocabulary/presentation` | chờ QA (`d19f5c4`) |
+| FIX-BE-01 | Hồ sơ: gỡ giá trị bằng `null`, trả `phone`, giới hạn | BE | 02–03, 05–06, 36 | Không | `CTX/iam` | xong (`cb5ac08`) |
+| FIX-BE-02 | Thêm thẻ và sửa kho từ đúng quyền | BE | 20–22, 30, 32, 34–35, 37 | Không | `CTX/vocabulary/application/commands`, `CTX/vocabulary/presentation` | xong (`d1011b3`) |
+| FIX-BE-03 | Không lộ thư mục riêng, giới hạn `limit` | BE | 23–25, 30–31, 33 | FIX-BE-02 | `CTX/vocabulary`, `BE/shared/presentation/dtos` | xong (`a488366`) |
+| FIX-BE-04 | `createdBy`, `updatedBy`; bỏ đường dẫn trùng | BE | 26–29 | FIX-BE-02 | `BE/shared`, `CTX/vocabulary/presentation` | xong (`d19f5c4`) |
 | FIX-FE-01 | Lưu hồ sơ | FE | 01–07 | FIX-BE-01 để kiểm trọn luồng | `WEB/services/auth`, `WEB/features/settings`, `WEB/features/auth/hooks` | chờ QA (`ec6b473`) |
 | FIX-FE-02 | Đặt lại, đánh dấu và làm mới khi ôn | FE | 08–13 | Không | `WEB/services/study`, `WEB/services/vocabulary`, `WEB/features/study/hooks`, `word-detail-sheet.tsx` | chờ QA (`3fd9de2`) |
 | FIX-FE-03 | Xóa thư mục | FE | 14–16 | FIX-FE-02 (chung khóa bộ nhớ đệm) | `WEB/features/vocabulary` | chờ QA (`91b2de0`) |
@@ -184,8 +201,8 @@ AC đầy đủ ở `spec.md`; hợp đồng ở `api-contract.md`.
 | --- | --- | --- | --- | --- | --- |
 | ENG-BE-01 | SRS chạy đúng `documents/srs-specification.md` | BE | FIX-BE-03 | `CTX/vocabulary` | chờ QA (`2bdd07e`) |
 | ENG-BE-02 | Không mất XP; bản đồ hoạt động; mức tối đa | BE | BASE-02 | `CTX/progress`, `batch-review-flashcards.handler.ts` | chờ QA (`3c0a0cd`) |
-| ENG-FE-01 | Không mất kết quả học khi mất mạng | FE | FIX-FE-02 | `WEB/features/study` | chờ BUG-04 · FE 2 |
-| ENG-BE-03 | Chặn các lỗ hổng còn lại | BE | FIX-BE-03 | `CTX/iam`, `CTX/notification`, `CTX/vocabulary` | chờ |
+| ENG-FE-01 | Không mất kết quả học khi mất mạng | FE | FIX-FE-02 | `WEB/features/study` | thay bằng MEM-05 |
+| ENG-BE-03 | Chặn các lỗ hổng còn lại | BE | FIX-BE-03 | `CTX/iam`, `CTX/notification`, `CTX/vocabulary` | sẵn sàng · a: BE 2, b: BE 1 |
 
 **ENG-BE-01**
 - Khi một từ mới đúng 1–5 lần rồi thoát, thì lần "Học từ mới" sau vẫn có từ đó, giữ số bước đã đạt.
@@ -204,7 +221,7 @@ AC đầy đủ ở `spec.md`; hợp đồng ở `api-contract.md`.
 - Khi có hoạt động trong ngày, thì bản đồ hoạt động hiện đúng ngày đó; lỗi truy vấn không bị nuốt.
 - Khi đã có 5 lượt đóng băng, thì mua thêm trả 400 và không trừ XP.
 
-**ENG-FE-01**
+**ENG-FE-01** (nay kiểm trong MEM-05)
 - Khi gửi kết quả cuối phiên bị lỗi, thì kết quả còn nguyên và có nút gửi lại; gửi lại thành công thì không ghi trùng.
 
 **ENG-BE-03**
@@ -219,19 +236,39 @@ ENG-BE-03a, `CTX/iam` và `CTX/notification`:
 ENG-BE-03b, `CTX/vocabulary`:
 - Khi `sortBy` không nằm trong danh sách cho phép, thì trả 400.
 
+### Quyền và ghi nhớ
+
+Đặc tả: `spec-memory.md` (BA), `spec-rbac.md` và `spec-admin.md` (BA-2, đang viết). Làm trước mọi tính năng mới.
+
+| Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| MEM-01 | Thêm `ts-fsrs`, bảng trạng thái và nhật ký, lớp tính lịch, bộ so với thư viện gốc | BE | Không | `CTX/vocabulary/domain`, `CTX/vocabulary/infrastructure/entities`, `backend/migrations`, `backend/package.json` | sẵn sàng · BE 1 |
+| MEM-02 | API hàng đợi ôn, ghi kết quả, hoàn tác, đặt lại, giới hạn ngày; thay mọi truy vấn cấp độ cũ | BE | MEM-01, MEM-04, FEAT-09 | `CTX/vocabulary` | chờ · BE 1 |
+| MEM-03 | Lệnh chuyển tiến độ cũ và lệnh quay lại | BE | MEM-01 | `CTX/vocabulary`, `BE/scripts` | chờ · BE 1 |
+| MEM-04 | Múi giờ của người dùng; ngày học, chuỗi ngày, bản đồ theo múi giờ đó | BE | FEAT-04 | `CTX/iam`, `CTX/progress`, `BE/shared/utils`, `backend/migrations` | sẵn sàng · BE 2 |
+| MEM-05 | Phiên học theo mức đánh giá, gửi lại khi mất mạng, hoàn tác, cài đặt giới hạn ngày; bỏ phần tính cấp độ ở FE | UI, FE | MEM-02 | `WEB/features/study`, `WEB/services/study`, `WEB/features/vocabulary`, `WEB/features/settings` | chờ · FE 2 |
+| MEM-06 | Kiểm độc lập thuật toán, chuyển dữ liệu, nửa đêm, múi giờ | QA | MEM-02, MEM-03 | Báo cáo QA | chờ |
+| RBAC-01 | Đặc tả quyền, vai, nhật ký thao tác | BA-2 | Không | `spec-rbac.md` | xong (`0217859`) |
+| RBAC-02 | Quyền theo hành động ở mọi endpoint, vai, gán vai, nhật ký | BE | RBAC-01 | `CTX/iam`, `BE/shared`, `backend/migrations` | chờ · BE 2 |
+| ADMIN-01 | Khung app quản trị React + Vite, đăng nhập, menu theo quyền, bảng dữ liệu dùng chung | UI, FE | RBAC-02, `spec-admin.md` | `frontend/apps/admin`, `frontend/packages` | khung |
+| ADMIN-02 | Phần Content: từ, chủ đề, thư mục, ảnh, âm thanh, duyệt nội dung AI | BE, FE | ADMIN-01, FEAT-09, SEED-05 | `CTX/vocabulary`, `frontend/apps/admin` | khung |
+| ADMIN-03 | Các phần còn lại: số liệu, người dùng, vai, hỗ trợ, thông báo, banner, chiến dịch, nhập xuất, cấu hình | BE, FE | ADMIN-02 | Theo `spec-admin.md` | khung |
+
+AC của RBAC và ADMIN do BA-2 viết, BA gộp vào bảng này khi có.
+
 ## P2. Tính năng dở dang
 
 | Mã | Việc | Nguồn | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
-| FEAT-01 | Sửa thư mục, gỡ từ khỏi thư mục | `vocabulary-and-folder-management.md`, `delete-custom-folder-and-empty-state.md` | BE, FE | FIX-FE-03, FIX-BE-03 | `CTX/vocabulary`, `WEB/features/vocabulary`, `WEB/services/vocabulary` | chờ · phần FE: FE 2 |
+| FEAT-01 | Sửa thư mục, gỡ từ khỏi thư mục | `vocabulary-and-folder-management.md`, `delete-custom-folder-and-empty-state.md` | BE, FE | FIX-FE-03, FIX-BE-03 | `CTX/vocabulary`, `WEB/features/vocabulary`, `WEB/services/vocabulary` | sẵn sàng · BE 1; phần FE: FE 2 |
 | FEAT-02 | Nghe chép: API | README mục 3 | BE | FEAT-04 (cùng sửa `CTX/progress`) | `CTX/material`, `CTX/progress`, `BE/shared/domain/events`, `backend/migrations` | chờ · BE 2 |
 | FEAT-03 | Nghe chép: danh sách và làm bài | README mục 3 | UI, FE | FEAT-02, UI-08 để bắt đầu; SEED-07 để kiểm trọn | `WEB/features/dictation`, `WEB/services/material`, `WEB/app`, `sidebar-nav.tsx` | chờ · FE 2 |
-| FEAT-04 | API xếp hạng theo kỳ, huy hiệu có tiến độ, hoạt động gộp theo ngày | README mục 4 | BE | ENG-BE-02 | `CTX/progress`, `backend/migrations` | sẵn sàng · BE 2 |
+| FEAT-04 | API xếp hạng theo kỳ, huy hiệu có tiến độ, hoạt động gộp theo ngày | README mục 4 | BE | ENG-BE-02 | `CTX/progress`, `backend/migrations` | chờ QA (`41218bf`) |
 | FEAT-05 | Trang "Thành tích": bảng xếp hạng, huy hiệu, hoạt động | README mục 4, `gamification-and-progress-tracking.md` | UI, FE | FEAT-04, UI-08 để bắt đầu; SEED-08 để kiểm trọn | `WEB/features/achievements`, `WEB/services/progress`, `WEB/features/settings`, `WEB/app`, `WEB/shared`, `sidebar-nav.tsx` | chờ · FE 2 |
 | FEAT-06 | Mua lượt đóng băng chuỗi | `gamification-and-progress-tracking.md` | FE | ENG-BE-02 | `WEB/features/settings`, `WEB/services/progress` | sẵn sàng · FE 2 |
 | FEAT-07 | Các form còn lại dùng `useZodForm` | `form-management-and-zod-integration.md` | FE | FIX-FE-01 | `WEB/features/*/components` | chờ · FE 2 |
 | FEAT-08 | Focus đúng khi mở và đóng hộp thoại | `modal-auto-focus-management.md` | FE | FEAT-01 | `frontend/packages/uikit`, `WEB/features` | chờ |
-| FEAT-09 | Một nguồn chủ đề cho từ và thẻ | `vocabulary-topic-deduplication-and-enrichment.md` | BE | SEED-05, ENG-BE-01 | `CTX/vocabulary`, `backend/migrations` | chờ |
+| FEAT-09 | Một nguồn chủ đề cho từ và thẻ | `vocabulary-topic-deduplication-and-enrichment.md` | BE | Không; làm trước SEED-05 và MEM-02 | `CTX/vocabulary`, `backend/migrations` | sẵn sàng · BE 1 |
 | FEAT-10 | Đối chiếu và chốt trạng thái tài liệu tính năng | `documents/features/` | BA | Các mục trên | `documents/features` | chờ |
 
 FEAT-02 và FEAT-03 đã có đặc tả ở `spec-dictation.md`; FEAT-04 và FEAT-05 ở `spec-progress.md`.
@@ -276,11 +313,11 @@ Chủ cho phép tự tạo ảnh. Quyết định: `D-34`.
 
 | Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
-| IMG-01 | Kiểm kê ảnh cũ, chốt phong cách, đợt thử 20 ảnh | UI | Không | `docs/plans/lumen-complete` | đang làm (đã chốt phong cách và kiểm kê, chưa tạo 20 ảnh) |
-| IMG-02 | Ảnh chủ đề và ảnh bìa thư mục hệ thống | DATA | IMG-01 được QA duyệt, SEED-03 | `frontend/apps/web/public/images/vocabulary`, `BE/seed/` | chờ |
-| IMG-03 | Ảnh cho 300 từ cụ thể | DATA | IMG-02 | Như trên | chờ |
+| IMG-01 | Kiểm kê ảnh cũ, chốt phong cách, đợt thử 20 ảnh | UI | Không | `docs/plans/lumen-complete` | xong (QA: 19/20 ảnh đạt) |
+| IMG-02 | Ảnh chủ đề và ảnh bìa thư mục hệ thống | ẢNH vẽ, DATA gắn vào bộ dữ liệu | IMG-01, SEED-03 | `frontend/apps/web/public/images/vocabulary`, `BE/seed/` | sẵn sàng |
+| IMG-03 | Ảnh cho 300 từ cụ thể | ẢNH vẽ, DATA gắn vào bộ dữ liệu | IMG-02 | Như trên | chờ |
 | IMG-05 | Ảnh bìa thư mục tự tạo, không gọi dicebear.com | UI, FE | Không | `WEB/features/vocabulary/utils/folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | sẵn sàng · FE 2 |
-| IMG-04 | Trạng thái rỗng và ảnh cũ không rõ nguồn | UI, FE | IMG-01 được QA duyệt | `frontend/apps/web/public/images/common`, `frontend/apps/web/public/images/plants`, nơi dùng ảnh trong `WEB/` | chờ |
+| IMG-04 | Trạng thái rỗng và ảnh cũ không rõ nguồn | UI, FE | IMG-01 | `frontend/apps/web/public/images/common`, `frontend/apps/web/public/images/plants`, nơi dùng ảnh trong `WEB/` | chờ |
 
 **Chung cho mọi ảnh**
 - Khi mở `BE/seed/images/manifest.json`, thì mỗi ảnh mới có: đường dẫn, công cụ, prompt đầy đủ, ngày tạo, SHA-256 và người đã xem. Ảnh lấy từ nguồn mở thì thay prompt bằng địa chỉ gốc, tác giả và giấy phép. Ảnh giao diện do UI, FE làm thì ghi ở `docs/plans/lumen-complete/ui-images.json` với cùng các trường.
@@ -338,7 +375,7 @@ Bảng xếp theo thứ tự làm. Một FE làm lần lượt, mỗi mục mộ
 | UI-04 | Tổng quan một việc chính | 7 | FE | UI-08, UI-09 | chờ |
 | UI-05a | Giảm chuyển động | 8 | FE | UI-02 | chờ |
 | UI-05b | Thang chữ | 9 | FE | UI-04 | chờ |
-| UI-06 | Flashcard và lộ trình chủ đề | 10 | FE | UI-05b, SEED-05, FIX-FE-02 | chờ |
+| UI-06 | Flashcard và lộ trình chủ đề | 10 | FE | UI-05b, SEED-05, MEM-05 | chờ |
 | UI-07 | Màu thô còn lại | 11 | FE | UI-06 | chờ |
 
 **Chung cho mọi mục**
@@ -406,7 +443,7 @@ UI vẽ, BA chọn, FE nối vào app, QA xem từng ảnh. Quyết định: `D-
 
 | Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
-| GATE-01 | Test e2e backend cho đăng nhập, quyền và ôn từ | BE | a: không; b: ENG-BE-01, BUG-04 | `backend/test` | phần a sẵn sàng · BE 2; phần b chờ |
+| GATE-01 | Test e2e backend cho đăng nhập, quyền và ôn từ | BE | a: không; b: MEM-02 | `backend/test` | phần a sẵn sàng · BE 2; phần b chờ |
 | GATE-02 | Kiểm tra toàn bộ trên checkout sạch | QA | P0–P3, GATE-01 | Báo cáo QA | chờ |
 
 - **GATE-01a:** e2e cho đăng nhập và quyền. **GATE-01b:** e2e cho học và ôn từ.
@@ -434,9 +471,9 @@ Mọi lỗi đi qua BA trước khi tới dev (`D-51`).
 | --- | --- | --- | --- | --- | --- | --- |
 | BUG-01 (QA-B02) | Web và API cùng host: cookie cờ `jwta=true` làm mọi API cần đăng nhập trả 401 | Chặn | BE | AC-75 đến AC-79 trong `spec.md` | GATE-01, BASE-03 | đóng (`428856b`, QA đạt) |
 | BUG-02 (QA-N01) | `db:migrate --baseline` báo thành công nhưng DB thiếu `pg_trgm`, tìm từ trả 500 | Vừa | BE | AC-80, AC-81 trong `spec.md` | Làm trước BASE-03 | mới |
-| BUG-03 (QA-H06) | Thêm hoặc sửa từ làm mất nghĩa và ví dụ | Nặng | BE | AC-82 trong `spec.md` | FIX-BE-02 | chờ kiểm (`9aa892f`) |
-| BUG-04 | Học từ trang chủ đề báo "Đã hoàn thành phiên học" ngay, chưa học từ nào | Nặng | BE trước, FE sau | BE: AC-117; FE: AC-118 đến AC-120; cả hai: AC-121, trong `spec.md` | FIX-FE-03, ENG-BE-02 | đang sửa |
-| BUG-05 (QA-L04) | "Hay sai" liệt kê từ chưa từng sai; tỉ lệ lỗi được suy từ độ thuộc | Vừa | BE 1 trước, FE sau | AC-122 đến AC-124 | Sau BUG-04 | mới |
+| BUG-03 (QA-H06) | Thêm hoặc sửa từ làm mất nghĩa và ví dụ | Nặng | BE | AC-82 trong `spec.md` | FIX-BE-02 | QA đạt phần thêm từ và ba cột âm thanh (`9aa892f`); còn ý "lỗi giữa chừng" của AC-82 |
+| BUG-04 | Học từ trang chủ đề báo "Đã hoàn thành phiên học" ngay, chưa học từ nào | Nặng | BE trước, FE sau | BE: AC-117; FE: AC-118 đến AC-120; cả hai: AC-121, trong `spec.md` | FIX-FE-03, ENG-BE-02 | chờ kiểm (BE `44a2451`, FE `ed15d75`; QA đã tái hiện trên bản mốc) |
+| BUG-05 (QA-L04) | "Hay sai" liệt kê từ chưa từng sai; tỉ lệ lỗi được suy từ độ thuộc | Vừa | BE 1 trước, FE sau | AC-122 đến AC-124 | Làm trong MEM-02 và MEM-05, không làm riêng | chờ MEM-02 |
 | BUG-06 (QA-L06) | Gửi email mã đăng nhập lỗi mà vẫn báo đã gửi | Vừa | BE 2 | AC-125 đến AC-127 | Cùng ENG-BE-03a | mới |
 | BUG-07 (QA-L08) | Tài khoản chưa học gì vẫn hiện "Đã hoàn thành luyện tập hôm nay" | Nhẹ | FE | AC-128 | Cùng phần FE của BUG-05 | mới |
 | BUG-08 (QA-L09) | Chủ đề không tồn tại hiện trang trống | Vừa | FE | AC-129 | Cùng BUG-04, chung `topic-detail-page.tsx` | mới |
@@ -444,6 +481,10 @@ Mọi lỗi đi qua BA trước khi tới dev (`D-51`).
 | BUG-10 (QA-L11) | Nút chuông thiếu tên; thẻ bộ từ, chủ đề không dùng được bằng bàn phím | Vừa | FE | AC-131, AC-132 | Cùng UI-09 | mới |
 | BUG-11 (QA-L12) | Console ghi nội dung gửi lên API, gồm email và mã đăng nhập | Vừa | FE 2 | AC-133 | Cùng BUG-12 | mới |
 | BUG-12 (QA-L14) | Sau đăng nhập, trang chuyển tới bất kỳ địa chỉ nào trong `callbackUrl` | Vừa | FE 2 | AC-134, AC-135 | Việc đầu tiên của FE 2; chỉ có một FE thì làm ngay sau BUG-04 | mới |
+| BUG-13 (QA-N02) | Thêm được từ toàn khoảng trắng, từ 300 ký tự, và từ trùng chỉ khác khoảng trắng | Vừa | BE 1 | AC-136 đến AC-138 | Cùng ENG-BE-03b | mới |
+| BUG-14 (QA-N03) | Ký tự NUL trong họ tên, tên thư mục hoặc ô tìm từ trả 500 | Nhẹ | BE 1 | AC-139 | Cùng ENG-BE-03b; sửa `BE/shared/presentation/pipes`, commit riêng | mới |
+| BUG-15 (QA-N04) | Xóa thư mục cùng lúc thêm thẻ thì yêu cầu thêm thẻ trả 500 | Nhẹ | BE 1 | AC-140 | Cùng phần BE của FEAT-01 | mới |
+| BUG-16 (QA-N05) | 5 lần ôn cùng một thẻ đến cùng lúc chỉ tính 2 bước | Vừa | BE 1 | Kiểm lại trên `2bdd07e`; gửi trùng: AC trong `spec-memory.md` | MEM-02 | chờ kiểm: `3c0a0cd` đã khóa theo người dùng; phần gửi trùng chờ MEM-02 |
 
 AC của mọi BUG nằm trong `spec.md`.
 
@@ -459,23 +500,23 @@ Trạng thái là `mới`, `đang sửa`, `chờ kiểm`, `đóng` hoặc `mở 
 | --- | --- | --- | --- | --- |
 | QA-B01 seed xóa dữ liệu rồi hỏng | Chặn | DATA | SEED-01; nạp dữ liệu mới ở SEED-05 | Phần nguy hiểm chờ kiểm; chưa có dữ liệu mới |
 | QA-B02 401 khi cùng host | Chặn | BE | BUG-01 | Đóng |
-| QA-B03 tìm từ trả 500 | Chặn | BE | BASE-02; DB cũ ở BUG-02 | DB trống: QA đã kiểm đạt. DB cũ: chưa sửa |
+| QA-B03 tìm từ trả 500 | Chặn | BE | BASE-02; DB cũ ở BUG-02 | DB trống: đóng. DB cũ: chưa sửa |
 | QA-H01 không lưu được hồ sơ | Nặng | FE | FIX-FE-01, AC-01 | Chờ kiểm |
 | QA-H02 đặt lại từ không về 0 | Nặng | FE | FIX-FE-02, AC-08, AC-09 | Chờ kiểm |
-| QA-H03 thêm thẻ vào bộ của người khác | Chặn | BE | FIX-BE-02, AC-20 | Chờ kiểm |
-| QA-H04 người thường sửa từ chung | Chặn | BE | FIX-BE-02, AC-22 | Chờ kiểm |
-| QA-H05 lộ bộ từ riêng | Chặn | BE | FIX-BE-03, AC-23 đến AC-25 | Chờ kiểm |
-| QA-H06 thêm từ mất nghĩa, ví dụ | Nặng | BE | BUG-03, AC-82; trường US, UK ở AC-35 | Chờ kiểm |
+| QA-H03 thêm thẻ vào bộ của người khác | Chặn | BE | FIX-BE-02, AC-20 | Đóng |
+| QA-H04 người thường sửa từ chung | Chặn | BE | FIX-BE-02, AC-22 | Đóng |
+| QA-H05 lộ bộ từ riêng | Chặn | BE | FIX-BE-03, AC-23 đến AC-25 | Đóng |
+| QA-H06 thêm từ mất nghĩa, ví dụ | Nặng | BE | BUG-03, AC-82; trường US, UK ở AC-35 | Đạt, còn ý "lỗi giữa chừng" của AC-82 |
 | QA-H07 không dùng được trên điện thoại | Nặng | FE | UI-08, gồm cả khung `main-layout` bị cắt khi thu sidebar | Chưa sửa |
 | QA-H08 mất XP khi nộp nhiều thẻ | Chặn | BE | ENG-BE-02 | Chờ kiểm |
 | QA-H09 từ học dở không quay lại | Nặng | BE | ENG-BE-01 | Chờ kiểm |
 | QA-H10 bản đồ hoạt động lệch ngày | Nặng | BE | ENG-BE-02 | Chờ kiểm |
-| QA-H11 dữ liệu sai trả 500 | Vừa | BE | Mã sai dạng: AC-30. Thẻ trùng trong lô: hợp đồng ôn nhiều thẻ. Thêm thẻ cùng lúc: AC-37. `sortBy`: ENG-BE-03b. Mã thông báo sai dạng: ENG-BE-03a. Nghe chép: AC-47 | Ba phần đầu chờ kiểm; ba phần sau chưa sửa |
+| QA-H11 dữ liệu sai trả 500 | Vừa | BE | Mã sai dạng: AC-30. Thẻ trùng trong lô: hợp đồng ôn nhiều thẻ. Thêm thẻ cùng lúc: AC-37. `sortBy`: ENG-BE-03b. Mã thông báo sai dạng: ENG-BE-03a. Nghe chép: AC-47 | Mã sai dạng, thẻ trùng trong lô, thêm thẻ cùng lúc: đóng. Ba phần sau chưa sửa |
 | QA-H12 web gọi API không tồn tại | Vừa | FE | FIX-FE-04, AC-29 | Chờ kiểm |
-| QA-H13 thiếu `isCorrect` vẫn nhận | Nặng | BE | FIX-BE-03, AC-31 | Chờ kiểm |
-| QA-L01 thiếu người tạo, số điện thoại, avatar trống | Vừa | BE | FIX-BE-04, AC-26; FIX-BE-01, AC-02, AC-03, AC-05 | Chờ kiểm |
-| QA-L02 thiếu giới hạn độ dài | Vừa | BE | Họ tên: AC-06. `limit`: FIX-BE-03. Tên bộ từ: FEAT-01 | Tên bộ từ chưa sửa; còn lại chờ kiểm |
-| QA-L03 xóa bộ của người khác trả 403 | Nhẹ | BE | FIX-BE-02, `D-10` | Chờ kiểm |
+| QA-H13 thiếu `isCorrect` vẫn nhận | Nặng | BE | FIX-BE-03, AC-31 | Đóng |
+| QA-L01 thiếu người tạo, số điện thoại, avatar trống | Vừa | BE | FIX-BE-04, AC-26; FIX-BE-01, AC-02, AC-03, AC-05 | Đóng |
+| QA-L02 thiếu giới hạn độ dài | Vừa | BE | Họ tên: AC-06. `limit`: FIX-BE-03. Tên bộ từ: FEAT-01 | Tên bộ từ chưa sửa; còn lại đóng |
+| QA-L03 xóa bộ của người khác trả 403 | Nhẹ | BE | FIX-BE-02, `D-10` | Đóng |
 | QA-L04 "Hay sai" sai số liệu | Vừa | BE, FE | BUG-05 | Mới |
 | QA-L05 người thường gọi được API debug | Chặn | BE | ENG-BE-03a | Chưa sửa; chỉ tạo thông báo cho chính mình nên không cần dừng việc khác |
 | QA-L06 gửi email lỗi vẫn báo thành công | Vừa | BE | BUG-06 | Mới |
@@ -497,18 +538,18 @@ Chủ cho phép thêm người khi máy đủ tài nguyên. BE 2 làm ở worktr
 
 | Thứ tự | Việc của BE 2 | File được sửa | Lưu ý |
 | --- | --- | --- | --- |
-| 1 | ENG-BE-03a, BUG-06 | `CTX/iam`, `CTX/notification`, `BE/shared/infrastructure/mail`, `BE/shared/infrastructure/config` | Cùng luồng gửi mã nên một người làm |
+| 1 | ENG-BE-03a, BUG-06. Sau đó RBAC-02 ngay khi có đặc tả, chen trước các dòng dưới | `CTX/iam`, `CTX/notification`, `BE/shared/infrastructure/mail`, `BE/shared/infrastructure/config` | Cùng luồng gửi mã nên một người làm |
 | 2 | BUG-02 | `BE/shared/infrastructure/database/migrations` | Không sửa file SQL đã có |
 | 3 | BASE-03 | README, file env mẫu, `backend/Dockerfile`, `validation.schema.ts` | Sửa cả repo gốc và README của `frontend` |
-| 4 | FEAT-04 | `CTX/progress`, migration `0006` | Mở đường cho FEAT-05 và SEED-08 |
+| 4 | MEM-04 | `CTX/iam`, `CTX/progress`, `BE/shared/utils/date.util.ts`, migration `0005` | Múi giờ của người dùng; MEM-02 cần |
 | 5 | FEAT-02 | `CTX/material`, `CTX/progress`, `BE/shared/domain/events`, migration `0007` | Chỉ thêm sự kiện mới, không sửa `flashcards-reviewed.event.ts` |
 | 6 | GATE-01a | `backend/test/*.e2e-spec.ts`, `jest-e2e.json` | Dùng lại, không sửa `test/integration/support` |
 
-**BE 1 giữ:** `CTX/vocabulary`, `test/integration` và các việc BUG-04 → ENG-BE-03b → BUG-05 → phần BE của FEAT-01 → FEAT-09 → GATE-01b.
+**BE 1 giữ:** `CTX/vocabulary`, `test/integration` và các việc ENG-BE-03b cùng BUG-13, BUG-14 → phần BE của FEAT-01 cùng BUG-15 → FEAT-09 → MEM-01 → MEM-02 → MEM-03 → GATE-01b. Khi `spec-memory.md` xong thì MEM-01 được chen lên ngay sau mục đang làm.
 
 Quy tắc chung cho hai BE:
 
-- Số migration giữ trước: `0005` BUG-05, `0006` FEAT-04, `0007` FEAT-02, `0008` FEAT-09. Không đổi tên file đã chạy ở đâu đó, vì lệnh migrate nhận file theo tên. Mỗi file không được dựa vào file số nhỏ hơn mà chưa gộp.
+- Số migration giữ trước: `0005` MEM-04 (múi giờ; trước đây giữ cho BUG-05 nhưng chưa dùng), `0006` FEAT-04 (đã có), `0007` FEAT-02, `0008` FEAT-09, `0009` RBAC và nhật ký thao tác, `0010` MEM-01, từ `0011` cho quản trị và trải nghiệm. Không đổi tên file đã chạy ở đâu đó, vì lệnh migrate nhận file theo tên. Mỗi file không được dựa vào file số nhỏ hơn mà chưa gộp.
 - `backend/package.json`, `pnpm-lock.yaml`, `app.module.ts` và `BE/shared/utils`: ai cần sửa thì commit riêng, nhỏ, và báo Lead trước.
 - Mỗi worktree có DB, Redis DB số riêng và cổng API riêng.
 - BE 2 làm trên nhánh local riêng của submodule, tách từ `lumen-complete`. Gộp từng mục sau khi xong, không để dồn; Lead quyết định lúc gộp. Không push.
@@ -523,12 +564,12 @@ FE 2 làm ở worktree riêng: phần logic và trang mới. FE 1 giữ phần g
 | 2 | FEAT-06 | `WEB/features/settings`, `WEB/services/progress` | Ngay; ENG-BE-02 đã có commit |
 | 3 | IMG-05 | `folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | Ngay |
 | 4 | BUG-09 | `WEB/shared/constants/metadata.ts`, `page.tsx` trong `WEB/app` | Ngay |
-| 5 | ENG-FE-01 | `WEB/features/study/hooks`, `study-completed.tsx` | BUG-04 đã gộp |
+| 5 | MEM-05 | `WEB/features/study`, `WEB/services/study`, phần dùng cấp độ trong `WEB/features/vocabulary` | MEM-02 xong |
 | 6 | Phần FE của FEAT-01, rồi FEAT-07 | Hộp thoại và hook trong `WEB/features/vocabulary` | Phần BE của FEAT-01 xong; FEAT-07 theo sau |
 | 7 | FEAT-05, FEAT-03 | `WEB/features/achievements`, `WEB/features/dictation` và service tương ứng | UI-08 đã gộp và API đã có |
 | 8 | SEED-09 | Trang nguồn dữ liệu, chi tiết từ | SEED-03 xong |
 
-**FE 1 giữ:** BUG-04 và BUG-08 → UI-08 → UI-10 → UI-01b → UI-02 → UI-03 → UI-09 và BUG-10 → UI-04, phần FE của BUG-05 và BUG-07 → UI-05a → UI-05b → UI-06 → UI-07, cùng BRAND-02 đến BRAND-04, IMG-04 và FEAT-08. Vùng riêng: `frontend/packages/uikit`, `sidebar.tsx`, `sidebar-nav.tsx`, `header.tsx`, `layout.tsx`, trang tổng quan.
+**FE 1 giữ:** UI-08 cùng BUG-08 → UI-10 → UI-01b → UI-02 → UI-03 → UI-09 và BUG-10 → UI-04, phần FE của BUG-05 và BUG-07 → UI-05a → UI-05b → UI-06 → UI-07, cùng BRAND-02 đến BRAND-04, IMG-04 và FEAT-08. Vùng riêng: `frontend/packages/uikit`, `sidebar.tsx`, `sidebar-nav.tsx`, `header.tsx`, `layout.tsx`, trang tổng quan.
 
 Quy tắc chung cho hai FE:
 
@@ -564,4 +605,4 @@ Lưu ý khi chia việc:
 
 ## Để lại sau
 
-Không thuộc đợt này, lý do ở `D-01`: kiểm tra đầu vào, ngữ pháp, đọc hiểu, đề thi thử, trắc nghiệm riêng, nói và viết với AI, thanh toán, ứng dụng di động, trang quản trị.
+Không thuộc đợt này, lý do ở `D-01`: kiểm tra đầu vào, ngữ pháp, đọc hiểu, đề thi thử, trắc nghiệm riêng, nói và viết với AI, thanh toán, ứng dụng di động.

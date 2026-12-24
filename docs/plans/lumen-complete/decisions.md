@@ -2,14 +2,17 @@
 
 Ngày chốt: 2026-12-24. Người chốt: BA, theo ủy quyền của chủ dự án khi chủ không theo dõi.
 
-Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc định do Research đề xuất. Đội vẫn làm theo các mục này cho đến khi chủ đổi. Chủ cũng nên xem lại `D-01`, `D-02` và `D-50`.
+Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc định do Research đề xuất. Đội vẫn làm theo các mục này cho đến khi chủ đổi. Chủ cũng nên xem lại `D-02`, `D-50` và `D-63`.
+
+Mã `D-100` đến `D-149` dành cho BA-2 (RBAC, quản trị).
 
 ## Phạm vi
 
 ### D-01. Lumen "hoàn thành" gồm những gì?
 
-- **Chọn:** các tính năng README gốc nêu và tài liệu trong `documents/features/`. Để lại sau: kiểm tra đầu vào, ngữ pháp, đọc hiểu, đề thi thử, trắc nghiệm riêng, nói và viết với AI, thanh toán, ứng dụng di động, trang quản trị.
-- **Vì sao:** README gọi Lumen là nền tảng học từ vựng. Các phần kia chỉ có trong `01-product-idea.md` hoặc README của web; code cũ của chúng đã bị chủ động gỡ (`bfb964f` ở frontend, `a5c74bc` ở backend). Làm lại cần nội dung có bản quyền hoặc dịch vụ trả phí.
+- **Chọn (đổi ngày 2026-12-24 theo yêu cầu của chủ):** một nền tảng học từ vựng dùng được thật. Gồm các tính năng README gốc nêu, tài liệu trong `documents/features/`, và bốn phần mới: thuật toán ghi nhớ FSRS, phân quyền RBAC, app quản trị, trọn vòng trải nghiệm từ đăng ký tới xuất và xóa dữ liệu cá nhân.
+- **Để lại sau:** kiểm tra đầu vào, ngữ pháp, đọc hiểu, đề thi thử, trắc nghiệm riêng, nói và viết với AI, thanh toán, ứng dụng di động.
+- **Vì sao:** chủ yêu cầu bốn phần mới. README gọi Lumen là nền tảng học từ vựng. Các phần kia chỉ có trong `01-product-idea.md` hoặc README của web; code cũ của chúng đã bị chủ động gỡ (`bfb964f` ở frontend, `a5c74bc` ở backend). Làm lại cần nội dung có bản quyền hoặc dịch vụ trả phí.
 - **Đảo lại:** thêm mục vào backlog và viết đặc tả riêng. Không có gì bị xóa.
 
 ### D-02. Có làm lại nghe chép không, dù FE đã bị gỡ?
@@ -20,11 +23,11 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 
 ### D-03. Thứ tự ưu tiên?
 
-- **Chọn:** nền chạy được, dữ liệu mẫu song song với sửa lỗi, tính năng dở dang, giao diện, cổng hoàn thành. Lỗi quyền và mất kết quả học nằm trong P1.
-- **Vì sao:** đúng thứ tự chủ giao; làm tính năng trên lõi học đang sai sẽ phải làm lại.
+- **Chọn (đổi ngày 2026-12-24):** RBAC và thuật toán ghi nhớ trước, rồi phần Content của trang quản trị, rồi các phần quản trị khác và trải nghiệm. Dữ liệu mẫu, sửa lỗi và giao diện đang làm vẫn chạy song song, trừ các mục bị thay thế nêu ở đầu `backlog.md`.
+- **Vì sao:** đúng thứ tự chủ giao. Hai phần đầu đổi bảng dữ liệu và tiến độ của người dùng, làm sau sẽ phải sửa lại mọi thứ xây trên chúng.
 - **Đảo lại:** đổi thứ tự trong `backlog.md`.
 
-### D-04. Dùng thuật toán ôn nào?
+### D-04. Dùng thuật toán ôn nào? (đã thay bằng `D-74`)
 
 - **Chọn:** SRS tự viết theo `documents/srs-specification.md`. Sửa README bỏ `ts-fsrs`.
 - **Vì sao:** code và dữ liệu tiến độ đã theo đặc tả này; `ts-fsrs` không được dùng ở đâu.
@@ -52,7 +55,7 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 
 ### D-08. Ai được sửa kho từ chung?
 
-- **Chọn:** chỉ `ADMIN`.
+- **Chọn:** chỉ `ADMIN`. Khi có RBAC thì đổi thành quyền theo hành động; `@Roles(ADMIN)` giữ nguyên tới lúc đó.
 - **Vì sao:** một người dùng thường có thể xóa từ của mọi người.
 - **Đảo lại:** gỡ `@Roles` ở ba API.
 
@@ -118,19 +121,19 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 
 ## Lõi học tập
 
-### D-14. Ôn đúng trước hạn được tính thế nào?
+### D-14. Ôn đúng trước hạn được tính thế nào? (đã thay bằng `D-74`)
 
 - **Chọn:** vẫn tính là hoạt động và có XP, nhưng không đổi cấp, điểm hay hạn ôn. Trả lời sai thì luôn bị trừ.
 - **Vì sao:** đặc tả SRS chỉ công nhận lần ôn khi đã đến hạn, nhưng không nói rõ trường hợp ôn sớm.
 - **Đảo lại:** bỏ điều kiện trong `user-progress.aggregate.ts`.
 
-### D-15. Ôn đúng hạn nhưng chưa đủ lần để lên cấp thì hẹn khi nào?
+### D-15. Ôn đúng hạn nhưng chưa đủ lần để lên cấp thì hẹn khi nào? (đã thay bằng `D-74`)
 
 - **Chọn:** hiện tại cộng khoảng cách của cấp hiện tại.
 - **Vì sao:** code hiện không dời hạn, nên từ vẫn báo cần ôn ngay sau khi vừa ôn đúng. Đặc tả không nêu.
 - **Đảo lại:** sửa cùng chỗ với D-14.
 
-### D-16. Khi nào một từ được tính là "đã học"?
+### D-16. Khi nào một từ được tính là "đã học"? (đã thay bằng `D-77`)
 
 - **Chọn:** từ cấp 1 trở lên.
 - **Vì sao:** đặc tả cần 6 lần đúng để lên cấp 1, còn truy vấn đang tính từ 5 lần. Số "đã học" của một số người có thể giảm nhẹ.
@@ -191,9 +194,9 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 ### D-34. Ảnh minh họa lấy từ đâu?
 
 - **Chọn:** đội tự tạo ảnh, theo cho phép của chủ ngày 2026-12-24. Làm chủ đề và thư mục trước, rồi 300 từ cụ thể, rồi trạng thái rỗng và ảnh cũ không rõ nguồn. Từ trừu tượng không cần ảnh.
-- **Công cụ:** chủ chỉ định Antigravity, Copilot và Claude. theo so sánh trong `image-style.md`, Antigravity tạo ảnh từ, chủ đề và bìa thư mục; Claude vẽ SVG cho trạng thái rỗng, logo và icon. Copilot đã loại vì không có công cụ tạo ảnh trong session. Backlog không gắn với một công cụ.
-- **Chưa xác minh:** điều khoản dùng ảnh của Antigravity. Dùng được ở bản local; phải kiểm trước khi phát hành
-- **Dự phòng:** SVG tự vẽ, hoặc ảnh có giấy phép cho dùng lại.
+- **Công cụ (chốt sau đợt thử, QA chấm 19/20 ảnh đạt, mức cần là 18):** SVG do Claude vẽ là cách chính cho mọi loại ảnh. Copilot không có công cụ tạo ảnh. Antigravity cho ảnh tốt nhưng hết hạn mức sau một ảnh.
+- **Chưa xác minh:** điều khoản dùng ảnh của Antigravity. Phải kiểm trước khi phát hành ảnh tạo bằng công cụ này.
+- **Dự phòng:** ảnh có giấy phép cho dùng lại.
 - **Cách làm:** đợt thử 20 ảnh phải được QA duyệt trước khi chạy lô.
 - **Nơi lưu:** trong `frontend/apps/web/public/images/`, tổng tối đa 40 MB, không cần dịch vụ ngoài.
 - **Vì sao:** Pixabay cấm tải hàng loạt, Unsplash bắt buộc dùng URL gốc. Mức 300 từ là lựa chọn của BA để giữ repo nhẹ và đủ sức xem từng ảnh. Quyết định này thay mục tiêu "0 từ thiếu ảnh" trong tài liệu cũ.
@@ -297,6 +300,12 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 - **Chọn:** trang đăng nhập và trang chọn ngôn ngữ. Không làm trang giới thiệu công khai. Trang tổng quan không có banner.
 - **Vì sao:** app không có trang giới thiệu; khách mở `/` được chuyển tới trang chọn ngôn ngữ hoặc đăng nhập, nên đó là nơi đầu tiên họ thấy Lumen. Ở tổng quan, banner sẽ đẩy việc ôn hôm nay xuống, trái với UI-04.
 - **Đảo lại:** nếu chủ muốn có trang giới thiệu, thêm mục mới ở route công khai và dùng lại banner này.
+
+### D-73. Chữ trên banner và nền chuyển động Silk?
+
+- **Chọn:** duyệt ba dòng chữ mới của UI, cả tiếng Việt và tiếng Anh: "Học từ mới mỗi ngày. / Ôn đúng lúc sắp quên. / Nhớ được lâu hơn." Bỏ nền Silk và các lớp hiệu ứng đi kèm ở trang đăng nhập; gỡ `three` và `@react-three/fiber` nếu không còn nơi nào dùng.
+- **Vì sao:** "Làm Chủ Ngôn Ngữ" hứa nhiều hơn phạm vi học từ vựng; ba dòng mới nói đúng việc app làm. Silk nặng và chỉ để trang trí.
+- **Đảo lại:** revert commit BRAND-03.
 
 ### D-51. Lỗi QA tìm thấy đi theo đường nào?
 
@@ -416,7 +425,7 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 
 ### D-70. Đo "Hay sai" thế nào?
 
-- **Chọn:** lưu số lần trả lời và số lần sai của từng từ, tính từ khi có bản sửa. Cần migration `0005`.
+- **Chọn (đổi ngày 2026-12-24):** đếm từ nhật ký ôn của thuật toán mới, không thêm cột đếm.
 - **Vì sao:** độ thuộc thấp có thể chỉ vì từ còn mới. Dữ liệu cũ không khôi phục được số lần sai.
 - **Đảo lại:** bỏ thẻ "Hay sai".
 
@@ -431,6 +440,12 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 - **Chọn:** BE chia theo context, FE chia theo loại việc. FE 1 giữ giao diện chung và uikit; FE 2 làm phần logic và trang mới. BE 1 giữ `vocabulary`; BE 2 giữ `iam`, `notification`, `progress`, `material` và phần nền. Chi tiết trong `backlog.md`.
 - **Vì sao:** việc còn lại của BE 1 đều nằm trong `vocabulary`, nên hai người gần như không chung file. Xung đột còn lại là số migration, đã giữ trước. Các mục UI nối tiếp nhau trên cùng file nên không tách cho hai FE được.
 - **Đảo lại:** giao lại các mục cho một người theo đúng thứ tự đó.
+
+### D-85. Từ vựng nhập thế nào là hợp lệ? (BUG-13)
+
+- **Chọn:** cắt khoảng trắng hai đầu, gộp nhiều khoảng trắng ở giữa thành một, rồi mới kiểm. Dài 1 đến 100 ký tự. Kiểm trùng trên giá trị đã làm sạch.
+- **Vì sao:** `uq_words_term_lower` chỉ bỏ qua hoa thường nên không thấy khoảng trắng thừa. 100 ký tự đủ cho cụm từ, và đủ ngắn để không vỡ giao diện.
+- **Đảo lại:** đổi hằng số trong DTO.
 
 ## Mặc định kỹ thuật
 
