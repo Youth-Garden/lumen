@@ -221,7 +221,7 @@ Full AC in `spec.md`; contract in `api-contract.md`.
 | ENG-BE-02 | No lost XP; activity heatmap; maximum | BE | BASE-02 | `CTX/progress`, `batch-review-flashcards.handler.ts` | done (`3c0a0cd`) |
 | ENG-FE-01 | No lost study results when the network drops | FE | FIX-FE-02 | `WEB/features/study` | replaced by MEM-05 |
 | ENG-BE-03 | Close the remaining holes | BE | FIX-BE-03 | `CTX/iam`, `CTX/notification`, `CTX/vocabulary` | done (QA, `60f266d`); one ESLint error left in `email-otp-login.spec.ts` · BE 2 |
-| ENG-BE-04 | `backend/.gitattributes`, so files have LF on every machine | BE | None | `backend/.gitattributes`, line endings only | ready · BE 1, between two items |
+| ENG-BE-04 | `backend/.gitattributes`, so files have LF on every machine | BE | None | `backend/.gitattributes`, line endings only | done (QA, `a517134`) |
 
 **ENG-BE-01**
 - When a new word was correct 1–5 times and the learner left, then the next "Learn new words" still has that word, with the steps already reached.
@@ -268,15 +268,15 @@ Specs: `spec-memory.md` (BA), `spec-rbac.md` (BA-2). Done before any new feature
 | --- | --- | --- | --- | --- | --- |
 | MEM-01 | Add `ts-fsrs`, state and log tables, the scheduler class, and the comparison with the original library | BE | None | `CTX/vocabulary/domain`, `CTX/vocabulary/infrastructure/entities`, `backend/migrations`, `backend/package.json` | done (QA, `b1fdb89`); AC-147 is checked with BASE-03 |
 | MEM-02 | APIs for the study queue, recording reviews, undo, reset and daily limits; replace every query on the old levels | BE | MEM-01, MEM-04, FEAT-09 | `CTX/vocabulary` | waiting · BE 1 |
-| MEM-03 | Command to convert old progress and command to go back | BE | MEM-01 | `CTX/vocabulary`, `BE/scripts` | built (`b1fdb89`), AC-179 to AC-184 pass; done when BUG-25 is fixed |
-| MEM-04 | User time zone; study day, streak and heatmap follow it | BE | FEAT-04, RBAC-BE-02 (both change `iam_users`) | `CTX/iam`, `CTX/progress`, `BE/shared/utils`, `backend/migrations` | built (`5aea889`), waiting for QA |
+| MEM-03 | Command to convert old progress and command to go back | BE | MEM-01 | `CTX/vocabulary`, `BE/scripts` | done (QA, `a517134`) |
+| MEM-04 | User time zone; study day, streak and heatmap follow it | BE | FEAT-04, RBAC-BE-02 (both change `iam_users`) | `CTX/iam`, `CTX/progress`, `BE/shared/utils`, `backend/migrations` | AC-174, AC-176, AC-178 passed (QA, `a517134`), and AC-177 (FE `356b7ea`); AC-173, AC-175, AC-511 and AC-539 to AC-541 wait for the backend tests in three time zones |
 | MEM-05 | Study session with ratings, sending again after a lost connection, undo, daily limit and time zone settings, sending the device time zone (AC-177); remove level calculation from FE | UI, FE | MEM-02 | `WEB/features/study`, `WEB/services/study`, `WEB/features/vocabulary`, `WEB/features/settings` | waiting · FE 2 |
 | MEM-06 | Independent check of the algorithm, conversion, midnight and time zones | QA | MEM-02, MEM-03 | QA report | waiting |
 | RBAC-01 | Spec for permissions, roles and the audit log | BA-2 | None | `spec-rbac.md` | done (`0217859`) |
 | RBAC-BE-01 | Check that Google tokens were issued to Lumen, and the token type | BE | None | `google-auth.service.ts`, `google-login.handler.ts`, `jwt.strategy.ts` | done (QA, `60f266d`; Google was simulated, a real Google sign-in is not checked) |
 | RBAC-BE-02 | Role and permission tables, permission check on every endpoint, `GET /iam/me/access`, command to grant the first admin | BE | RBAC-BE-01 | `backend/migrations`, `CTX/iam`, `BE/shared`, `app.module.ts`, every controller, `BE/scripts`, `BE/seed` | done (QA, `92a3990`) |
-| RBAC-BE-03 | Audit log, connected to the three word APIs | BE | RBAC-BE-02 | `CTX/iam`, `BE/shared`, `CTX/vocabulary` | built (`53bd4ac`), waiting for QA |
-| RBAC-BE-04 | APIs for roles and role assignments | BE | RBAC-BE-03 | `CTX/iam` | built (`f1d9bc4`), waiting for QA |
+| RBAC-BE-03 | Audit log, connected to the three word APIs | BE | RBAC-BE-02 | `CTX/iam`, `BE/shared`, `CTX/vocabulary` | done (QA, `a517134`), except wrong page sizes (BUG-36) |
+| RBAC-BE-04 | APIs for roles and role assignments | BE | RBAC-BE-03 | `CTX/iam` | AC-230 to AC-234 and AC-236 to AC-241 passed (QA, `a517134`); done when BUG-35 is fixed (AC-235) |
 | RBAC-FE-01 | Remove `role` from the web app; message for a locked account | FE | RBAC-BE-02 | `WEB/services/auth`, `profile-card.tsx` | done (QA, `356b7ea`) |
 
 AC per item:
@@ -365,7 +365,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | EXP-03-BE | Migration `0015`; export and account deletion (`D-87`) | BE | MEM-02, RBAC-BE-04, BUG-06, BUG-24, ADM-BE-05 (deleting a stored file) | 441–451, 453, 454, 573 | waiting · BE 2 |
 | EXP-03-FE | "Your data"; clearing the device | FE | EXP-03-BE, MEM-05 | 444, 447, 452, 454, 566 | waiting · FE 2 |
 | EXP-06 | Terms and privacy, texts in `content/`, draft until the owner approves (`D-88`) | BA, FE | EXP-02, EXP-03, EXP-04 and EXP-07, BE and FE; then every other item marked Spec in `content/privacy-evidence.md`. Terms also FEAT-03 | 473–476, 575, 576 | waiting |
-| EXP-04-BE | Migration `0016`; session id in the access token, device APIs | BE | RBAC-BE-02 | 455–463, 574 | waiting · BE 2 |
+| EXP-04-BE | Migration `0016`; session id in the access token, device APIs | BE | RBAC-BE-02 | 455–463, 574 | done (QA, `a517134`) |
 | EXP-04-FE | Device list. One refresh across tabs is done earlier, in BUG-18 | FE | EXP-04-BE | 456, 458, 461, 463 | waiting · FE 2 |
 | EXP-07-BE | Migration `0018`; reports of wrong words | BE | MEM-02, RBAC-BE-03; ADM-BE-01 for the admin list | 465–470 | waiting · BE 1 |
 | EXP-07-FE | Report form, admin list, contact link (an email address, not tickets: `D-162`) | FE | EXP-07-BE, ADM-FE-04; ADM-BE-09 for the address | 464–472 | waiting · FE 2 |
@@ -381,7 +381,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | Id | Work | Source | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | FEAT-01 | Edit a folder, remove a word from a folder | `vocabulary-and-folder-management.md`, `delete-custom-folder-and-empty-state.md` | BE, FE | FIX-FE-03, FIX-BE-03 | `CTX/vocabulary`, `WEB/features/vocabulary`, `WEB/services/vocabulary` | done (QA: BE `60f266d`, FE `356b7ea`) |
-| FEAT-02 | Dictation: API | README section 3 | BE | FEAT-04 (both change `CTX/progress`) | `CTX/material`, `CTX/progress`, `BE/shared/domain/events`, `backend/migrations` | ready · BE 2 |
+| FEAT-02 | Dictation: API | README section 3 | BE | FEAT-04 (both change `CTX/progress`) | `CTX/material`, `CTX/progress`, `BE/shared/domain/events`, `backend/migrations` | done (QA, `a517134`, with a fake storage) |
 | FEAT-03 | Dictation: list and exercise | README section 3 | UI, FE | FEAT-02, UI-08 to start; SEED-07 to check fully | `WEB/features/dictation`, `WEB/services/material`, `WEB/app`, `sidebar-nav.tsx` | waiting · FE 2 |
 | FEAT-04 | API for ranking by period, badges with progress, activity grouped by day | README section 4 | BE | ENG-BE-02 | `CTX/progress`, `backend/migrations` | done (`41218bf`) |
 | FEAT-05 | "Achievements" page: leaderboard, badges, activity | README section 4, `gamification-and-progress-tracking.md` | UI, FE | FEAT-04, UI-08 to start; SEED-08 to check fully | `WEB/features/achievements`, `WEB/services/progress`, `WEB/features/settings`, `WEB/app`, `WEB/shared`, `sidebar-nav.tsx` | waiting · FE 2; includes AC-567 |
@@ -664,18 +664,22 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-20 (QA-N09) | The unused service worker would break `/` and `/login` if turned on | Minor | FE 1 | AC-510 | With BRAND-02, which changes the manifest (`D-91`) | new |
 | BUG-21 (QA-N10) | The email with the sign-in code puts the code in a "Verify Email" button and a "copy this link" line. Both are broken links, and nothing says it is a code to type | Medium | BE 2; the page language: FE 2 | AC-562 to AC-565, AC-568 | BE: with the rest of BUG-14, same area. FE: with BUG-18, same sign-in files | closed (QA: BE `92a3990` with a fake mail service, FE `356b7ea`). Sending through Resend is not checked |
 | BUG-22 (BA-2) | Google's sign-in script loads on every page, also for people who sign in by email | Medium | FE 2 | AC-569 | With BUG-21, same page | closed (QA, `356b7ea`); a real Google sign-in is not checked |
-| BUG-23 (BA-2) | Unexpected errors are written whole to the server log, with values that can be personal data | Medium | BE 2 | AC-570 | Right after BUG-21, separate commit | to be checked (`d2fb976`) |
-| BUG-24 (BA-2) | The stored copy of a Google picture has the person's Google id in its public address, and nothing records whose file it is | Medium | BE 2 | AC-571, AC-572 | After BUG-23. Migration `0020`. Deleting the file is in EXP-03-BE | to be checked (`9449f7a`) |
-| BUG-25 (QA-N11) | `memory:convert` stops for a learner with more than about 4,300 words, and nobody after that learner is converted. No data is lost, but running it again stops at the same place. All words of a learner go into one `INSERT`, which passes the Postgres limit of 65,535 parameters | Medium | BE 1 | AC-577 to AC-579 | Now, own commit. Before MEM-02 is done, because the app will then depend on the conversion | to be checked (`4297643`, `895e401`) |
+| BUG-23 (BA-2) | Unexpected errors are written whole to the server log, with values that can be personal data | Medium | BE 2 | AC-570 | Right after BUG-21, separate commit | closed (QA, `a517134`) |
+| BUG-24 (BA-2) | The stored copy of a Google picture has the person's Google id in its public address, and nothing records whose file it is | Medium | BE 2 | AC-571, AC-572 | After BUG-23. Migration `0020`. Deleting the file is in EXP-03-BE | closed (QA, `a517134`) |
+| BUG-25 (QA-N11) | `memory:convert` stops for a learner with more than about 4,300 words, and nobody after that learner is converted. No data is lost, but running it again stops at the same place. All words of a learner go into one `INSERT`, which passes the Postgres limit of 65,535 parameters | Medium | BE 1 | AC-577 to AC-579 | Now, own commit. Before MEM-02 is done, because the app will then depend on the conversion | closed (QA, `a517134`) |
 | BUG-26 (QA-N12) | Signing out does not end the session on the server: the web app sends no refresh token. The old token still gets new ones for up to 30 days | Major | FE 2 | AC-582, AC-583 | Now, before the rest of ADM-FE-02, which needs the same sign-out | to be checked (`3f8a57b`) |
 | BUG-27 (QA-N13) | When the API cannot be reached, "Log out" only shows "Network Error" and the person stays signed in | Medium | FE 2 | AC-584 | Same commit as BUG-26, same function (`D-183`) | to be checked (`3f8a57b`) |
-| BUG-28 (QA-N14) | A request body with 200,000 nested levels answers 500, also without signing in. The server keeps running | Minor | BE 2 | AC-585 | Next for BE 2, before BUG-24, own commit | to be checked (`d9940e6`) |
+| BUG-28 (QA-N14) | A request body with 200,000 nested levels answers 500, also without signing in. The server keeps running | Minor | BE 2 | AC-585 | Next for BE 2, before BUG-24, own commit | closed (QA, `a517134`) |
 | BUG-29 (QA-N15) | When a session expires, "Invalid email or OTP" shows before the session-expired message | Medium | FE 2 | AC-587 | Now, with BUG-30; before the rest of ADM-FE-02, which uses the same code | to be checked (`e02123b`) |
 | BUG-30 (QA-N16) | Errors from the API show in English on Vietnamese pages, such as a wrong sign-in code | Medium | FE 2, no BE work (`D-186`) | AC-588 | Right after BUG-29, own commit | to be checked (`74efb87`) |
 | BUG-31 (QA-N17) | In Settings at 375 px a long email leaves its card and is cut | Minor | FE 2 | AC-589 | After ADM-FE-02, before ADM-FE-03 | new |
 | BUG-32 (QA-N18) | An address with `%25` answers 500, and a topic with `%` in its name cannot be opened from quick search | Minor | FE 2 | AC-590 | With BUG-31, own commit | new |
 | BUG-33 (QA-N19) | At `/overview` the sidebar marks no item | Minor | FE 1 | AC-591 | With UI-11, which changes the same menu item | new |
 | BUG-34 (FE 2) | A refused Google sign-in says "The code is wrong or has expired", although no code was typed | Minor | FE 2, no BE work | AC-592 | Next, right after BUG-30, own commit | new |
+| BUG-35 (QA-N20) | People can remove their own role by writing their id in capitals. The last admin is still protected | Medium | BE 2 | AC-593 | Now, own commit | being fixed |
+| BUG-36 (QA-N21) | The audit log and the staff list answer 500 to `limit=-1` and accept `limit=0` and `1.5`; `1.5` gives a wrong total | Minor | BE 2 | AC-594 | Right after BUG-35 | being fixed |
+| BUG-37 (QA-N22) | A very large `page` answers 500 on seven lists | Minor | BE 2, also for the lists of BE 1: the fix is in the shared `pagination.dto.ts` | AC-595 | Same commit as BUG-36 | new |
+| BUG-38 (QA-N23) | When the server and the database use different time zones, times filled in by the database are wrong by the difference, such as `createdAt` in the audit log | Minor | BE 2 | AC-596 | After ADM-BE-06, before EXP-02-BE and ADM-BE-08, which send at a set time | new |
 
 The AC of every BUG are in `spec.md`.
 
@@ -739,7 +743,7 @@ The owner allows more people when the machine has room. BE 2 works in a separate
 | 6 | EXP-04-BE → ADM-BE-05 → ADM-BE-06 → ADM-BE-07 → EXP-02-BE → EXP-03-BE → ADM-BE-08 → ADM-BE-09 | `CTX/iam`, `CTX/media`, `CTX/material`, `CTX/notification`, `CTX/marketing`, `CTX/setting`, migrations `0012`, `0013`, `0015` to `0017` | EXP-04-BE: after RBAC-BE-02. ADM-BE-05: after migration `0011`, which itself needs FEAT-02. If an item waits, take the next one that is ready |
 | 7 | GATE-01a | `backend/test/*.e2e-spec.ts`, `jest-e2e.json` | Reuse `test/integration/support` without changing it |
 
-**Before the next feature:** BE 2 does BUG-28, then BUG-24. BE 1 does ENG-BE-04 between two items.
+**Before the next feature:** BE 2 does BUG-35, then BUG-36 with BUG-37. BUG-38 comes after ADM-BE-06.
 
 **BE 1 keeps:** `CTX/vocabulary`, `test/integration`, and the work ENG-BE-03b with BUG-13, BUG-14 → the BE part of FEAT-01 with BUG-15 → FEAT-09 → MEM-01 → MEM-02 → MEM-03 → SEED-12-BE → ADM-BE-01 → ADM-BE-02 → EXP-05-BE → ADM-BE-03 → GATE-01b → EXP-01-BE → EXP-07-BE → ADM-BE-04. MEM-01 may move up to right after the current item.
 

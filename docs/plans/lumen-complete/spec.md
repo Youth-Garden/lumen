@@ -291,6 +291,15 @@ Texts by `code` for the web app (AC-588). Codes not listed use the general texts
 | `PROGRESS_STREAK_FREEZE_LIMIT_REACHED` | Bạn đã có số lượt giữ chuỗi tối đa. | You already have the maximum number of streak freezes. |
 | `MATERIAL_NOT_FOUND`, `MATERIAL_TRANSCRIPT_NOT_FOUND` | Không tìm thấy bài nghe này. | This lesson could not be found. |
 
+### BUG-35 to BUG-38: check of backend `a517134`
+
+- AC-593 (BUG-35): When someone assigns or removes their own role with their id in any mix of capitals, then the answer is 403 `IAM_SELF_ROLE_CHANGE` and nothing changes. Locking one's own account (ADM-BE-06) follows the same rule. Ids from an address or a body are put in lower case in one shared place, so every later comparison is safe.
+- AC-594 (BUG-36): When `limit` is `0`, negative, not a whole number, not a number or above the limit of the list, then every paginated API answers 400 `VALIDATION_ERROR` on `limit`. This includes `/admin/audit-logs`, `/admin/role-assignments` and `/admin/media`, which all lower the limit to 100 the same way. One test runs over every DTO that extends the shared one.
+- AC-595 (BUG-37): When `page` is above 1,000,000, below 1 or not a whole number, then every paginated API answers 400 `VALIDATION_ERROR` on `page`. A page after the last one still answers 200 with an empty list.
+- AC-596 (BUG-38): When the server runs in `Asia/Ho_Chi_Minh` and the database in UTC, or the reverse, then `createdAt` and `updatedAt` of a new row differ from the real time by less than 5 seconds, in the audit log and in at least one table that uses `BaseEntity`; `from` and `to` of the audit log find the right rows; and `lastUsedAt` after migration `0016` equals the sign-in time. With both in UTC nothing changes.
+
+For BUG-38, set the time zone of each database connection to the one of the server, through one shared helper used wherever a connection is opened: the app, the migrations, the memory commands and the seed. Then neither a migration nor a change to `0016` is needed. Do not force the server to UTC: the leaderboard week follows the server's day (`D-62`). Rows already written on developers' machines are not corrected. If this way does not work, tell BA before changing column types.
+
 ### Editing a word that has sources (SEED-02)
 
 - AC-83: When an `ADMIN` changes the CEFR level, IPA or audio, then the old source of that field is dropped and the sources of other fields stay; the new level has `cefrLevelEstimated` `false`. Sending the old value again changes neither the source nor the estimate label.

@@ -8,7 +8,7 @@ Goes with `spec.md` and the other `spec-*.md` files. Common prefix: `/api`.
 - Authentication: `Authorization: Bearer <accessToken>`. Tokens are still returned in the body.
 - Bilingual text (`I18nString`): `{ en: string, vi?: string }`.
 - Time: ISO 8601, UTC.
-- Pagination: `page` starts at 1, default 1; `limit` defaults to 20, **at most 500**. Above that: 400 `VALIDATION_ERROR`. The highest value FE uses today is 500.
+- Pagination: `page` starts at 1, default 1; `limit` defaults to 20, **at most 500**. Above that: 400 `VALIDATION_ERROR`. `page` is at most 1,000,000, and both are whole numbers from 1. The highest value FE uses today is 500.
 - Every id sent in the path, query or body of the vocabulary API (`:id`, `folderId`, `flashcardId`, `wordId`) must be a uuid. A malformed id answers 400 `VALIDATION_ERROR`, not 500. `topic` accepts an id or a name, so this does not apply to it.
 - When a page is opened with a malformed id, FE shows the not-found page, as for 404.
 - FE features do not show errors themselves; `CoreService` shows one message.
