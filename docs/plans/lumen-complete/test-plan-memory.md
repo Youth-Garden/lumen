@@ -1,6 +1,6 @@
 # Memory test plan (MEM-06)
 
-Part of `test-plan.md`; the same rules and environment apply. Source: `spec-memory.md` (AC-141 to AC-191, AC-194 to AC-198, AC-511, AC-512) and "Study and memory" in `api-contract.md`. Written before the code exists.
+Part of `test-plan.md`; the same rules and environment apply. Source: `spec-memory.md` (AC-141 to AC-191, AC-194 to AC-198, AC-511, AC-512, AC-534 to AC-541) and "Study and memory" in `api-contract.md`. Written before the code exists.
 
 ## Independence
 
@@ -19,7 +19,7 @@ Part of `test-plan.md`; the same rules and environment apply. Source: `spec-memo
 | Known sequence (AC-144) | Again, then Good on each due date | The seven intervals in the criterion, fuzz off, in the reference and in the backend's own test |
 | Configuration (AC-145, AC-146) | Change one value in the QA clone; search for imports and formulas | A test turns red; `ts-fsrs` is imported in one class only |
 
-Reviews are sent with a past `reviewedAt` and the real `sentAt`, so months are simulated without waiting or changing clocks.
+Reviews are sent with a past `reviewedAt` and the real `sentAt`, so months are simulated without waiting or changing clocks. The account's creation date is moved back in the test database first, because a review cannot be older than the account (AC-538).
 
 ## 2. From exercise to rating
 
@@ -36,7 +36,11 @@ One request per row of the table in the spec, then the log is read (AC-148). Als
 | Same review 5 times: in a row, at once, across two sessions (AC-162) | 20 | One log row, one change, 1 XP. Closes BUG-16 |
 | 5 different reviews of one word at once (AC-163) | 20 | 5 rows; state equals the reference in `reviewedAt` order |
 | 12 reviews from two devices in random order (AC-164) | 100 | Final state and every `stateBefore`/`stateAfter` equal the ordered run |
-| Late review from before a reset | 10 | Logged, state unchanged |
+| Two reviews with the same `reviewedAt`, in both arrival orders and at once (AC-534) | 20 | The smaller id is applied first; undo accepts only the other |
+| Late review at or before a reset, or at or before the last review of a converted state (AC-538) | 10 | Logged, state unchanged |
+| Review dated before the account existed (AC-538) | 1 | The creation time is used |
+| Review from 40 days ago (AC-536) | 1 | State equals the reference; no XP, minute, streak or heatmap change |
+| Received 72 hours after `reviewedAt`, and 1 ms later, also with a wrong device clock (AC-537) | 1 each | Counts on the day it happened; does not count |
 | Same id in two letter cases: one request, two requests (AC-194) | 1 each | 400 and nothing written; `DUPLICATE` |
 | One deleted word among 20 (AC-165) | 1 | 1 `SKIPPED`, 19 recorded |
 | Device clock 3 hours fast or slow, and a `reviewedAt` in the future (AC-166) | 1 each | Within 5 seconds plus network time; never after the server clock |
@@ -46,7 +50,8 @@ One request per row of the table in the spec, then the log is read (AC-148). Als
 
 - Undo restores state, level, daily counts, "often missed" and `dueAt` exactly; the second undo answers 200 and changes nothing (AC-167).
 - Undo, then grade again on the same day: no second XP (AC-171).
-- Undo a review that is not the latest, one from 25 hours ago, one from another account, an unknown id: 409, 409, 404, 404; the two 404 answers are identical (AC-168, AC-169).
+- Undo a review that is not the latest, one first received 25 hours ago and sent again since, one from another account, an unknown id: 409, 409, 404, 404; the two 404 answers are identical (AC-168, AC-169, AC-535).
+- A review that waited 3 days offline can be undone 1 hour after it arrived (AC-535).
 - Undo and a new review of the same word at the same moment, 20 runs: the result equals one of the two orders, never a mix.
 - Reset a new word, a learned word and a word of another person's folder (AC-170).
 
@@ -63,11 +68,14 @@ One request per row of the table in the spec, then the log is read (AC-148). Als
 
 The server runs three times, with `TZ` set to `UTC`, `Asia/Ho_Chi_Minh` and `America/New_York`. Results must be identical.
 
+Streak and XP on past dates (including AC-173, AC-175 and AC-539 to AC-541) need a fake clock, so they are checked by the backend's tests. QA reads those tests, runs them in the three zones, and breaks the code once to see them fail. The API covers what falls within 72 hours.
+
 | Case | Checked |
 | --- | --- |
 | 23:59 and 00:01 in Ho Chi Minh City (AC-173) | Streak, goal, heatmap, activity list, limits |
 | Monday for the learner, Sunday on the server (AC-511) | Heatmap shows Monday; leaderboard counts last week |
 | New York 2026-03-08 and 2026-11-01, Cairo 2026-04-24 (AC-175) | No missing or double day |
+| Late activity on a missed day, on a day saved by a freeze, on a day already active (AC-539 to AC-541) | Streak, freezes, last active day; more reviews change nothing |
 | Zone changed during the day, both directions (AC-174) | Past days, due times, count of new words |
 | `+07:00`, unknown name, 65 characters, empty (AC-176) | 400 and nothing saved |
 | Three reviews of one word and one of another in a day (AC-512) | One row: `count` 2, 2 XP, 2 minutes |
@@ -104,8 +112,8 @@ Reported: reviews per day, largest day, share of words remembered at the end, da
 
 Close the tab in the middle of a word; two tabs in one session; press keys 1 to 4 quickly several times; change folder while results wait; delete the folder being studied on another device; change the device clock during a session.
 
-## Questions for BA
+## Questions for BA, answered
 
-1. Two different reviews of one word can have the same `reviewedAt`, to the millisecond. Which comes first? AC-163 and AC-164 need a fixed rule, for example by review id.
-2. AC-168 says "older than 24 hours". Is that counted from `reviewedAt` or from `receivedAt`? They differ when results waited offline.
-3. How old may `reviewedAt` be? Without a limit, a learner can send reviews dated last week and fill missing days in the streak, the heatmap and XP.
+1. Same `reviewedAt`: the smaller review id comes first (AC-534).
+2. The 24 hours for undo start when the server first received the review (AC-535).
+3. The schedule accepts a review of any age. XP, minutes, streak, heatmap and ranking count it only within 72 hours, on the day it happened (AC-536 to AC-538).
