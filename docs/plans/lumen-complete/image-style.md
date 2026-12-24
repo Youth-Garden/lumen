@@ -1,7 +1,9 @@
 # Phong cách ảnh minh họa Lumen (IMG-01)
 
 Ngày 2026-12-24. Vai UI. Theo `D-34`, `D-49` và IMG-01 đến IMG-04 trong `backlog.md`.
-Trạng thái: đã so công cụ, chốt phong cách và danh sách thử. **Chưa tạo 20 ảnh**; Lead giao phần tạo.
+Trạng thái: đã so công cụ, chốt phong cách và danh sách thử. Ảnh 19, 20 đã vẽ; ảnh 1 đến 18 đang được làm.
+
+**Cập nhật cùng ngày:** Antigravity hết hạn mức khi chạy đợt thử. Theo `D-34`, 18 ảnh còn lại chuyển sang SVG vẽ tay ở một session khác. Phong cách, bố cục, kích thước và tiêu chí chấm bên dưới vẫn áp dụng; phần prompt dùng làm mô tả hình.
 
 ## 1. Kết luận
 
