@@ -188,7 +188,7 @@ Full rules: `spec-memory.md`.
 
 ### D-80. What are the daily limits?
 
-- **Choice:** 10 new words and 100 reviews per day, editable by the learner. Limits control what is offered, never what is recorded.
+- **Choice:** 10 new words and 100 reviews per day, editable by the learner. Limits control what is offered, never what is recorded. "Study more" adds up to 20 due words, or 10 new words when none is due, each time it is chosen.
 - **Why:** 10 new words fit the 15-minute default goal; unlimited reviews after a break make people quit. The numbers are a BA choice, not measured.
 - **To reverse:** change two constants.
 

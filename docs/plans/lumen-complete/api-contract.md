@@ -700,12 +700,12 @@ In the folder word list and word detail, `memory` **replaces** `masteryScore`, `
 
 | Field | Type | Required | Limits |
 | --- | --- | --- | --- |
-| `mode` | `LEARN`, `REVIEW`, `AHEAD` | Yes | `LEARN`: due and new words. `REVIEW`: due words only. `AHEAD`: learned words that are not due, soonest first |
+| `mode` | `LEARN`, `REVIEW`, `NEW`, `AHEAD` | Yes | `LEARN`: due words, then new words. `REVIEW`: due words only. `NEW`: new words only. `AHEAD`: learned words that are not due, soonest first |
 | `folderId` | uuid | No | A visible folder |
 | `topic` | string | No | Id or name, as in the folder word list. Needs `folderId` |
 | `limit` | integer | No | 1–200, default 20 |
-| `newLimit` | integer | No | 0–100. New words in this session. Default: up to the daily limit |
-| `ignoreDailyLimits` | boolean | No | Default `false`. `true` when the learner chose "Study more" |
+| `newLimit` | integer | No | 0–100. Most new words in a `LEARN` session. Default: up to the daily limit. Other modes ignore it |
+| `ignoreDailyLimits` | boolean | No | Default `false`. `true` for "Study more" (`REVIEW` with `limit=20` if words are due, otherwise `NEW` with `limit=10`) and "Study new words anyway" (`NEW` with `limit=10`). It also lifts the pause in `newPausedReason` |
 
 **Response 200**
 
@@ -749,7 +749,7 @@ An empty list is 200 with `items: []`; the UI explains it from `summary`.
 
 A field that does not belong to the `kind` answers 400. The client never sends a rating for exercises.
 
-**Response 200:** `{ results: { id, wordId, outcome, reason, memory }[] }` in request order.
+**Response 200:** `{ results: { id, wordId, outcome, reason, memory, nextIntervals }[] }` in request order.
 
 | `outcome` | Meaning | Client |
 | --- | --- | --- |
@@ -757,7 +757,9 @@ A field that does not belong to the `kind` answers 400. The client never sends a
 | `DUPLICATE` | This id was recorded before | Same |
 | `SKIPPED` | Not applied. `reason`: `WORD_NOT_AVAILABLE` or `ALREADY_STARTED` | Same |
 
-`memory` is the state after the request, or `null` when the word is not available.
+`memory` is the state after the request, or `null` when the word is not available. `nextIntervals` has the same shape as in the queue and is calculated for that state at the server's current time; it is `null` when `memory` is `null`. The interval recorded later can differ a little, because time has passed; show `memory.intervalDays` for what was recorded.
+
+Review ids are compared without regard to case.
 
 **Errors**
 
@@ -769,7 +771,7 @@ On a network error, 401 or 5xx, the client keeps the results and sends them agai
 
 ## POST /api/vocabulary/study/reviews/:id/undo
 
-**Request:** no body. **Response 200:** `{ wordId, memory }`. Undoing an undone review also answers 200.
+**Request:** no body. **Response 200:** `{ wordId, memory, nextIntervals }`, for the state after undoing. Undoing an undone review also answers 200.
 
 | HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
@@ -840,4 +842,5 @@ The full contract is in `spec-rbac.md`, "API contract", and is binding: permissi
 | 2026-12-24 | Sending a sign-in code answers 503 when the email cannot be sent | BUG-06 | BE, FE, QA |
 | 2026-12-24 | `/overview`: "often missed" uses real wrong answers | BUG-05 | BE, FE, QA |
 | 2026-12-24 | New study queue, reviews, undo, reset, settings and time zone APIs; `memory` replaces the old progress fields; `/due` and the two review APIs are removed | MEM-02, MEM-04 | BE, FE, QA |
+| 2026-12-24 | Sending reviews and undoing also return `nextIntervals`; the queue has a new mode `NEW` | A word graded again in one session needs fresh intervals; during a backlog, due words would fill every place before new words | BE, FE, UI, QA |
 | 2026-12-24 | RBAC contract added by reference to `spec-rbac.md`; `role` leaves user data; words need `vocabulary.*` permissions instead of `ADMIN` | RBAC-BE-02 | BE, FE, QA |

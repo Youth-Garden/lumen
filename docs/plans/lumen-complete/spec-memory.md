@@ -1,7 +1,7 @@
 # Spec: memory algorithm (FSRS)
 
 Author: BA, 2026-12-24. Code read at backend `41218bf`, frontend `ed15d75`.
-Numbers: AC-141 to AC-191, D-74 to D-84. Migrations: `0005` (time zone) and `0010` (memory).
+Numbers: AC-141 to AC-191 and AC-194 to AC-198, D-74 to D-84. Migrations: `0005` (time zone) and `0010` (memory).
 API contract: "Study and memory" in `api-contract.md`. Work items: `MEM-01` to `MEM-06` in `backlog.md`.
 
 Paths: `BE/` = `backend/src/`, `CTX/` = `backend/src/contexts/`, `WEB/` = `frontend/apps/web/src/`.
@@ -166,6 +166,7 @@ These are the intervals of the old levels, so converted words keep their level. 
 
 - A new word counts on the day of its first review. A review counts once per word per day, when the word was in the review stage. Words being learned or relearned always appear and do not count.
 - Limits control what the app **offers**. A review that arrives is always recorded. The learner can choose "Study more" to go past the limit that day.
+- "Study more" starts one session: up to 20 due words if any are left, otherwise up to 10 new words. It can be chosen again and does not change the setting. "Study new words anyway", shown during a backlog, starts up to 10 new words without due words in front of them.
 - Order offered: learning and relearning by due time, then reviews with the highest chance of recall first, then new words in folder and topic order.
 
 ### Long breaks
@@ -191,6 +192,9 @@ A late review from before a reset is logged but does not change the state.
 ### Undo and reset
 
 - The learner can undo the latest review of a word within 24 hours. The state returns to what it was before. The log row stays and is marked `UNDONE`.
+- In a session, undo returns the learner to the step just answered: a flashcard or an introduction with the answer already shown, or the last exercise, empty. Earlier correct exercises of the word are kept. Hints already used still count, because the learner has seen them.
+- The next answer after an undo is a new review with a new id.
+- A review the app has never tried to send can be undone by dropping it from the waiting list. Once a send was tried, even if it seemed to fail, the server may have it. The app then keeps the review, and sends the review, the undo, and any later review of that word in that order.
 - Resetting a word returns it to new. Earlier log rows stay and are marked `RESET`.
 - `UNDONE` rows are left out of every count. `RESET` rows are left out of "often missed".
 
@@ -308,6 +312,7 @@ There is no review history, so the exact FSRS state cannot be known. The library
 ### Repeats, two devices, undo (MEM-02)
 
 - AC-162: When the same review is sent 5 times, one after another or at the same moment, then there is one log row, one state change and at most 1 XP. This closes BUG-16.
+- AC-194: When one request holds the same review id twice, once in upper case and once in lower case, then the answer is 400 and nothing is written. When an id is sent again in another case, then it is a `DUPLICATE`.
 - AC-163: When 5 different reviews of one word arrive at the same moment, then there are 5 log rows and the state equals applying them in `reviewedAt` order.
 - AC-164: When reviews from two devices arrive in any order, then the final state equals the state when they arrive in order. Test with at least 100 random orders.
 - AC-165: When one of 20 reviews is for a deleted word, then that one is `SKIPPED` and the other 19 are recorded.
@@ -341,9 +346,13 @@ There is no review history, so the exact FSRS state cannot be known. The library
 ### Web app (MEM-05)
 
 - AC-186: When flipping a flashcard, then four buttons appear after the answer is shown, each with its next interval from the backend ("10 minutes", "3 days"), and keys 1 to 4 work.
+- AC-195: When a word is graded or an undo succeeds, then the answer carries the next four intervals for the new state, and the buttons show them if the word comes back in the session. Until that answer arrives, for example when offline, the buttons of that word show no interval: never an old one, and never one calculated in the web app.
 - AC-187: When the connection drops during a session, then the learner can continue; the app shows that results are waiting; when it returns, or after closing and reopening the app, they are sent once. Signing in with another account on the device never sends or shows them.
 - AC-188: When a review was just graded, then "Undo" is available until the next word is graded and returns the word to the session.
+- AC-196: When undoing an exercise, then the learner is back at the exercise just answered, empty, with earlier correct exercises of the word kept. Hints already used in that round are still counted in the next review.
+- AC-197: When the server recorded a review but its answer was lost, and the learner then undoes it, then after the connection returns the review is undone on the server too, and a later grade of the word is applied after the undo.
 - AC-189: When the daily limit is reached or new words are paused because of overdue reviews, then the app says which, and offers "Study more".
+- AC-198: When choosing "Study more", then up to 20 due words are offered, or up to 10 new words when none is due. When choosing "Study new words anyway" with 300 words due, then up to 10 new words are offered and no due word. The saved limits do not change.
 - AC-190: When opening study settings, then the learner can change both limits and the time zone mode; errors appear under the field.
 - AC-191: When looking at the app in both languages, then no text mentions "temporary memory", 6 correct answers, or fixed intervals. The plant dialog (`intervalNote` in `vi.json` and `en.json` says 2 hours to 5 days) explains the new levels.
 
