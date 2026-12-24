@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff | Lumen</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="staff">
+<div id="app"></div>
+<script src="admin.js"></script>
+<script>
+// ?state=view|add|roles|lock. AC-356: everything here also works at 375 px.
+const pageTitle = () => t('Nhân sự', 'Staff');
+const roleName = { ADMIN: () => t('Quản trị viên', 'Administrator'), CS: () => t('Chăm sóc khách hàng', 'Customer support'), CONTENT: () => t('Nội dung', 'Content'), MARKETING: () => t('Tiếp thị', 'Marketing') };
+const staff = [{ id: 0, name: 'An', email: 'an@lumen.test', roles: ['ADMIN'], me: true }, { id: 1, name: 'Bình', email: 'binh@lumen.test', roles: ['CONTENT', 'MARKETING'] }, { id: 2, name: 'Chi', email: 'chi@lumen.test', roles: ['CS'] }, { id: 3, name: 'Dung', email: 'dung@lumen.test', roles: ['CONTENT'], locked: true }];
+function mount(main) {
+  main.innerHTML = `<div class="head"><div><h1>${pageTitle()}</h1><p class="sub">${t('Những người có ít nhất một vai.', 'People who have at least one role.')}</p></div><button class="btn pri" id="add">${icon('plus')}${t('Gán vai', 'Assign a role')}</button></div>
+  <section class="card" aria-label="${pageTitle()}"><div class="bar"><label class="field">${icon('search')}<span class="sr">${t('Tìm tên hoặc email', 'Search name or email')}</span><input type="search" placeholder="${t('Tìm tên hoặc email', 'Search name or email')}"></label><select class="sel hide-m" aria-label="${t('Vai', 'Role')}"><option>${t('Mọi vai', 'All roles')}</option>${Object.values(roleName).map((name) => `<option>${name()}</option>`).join('')}</select><button class="icon only-m" aria-label="${t('Bộ lọc', 'Filters')}">${icon('filter')}</button></div>
+  <table><thead><tr><th scope="col">${t('Người', 'Person')}</th><th scope="col" class="hide-m">${t('Vai', 'Roles')}</th><th class="act"><span class="sr">${t('Thao tác', 'Actions')}</span></th></tr></thead><tbody>${staff.map((person) => { const badges = `<div class="chips">${person.roles.map((role) => badge('', '', roleName[role]())).join('')}${person.locked ? badge('err', 'lock', t('Đã khóa', 'Locked')) : ''}</div>`; return `<tr><td><b style="font-weight:600">${person.name}</b>${person.me ? ` <span class="sub">(${t('bạn', 'you')})</span>` : ''}<div class="small sub">${person.email}</div><div class="only-m" style="margin-top:6px">${badges}</div></td><td class="hide-m">${badges}</td><td class="act">${person.me ? '' : `<button class="btn" data-manage="${person.id}" aria-label="${t('Quản lý', 'Manage')} ${person.name}">${t('Quản lý', 'Manage')}</button>`}</td></tr>`; }).join('')}</tbody></table></section><div id="slot"></div>`;
+  main.querySelectorAll('[data-manage]').forEach((button) => { button.onclick = () => manage(staff[button.dataset.manage]); });
+  $('#add').onclick = assign;
+}
+const again = () => mount($('#main'));
+function show(id, title, body) { $('#slot').innerHTML = dialog(id, title, body); $(`#${id}`).showModal(); }
+const options = (skip = []) => Object.entries(roleName).filter(([role]) => !skip.includes(role)).map(([role, name]) => `<option value="${role}">${name()}</option>`).join('');
+function assign() {
+  show('as', t('Gán vai', 'Assign a role'), `<div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="off" aria-describedby="em-h"><span class="h" id="em-h">${t('Người này phải đăng nhập Lumen ít nhất một lần.', 'This person must have signed in to Lumen once.')}</span></div><div class="f"><label for="ro">${t('Vai', 'Role')}</label><select id="ro">${options()}</select></div><button class="btn pri" id="go">${t('Gán vai', 'Assign')}</button>`);
+  $('#go').onclick = () => { const person = staff.find((item) => item.email === $('#em').value.trim().toLowerCase()), role = $('#ro').value; if (!person || person.me) { $('#em').setAttribute('aria-invalid', 'true'); $('#em-h').className = 'h err'; $('#em-h').textContent = person ? t('Bạn không thể đổi vai của chính mình.', 'You cannot change your own roles.') : t('Không có tài khoản nào dùng email này.', 'No account uses this email.'); $('#em').focus(); return; } if (!person.roles.includes(role)) person.roles.push(role); again(); toast(t('Đã gán vai', 'Role assigned')); };
+}
+function manage(person) {
+  show('mg', person.name, `<p class="sub" style="overflow-wrap:anywhere">${person.email}</p><div><b>${t('Vai', 'Roles')}</b><div class="chips" style="margin-top:8px">${person.roles.map((role) => `<span class="badge">${roleName[role]()}<button class="rm" data-remove="${role}" aria-label="${t('Gỡ vai', 'Remove role')} ${roleName[role]()}">${icon('x')}</button></span>`).join('') || `<span class="sub">${t('Không còn vai nào', 'No roles left')}</span>`}</div></div>
+    <div class="f"><label for="more">${t('Thêm vai', 'Add a role')}</label><div class="row" style="flex-wrap:nowrap"><select id="more">${options(person.roles)}</select><button class="btn" id="plus" style="width:auto">${t('Thêm', 'Add')}</button></div></div><button class="btn bad" id="lock">${icon('lock')}${person.locked ? t('Mở khóa tài khoản', 'Unlock account') : t('Khóa tài khoản', 'Lock account')}</button>`);
+  $('#mg').querySelectorAll('[data-remove]').forEach((button) => { button.onclick = () => remove(person, button.dataset.remove); });
+  $('#plus').onclick = () => { person.roles.push($('#more').value); again(); manage(person); toast(t('Đã thêm vai', 'Role added')); };
+  $('#lock').onclick = () => { if (person.locked) { person.locked = false; again(); toast(t('Đã mở khóa', 'Account unlocked')); } else lock(person); };
+}
+function remove(person, role) {
+  show('rm', t(`Gỡ vai "${roleName[role]()}"?`, `Remove "${roleName[role]()}"?`), `<p>${t(`${person.name} mất các quyền của vai này ngay lập tức.`, `${person.name} loses the permissions of this role right away.`)}${person.roles.length === 1 ? ` ${t('Đây là vai cuối cùng, nên người này không vào được trang quản trị nữa.', 'It is their last role, so they can no longer open the admin app.')}` : ''}</p><button class="btn bad" id="yes">${t('Gỡ vai', 'Remove role')}</button>`);
+  $('#yes').onclick = () => { person.roles = person.roles.filter((item) => item !== role); again(); toast(t('Đã gỡ vai', 'Role removed')); };
+}
+function lock(person) {
+  show('lk', t(`Khóa tài khoản của ${person.name}?`, `Lock ${person.name}'s account?`), `<p>${t('Người này bị đăng xuất ngay trên mọi thiết bị và không đăng nhập lại được cho tới khi mở khóa.', 'They are signed out everywhere right away and cannot sign in until unlocked.')}</p><div class="f"><label for="why">${t('Lý do', 'Reason')}</label><select id="why"><option>${t('Bảo mật', 'Security')}</option><option>${t('Lạm dụng', 'Abuse')}</option><option>${t('Người dùng yêu cầu', 'Requested by the person')}</option><option>${t('Khác', 'Other')}</option></select></div><button class="btn bad" id="yes">${icon('lock')}${t('Khóa tài khoản', 'Lock account')}</button>`);
+  $('#yes').onclick = () => { person.locked = true; again(); toast(t('Đã khóa tài khoản', 'Account locked')); };
+}
+const baseShell = shell;
+shell = () => { baseShell(); const state = query.get('state'); if (state === 'add') assign(); if (state === 'roles') manage(staff[1]); if (state === 'lock') lock(staff[1]); };
+shell();
+</script>
+</body>
+</html>

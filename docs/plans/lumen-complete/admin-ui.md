@@ -15,6 +15,10 @@ Open the files in `admin-mockup/` directly in a browser. No build or server is n
 | `vocabulary.html` | Data table with search, filters, sort, selection, paging and every state | `state=data\|loading\|empty\|error\|denied\|readonly`, `selected=1` |
 | `review.html` | Reviewing AI translations with the keyboard | `mode=edit\|reject` |
 | `roles.html` | Roles and the permission table. The four roles and 49 permissions are real; people counts are samples | `changed=1` |
+| `word.html` | Word editor: definitions, examples, sources, synonyms, save bar, delete | `state=edit\|error\|conflict\|delete` |
+| `folder.html` | Folder list, and one folder with topics and words | `state=list\|view\|add` |
+| `media.html` | Images and audio, uploads with one error per file, file details | `state=view\|upload\|detail`, `tab=audio` |
+| `staff.html` | People with roles: assign, remove, lock an account | `state=view\|add\|roles\|lock` |
 
 All pages also take `theme=light|dark` and `lang=vi|en`. The dashed strip at the bottom of the vocabulary page only switches mockup states; it is not part of the product.
 
@@ -230,7 +234,7 @@ Goal: a reviewer works through a long queue without the mouse, and still sees en
 
 ## 10. Folders, media and dictation
 
-These have no mockup yet. They use the table, forms and dialogs above.
+Folders and media are drawn in `folder.html` and `media.html`. Dictation has no mockup; it uses the table, forms and dialogs above.
 
 - **Folder page:** cover, name and description first, then topics, then the word table. Topics are a list with up and down buttons, the number of words and an action menu. Choosing a topic filters the word table.
 - **Add words:** a dialog with search, results with checkboxes, and a topic field. Words already in the folder are marked and cannot be ticked.
@@ -251,11 +255,13 @@ These have no mockup yet. They use the table, forms and dialogs above.
 - A permission the person does not have is locked with a tooltip: "You can only grant permissions you have yourself."
 - "Review and save" lists each added and removed permission and the number of people affected. When `vocabulary.delete` is added, it warns that deleting a word also deletes learners' progress on it.
 - Switching roles with unsaved changes is blocked with a message.
-- Below 768 px the permissions are a read-only list. Editing the full table on a phone is error-prone; roles are rarely changed.
+- Below 768 px the permissions are a read-only list with no edit or save control, and one line says that editing needs a wider screen (D-143, AC-355). Unsaved changes are kept when the window narrows and come back when it widens.
 
 **Staff**
 - A table of people with their roles as badges. "Add" opens a dialog with an exact email and a role. A person can have several roles, so adding never replaces.
 - The person's own row says "You" and has no action.
+- "Manage" opens one dialog: remove a role, add a role, lock or unlock the account. It is the same at 375 px (AC-356). Removing the last role says that the person can no longer open the admin app.
+- Locking needs `user.lock` and a reason. `/users/$userId` uses the same lock dialog.
 
 **Audit log**
 - Read only. Columns: time, person, action, target. Newest first; headers do not sort.
@@ -321,8 +327,8 @@ Use existing components with their variants. Do not override their look with cla
 
 ## 15. What was checked
 
-The mockups ran in headless Edge in ten views at 1440, 1024 and 375 px, in a mix of themes and languages. No sideways overflow, no text under 12 px and no console error. Search, sort, selection, read-only mode, every review key, bulk approve and its undo, the permission links, the save dialog and the phone menu worked.
+The mockups ran in headless Edge. The first three pages were checked in ten views at 1440, 1024 and 375 px. The word, folder, media and staff pages, plus roles with unsaved changes, were checked in 96 views: 375, 768 and 1440 px, Vietnamese in light and English in dark. No sideways overflow, no text under 12 px, no cut button and no console error. Buttons on the four newer pages are at least 44 px high at 375 px.
 
-Not checked: real data and response times, screen readers, a real phone, 768 px, and an automated accessibility scan. Not drawn: word editor, folders, media, dictation, staff, audit log, users, marketing, overview, settings and import.
+These worked at 375 px: assign a role, remove a role, lock an account. The permission table had no edit control at 375 px and kept its unsaved changes when widened again.
 
-**One point for BA:** the role table is read only below 768 px (section 11). If AC-267 also covers roles, it needs a different layout for phones.
+Not checked: real data and response times, screen readers, a real phone, and an automated accessibility scan. Not drawn: dictation, audit log, learners, marketing, overview, settings and import.

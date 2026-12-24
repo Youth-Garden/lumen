@@ -30,14 +30,14 @@ function navigation() {
   <h3>${t('Nội dung', 'Content')}</h3>
   ${link('words', 'book', t('Từ vựng', 'Vocabulary'), 'vocabulary.html')}
   ${link('review', 'sparkles', t('Duyệt nội dung', 'Review'), 'review.html', 128)}
-  ${link('folders', 'folder', t('Thư mục và chủ đề', 'Folders and topics'))}
-  ${link('media', 'image', t('Ảnh và âm thanh', 'Images and audio'))}
+  ${link('folders', 'folder', t('Thư mục và chủ đề', 'Folders and topics'), 'folder.html?state=list')}
+  ${link('media', 'image', t('Ảnh và âm thanh', 'Images and audio'), 'media.html')}
   ${link('dictation', 'headphones', t('Bài nghe chép', 'Dictation'))}
   <h3>${t('Người dùng', 'Users')}</h3>
   ${link('users', 'users', t('Người học', 'Learners'))}
   <h3>${t('Phân quyền', 'Access')}</h3>
   ${link('roles', 'shield', t('Vai và quyền', 'Roles and permissions'), 'roles.html')}
-  ${link('staff', 'users', t('Nhân sự', 'Staff'))}
+  ${link('staff', 'users', t('Nhân sự', 'Staff'), 'staff.html')}
   ${link('audit', 'clock', t('Nhật ký thao tác', 'Audit log'))}
   <h3>${t('Tiếp thị', 'Marketing')}</h3>
   ${link('campaigns', 'send', t('Chiến dịch', 'Campaigns'))}
@@ -70,6 +70,8 @@ document.addEventListener('click', (event) => {
   if (event.target.tagName === 'DIALOG') event.target.close();
   if (action === 'close') event.target.closest('dialog').close();
 });
+// Shared dialog markup. No Cancel button: X and Escape close it.
+const dialog = (id, title, body) => `<dialog id="${id}" aria-labelledby="${id}-t"><h2 id="${id}-t"><span>${title}</span><button class="icon" data-do="close" aria-label="${t('Đóng', 'Close')}">${icon('x')}</button></h2><div class="dlg">${body}</div></dialog>`;
 const say = (text) => { $('#live').textContent = text; };
 let toastTimer;
 function toast(text, undo) {

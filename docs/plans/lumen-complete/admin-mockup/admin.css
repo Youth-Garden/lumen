@@ -153,3 +153,42 @@ dl.keys{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin-top:16p
  .foot .pages .n{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* forms, folder, media, staff */
+.narrow{max-width:720px}
+.sec{padding:20px 0 8px}.sec+.sec{border-top:1px solid color-mix(in srgb,var(--border) 55%,transparent);margin-top:16px}
+.sec>h2{margin-bottom:12px}
+.f{display:grid;gap:4px;align-content:start;min-width:0}.f>label,.f>.lab{font-weight:600}
+.f input:not([type=checkbox]),.f select{height:36px;width:100%;border-radius:14px;border:1px solid var(--input);background:var(--card);padding:0 12px}
+.f [aria-invalid=true]{border-color:var(--destructive)}
+.f .h{font-size:12px;color:var(--muted-foreground)}.f .h.warn{color:var(--warning)}.f .h.err{color:var(--destructive)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-bottom:12px}.g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px 16px;margin-bottom:12px}
+.def{padding:12px 0}.def+.def{border-top:1px solid color-mix(in srgb,var(--border) 55%,transparent)}
+.def>.r{display:flex;align-items:center;gap:4px;margin-bottom:8px}.def>.r .sp{flex:1}
+.exs{padding-left:20px;margin-top:4px}
+.errs{padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--destructive) 8%,transparent);color:var(--destructive);margin:12px 0}.errs a{text-decoration:underline}
+.pic{border-radius:16px;object-fit:cover;background:var(--muted)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fold{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.topics{padding:8px;list-style:none;display:grid;gap:2px}
+.topics li{display:flex;align-items:center;border-radius:14px}.topics li:hover{background:color-mix(in srgb,var(--muted) 50%,transparent)}
+.topics li[data-on]{background:color-mix(in srgb,var(--primary) 18%,transparent)}
+.topics .n{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:8px}.topics .icon{width:32px;height:36px}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:4px 16px 16px}
+.media button{text-align:left;border-radius:16px;min-width:0}.media .pic{width:100%;aspect-ratio:1;display:block;margin-bottom:6px}.media b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drop{display:grid;justify-items:center;gap:4px;width:100%;padding:20px;border-radius:24px;border:1.5px dashed var(--input);text-align:center;margin-bottom:12px}.drop:hover{background:color-mix(in srgb,var(--primary) 8%,transparent)}
+.up{padding:4px 16px;margin-bottom:12px}.up li{display:flex;align-items:center;gap:12px;min-height:48px;flex-wrap:wrap}.up ul{list-style:none;padding:0}.up .n{flex:1;min-width:140px}
+progress{accent-color:var(--primary-strong);width:120px}
+.tabs{display:flex;gap:4px;margin-bottom:12px}.tabs button{height:36px;padding:0 14px;border-radius:12px;font-weight:600;color:var(--muted-foreground)}.tabs [aria-selected=true]{background:var(--card);color:var(--foreground)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.badge .rm{display:grid;place-items:center;width:24px;height:24px;margin-right:-8px;border-radius:99px}.badge .rm:hover{background:var(--muted)}
+.dlg{display:grid;gap:12px;margin-top:12px}.dlg .btn{width:100%}
+@media(max-width:767px){
+ .g2,.g3,.fold{grid-template-columns:minmax(0,1fr)}.f input:not([type=checkbox]),.f select,textarea{min-height:44px;font-size:16px}
+ .media{grid-template-columns:1fr 1fr;padding:4px 12px 12px}.exs{padding-left:12px}.topics .icon,.badge .rm{width:44px;height:44px}.badge:has(.rm){height:44px}.tabs button{min-height:44px}.save .btn{flex:1}
+}
+.save[hidden]{display:none}.errs a{display:inline-block;padding:4px 0}
+@media(max-width:1199px){.fold{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767px){.topics .n{min-height:44px}td .term{min-height:44px}td a.term{min-height:0}.errs a{padding:12px 0}.tabs button,[role=tab]{min-height:44px}}
+.head>.pic+div{flex:1;min-width:200px}
+@media(max-width:767px){.bar:not(.bulk)>.sp{display:none}.bar>.field{flex:1 1 160px}}
+@media(max-width:767px){.rl button{min-height:44px}}

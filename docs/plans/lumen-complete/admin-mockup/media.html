@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images and audio | Lumen</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="media">
+<div id="app"></div>
+<script src="admin.js"></script>
+<script>
+// ?state=view|upload|detail and ?tab=audio
+const state = query.get('state') || 'view';
+let audio = query.get('tab') === 'audio', uploading = state === 'upload';
+const pageTitle = () => t('Ảnh và âm thanh', 'Images and audio');
+const files = [['book', 9, 1], ['guitar', 8, 1], ['laptop', 6, 1], ['elephant', 9, 0], ['clock', 8, 1], ['lamp', 5, 0], ['star', 5, 0], ['tree', 7, 1]];
+const used = (value) => (value ? badge('ok', 'check', t('Đang dùng', 'In use')) : badge('', '', t('Chưa dùng', 'Not used')));
+function mount(main) {
+  main.innerHTML = `<div class="head"><div><h1>${pageTitle()}</h1><p class="sub">${t('File được tải lên từ trang quản trị.', 'Files uploaded through the admin app.')}</p></div></div>
+  <div class="tabs" role="tablist" aria-label="${t('Loại file', 'File type')}">${[[false, t('Ảnh', 'Images')], [true, t('Âm thanh', 'Audio')]].map(([value, label]) => `<button role="tab" aria-selected="${audio === value}" tabindex="${audio === value ? 0 : -1}" data-tab="${value}">${label}</button>`).join('')}</div>
+  <button class="drop" id="pick">${icon('plus')}<b>${t('Chọn file hoặc kéo thả vào đây', 'Choose files or drop them here')}</b><span class="small sub">${audio ? t('MP3, tối đa 1 MB mỗi file', 'MP3, up to 1 MB each') : t('PNG, JPEG hoặc WebP, tối đa 5 MB mỗi file', 'PNG, JPEG or WebP, up to 5 MB each')}</span></button>
+  ${uploading ? `<section class="card up" aria-label="${t('Đang tải lên', 'Uploads')}"><ul><li><span class="n">chair.png</span>${badge('ok', 'check', t('Xong', 'Done'))}</li><li><span class="n">window.jpg</span><progress max="100" value="60" aria-label="window.jpg"></progress><span class="small sub num">60%</span></li><li><span class="n">poster.svg<br><span class="small" style="color:var(--destructive)">${t('Không nhận file SVG. Hãy dùng PNG, JPEG hoặc WebP.', 'SVG is not accepted. Use PNG, JPEG or WebP.')}</span></span><button class="btn ghost" id="hide">${t('Bỏ qua', 'Dismiss')}</button></li><li><span class="n">garden.png<br><span class="small" style="color:var(--destructive)">${t('Mất kết nối khi đang tải.', 'The connection was lost.')}</span></span><button class="btn">${icon('refresh')}${t('Thử lại', 'Try again')}</button></li></ul></section>` : ''}
+  <section class="card" role="tabpanel" aria-label="${audio ? t('Âm thanh', 'Audio') : t('Ảnh', 'Images')}"><div class="bar"><label class="field">${icon('search')}<span class="sr">${t('Tìm tên file', 'Search file name')}</span><input type="search" placeholder="${t('Tìm tên file', 'Search file name')}"></label><select class="sel hide-m" aria-label="${t('Tình trạng', 'Usage')}"><option>${t('Dùng và chưa dùng', 'Used and not used')}</option><option>${t('Đang dùng', 'In use')}</option><option>${t('Chưa dùng', 'Not used')}</option></select><select class="sel hide-m" aria-label="${t('Sắp xếp', 'Sort')}"><option>${t('Mới nhất', 'Newest')}</option><option>${t('Nặng nhất', 'Largest')}</option></select><button class="icon only-m" aria-label="${t('Bộ lọc', 'Filters')}">${icon('filter')}</button></div>
+  ${audio ? `<table><thead><tr><th scope="col">${t('File', 'File')}</th><th scope="col" class="hide-m">${t('Dung lượng', 'Size')}</th><th scope="col">${t('Tình trạng', 'Usage')}</th></tr></thead><tbody>${files.slice(0, 5).map(([name, size, isUsed]) => `<tr><td><div class="row" style="gap:4px;flex-wrap:nowrap"><button class="icon" aria-label="${t('Nghe', 'Play')} ${name}-us.mp3">${icon('volume')}</button><button class="term" data-open="${name}" data-used="${isUsed}">${name}-us.mp3</button></div></td><td class="hide-m sub num">${size + 4} KB</td><td>${used(isUsed)}</td></tr>`).join('')}</tbody></table>`
+    : `<div class="media">${files.map(([name, size, isUsed]) => `<button data-open="${name}" data-used="${isUsed}"><img class="pic" src="img/${name}.webp" alt=""><b>${name}.webp</b><span class="small sub num">${size} KB · ${isUsed ? t('đang dùng', 'in use') : t('chưa dùng', 'not used')}</span></button>`).join('')}</div>`}
+  <div class="foot"><span class="sub num">1–${audio ? 5 : 8} ${t('trong', 'of')} ${audio ? 5 : 8} ${t('file', 'files')}</span></div></section><div id="detail"></div>`;
+  main.querySelectorAll('[data-tab]').forEach((button) => { button.onclick = () => { audio = button.dataset.tab === 'true'; uploading = false; mount(main); $('[role=tab][aria-selected=true]').focus(); }; button.onkeydown = (event) => { if (/^Arrow(Left|Right)$/.test(event.key)) $('[role=tab][aria-selected=false]').click(); }; });
+  main.querySelectorAll('[data-open]').forEach((button) => { button.onclick = () => open(button.dataset.open, button.dataset.used === '1'); });
+  $('#pick').onclick = () => { uploading = true; mount(main); $('#pick').focus(); }; if ($('#hide')) $('#hide').onclick = (event) => { event.target.closest('li').remove(); $('#pick').focus(); };
+  if (state === 'detail') open('book', true);
+}
+function open(name, isUsed) {
+  $('#detail').innerHTML = dialog('dt', audio ? `${name}-us.mp3` : `${name}.webp`, `${audio ? `<button class="btn">${icon('volume')}${t('Nghe', 'Play')}</button>` : `<img class="pic" src="img/${name}.webp" alt="" style="width:200px;justify-self:center">`}<p class="sub">${audio ? 'MP3' : '512×512, WebP'} · ${t('tải lên 24/12/2026', 'uploaded 24 Dec 2026')}</p><div><b>${t('Đang dùng ở', 'Used in')}</b><p>${isUsed ? `<a class="term" href="word.html">${t('Từ', 'Word')}: ${name}</a>` : t('Chưa dùng ở đâu.', 'Not used anywhere.')}</p></div>${isUsed ? `<p class="small sub">${t('Gỡ file khỏi những nơi trên rồi mới xóa được.', 'Remove it from the places above before deleting it.')}</p>` : `<button class="btn bad">${icon('trash')}${t('Xóa file', 'Delete file')}</button>`}`);
+  $('#dt').showModal();
+}
+shell();
+</script>
+</body>
+</html>
