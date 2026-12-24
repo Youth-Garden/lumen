@@ -29,7 +29,7 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | FEAT-01, backend | BE `60f266d` | Pass |
 | FEAT-09 | BE `60f266d` | Pass |
 | MEM-01 | BE `b1fdb89` | Pass; AC-147 waits for BASE-03 |
-| MEM-03 | BE `b1fdb89` | Fail: QA-N11. AC-185 not built |
+| MEM-03 | BE `b1fdb89` | Fail: BUG-25. AC-185 belongs to MEM-02 (`D-180`) |
 | SEED-12-BE | BE `b1fdb89` | Pass; loading the seed again waits for SEED-05 |
 | UI-01a | FE `ed15d75` | 1440 px looks right in both themes and languages; contrast in the browser not measured yet |
 
@@ -41,6 +41,7 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | FE `ed15d75` | Lint, tsc, format, build clean. 56 files, 250 tests pass |
 | FE `27abf77` | Lint, tsc, format, build clean. 58 files, 259 tests pass |
 | FE `a1f22bc` | Format fails on `LEARNING_FLOW_SPEC.md`; the rest is clean. 69 files, 403 tests pass |
+| FE `d5e6456` | Lint, tsc, format, build clean. 71 files, 415 tests pass |
 | BE `60f266d` | ESLint fails on one unused import in `email-otp-login.spec.ts`; the rest is clean. 46 suites, 392 tests pass. Integration: 6 suites, 32 tests pass |
 | BE `b1fdb89` | Same ESLint error; the rest is clean. 47 suites, 403 tests pass. Integration: 8 suites, 52 tests pass |
 
@@ -97,7 +98,7 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 - **BUG-15:** 60 deletions while 8 cards were being added: only 201 and 404, no orphan card.
 - **FEAT-09, migrations `0008` and `0010`:** an empty database, a copy with data at `0006`, and `0005`, `0007`, `0009` added later. 22 checks pass. API answers were the same before and after on the QA data.
 - **MEM-01:** 500 histories with 7,475 reviews equal the library exactly, with the state saved as JSON between steps.
-- **MEM-03:** all rows of the conversion table, merged folders, a stop halfway, going back after a review and a reset. One learner with 4,300 words converts; with 4,400 the command stops (QA-N11).
+- **MEM-03:** all rows of the conversion table, merged folders, a stop halfway, going back after a review and a reset. One learner with 4,300 words converts; with 4,400 the command stops (BUG-25). Two conversions at once is a known limit (`D-181`).
 - **SEED-12-BE:** the four word APIs return the field; wrong values and an object on the first definition give 400.
 
 ## Bugs found
@@ -113,7 +114,7 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | BUG-18 (QA-N07) | Two tabs: a refresh in the second tab 2 or 12 seconds later answers 401 and both tabs are signed out | Major | FE `ed15d75` |
 | BUG-19 (QA-N08) | A server or network failure looks like "Page Not Found" or an empty list | Medium | FE `ed15d75` |
 | BUG-21 (QA-N10) | The sign-in email shows the code as a broken "Verify Email" link | Medium | BE `60f266d` |
-| QA-N11 | `memory:convert` stops for a learner with more than about 4,300 words; later learners are not converted | Medium | BE `b1fdb89` |
+| QA-N11 (BUG-25) | `memory:convert` stops for a learner with more than about 4,300 words; later learners are not converted | Medium | BE `b1fdb89` |
 | BUG-20 (QA-N09) | If registered, `/sw.js` makes `/` and `/login` fail with `ERR_FAILED`. The app does not register it today | Minor | FE `ed15d75` |
 
 For BUG-18 the expired token was simulated by answering 401 to the old access token; the refresh itself used the real server.
@@ -134,7 +135,11 @@ For BUG-18 the expired token was simulated by answering 401 to the old access to
 - Six folder covers pass as images. On the card, a long name crosses the drawing and contrast drops to 2.5 to 3.8 (IMG-05).
 - All 35 topic images pass at 96, 64 and 40 px on both themes. They were checked in a rendered copy of the card, not in the app.
 - `describing`, `objects` and `grammar` were redrawn and pass again.
-- Word images: all 301 were viewed. 297 pass. These 4 need another drawing: `screen` (a projection screen, but the meaning is a display), `ocean` (reads as a blue ball), `magazine` (looks like a book), `basketball` (only a ball).
+- Word images: all 301 pass. `screen`, `ocean`, `magazine` and `basketball` were redrawn and pass at large size, 64 and 40 px on both themes.
+- `handoff.json`: 35 topics and 301 words, equal to the list. Every file matches its sha256 and size, is a 512 x 512 WebP and has its SVG source.
+- All 336 English alt texts were read: each fits its image and the meaning of the word.
+- The alt text contains the word itself in 285 of 301 images. An exercise that asks which word an image shows must not use this alt, because a screen reader would read out the answer. It needs a neutral alt, such as "Picture for this question".
+- Not checked yet: the images inside the running app.
 - Images appear only on the word card and in the answer feedback, so no multiple-choice question depends on one. Wrong options are picked at random from the same topic; a future image question must keep the words of one group below apart.
 
 ### Words whose images are easy to confuse

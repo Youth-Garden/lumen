@@ -85,11 +85,14 @@ Streak and XP on past dates (including AC-173, AC-175 and AC-539 to AC-541) need
 
 A database with every row of the conversion table, a word in three folders with different levels, a level 5 word on each side of 90 days, and a learner with no progress.
 
-1. Start the app before converting: it stops and names the command (AC-185).
+1. Start the app before converting: it stops and names the command (AC-185, checked with MEM-02).
 2. `--dry-run`: database dump unchanged, counts printed (AC-183).
 3. Convert: stage, level and interval per row, due time equal to the millisecond, learned words per learner equal (AC-179 to AC-181).
 4. Stop it halfway with a kill, run it again, then once more (AC-182).
 5. Review, reset and undo some words, go back, start the old build, compare every row (AC-184).
+6. One learner with 10,000 words, and others after that learner: all 10,000 states exist and equal the table, and the later learners are converted too (AC-577). Also 4,300, 4,400 and an exact multiple of the batch size, and one more.
+7. A trigger makes a later batch of one learner fail: that learner has no new state and no conversion is recorded, earlier learners stay converted, and running it again finishes (AC-578).
+8. Review all 10,000 words of one learner, then go back: the command finishes and every row is compared as in step 5 (AC-579).
 
 ## 8. Simulation
 

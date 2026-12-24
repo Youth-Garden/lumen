@@ -137,6 +137,20 @@ An error is repeated when a rule, script or source causes it, or when 3 words of
 
 The reviewer is not the author. Passing this check does not change the "not reviewed by a person" label.
 
+### Admin app
+
+The other criteria of `spec-admin.md` are planned when the first admin screen is ready. These come from the review of the mockups.
+
+| AC | Check |
+| --- | --- |
+| 358 | Give the second definition its own IPA and save: the word's IPA in the database is unchanged. Move that definition to first place by button, keyboard and drag: the form explains it and no request is sent. Clear the IPA, then move it: saving works |
+| 359 | With a `sourceRef`: change the English, delete the definition, delete one example: the seed line shows before saving. Change only the Vietnamese, or change the English and put it back: no line. Without a `sourceRef`: never |
+| 360 | Choose files by button and by drop without a purpose: no request in the network log. Marketing sees only the banner image, and another preset sent directly gives 403 (AC-308) |
+| 361 | Change permissions in one role, narrow from 1440 to 375 px, open and read another role, widen again: the count shows and the changes are kept. Also with a zoom of 200% |
+| 362 | Banner and notification inside a campaign: only its audience shows. Move it to another campaign, change the campaign's audience while the form is open, and send another audience directly to the API |
+| 363 | Published banner one minute before the start, at the start, at the end and one minute after: "Upcoming", "Running", "Ended". Repeat with the browser in another time zone |
+| 364 | Accounts missing only `vocabulary.review`, only `folder.update`, and both: the choice is absent. The same import sent directly gives 403 and creates nothing |
+
 ## Gates
 
 | Gate | Condition |
