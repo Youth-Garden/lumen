@@ -62,7 +62,7 @@ function endings() {
   return {
     'new-limit': () => ending('empty-due', t('Bạn đã học đủ 10 từ mới hôm nay', 'You have learned your 10 new words today'), [t('Từ mới tiếp theo sẽ có vào ngày mai.', 'More new words will be ready tomorrow.')], [done, more]),
     'review-limit': () => ending('empty-due', t('Bạn đã ôn đủ 100 từ hôm nay', 'You have reviewed 100 words today'), [t('Còn 200 từ đến hạn, sẽ chia ra các ngày tới. Bạn không mất tiến độ.', '200 due words are left. They are spread over the next days and you keep your progress.')], [done, moreDue]),
-    backlog: () => ending('empty-due', t('Từ mới đang tạm dừng', 'New words are paused'), [t('Bạn có 300 từ đến hạn, nhiều hơn mức 100 từ mỗi ngày. Ôn bớt trước thì dễ nhớ hơn.', 'You have 300 due words, more than your 100 per day. Reviewing some first makes them easier to keep.')], [[t('Ôn từ đến hạn', 'Review due words'), 'front'], [t('Vẫn học từ mới', 'Study new words anyway'), 'intro', fresh]]),
+    backlog: () => ending('empty-due', t('Hôm nay ôn từ cũ trước', 'Reviews come first today'), [t('300 từ đã đến lúc ôn. Ôn trước thì bạn giữ được những từ đã học. Khi còn 100 từ trở xuống, từ mới sẽ tự quay lại.', '300 words are ready to review. Reviewing them first keeps what you have learned. New words come back by themselves at 100 or fewer.')], [[t('Ôn từ đến hạn', 'Review due words'), 'front'], [t('Vẫn học từ mới', 'Study new words anyway'), 'intro', fresh]]),
     both: () => ending('empty-due', t('Hôm nay bạn đã học đủ', 'You are done for today'), [t('Đã ôn 100 từ và học 10 từ mới. Còn 40 từ đến hạn cho các ngày tới.', '100 words reviewed and 10 new words learned. 40 due words are left for the next days.')], [done, moreDue]),
     none: () => ending('empty-due', t('Không có từ cần ôn', 'Nothing to review'), [t('Các từ của bạn chưa đến lúc ôn lại.', 'Your words are not due yet.')], [[t('Học từ mới', 'Learn new words'), 'intro'], [t('Ôn trước hạn', 'Review early'), 'front']]),
     'new-off': () => ending('empty-due', t('Bạn đang tắt từ mới', 'New words are turned off'), [t('Giới hạn từ mới mỗi ngày đang là 0.', 'Your daily limit for new words is 0.')], [[t('Đổi giới hạn', 'Change the limit'), 'settings'], more]),
@@ -89,7 +89,7 @@ function setup() {
   if (['back', 'offline', 'typing', 'undo-failed', 'finished', 'finished-more'].includes(state)) { last = { term: 'habit', label: ratings()[2][1], interval: interval(5 * DAY), from: 0 }; }
   if (state === 'offline') { waiting = 3; notice = t('Mất mạng. Bạn cứ học tiếp, kết quả được giữ trên máy này.', 'You are offline. Keep going, results are kept on this device.'); }
   if (state === 'undo-failed') notice = t('Chưa hoàn tác được. Hãy thử lại.', 'Could not undo. Try again.');
-  if (state === 'backlog-info') notice = t('Hôm nay chỉ ôn từ cũ vì còn 300 từ đến hạn.', 'Reviews only today, because 300 words are due.');
+  if (state === 'backlog-info') notice = t('Hôm nay ôn từ cũ trước. Từ mới sẽ tự quay lại.', 'Reviews come first today. New words will be back by themselves.');
 }
 function shell() {
   document.documentElement.dataset.theme = theme; document.documentElement.lang = lang; document.title = `${pageTitle()} | Lumen`;

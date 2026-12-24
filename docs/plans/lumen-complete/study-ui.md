@@ -130,13 +130,13 @@ Shown when the queue is empty, and at the end of a session. Read everything from
 | New words done | `newPausedReason = DAILY_LIMIT` | You have learned your 10 new words today | Done | Study more |
 | Reviews done | `isReviewLimitReached` | You have reviewed 100 words today | Done | Study more |
 | Both done | Both of the above | You are done for today | Done | Study more |
-| New words paused | `REVIEW_BACKLOG` and reviews are still offered | New words are paused | Review due words | Study new words anyway |
+| Reviews first | `REVIEW_BACKLOG` and reviews are still offered | Reviews come first today | Review due words | Study new words anyway |
 | Nothing due | No limit reached, `dueCount = 0` | Nothing to review | Learn new words, if `newCount > 0` | Review early (`AHEAD`) |
 
 - Check the cases from top to bottom, except that "Both done" goes before the two single ones.
 - If `REVIEW_BACKLOG` and the review limit are both true, show "Reviews done". Its text says how many due words are left and that progress is kept.
 - "Done" comes first. The limit is there to protect the learner, so "Study more" is clear but not pushed.
-- When a session does start but new words are paused, the status line says so at the start: "Reviews only today, because 300 words are due."
+- When a session starts without new words because of a backlog, the status line says once: "Reviews come first today. New words will be back by themselves." All texts for this case are in AC-543 of `spec-memory.md`; never write "paused", "too many" or "behind".
 - Never blame the learner for a break or a backlog, and do not use warning colours here.
 
 | Button | Request |
