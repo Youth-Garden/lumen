@@ -143,6 +143,38 @@ Nguyên nhân: FE đặt cookie cờ `jwta=true` để `proxy.ts` biết đã đ
 - AC-78: Khi chạy web và API cùng host `localhost`, đăng nhập rồi mở tổng quan và tải lại trang, thì các API trả 200 và có dữ liệu. Khi token hết hạn, thì phiên được làm mới và không bị đẩy về đăng nhập.
 - AC-79: Khi chạy `pnpm test`, thì có test giữ lại cho AC-75, AC-76 và AC-77, đi qua guard thật với cookie plugin và không cần DB. Test phải đỏ khi trả lại code cũ.
 
+### BUG-02: `--baseline` bỏ sót `pg_trgm`
+
+Nguyên nhân: `--baseline` chỉ ghi nhận `0000` đã chạy, nên các extension mà file đó tạo không được cài trên DB cũ.
+
+- AC-80: Khi chạy `pnpm db:migrate --baseline` trên DB cũ thiếu `pg_trgm`, thì lệnh cài các extension mà `0000` cần, dữ liệu giữ nguyên và tìm từ gần đúng có kết quả.
+- AC-81: Khi tài khoản DB không có quyền cài extension, thì lệnh dừng với mã khác 0, nêu extension còn thiếu và không ghi nhận file nào đã chạy.
+
+### BUG-03: thêm từ làm mất nghĩa và ví dụ
+
+- AC-82: Khi `ADMIN` thêm từ, hoặc sửa từ có gửi `definitions`, thì đọc lại thấy đủ nghĩa và ví dụ đúng thứ tự. Lỗi giữa chừng thì từ, nghĩa và ví dụ đều không đổi.
+
+### BUG-04: học từ trang chủ đề kết thúc ngay
+
+Nguyên nhân, đọc từ code frontend `3fd9de2` và backend `d19f5c4`:
+
+- `resolveStudyPool` lọc lại thẻ theo tên chủ đề tiếng Anh, nhưng trang chủ đề truyền mã chủ đề lấy từ địa chỉ. Hai giá trị không bao giờ khớp.
+- Với "Học từ mới" và "Luyện tập", `/due` không trả chủ đề, nên sửa mapper ở FE không đủ. "Thẻ ghi nhớ" có tên chủ đề nhưng vẫn bị lọc hết vì so với mã.
+- Khi không còn thẻ nào sau khi lọc, màn hình học rơi vào nhánh "hoàn thành".
+- Trang chỉ lấy 500 thẻ đầu của cả thư mục rồi mới lọc, nên ở thư mục lớn, chủ đề phía sau có thể thiếu từ.
+
+Hướng sửa (`D-67`): backend lọc chủ đề, FE không lọc lại.
+
+- AC-117 (BE): Khi gọi `/due` với `folderId` và `topic` là mã hoặc tên tiếng Anh, tiếng Việt, thì chỉ trả thẻ của chủ đề đó, kể cả khi thư mục có hơn 500 thẻ cần học đứng trước. Không gửi `topic` thì kết quả như cũ.
+- AC-118 (FE): Khi mở chủ đề từ lưới thư mục hoặc từ tìm kiếm nhanh, rồi bấm "Học từ mới", "Luyện tập" hoặc "Thẻ ghi nhớ", thì phiên học mở với đúng từ của chủ đề đó.
+- AC-119 (FE): Khi không có từ nào để học, thì không mở phiên học và không hiện "Đã hoàn thành phiên học"; có thông báo đúng lý do. Thông báo không nói "chuyển sang Luyện tập" nếu app không chuyển.
+- AC-120 (FE): Khi học từ trang thư mục, danh sách thư mục hoặc danh sách từ cần ôn, thì vẫn chạy như trước.
+- AC-121: Khi chạy test, thì có test bắt được lỗi cũ: BE cho AC-117, FE cho AC-118 với mã chủ đề dạng uuid và cho AC-119.
+
+### Sửa từ đã có nguồn (SEED-02)
+
+- AC-83: Khi `ADMIN` đổi cấp CEFR, IPA hoặc âm thanh, thì nguồn cũ của đúng trường đó bị bỏ, nguồn của trường khác giữ nguyên; cấp mới có `cefrLevelEstimated` là `false`. Gửi lại đúng giá trị cũ thì nguồn và nhãn ước lượng không đổi.
+
 ## Trạng thái giao diện
 
 | Nơi | Đang tải | Rỗng | Lỗi | Không có quyền |

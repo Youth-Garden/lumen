@@ -122,16 +122,20 @@ Thứ tự ưu tiên khi có nhiều cờ: đặt lại, đã biết, nhớ tạ
 | Trường | Kiểu | Bắt buộc | Giới hạn |
 | --- | --- | --- | --- |
 | `folderId` | uuid | Không | Thư mục hệ thống hoặc của mình |
+| `topic` | string | Không | Mã hoặc tên chủ đề (tiếng Anh hoặc tiếng Việt), như API từ trong thư mục. Phải đi cùng `folderId` |
 | `includeNew` | boolean | Không | Mặc định `false` |
 | `page`, `limit` | integer | Không | Theo quy ước chung |
 
-**Response 200:** `data` là mảng `DueWord`, giữ nguyên các trường hiện có: `flashcardId`, `wordId`, `term`, `folderId`, `folderName`, `masteryScore`, `level`, `isWilted`, `learningStep`, `reviewCountAtCurrentLevel`, `intervalDays`, `nextReviewAt`, các trường phiên âm và âm thanh, `imageUrl`, `definitions`. API này trả mảng, không trả tổng số. Từ SEED-02, `definitions[]` có cả `examples[]`, cùng cấu trúc với API từ trong thư mục.
+**Response 200:** `data` là mảng `DueWord`, giữ nguyên các trường hiện có: `flashcardId`, `wordId`, `term`, `folderId`, `folderName`, `masteryScore`, `level`, `isWilted`, `learningStep`, `reviewCountAtCurrentLevel`, `intervalDays`, `nextReviewAt`, các trường phiên âm và âm thanh, `imageUrl`, `definitions`. Từ SEED-02 có thêm `cefrLevel` (string hoặc null) và `cefrLevelEstimated` (boolean). API này trả mảng, không trả tổng số. Từ SEED-02, `definitions[]` có cả `examples[]`, cùng cấu trúc với API từ trong thư mục.
 
 **Lỗi**
 
 | Mã HTTP | `code` | Khi nào | FE hiển thị gì |
 | --- | --- | --- | --- |
 | 404 | `VOCAB_FOLDER_NOT_FOUND` | `folderId` không có hoặc là thư mục riêng của người khác | Trang không tìm thấy |
+| 400 | `VALIDATION_ERROR` | Có `topic` mà không có `folderId` | Thông báo |
+
+Chủ đề không có trong thư mục thì trả mảng rỗng.
 
 `GET /api/vocabulary/words/flashcards/due` bị bỏ khỏi code; đường dẫn này chưa từng hoạt động.
 
@@ -274,6 +278,9 @@ Quyền làm trong FIX-BE-02; phần request làm trong FEAT-01.
 
 **Request:** giữ `UpdateVocabularyWordDto` hiện có. Controller chuyển đủ `phoneticUs`, `phoneticUk`, `audioUsUrl`, `audioUkUrl`. Không gửi trường thì giữ nguyên; gửi `null` cho phiên âm, âm thanh hoặc `cefrLevel` thì xóa giá trị.
 
+- Đổi `cefrLevel`, `phoneticUs`, `phoneticUk`, `audioUsUrl` hoặc `audioUkUrl` sang giá trị khác thì khóa tương ứng trong `sources` bị bỏ; cấp mới có `cefrLevelEstimated: false`. Gửi lại đúng giá trị cũ thì không đổi gì (`D-59`).
+- Gửi `definitions` thì toàn bộ nghĩa và ví dụ cũ được thay; nghĩa mới có nguồn và `translationStatus` là `null`. Không gửi thì giữ nguyên.
+
 **Response 200:** giữ như hiện tại.
 
 **Lỗi:** 403 `FORBIDDEN`; 404 `VOCAB_WORD_NOT_FOUND`. FE chưa có màn hình dùng API này.
@@ -330,6 +337,7 @@ Quyền làm trong FIX-BE-02; phần request làm trong FEAT-01.
 
 | Bảng | Cột | Kiểu | Ghi chú |
 | --- | --- | --- | --- |
+| `vocab_words` | `term` | đã có | Index `uq_words_term_lower` trên `lower(term)` thay cho ràng buộc unique cũ |
 | `vocab_words` | `frequencyRank` | integer, null được | |
 | `vocab_words` | `sources` | jsonb, null được | Khóa: `cefrLevel`, `phoneticUs`, `phoneticUk`, `audioUsUrl`, `audioUkUrl`, `relations`. Giá trị: `{ source, license, estimated? }`; `estimated` chỉ có ở `cefrLevel` |
 | `vocab_definitions` | `orderIndex` | integer, mặc định 0 | |
@@ -534,6 +542,115 @@ Mỗi bài trong `BE/seed/`:
 
 ---
 
+# Thành tích (FEAT-04, FEAT-05)
+
+Đặc tả: `spec-progress.md`. "Ngày" và "tuần" cắt theo cùng cách với bản đồ hoạt động; tuần bắt đầu 0 giờ thứ Hai.
+
+## GET /api/progress/leaderboard
+
+**Quyền:** đã đăng nhập.
+
+**Request (query)**
+
+| Trường | Kiểu | Bắt buộc | Giới hạn |
+| --- | --- | --- | --- |
+| `period` | enum | Không | `weekly` hoặc `all-time`, mặc định `all-time`. FE luôn gửi |
+| `page`, `limit` | integer | Không | Theo quy ước chung |
+
+**Response 200:** `data` là `{ items, meta, currentUser }`. `meta` theo cấu trúc phân trang có sẵn: `{ currentPage, perPage, totalItems, totalPages }`. `totalItems` là số người có XP trong kỳ.
+
+| Trường | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `items[].rank` | integer | Bằng XP thì cùng hạng: 1, 1, 3 |
+| `items[].userId` | uuid | FE dùng làm khóa của dòng |
+| `items[].fullName` | string hoặc null | `null` thì FE hiện "Người học". Không trả email thay thế |
+| `items[].avatarUrl` | string hoặc null | |
+| `items[].xp` | integer | XP kiếm được trong kỳ, luôn lớn hơn 0 |
+| `items[].isCurrentUser` | boolean | |
+| `currentUser.rank` | integer hoặc null | `null` khi chưa có XP trong kỳ |
+| `currentUser.xp` | integer | 0 khi chưa có |
+
+```json
+{
+  "items": [
+    { "rank": 1, "userId": "…", "fullName": "Mai", "avatarUrl": null, "xp": 50, "isCurrentUser": false }
+  ],
+  "meta": { "currentPage": 1, "perPage": 20, "totalItems": 41, "totalPages": 3 },
+  "currentUser": { "rank": 38, "xp": 4 }
+}
+```
+
+- Thứ tự: `xp` giảm dần, rồi `userId` tăng dần.
+- Trang vượt quá số trang trả `items: []`, `meta` và `currentUser` vẫn đúng.
+- Bỏ `topUsers`, `currentUserRank`, `totalPoints`, `streak`, `unlockedBadges` của phản hồi cũ.
+
+**Lỗi:** 400 `VALIDATION_ERROR` khi `period`, `page` hoặc `limit` sai; FE hiện trạng thái lỗi và nút thử lại. Còn lại theo lỗi dùng chung.
+
+## GET /api/progress/badges
+
+**Quyền:** đã đăng nhập; chỉ trả trạng thái của người gọi.
+
+**Request:** không có tham số.
+
+**Response 200:** `data` là mảng, theo đúng thứ tự bảng điều kiện bên dưới.
+
+| Trường | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `code` | string | |
+| `name`, `description` | `I18nString` | |
+| `icon` | string | Tên biểu tượng; FE không có biểu tượng đó thì dùng biểu tượng huy hiệu chung |
+| `unlocked` | boolean | Đã lưu là đạt, hoặc hiện đang đủ điều kiện |
+| `progress.metric` | enum | `XP` hoặc `STREAK`, để FE chọn đơn vị |
+| `progress.current` | integer | Không vượt quá `target`; đã đạt thì bằng `target` |
+| `progress.target` | integer | |
+
+| `code` | `metric` | `target` |
+| --- | --- | --- |
+| `FIRST_BLOOD` | `XP` | 1 |
+| `STREAK_3_DAYS` | `STREAK` | 3 |
+| `STREAK_7_DAYS` | `STREAK` | 7 |
+| `STREAK_30_DAYS` | `STREAK` | 30 |
+| `XP_1000` | `XP` | 1000 |
+| `XP_5000` | `XP` | 5000 |
+
+- `XP` là `totalXpEarned`. `STREAK` là chuỗi ngày hiện tại, cùng số với tổng quan.
+- Huy hiệu có trong DB nhưng không có điều kiện thì không trả. Gọi API này không ghi gì vào DB.
+
+**Lỗi:** lỗi dùng chung.
+
+## GET /api/progress/activities
+
+**Quyền:** đã đăng nhập; chỉ trả hoạt động của người gọi.
+
+**Request (query):** `page`, `limit` theo quy ước chung. FE dùng `limit=10`.
+
+**Response 200:** `data` là `{ items, meta }`. Mỗi phần tử là một loại hoạt động trong một ngày.
+
+| Trường | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `date` | string | `YYYY-MM-DD`, ngày của máy chủ. FE định dạng thẳng, không đổi múi giờ |
+| `type` | enum | `flashcard_reviewed` hoặc `dictation_completed` |
+| `count` | integer | Số lượt ôn thẻ, hoặc số bài nghe chép |
+| `xpEarned` | integer | Tổng trong ngày |
+| `durationMinutes` | integer | Tổng trong ngày |
+
+- Thứ tự: `date` giảm dần, rồi `type` tăng dần.
+- Loại khác hai loại trên không được trả và không tính vào `totalItems`.
+- Bỏ `id`, `title`, `description`, `timestamp` của phản hồi cũ. FE đặt tên theo `type`.
+
+**Lỗi:** lỗi dùng chung.
+
+## Cột lưu trữ của FEAT-04
+
+| Bảng | Cột | Kiểu | Ghi chú |
+| --- | --- | --- | --- |
+| `learning_profiles` | `totalXpEarned` | integer, không null, mặc định 0 | Tổng XP từng kiếm, không giảm khi tiêu. Dữ liệu cũ: lấy số lớn hơn giữa `totalPoints` và tổng `activities.xpEarned`. Có index để xếp hạng |
+| `activities` | `timestamp` | đã có | Thêm index phục vụ lọc theo tuần |
+
+`totalPoints` vẫn là XP còn lại, dùng cho tổng quan và mua lượt đóng băng.
+
+---
+
 ## Thay đổi (ngày, lý do, ai cần cập nhật)
 
 | Ngày | Thay đổi | Lý do | Ai cập nhật |
@@ -553,3 +670,8 @@ Mỗi bài trong `BE/seed/`:
 | 2026-12-24 | Mô tả request `PUT folders/:id`, giới hạn tên và mô tả thư mục | FEAT-01 cần, hiện không xóa được mô tả | BE, FE, QA |
 | 2026-12-24 | `/due` trả `examples`; thêm `cefrLevelEstimated`; mở rộng `attribution` | Flashcard cần ví dụ; phải ghi công cả câu dịch | BE, DATA, FE, QA |
 | 2026-12-24 | Nghe chép: ba API cần đăng nhập, không trả đáp án trước khi nộp, chấm theo từ, tính XP mỗi bài một lần mỗi ngày | FEAT-02, FEAT-03 | BE, DATA, FE, QA |
+| 2026-12-24 | `/due` nhận thêm `topic` | BUG-04 | BE, FE, QA |
+| 2026-12-24 | `/due` trả thêm `cefrLevel` | Nhãn ước lượng cần đi cùng cấp | FE, QA |
+| 2026-12-24 | `PUT` từ: đổi trường nào thì bỏ nguồn của trường đó; ghi rõ cách thay `definitions` | Tránh ghi công sai | BE, DATA, QA |
+| 2026-12-24 | Unique của `term` là `uq_words_term_lower` | Chặn trùng khác hoa thường | DATA, QA |
+| 2026-12-24 | Xếp hạng, huy hiệu, hoạt động: đổi cấu trúc phản hồi; thêm `totalXpEarned` | FEAT-04, FEAT-05 | BE, DATA, FE, QA |

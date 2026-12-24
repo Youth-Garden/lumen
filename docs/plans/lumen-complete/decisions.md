@@ -325,6 +325,70 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 - **Vì sao:** bài cần các câu nối thành một tình huống; Tatoeba chỉ có câu rời, còn dữ liệu cũ có bản dịch giả và âm thanh không khớp.
 - **Đảo lại:** thay nội dung theo `slug`, điểm cũ vẫn giữ.
 
+## Rà lại phần BE đã làm (backend `d19f5c4`)
+
+### D-59. `ADMIN` sửa một trường đã có nguồn thì sao?
+
+- **Chọn:** đồng ý với BE. Đổi cấp CEFR, IPA hoặc âm thanh thì bỏ nguồn cũ của đúng trường đó, và cấp mới không còn là ước lượng. Gửi lại đúng giá trị cũ thì giữ nguyên nguồn. Seed nạp lại không ghi đè giá trị `ADMIN` đã sửa.
+- **Vì sao:** giữ nguồn cũ là ghi công sai. Khi giá trị không đổi thì chưa có ai xác nhận lại nó.
+- **Hạn chế:** muốn xác nhận một cấp ước lượng là đúng thì chưa có cách qua API. Chưa cần, vì chưa có màn hình quản trị.
+- **Đảo lại:** ghi nguồn là `ADMIN` thay vì bỏ khóa.
+
+### D-60. Các thay đổi khác của BE có được nhận không?
+
+| Thay đổi | Kết luận |
+| --- | --- |
+| `/due` trả `cefrLevel` cùng `cefrLevelEstimated` | Đồng ý. Có nhãn ước lượng mà thiếu cấp thì không dùng được; hợp đồng trước đây ghi thiếu |
+| Unique trên `term` thay bằng `uq_words_term_lower` | Đồng ý. Index mới chặn cả trùng y hệt lẫn trùng khác hoa thường, nên ràng buộc cũ thừa |
+| Image Docker cần thư mục `migrations` | Đồng ý giao trong BASE-03, nhưng chỉ chép thư mục thì chưa chạy được: image không có `ts-node`. AC đã bổ sung |
+
+- **Container có tự chạy migration không:** không. Nhiều bản chạy cùng lúc hoặc file lỗi sẽ làm app không lên; người deploy chạy một lệnh riêng trước.
+- **Đảo lại:** thêm bước migration vào lệnh khởi động của container.
+
+### D-67. BUG-04 lọc chủ đề ở đâu?
+
+- **Chọn:** thêm `topic` vào `/due`, cùng cách nhận mã hoặc tên như API từ trong thư mục. FE bỏ bước lọc lại trong phiên học.
+- **Vì sao:** chỉ thêm trường chủ đề rồi lọc ở FE thì vẫn thiếu từ khi thư mục có hơn 500 thẻ. Có hai nơi lọc bằng hai kiểu giá trị là nguyên nhân gốc.
+- **Đảo lại:** `topic` là tham số tùy chọn, bỏ đi không ảnh hưởng nơi gọi khác.
+
+## Bảng xếp hạng, huy hiệu, hoạt động
+
+### D-61. Xếp hạng theo XP nào?
+
+- **Chọn:** XP đã kiếm, không phải XP còn lại. Thêm cột `totalXpEarned`; huy hiệu XP cũng dùng cột này.
+- **Vì sao:** mua lượt đóng băng tốn 500 XP. Xếp theo XP còn lại thì người mua bị tụt hạng và có thể không bao giờ đạt huy hiệu 1.000 XP dù đã kiếm đủ.
+- **Đảo lại:** đổi cột dùng để xếp hạng; `totalPoints` không bị đụng tới.
+
+### D-62. "Tuần" tính thế nào, bằng điểm thì sao?
+
+- **Chọn:** từ 0 giờ thứ Hai, theo ngày của máy chủ như tổng quan. Bằng XP thì cùng hạng, hạng sau bị bỏ qua (1, 1, 3); không dùng chuỗi ngày để phân định. Người có 0 XP không có hạng.
+- **Vì sao:** chuỗi ngày lưu trong DB có thể đã cũ, dùng để xếp hạng sẽ sai. Nếu máy chủ chạy giờ UTC thì tuần bắt đầu lúc 7 giờ sáng thứ Hai ở Việt Nam; chấp nhận để khớp với các số liệu khác.
+- **Đảo lại:** sửa hàm tính ngày dùng chung.
+
+### D-63. Người khác thấy gì của tôi trên bảng xếp hạng? (chờ chủ xác nhận)
+
+- **Chọn:** tên, ảnh đại diện, hạng và XP. Không có email; chưa đặt tên thì hiện "Người học". Form hồ sơ có dòng báo trước điều này. Chưa có tùy chọn ẩn.
+- **Vì sao:** bảng xếp hạng cần tên để có nghĩa, và người dùng tự đổi được tên. Tên của tài khoản Google được lấy tự động khi đăng ký, nên phải báo cho họ biết.
+- **Đảo lại:** thêm tùy chọn ẩn, hoặc chỉ hiện "Người học" cho mọi người trừ chính mình.
+
+### D-64. Hoạt động gần đây hiện từng dòng hay gộp?
+
+- **Chọn:** gộp theo ngày và loại, gộp ở backend.
+- **Vì sao:** mỗi thẻ ôn là một dòng, nên một phiên 20 thẻ chiếm hết trang đầu. Gộp ở FE thì phân trang sai.
+- **Đảo lại:** thêm API chi tiết theo ngày; dữ liệu gốc vẫn còn.
+
+### D-65. Đặt ba phần này ở đâu?
+
+- **Chọn:** trang riêng "Thành tích" tại `/achievements`, ba tab.
+- **Vì sao:** UI-04 đang rút tổng quan về một việc chính; thêm ba khối vào đó là đi ngược lại. Trang riêng cũng không phải chờ UI-04.
+- **Đảo lại:** đưa từng tab vào tổng quan; hook và API dùng lại được.
+
+### D-66. Huy hiệu nào được hiện?
+
+- **Chọn:** sáu huy hiệu có điều kiện mở khóa trong code, kèm tiến độ. Đã đạt thì không mất. Bỏ `GRAMMAR_MASTER` và `VOCAB_NOVICE`.
+- **Vì sao:** hai huy hiệu đó không ai đạt được; ngữ pháp không thuộc phạm vi đợt này. Chưa hiện ngày đạt vì chưa lưu.
+- **Đảo lại:** thêm một điều kiện vào danh sách trong domain và một dòng dữ liệu huy hiệu.
+
 ## Mặc định kỹ thuật
 
 BA đồng ý với các mặc định ở cuối `projects/lumen.md`.
