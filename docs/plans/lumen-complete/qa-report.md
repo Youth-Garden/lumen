@@ -107,12 +107,12 @@ For BUG-18 the expired token was simulated by answering 401 to the old access to
 - Six folder covers pass as images. On the card, a long name crosses the drawing and contrast drops to 2.5 to 3.8 (IMG-05).
 - All 35 topic images pass at 96, 64 and 40 px on both themes. They were checked in a rendered copy of the card, not in the app.
 - `describing`, `objects` and `grammar` were redrawn and pass again.
-- Word images: 235 of 301 existed on 2026-12-24 and all 235 were viewed. 224 pass. These 11 need another drawing: `sea`, `ocean`, `coat`, `seed`, `tunnel`, `hair`, `pasta`, `blanket`, `tray`, `football`, `brain`.
+- Word images: all 301 were viewed. 297 pass. These 4 need another drawing: `screen` (a projection screen, but the meaning is a display), `ocean` (reads as a blue ball), `magazine` (looks like a book), `basketball` (only a ball).
 - Images appear only on the word card and in the answer feedback, so no multiple-choice question depends on one. Wrong options are picked at random from the same topic; a future image question must keep the words of one group below apart.
 
 ### Words whose images are easy to confuse
 
-In each group one object is part of another, is a kind of another, or looks almost the same. Two words of one group must not be options of the same image question. Redrawing does not solve this. The list covers words whose images exist, plus `screen`, `telephone`, `basketball` and `baseball`; it is completed when all 301 are graded.
+In each group one object is part of another, is a kind of another, or looks almost the same. Two words of one group must not be options of the same image question. Redrawing does not solve this. The list covers all 301 images.
 
 - `hand`, `finger`, `thumb`, `arm`, `glove`
 - `foot`, `toe`, `leg`, `knee`
@@ -121,6 +121,7 @@ In each group one object is part of another, is a kind of another, or looks almo
 - `soup`, `rice`, `salad`, `sugar`, `bowl`
 - `house`, `roof`
 - `desk`, `table`
+- `chair`, `bench`, `sofa`
 - `lamp`, `bulb`
 - `clock`, `watch`
 - `wheel`, `tire`
@@ -138,6 +139,8 @@ In each group one object is part of another, is a kind of another, or looks almo
 - `branch`, `leaf`
 - `flower`, `rose`, `garden`, `vase`
 - `sea`, `ocean`, `beach`
+- `ocean`, `planet`
+- `stone`, `mountain`, `cave`
 - `valley`, `mountain`, `river`, `lake`
 - `curtain`, `window`
 - `castle`, `tower`
@@ -145,9 +148,28 @@ In each group one object is part of another, is a kind of another, or looks almo
 - `bag`, `backpack`, `suitcase`
 - `smartphone`, `telephone`
 - `bread`, `sandwich`, `bakery`
-- `bedroom`, `bed`
+- `bedroom`, `bed`, `blanket`, `pillow`
 - `kitchen`, `oven`, `sink`
 - `fence`, `gate`, `garden`
+- `book`, `magazine`, `newspaper`
+- `letter`, `envelope`, `stamp`, `postcard`
+- `pen`, `pencil`, `crayon`
+- `ball`, `balloon`
+- `diamond`, `ring`, `necklace`
+- `cage`, `bird`
+- `guitar`, `violin`
+- `singer`, `microphone`
+- `photographer`, `camera`
+- `doctor`, `nurse`, `dentist`
+- `chef`, `baker`, `waiter`
+- `carpenter`, `plumber`, `farmer`
+- `teacher`, `student`
+- `doll`, `baby`
+- `cart`, `basket`
+- `poster`, `rocket`
+- `bottle`, `milk`
+- `wheel`, `bicycle`, `wheelchair`
+- `barrel`, `bucket`
 
 ## Not verified
 

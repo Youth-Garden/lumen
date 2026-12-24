@@ -93,6 +93,13 @@ This item removes data for good, so it runs only on databases made for the test.
 - Both legal pages and `/help` open signed out, on a new device, with printing and with a link to a section (AC-473, AC-478).
 - Each help section is followed step by step in both languages (AC-477).
 
+## Interface texts (AC-561)
+
+- A script reads the tables under "Interface texts" in `spec-experience.md` and compares each text with both dictionaries, the email templates and the notifications. Missing, extra and different texts are listed.
+- Every text with a number is rendered in both languages with 0, 1, 2 and 1,000, and read.
+- Dates and times follow the chosen language and the learner's time zone, not the browser's.
+- Long texts at 375 px in both languages: nothing is cut or overlaps.
+
 ## EXP-09
 
 The nine scenarios run at both widths and in both languages, each at least once in dark (AC-480). Scenarios 1, 3 and 8 run again with only the keyboard (AC-481). For scenario 1, time and number of presses are measured.
