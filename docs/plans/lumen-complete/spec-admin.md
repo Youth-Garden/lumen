@@ -220,7 +220,10 @@ Interface in Vietnamese and English through i18n. Content forms show English and
 
 **Dictation lessons** `/materials`, `/materials/$materialId` (`material.read`, `material.update`)
 
-- List: title, level, number of sentences, translation status. Edit the title, description and sentence translations; approve AI text. Transcripts and audio are read-only, because changing them breaks scoring and timing.
+- The menu label is "Nghe chép", the same as in the learner app.
+- List: title, level, number of sentences, translation status. A lesson has one status for all its text (FEAT-02), not one per sentence.
+- Edit the title, description and sentence translations, and approve the whole lesson. Editing alone does not change the status, because the other sentences may still be unread. There is no reject: a wrong translation is corrected here.
+- Transcripts and audio are read-only, because changing them breaks scoring and timing.
 
 ### C. Users
 
@@ -328,8 +331,9 @@ Secrets and environment variables never appear here.
 | Item listed in `vocab_seed_exclusions` as `WORD`, `FOLDER`, `TOPIC` or `CARD` | Not create it again |
 | Word listed there as `CONTENT` | Add no definition or example to it. Those still there follow the status rules above |
 | Word created by an admin (`created_by` is not null) | Leave the whole word alone |
+| Dictation lesson whose `updated_by` is not null, or whose `translationStatus` is `HUMAN_REVIEWED` (SEED-07) | Leave the whole lesson alone: its own fields, sentences and translations |
 
-The last two rows come from `D-89` and are tested by AC-192 and AC-193 in `backlog.md`. An admin action writes the `CONTENT` row in its own transaction when it deletes a definition or example that has a `sourceRef`, or changes its English text.
+The `CONTENT` and admin-created word rows come from `D-89` and are tested by AC-192 and AC-193 in `backlog.md`. An admin action writes the `CONTENT` row in its own transaction when it deletes a definition or example that has a `sourceRef`, or changes its English text.
 
 Word fields keep the `D-59` rule. All admin writes must therefore set `updated_by`.
 
@@ -342,7 +346,7 @@ Every new entity extends `BaseEntity` unless noted. `down` steps are written in 
 | Table | Change |
 | --- | --- |
 | `vocab_words`, `vocab_folders`, `vocab_topics`, the materials table | `version` integer not null default 1 |
-| `vocab_definitions`, `vocab_examples`, material text with a translation status | `reviewReason` varchar(30) nullable |
+| `vocab_definitions`, `vocab_examples` | `reviewReason` varchar(30) nullable |
 
 **`vocab_seed_exclusions`**: `kind` (`WORD`, `FOLDER`, `TOPIC`, `CARD`, `CONTENT`), `key` varchar(255); primary key on both. Keys: lower-cased term; folder id; topic id; `<folderId>:<lower term>`; and for `CONTENT` the lower-cased term. The seed must give folders and topics fixed ids. Creating the item again in the admin app removes its row; a `CONTENT` row is never removed by the app.
 
@@ -474,10 +478,10 @@ Order in the arrays is the display order. `VOCAB_WORD_ALREADY_EXISTS` exists tod
 | Method and path | Permission | Request | Response `data` | Errors |
 | --- | --- | --- | --- | --- |
 | `GET /admin/materials` | `material.read` | `search`, `level[]`, `status[]`, `sort` = `title`, `level`, `updatedAt` | List | 400 |
-| `GET /admin/materials/:id` | `material.read` | | Lesson and sentences with sources and status | 404 |
+| `GET /admin/materials/:id` | `material.read` | | Lesson with its one `translationStatus` and its `sources`, and its sentences | 404 |
 | `PUT /admin/materials/:id` | `material.update` | `title`, `description`, `sentences[]` `{ id, vi }`, `approve`, `version` | `{ version }` | 404; version error |
 
-`approve: true` sets all AI text of the lesson to `HUMAN_REVIEWED`. Column names follow FEAT-02.
+`approve: true` sets the lesson's `translationStatus` to `HUMAN_REVIEWED`; without it the status stays as it was. Every change sets `updated_by` on the lesson, even when only a sentence changed, because the seed rule reads it there. Sentences have no status of their own, and there is no reject or `reviewReason` for lessons. Column names follow FEAT-02.
 
 ### Users
 
@@ -637,7 +641,8 @@ Learner APIs:
 ### Dictation lessons (ADMIN-02)
 
 - AC-311: When editing translations, then transcripts, audio and learners' results do not change.
-- AC-312: When approving a lesson, then all its AI text becomes `HUMAN_REVIEWED` in one step.
+- AC-312: When approving a lesson, then its `translationStatus` becomes `HUMAN_REVIEWED` in one step. When saving an edit without approving, then the status does not change.
+- AC-357: When the seed runs again, then a lesson that was edited in the admin app, even in one sentence only, or that is `HUMAN_REVIEWED`, does not change. Other lessons are updated as usual.
 
 ### Users (ADMIN-03)
 
@@ -714,7 +719,8 @@ Learner APIs:
 | `D-106` | The choice stays. After MEM-02, deleting a folder loses cards but not memory; deleting a word still loses memory |
 | `spec-rbac.md` | Adds `@RequireAnyPermission`; the three word APIs in its endpoint table are removed |
 | SEED-05 | Needs the seed rules above, fixed folder and topic ids, and `vocab_seed_exclusions` |
-| FEAT-02 | Must be done before the dictation screen |
+| SEED-07 | Needs the dictation lesson rule in the seed table above |
+| FEAT-02 | Must be done before the dictation screen. Its one status per lesson is kept |
 | EXP items | Account deletion must respect the last-admin rule. Media and marketing tables hold no learner data except notifications |
 | Root frontend scripts, CI | Cover `admin` as well as `web` |
 
@@ -779,7 +785,7 @@ Learner APIs:
 | Later | ADM-BE-08 | Migration `0012`, marketing, scheduler, banner APIs | BE 2 | ADM-BE-05, ADM-BE-06 | `CTX/marketing` (new), `CTX/notification` |
 | Later | ADM-BE-09 | Migration `0013`, settings, learner analytics | BE 2 | MEM-02 | `CTX/setting` (new), `CTX/iam`, `CTX/progress` |
 
-DATA: **ADM-DATA-01**, the seed rules, after ADM-BE-01 and with SEED-05.
+DATA: **ADM-DATA-01**, the seed rules, after ADM-BE-01 and with SEED-05; the dictation lesson rule with SEED-07.
 
 ### Order for FE
 
