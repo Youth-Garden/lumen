@@ -1,45 +1,45 @@
-# Ba hướng logo Lumen (BRAND-01)
+# Three Lumen logo directions (BRAND-01)
 
-**BA đã chọn hướng B.** Bộ file dùng thật và hướng dẫn cho FE ở `final/`.
+**BA chose direction B.** The files to use and the FE guide are in `final/`.
 
-Ngày 2026-12-24. Vai UI vẽ, BA chọn theo `D-49`. Xem nhanh: `comparison.png` (có logo hiện tại) và `comparison-16px-zoom.png` (phóng to từ 16 px).
+2026-12-24. Drawn by UI, chosen by BA under `D-49`. Quick look: `comparison.png` (includes the current logo) and `comparison-16px-zoom.png` (enlarged from 16 px).
 
-Mỗi thư mục có `symbol-*.svg` (biểu tượng) và `full-*.svg` (có tên), bản `light`, `dark`, `mono`; ảnh xem trước 16, 32, 192 px cho nền sáng và tối. Tất cả là SVG tự vẽ; chữ "Lumen" vẽ bằng nét nên không cần phông.
+Each folder has `symbol-*.svg` (symbol) and `full-*.svg` (with the name) in `light`, `dark` and `mono`, plus previews at 16, 32 and 192 px on light and dark backgrounds. All are hand-drawn SVG; the word "Lumen" is outlined, so no font is needed.
 
-## Ba hướng
+## The three directions
 
-| Hướng | Ý tưởng | 16 px | Một màu | Rủi ro trùng |
+| Direction | Idea | 16 px | One colour | Risk of looking like another brand |
 | --- | --- | --- | --- | --- |
-| **A. Chim cánh cụt** (`a-chim-canh-cut/`) | Giữ chú chim đọc sách của logo cũ, vẽ phẳng và sáng hơn để không chìm trên nền tối. | Thấy mặt chim, mất hình quyển sách | Nhận ra được, nhiều chi tiết nhỏ | Trung bình |
-| **B. Trang sáng** (`b-trang-sang/`) | Chữ L là gáy sách mở, ôm một phần tư mặt trời: mở trang là thấy sáng. | Rõ nhất, hai khối tách bạch | Rõ | Thấp đến trung bình |
-| **C. Lời nảy mầm** (`c-loi-nay-mam/`) | Bong bóng lời nói có mầm cây: từ mới lớn dần thành lời nói. | Thấy bong bóng, mầm cây nhòe | Nhận ra được | Trung bình, bong bóng lời nói rất phổ biến |
+| **A. Penguin** (`a-penguin/`) | Keeps the reading penguin of the old logo, flatter and lighter so it does not sink into a dark background. | The face shows, the book is lost | Recognisable, many small details | Medium |
+| **B. Bright page** (`b-bright-page/`) | The letter L is the spine of an open book holding a quarter of the sun: open a page and see light. | Clearest, two separate shapes | Clear | Low to medium |
+| **C. Sprouting word** (`c-sprouting-word/`) | A speech bubble with a sprout: new words grow into speech. | The bubble shows, the sprout blurs | Recognisable | Medium, speech bubbles are very common |
 
-## Khuyến nghị: B
+## Recommendation: B
 
-Theo thứ tự tiêu chí của `D-49`:
+In the order of the `D-49` criteria:
 
-1. **16 px:** B hơn rõ. A mất quyển sách, C mất mầm cây.
-2. **Không giống bên khác:** không thấy hình trùng với B. Có một bên chung ý tưởng, xem bảng dưới.
-3. **Hợp nghĩa:** B nói được cả sách và ánh sáng. C hợp với học từ nhưng không nói về ánh sáng. A chỉ nói về đọc.
-4. **Một màu, hai nền:** cả ba dùng được, B ít chi tiết nhất.
-5. **Hợp `#66abff`:** cả ba dùng màu này trên nền tối và `#2054a8` trên nền sáng.
+1. **16 px:** B is clearly better. A loses the book, C loses the sprout.
+2. **Not like others:** nothing found with the same shape as B. One brand shares the idea, see the table below.
+3. **Meaning:** B covers both books and light. C fits learning words but says nothing about light. A is only about reading.
+4. **One colour, two backgrounds:** all three work, B has the fewest details.
+5. **Works with `#66abff`:** all three use it on dark and `#2054a8` on light.
 
-Điều mất khi chọn B: bỏ nhân vật chim đang có. Muốn giữ sự thân thiện thì chọn A.
+What B gives up: the existing penguin character. To keep that friendliness, choose A.
 
-## Đã so với những bên nào
+## Compared with
 
-| Bên | Cách kiểm | Kết quả |
+| Brand | How it was checked | Result |
 | --- | --- | --- |
-| [Lumen Learning](https://www.lumenlearning.com/about/) (học liệu đại học) | Xem logo | Chữ đen, chữ M lượn sóng. Không giống hình cả ba. **Trùng tên**, xem bên dưới |
-| [Lumen Labs](https://contra.com/p/NBQBPUrW-lumen-labs) (dự án thiết kế thương hiệu) | Xem logo | Chữ L tạo từ năm tia sáng tỏa từ góc. Cùng ý "L và ánh sáng" với B, hình khác: B là chữ L liền và một khối tròn, không có tia |
-| [Lumen Technologies](https://logotyp.us/logo/lumen/) (viễn thông) | Đọc mô tả trong kết quả tìm | Logo chữ, không thấy giống |
-| [RoxyPenguin](https://apps.apple.com/us/app/id1246985501) (học từ vựng), Penguin Readers | Đọc kết quả tìm | Cùng dùng chim cánh cụt với A |
-| Duolingo, Memrise | So theo hiểu biết chung, chưa mở logo hiện tại | Không thấy trùng; chim của A khác loài và khác màu với cú của Duolingo |
+| [Lumen Learning](https://www.lumenlearning.com/about/) (university course materials) | Looked at the logo | Black text with a wavy M. Unlike all three. **Same name**, see below |
+| [Lumen Labs](https://contra.com/p/NBQBPUrW-lumen-labs) (a brand design project) | Looked at the logo | An L made of five rays from a corner. Same "L and light" idea as B, different shape: B is a solid L and one round shape, no rays |
+| [Lumen Technologies](https://logotyp.us/logo/lumen/) (telecoms) | Read the description in search results | Text logo, no similarity seen |
+| [RoxyPenguin](https://apps.apple.com/us/app/id1246985501) (vocabulary), Penguin Readers | Read search results | Also use a penguin, like A |
+| Duolingo, Memrise | General knowledge, current logos not opened | No match seen; the bird in A differs in species and colour from Duolingo's owl |
 
-Đây là kiểm bằng mắt và tìm web, không phải tra cứu nhãn hiệu chính thức.
+This was a check by eye and web search, not a formal trademark search.
 
-**Về tên:** `manifest.ts` và một số chỗ khác trong app đang ghi "Lumen Learning", trùng tên một công ty giáo dục đang hoạt động. Đề nghị BRAND-02 chỉ ghi "Lumen". Việc có đổi tên sản phẩm hay không là của chủ.
+**About the name:** `manifest.ts` and a few other places in the app say "Lumen Learning", the name of an active education company. BRAND-02 should say only "Lumen". Whether to rename the product is the owner's decision.
 
-## Sau khi BA chọn
+## After BA chooses
 
-Dựng bộ file cho BRAND-02: favicon SVG và 16, 32 px; icon 180, 192, 512 px đúng kích thước; bản `maskable` có hình nằm trong vòng tròn 80%; `theme_color` theo bảng màu. Banner, ảnh chia sẻ và ảnh trạng thái rỗng làm sau, theo phần nhận diện trong `ui-direction.md`.
+Build the BRAND-02 files: favicon as SVG and at 16 and 32 px; icons at exactly 180, 192 and 512 px; a `maskable` version with the shape inside the 80% circle; `theme_color` from the palette. The banner, share image and empty-state images follow later, using the identity section of `ui-direction.md`.

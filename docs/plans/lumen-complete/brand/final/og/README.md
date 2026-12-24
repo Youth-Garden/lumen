@@ -1,14 +1,14 @@
-# BRAND-04: ảnh chia sẻ mạng xã hội
+# BRAND-04: social share images
 
-`og-vi.png` và `og-en.png`, 1200×630, khoảng 50 KB mỗi ảnh. Chữ dùng phông Be Vietnam Pro đang có trong app.
+`og-vi.png` and `og-en.png`, 1200×630, about 50 KB each. The text uses Be Vietnam Pro, already in the app.
 
-## Nối vào app
+## Wiring
 
-- Chép vào `frontend/apps/web/public/images/brand/`.
-- Xóa `WEB/app/opengraph-image.tsx`, vì file này tạo một ảnh chung cho mọi ngôn ngữ và đọc `logo.png` cũ.
-- Trong `WEB/app/[locale]/layout.tsx`, thay `metadata` tĩnh bằng `generateMetadata`, chọn theo `locale`. Hiện app chưa có thẻ Open Graph, Twitter hay `metadataBase`.
+- Copy to `frontend/apps/web/public/images/brand/`.
+- Delete `WEB/app/opengraph-image.tsx`: it makes one image for every language and reads the old `logo.png`.
+- In `WEB/app/[locale]/layout.tsx`, replace the static `metadata` with `generateMetadata`, chosen by `locale`. The app currently has no Open Graph or Twitter tags and no `metadataBase`.
 
-| Trường | Tiếng Việt | Tiếng Anh |
+| Field | Vietnamese | English |
 | --- | --- | --- |
 | `title` | Lumen: học từ vựng tiếng Anh | Lumen: learn English vocabulary |
 | `description` | Học từ mới mỗi ngày và ôn lại đúng lúc sắp quên. | Learn new words daily and review them before you forget. |
@@ -17,9 +17,9 @@
 | `openGraph.locale` | `vi_VN` | `en_US` |
 | `twitter.card` | `summary_large_image` | `summary_large_image` |
 
-`metadataBase` phải là địa chỉ công khai của web, lấy từ biến môi trường. Chưa có địa chỉ này trong tài liệu, cần chủ cho biết khi triển khai; thiếu nó thì mạng xã hội không tải được ảnh.
+`metadataBase` must be the public web address, read from an environment variable. The documents do not have this address yet; the owner must provide it at deployment. Without it, social networks cannot load the image.
 
-## Kiểm sau khi nối
+## Check after wiring
 
-- Mở `/welcome` và `/en/welcome` khi chưa đăng nhập, xem mã nguồn: tiêu đề, mô tả và ảnh đúng ngôn ngữ.
-- Tải trực tiếp hai địa chỉ ảnh khi chưa đăng nhập: trả về ảnh, không bị chuyển sang trang đăng nhập.
+- Open `/welcome` and `/en/welcome` signed out and view the source: title, description and image match the language.
+- Load both image addresses directly while signed out: each returns an image, not a redirect to sign-in.

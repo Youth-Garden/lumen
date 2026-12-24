@@ -1,40 +1,40 @@
-# Bộ nhận diện Lumen: hướng dẫn cho FE
+# Lumen identity: guide for FE
 
-BA chọn hướng B, Trang sáng. Tên hiển thị ở mọi nơi chỉ là **"Lumen"**. Bản cũ giữ ở `../../brand-old/`.
+BA chose direction B, Bright page. The name shown everywhere is only **"Lumen"**. The old files are kept in `../../brand-old/`.
 
-Khối vàng luôn đi cùng chữ L. Không cắt riêng khối vàng làm icon hay hình trang trí, vì đứng một mình nó giống biểu đồ tròn.
+The yellow shape always goes with the letter L. Do not cut it out as an icon or decoration; on its own it looks like a pie chart.
 
-## BRAND-02: logo, favicon, icon app
+## BRAND-02: logo, favicon, app icon
 
-Xem nhanh: `preview.png` (hàng dưới, từ trái: icon app, favicon 16 px phóng to, 16 px, 32 px, bản maskable sau khi hệ điều hành cắt tròn).
+Quick look: `preview.png` (bottom row, from left: app icon, 16 px favicon enlarged, 16 px, 32 px, the maskable version after the system crops it to a circle).
 
-| File ở đây | Chép tới | Ghi chú |
+| File here | Copy to | Notes |
 | --- | --- | --- |
-| `icons/favicon.ico` | `WEB/app/favicon.ico` | Có 16, 32, 48 px |
-| `icons/icon.svg` | `WEB/app/icon.svg` | Trình duyệt mới dùng bản này |
-| `icons/apple-icon.png` | `WEB/app/apple-icon.png` (ghi đè) | 180 px, không trong suốt |
+| `icons/favicon.ico` | `WEB/app/favicon.ico` | Contains 16, 32, 48 px |
+| `icons/icon.svg` | `WEB/app/icon.svg` | Used by newer browsers |
+| `icons/apple-icon.png` | `WEB/app/apple-icon.png` (overwrite) | 180 px, not transparent |
 | `icons/icon-192.png`, `icon-512.png` | `frontend/apps/web/public/icons/` | `purpose: any` |
 | `icons/icon-maskable-192.png`, `icon-maskable-512.png` | `frontend/apps/web/public/icons/` | `purpose: maskable` |
-| `logo/*.svg` | Không cần chép nếu dùng component bên dưới | Nguồn để sửa |
+| `logo/*.svg` | No need to copy when using the component below | Source for editing |
 
-Xóa trong cùng commit: `WEB/app/icon.tsx`, `WEB/app/apple-icon.tsx`, `WEB/app/icon.png`, `public/logo.png`, `public/icons/icon-192x192.png`, `public/icons/icon-512x512.png`, `public/site.webmanifest`.
-`opengraph-image.tsx` đang đọc `public/logo.png`, nên chỉ xóa `logo.png` khi làm xong BRAND-04.
+Delete in the same commit: `WEB/app/icon.tsx`, `WEB/app/apple-icon.tsx`, `WEB/app/icon.png`, `public/logo.png`, `public/icons/icon-192x192.png`, `public/icons/icon-512x512.png`, `public/site.webmanifest`.
+`opengraph-image.tsx` reads `public/logo.png`, so delete `logo.png` only when BRAND-04 is done.
 
-Banner: `banner/README.md` (BRAND-03). Ảnh chia sẻ: `og/README.md` (BRAND-04).
+Banner: `banner/README.md` (BRAND-03). Share image: `og/README.md` (BRAND-04).
 
 **`manifest.ts`**
 
-| Trường | Giá trị |
+| Field | Value |
 | --- | --- |
 | `name`, `short_name` | `Lumen` |
 | `description` | `Learn English vocabulary and review it at the right time.` |
 | `theme_color` | `#66abff` |
 | `background_color` | `#f0f2f5` |
-| `icons` | Bốn file trên, `sizes` đúng `192x192` và `512x512` |
+| `icons` | The four files above, `sizes` exactly `192x192` and `512x512` |
 
-Đổi "Lumen Learning" ở `Auth.Layout.badge` trong `en.json` và `vi.json`: khóa này không còn nơi dùng thì xóa.
+Replace "Lumen Learning" in `Auth.Layout.badge` in `en.json` and `vi.json`; if the key is no longer used, delete it.
 
-**Component `Logo`** (`frontend/packages/uikit/src/components/ui/logo.tsx`): vẽ SVG ngay trong component để tự đổi màu theo theme, bỏ prop `src`.
+**`Logo` component** (`frontend/packages/uikit/src/components/ui/logo.tsx`): draw the SVG inside the component so it follows the theme, and remove the `src` prop.
 
 ```tsx
 <svg viewBox="0 0 64 64" width={iconSize} height={iconSize} aria-hidden="true" className={iconClassName}>
@@ -43,11 +43,11 @@ Banner: `banner/README.md` (BRAND-03). Ảnh chia sẻ: `og/README.md` (BRAND-04
 </svg>
 ```
 
-- `--primary-strong` là token của UI-01b và có đúng hai màu cần: `#2054a8` ở light, `#66abff` ở dark. BRAND-02 chỉ phụ thuộc UI-01a trong backlog; nếu làm trước UI-01b thì thêm token này ngay trong commit logo.
-- Thêm token `--brand-light`: light `#ffb422`, dark `#ffc95c`; ánh xạ `--color-brand-light` trong `@theme inline`. Chỉ dùng cho logo và minh họa.
-- Chữ "Lumen" bên cạnh giữ là chữ thật với `text-foreground`. Bản chữ vẽ nét trong `logo/full-*.svg` dành cho ảnh chia sẻ và tài liệu.
-- Khi `showText` là `false`, thêm `role="img"` và `aria-label="Lumen"` cho SVG.
+- `--primary-strong` is a UI-01b token with exactly the two colours needed: `#2054a8` in light, `#66abff` in dark. In the backlog BRAND-02 depends only on UI-01a; if it is built before UI-01b, add this token in the logo commit.
+- Add the token `--brand-light`: light `#ffb422`, dark `#ffc95c`; map `--color-brand-light` in `@theme inline`. Use it only for the logo and illustrations.
+- The word "Lumen" next to it stays real text with `text-foreground`. The outlined version in `logo/full-*.svg` is for share images and documents.
+- When `showText` is `false`, add `role="img"` and `aria-label="Lumen"` to the SVG.
 
-**Tương phản:** chữ L đạt 6,47 trên `#f0f2f5`, 8,07 trên `#0b0f17`; trong icon app, L đạt 6,19 và khối vàng 9,64 trên `#002757`. Khối vàng trên nền sáng chỉ khoảng 1,6, nên hình phải đọc được nhờ chữ L; bản một màu đã xác nhận điều này.
+**Contrast:** the L reaches 6.47 on `#f0f2f5` and 8.07 on `#0b0f17`; in the app icon the L reaches 6.19 and the yellow shape 9.64 on `#002757`. Yellow on a light background is only about 1.6, so the L alone must carry the shape; the one-colour version confirms that it does.
 
-**Kiểm sau khi nối:** đổi theme ở sidebar, đăng nhập, chọn ngôn ngữ; mở tab ở 16 px. Service worker lưu `/favicon.ico` nhưng đổi phiên bản theo mỗi lần build, nên không cần sửa.
+**Check after wiring:** switch themes in the sidebar, on sign-in and on the language page; look at the tab at 16 px. The service worker caches `/favicon.ico` but changes version on every build, so it needs no change.

@@ -1,42 +1,42 @@
-# BRAND-03: banner đăng nhập và chọn ngôn ngữ
+# BRAND-03: banner for sign-in and language choice
 
-Xem `preview.webp` (bản dựng thử bằng HTML tĩnh, chưa phải app thật). Đã thử ở 375, 768, 1024, 1440, 1920 và 2560 px, có cả hai theme và hai ngôn ngữ.
+See `preview.webp` (a static HTML trial, not the real app). Tried at 375, 768, 1024, 1440, 1920 and 2560 px, in both themes and both languages.
 
-| File | Dung lượng | Dùng khi |
+| File | Size | Used |
 | --- | ---: | --- |
-| `banner-large.svg` | 2,0 KB | Từ 1024 px |
-| `banner-small.svg` | 1,4 KB | Dưới 1024 px |
+| `banner-large.svg` | 2.0 KB | From 1024 px |
+| `banner-small.svg` | 1.4 KB | Below 1024 px |
 
-Chép vào `frontend/apps/web/public/images/brand/`. Ảnh dùng chung cho hai theme.
+Copy to `frontend/apps/web/public/images/brand/`. Both themes share the images.
 
-## Nối vào app
+## Wiring
 
-Tách một component `BrandPanel` trong `WEB/features/auth/components/`, dùng ở `layout.tsx` (đăng nhập) và `welcome-language-page.tsx`.
+Extract a `BrandPanel` component in `WEB/features/auth/components/`, used by `layout.tsx` (sign-in) and `welcome-language-page.tsx`.
 
-**Từ 1024 px:** cột trái như hiện nay (`lg:w-[52%] xl:w-[54%]`, `rounded-3xl`, `overflow-hidden`), xếp dọc hai phần:
-- Phần ảnh: `relative flex-1 min-h-0`; ảnh `absolute inset-0 size-full object-cover object-left-bottom`. Bắt buộc `absolute`, nếu không ảnh sẽ đẩy cột cao hơn màn hình.
-- Phần chữ: nền `#002757`, chữ trắng, `text-[28px] xl:text-4xl font-extrabold`, padding `p-8 xl:px-14 xl:py-10`.
+**From 1024 px:** the left column as today (`lg:w-[52%] xl:w-[54%]`, `rounded-3xl`, `overflow-hidden`), with two parts stacked:
+- Image: `relative flex-1 min-h-0`; the image itself `absolute inset-0 size-full object-cover object-left-bottom`. `absolute` is required, otherwise the image makes the column taller than the screen.
+- Text: background `#002757`, white text, `text-[28px] xl:text-4xl font-extrabold`, padding `p-8 xl:px-14 xl:py-10`.
 
-**Dưới 1024 px:** dải cao 120 px, `rounded-3xl`, cách mép 12 px, nền `#2054a8`; ảnh `object-contain object-right-bottom`. Chữ chỉ có `titleLine2`, ở góc trái dưới, rộng tối đa 46%, `text-[17px] font-bold`. Ở 375×812 form nằm trọn trong màn hình.
+**Below 1024 px:** a strip 120 px high, `rounded-3xl`, 12 px from the edges, background `#2054a8`; image `object-contain object-right-bottom`. The only text is `titleLine2`, bottom left, at most 46% wide, `text-[17px] font-bold`. At 375×812 the form fits on the screen.
 
-Ảnh là trang trí nên dùng `alt=""`. Trang chọn ngôn ngữ giữ thẻ chọn hiện có ở cột phải, bỏ hai quầng mờ phía sau.
+The images are decorative, so use `alt=""`. The language page keeps its current choice cards in the right column and loses the two blurred glows behind them.
 
-Bỏ `silk.tsx` cùng các lớp chuyển sắc, quầng sáng và lưới chấm. Nếu không còn nơi nào dùng thì gỡ `three`, `@react-three/fiber` và phần của `silk.tsx` trong UI-05a.
+Remove `silk.tsx` and the gradient, glow and dot-grid layers. If nothing else uses them, remove `three`, `@react-three/fiber` and the `silk.tsx` part of UI-05a.
 
-## Chữ
+## Text
 
-Chữ là chữ thật, lấy từ `Auth.Layout`. Đề nghị thay ba dòng hiện tại: "Làm Chủ Ngôn Ngữ" hứa nhiều hơn phạm vi học từ vựng.
+The text is real text from `Auth.Layout`. Replace the current three lines: "Làm Chủ Ngôn Ngữ" ("Master the language") promises more than vocabulary learning.
 
-| Khóa | Tiếng Việt | Tiếng Anh |
+| Key | Vietnamese | English |
 | --- | --- | --- |
 | `titleLine1` | Học từ mới mỗi ngày. | Learn new words daily. |
 | `titleLine2` | Ôn đúng lúc sắp quên. | Review before you forget. |
 | `titleLine3` | Nhớ được lâu hơn. | Remember longer. |
 
-Tương phản chữ trắng: 14,71 trên `#002757`; trên dải nhỏ thấp nhất 4,91, kể cả khi chữ chạm vòng sáng nhất.
+White text contrast: 14.71 on `#002757`; at least 4.91 on the small strip, even where the text touches the brightest ring.
 
-## Kiểm sau khi nối
+## Check after wiring
 
-- 375×812: form thấy được không cần cuộn, kể cả ở bước nhập mã.
-- 1024×768 tiếng Anh: ba dòng chữ không xuống dòng.
-- Đổi ngôn ngữ thì chữ đổi theo. Không có chuyển động nào cần tắt.
+- 375×812: the form is visible without scrolling, including the code step.
+- 1024×768 in English: none of the three lines wraps.
+- Changing the language changes the text. There is no motion to turn off.
