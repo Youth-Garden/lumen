@@ -72,6 +72,24 @@ Lỗi dùng chung cho mọi API cần đăng nhập:
 
 ---
 
+## POST /api/iam/email-otp/send
+
+**Quyền:** công khai.
+
+**Request:** `{ email }`, giữ như hiện tại.
+
+**Response 201:** không có dữ liệu. Chỉ trả khi dịch vụ email đã nhận thư (BUG-06).
+
+**Lỗi**
+
+| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| --- | --- | --- | --- |
+| 400 | `VALIDATION_ERROR` | Email sai dạng | Lỗi dưới ô |
+| 429 | Giữ như hiện tại | Gửi quá nhiều lần | Thông báo |
+| 503 | `AUTH_EMAIL_SEND_FAILED` | Dịch vụ email lỗi hoặc quá 10 giây | Thông báo, ở nguyên bước nhập email |
+
+---
+
 ## POST /api/vocabulary/words/flashcards/review
 
 **Quyền:** đã đăng nhập; thẻ thuộc thư mục hệ thống hoặc thư mục của mình.
@@ -146,6 +164,8 @@ Chủ đề không có trong thư mục thì trả mảng rỗng.
 **Request:** không có tham số.
 
 **Response 200:** giữ nguyên cấu trúc. Mọi con số và danh sách từ hay sai chỉ tính thẻ thuộc thư mục hệ thống hoặc thư mục của mình, cùng điều kiện với `/due`. Tiến độ cũ ở thẻ không còn quyền xem được giữ trong DB nhưng không được đếm.
+
+Từ BUG-05, `frequentlyMissedWords` chỉ có từ đã sai ít nhất một lần. `errorRate` là số nguyên từ 1 đến 100: số lần sai chia số lần trả lời. Không có từ nào thì trả `[]`.
 
 **Lỗi:** lỗi dùng chung.
 
@@ -675,3 +695,5 @@ Mỗi bài trong `BE/seed/`:
 | 2026-12-24 | `PUT` từ: đổi trường nào thì bỏ nguồn của trường đó; ghi rõ cách thay `definitions` | Tránh ghi công sai | BE, DATA, QA |
 | 2026-12-24 | Unique của `term` là `uq_words_term_lower` | Chặn trùng khác hoa thường | DATA, QA |
 | 2026-12-24 | Xếp hạng, huy hiệu, hoạt động: đổi cấu trúc phản hồi; thêm `totalXpEarned` | FEAT-04, FEAT-05 | BE, DATA, FE, QA |
+| 2026-12-24 | Gửi mã đăng nhập trả 503 khi email không gửi được | BUG-06 | BE, FE, QA |
+| 2026-12-24 | `/overview`: "Hay sai" tính theo số lần sai thật | BUG-05 | BE, FE, QA |

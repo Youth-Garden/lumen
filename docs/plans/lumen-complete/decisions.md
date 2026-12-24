@@ -191,7 +191,8 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 ### D-34. Ảnh minh họa lấy từ đâu?
 
 - **Chọn:** đội tự tạo ảnh, theo cho phép của chủ ngày 2026-12-24. Làm chủ đề và thư mục trước, rồi 300 từ cụ thể, rồi trạng thái rỗng và ảnh cũ không rõ nguồn. Từ trừu tượng không cần ảnh.
-- **Công cụ:** chủ chỉ định Antigravity, Copilot và Claude. Copilot đã loại vì không có công cụ tạo ảnh trong session. Antigravity đang thử. Chưa chọn cuối cùng; UI so sánh trong `image-style.md`. Backlog không gắn với một công cụ.
+- **Công cụ:** chủ chỉ định Antigravity, Copilot và Claude. theo so sánh trong `image-style.md`, Antigravity tạo ảnh từ, chủ đề và bìa thư mục; Claude vẽ SVG cho trạng thái rỗng, logo và icon. Copilot đã loại vì không có công cụ tạo ảnh trong session. Backlog không gắn với một công cụ.
+- **Chưa xác minh:** điều khoản dùng ảnh của Antigravity. Dùng được ở bản local; phải kiểm trước khi phát hành
 - **Dự phòng:** SVG tự vẽ, hoặc ảnh có giấy phép cho dùng lại.
 - **Cách làm:** đợt thử 20 ảnh phải được QA duyệt trước khi chạy lô.
 - **Nơi lưu:** trong `frontend/apps/web/public/images/`, tổng tối đa 40 MB, không cần dịch vụ ngoài.
@@ -270,10 +271,26 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 
 ### D-49. Thay logo thế nào?
 
-- **Chọn:** làm bộ nhận diện mới theo yêu cầu của chủ. UI vẽ ba hướng bằng SVG, BA chọn một. **Chưa chọn**, chờ BRAND-01.
-- **Tiêu chí chọn, theo thứ tự:** đọc được ở 16 px; không giống thương hiệu khác; hợp với việc học từ vựng và tên Lumen (ánh sáng); dùng được ở một màu và trên cả nền sáng, nền tối; hợp với màu `#66abff`.
-- **Vì sao vẽ tay:** ảnh tạo bằng AI khó sửa và vỡ nét ở cỡ nhỏ, nên chỉ dùng để tìm ý.
-- **Đảo lại:** revert commit BRAND-02; bản cũ vẫn có trong `brand-old/`.
+- **Chọn:** hướng B, "Trang sáng": chữ L là gáy sách, ôm một phần tư mặt trời. BA chọn ngày 2026-12-24 sau khi xem ảnh so sánh của UI.
+- **Theo tiêu chí:**
+
+| Tiêu chí, theo thứ tự | A. Chim cánh cụt | B. Trang sáng | C. Lời nảy mầm |
+| --- | --- | --- | --- |
+| Đọc được ở 16 px | Còn mặt chim, mất quyển sách | Còn đủ hình | Mầm cây nhòe |
+| Không giống bên khác | Có app học từ và bộ sách cũng dùng chim cánh cụt | Lumen Labs cũng dùng chữ L và ánh sáng, hình khác | Bong bóng lời nói rất phổ biến |
+| Hợp với học từ và tên Lumen | Chỉ nói về đọc | Có cả sách và ánh sáng | Có học, không có ánh sáng |
+| Một màu, hai nền | Nhiều chi tiết nhỏ | Rõ nhất | Nhận ra được |
+
+- **Về việc giữ chú chim:** hướng A giữ được sự quen thuộc và thân thiện, nhưng thua ở hai tiêu chí đầu. Chủ đã yêu cầu bộ nhận diện mới nên chấp nhận bỏ. Phần thân thiện do ảnh minh họa và bộ cây đảm nhận.
+- **Hạn chế:** khối vàng đứng riêng giống biểu đồ tròn, nên luôn đi cùng chữ L. UI chỉ so bằng mắt và tìm web, chưa tra cứu nhãn hiệu chính thức.
+- **Đảo lại:** revert commit BRAND-02; bản cũ có trong `brand-old/`. Hướng A vẫn còn đủ file để dùng.
+
+### D-69. Tên hiển thị là gì?
+
+- **Chọn:** chỉ "Lumen", bỏ "Lumen Learning" ở bốn chỗ trong app. Làm trong BRAND-02.
+- **Vì sao:** "Lumen Learning" trùng tên một công ty giáo dục đang hoạt động, và phần lớn app đã ghi "Lumen".
+- **Chủ cần biết:** "Lumen" cũng là tên nhiều công ty khác dùng. Trước khi phát hành công khai nên tra cứu nhãn hiệu; đổi tên sản phẩm là việc của chủ.
+- **Đảo lại:** sửa bốn chỗ đó.
 
 ### D-50. "Trang chủ" nào nhận banner?
 
@@ -388,6 +405,32 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 - **Chọn:** sáu huy hiệu có điều kiện mở khóa trong code, kèm tiến độ. Đã đạt thì không mất. Bỏ `GRAMMAR_MASTER` và `VOCAB_NOVICE`.
 - **Vì sao:** hai huy hiệu đó không ai đạt được; ngữ pháp không thuộc phạm vi đợt này. Chưa hiện ngày đạt vì chưa lưu.
 - **Đảo lại:** thêm một điều kiện vào danh sách trong domain và một dòng dữ liệu huy hiệu.
+
+## Đối chiếu lỗi QA
+
+### D-68. Đăng nhập ở local khi không có dịch vụ email thì sao?
+
+- **Chọn:** chỉ khi `NODE_ENV=development` và không đặt `RESEND_API_KEY`, mã đăng nhập được ghi ra log của server. Môi trường khác bắt buộc có key. Gửi lỗi thì API trả 503 thay cho báo thành công.
+- **Vì sao:** sau khi sửa BUG-06, máy không có key sẽ không đăng nhập được, nên không ai làm trọn README.
+- **Đảo lại:** bỏ nhánh ghi log; người chạy local phải tự có key.
+
+### D-70. Đo "Hay sai" thế nào?
+
+- **Chọn:** lưu số lần trả lời và số lần sai của từng từ, tính từ khi có bản sửa. Cần migration `0005`.
+- **Vì sao:** độ thuộc thấp có thể chỉ vì từ còn mới. Dữ liệu cũ không khôi phục được số lần sai.
+- **Đảo lại:** bỏ thẻ "Hay sai".
+
+### D-71. Ảnh bìa thư mục tự tạo lấy từ đâu?
+
+- **Chọn:** app tự vẽ từ mã thư mục, không gọi dịch vụ ngoài (IMG-05).
+- **Vì sao:** hiện mã thư mục bị gửi tới dicebear.com và mất ảnh khi ngắt mạng ngoài.
+- **Đảo lại:** không nên đảo.
+
+### D-72. Khi có hai BE hoặc hai FE thì chia thế nào?
+
+- **Chọn:** BE chia theo context, FE chia theo loại việc. FE 1 giữ giao diện chung và uikit; FE 2 làm phần logic và trang mới. BE 1 giữ `vocabulary`; BE 2 giữ `iam`, `notification`, `progress`, `material` và phần nền. Chi tiết trong `backlog.md`.
+- **Vì sao:** việc còn lại của BE 1 đều nằm trong `vocabulary`, nên hai người gần như không chung file. Xung đột còn lại là số migration, đã giữ trước. Các mục UI nối tiếp nhau trên cùng file nên không tách cho hai FE được.
+- **Đảo lại:** giao lại các mục cho một người theo đúng thứ tự đó.
 
 ## Mặc định kỹ thuật
 

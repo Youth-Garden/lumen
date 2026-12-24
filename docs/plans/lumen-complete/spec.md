@@ -171,6 +171,33 @@ Hướng sửa (`D-67`): backend lọc chủ đề, FE không lọc lại.
 - AC-120 (FE): Khi học từ trang thư mục, danh sách thư mục hoặc danh sách từ cần ôn, thì vẫn chạy như trước.
 - AC-121: Khi chạy test, thì có test bắt được lỗi cũ: BE cho AC-117, FE cho AC-118 với mã chủ đề dạng uuid và cho AC-119.
 
+### BUG-05: "Hay sai" không dựa trên số lần sai
+
+Nguyên nhân: tỉ lệ lỗi được tính là 100 trừ độ thuộc, vì hệ thống chưa lưu số lần sai. Từ mới học đúng một lần nên bị coi là sai 95%.
+
+- AC-122 (BE): Khi một từ chưa từng bị trả lời sai, thì không nằm trong "Hay sai". Dữ liệu trước bản sửa không có số lần sai nên danh sách bắt đầu trống.
+- AC-123 (BE): Khi trả lời một từ 4 lần, trong đó sai 1 lần, thì `errorRate` là 25. Danh sách xếp theo tỉ lệ giảm dần, rồi số lần sai giảm dần, tối đa 3 từ. "Đã biết" và "Nhớ tạm" tính là đúng; đặt lại từ thì hai số đếm về 0.
+- AC-124 (FE): Khi chưa có từ nào hay sai, thì không hiện thẻ "Hay sai" hoặc hiện trạng thái rỗng; FE không tự tính tỉ lệ từ độ thuộc.
+
+### BUG-06: gửi email mã đăng nhập lỗi vẫn báo thành công
+
+Nguyên nhân: `iam-email.service.ts` gửi ngầm rồi trả về ngay, lỗi chỉ nằm trong log.
+
+- AC-125: Khi dịch vụ email báo lỗi hoặc không trả lời trong 10 giây, thì API trả 503 `AUTH_EMAIL_SEND_FAILED`, mã vừa tạo bị hủy; trang đăng nhập ở nguyên bước nhập email, có đúng một thông báo lỗi và không báo đã gửi mã.
+- AC-126: Khi `NODE_ENV=development` và không đặt `RESEND_API_KEY`, thì API trả 201 và mã được ghi ra log của server local để đăng nhập. Ở mọi môi trường khác, thiếu key thì app không khởi động và mã không bao giờ được ghi ra log.
+- AC-127: Khi khởi động app, thì không có cảnh báo thiếu mẫu email; mẫu không nơi nào dùng bị bỏ khỏi cấu hình. Log gửi email không chứa địa chỉ email đầy đủ.
+
+### BUG-07 đến BUG-12: các lỗi FE còn lại
+
+- AC-128 (BUG-07): Khi tài khoản chưa học từ nào, thì trang từ vựng và tổng quan không nói đã luyện tập hay đã ôn xong hôm nay, mà mời bắt đầu học. Khi đã học và không còn từ đến hạn, thì nói không còn từ cần ôn.
+- AC-129 (BUG-08): Khi mở chủ đề không có trong thư mục, thì hiện trang không tìm thấy với đường về thư mục. Khi API lỗi, thì hiện trạng thái lỗi và nút thử lại, không phải trang không tìm thấy.
+- AC-130 (BUG-09): Khi mở trang ở tiếng Việt, thì tiêu đề tab và mô tả trang là tiếng Việt; đổi ngôn ngữ thì đổi theo. Metadata của trang không tồn tại trong app bị xóa.
+- AC-131 (BUG-10): Khi dùng trình đọc màn hình, thì nút chuông đọc tên và số thông báo chưa đọc, nút đóng đọc tên theo ngôn ngữ đang chọn; không còn chữ "Close" cố định trong uikit.
+- AC-132 (BUG-10): Khi chỉ dùng bàn phím, thì mở được thẻ thư mục và thẻ chủ đề bằng Enter. Thẻ dẫn tới trang khác là liên kết thật, không có nút lồng trong liên kết.
+- AC-133 (BUG-11): Khi API lỗi, thì console chỉ có phương thức, đường dẫn không kèm tham số, mã HTTP, mã lỗi và thông báo. Không có nội dung gửi lên, nội dung trả về, token, email hay mã đăng nhập.
+- AC-134 (BUG-12): Khi `callbackUrl` là địa chỉ ngoài, bắt đầu bằng `//`, có `\\` ở đầu, hoặc dạng `javascript:`, kể cả khi đã mã hóa, thì sau đăng nhập về tổng quan. Áp dụng cho cả mã email và Google.
+- AC-135 (BUG-12): Khi mở `/vi/vocabulary/due` lúc chưa đăng nhập, thì đăng nhập xong về đúng trang đó, đúng một tiền tố ngôn ngữ và giữ tham số trên địa chỉ.
+
 ### Sửa từ đã có nguồn (SEED-02)
 
 - AC-83: Khi `ADMIN` đổi cấp CEFR, IPA hoặc âm thanh, thì nguồn cũ của đúng trường đó bị bỏ, nguồn của trường khác giữ nguyên; cấp mới có `cefrLevelEstimated` là `false`. Gửi lại đúng giá trị cũ thì nguồn và nhãn ước lượng không đổi.
