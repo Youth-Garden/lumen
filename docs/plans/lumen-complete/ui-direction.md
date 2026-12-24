@@ -1,19 +1,19 @@
 # Hướng nâng giao diện Lumen
 
-Ngày 2026-12-24. Vai UI đề xuất, FE thi công. Mã việc theo `backlog.md` (UI-01 đến UI-07) và `D-37`.
+Ngày 2026-12-24. Vai UI đề xuất, FE thi công. Mã việc theo `backlog.md` (UI-01 đến UI-10) và `D-37`.
 Mốc code đã đọc: frontend `e417bc4`. App có hai theme: `light` (mặc định) và `dark`; không có theme nào khác (`WEB/shared/components/providers/theme-provider.tsx`).
 
 Viết tắt: `UI/` = `frontend/packages/uikit/src/`, `WEB/` = `frontend/apps/web/src/`.
 
-**Trạng thái ảnh trước: chưa chụp.** App chưa sẵn. Danh sách cần chụp ở mục 7. Mọi con số dưới đây tính từ code, chưa đo trên trình duyệt.
+**Ảnh trước:** đã chụp trên bản mốc `e417bc4`, xem mục 7. Số liệu tương phản tính từ token; số liệu ở 375 px đã đo trên trình duyệt.
 
 ## 1. Tóm tắt
 
 - Giữ màu thương hiệu `#66abff`, giữ bố cục thoáng và component hiện có. Không thêm thư viện.
 - Làm trước: tương phản ở light. Dark phần lớn đã đạt, trừ mục đang chọn ở sidebar, nút xóa, viền focus và chữ bị làm mờ.
 - Giá trị báo cáo đề xuất cho mục 1 và mục 3 **chưa đủ đạt**; giá trị đúng nằm ở mục 3.
-- Phát hiện mới, nặng nhất: ở 375 px sidebar không thu vào, nội dung chỉ còn khoảng 47 px (tính từ class).
-- Cần BA thêm hai mã: `UI-08` (điều hướng trên điện thoại) và `UI-09` (focus, viền ô nhập, chữ mờ).
+- Phát hiện mới, nặng nhất: ở 375 px sidebar không thu vào, nội dung chỉ còn 47 px (đã đo).
+- BA đã thêm `UI-08` (điện thoại), `UI-09` (focus, viền ô nhập, chữ mờ) và `UI-10` (xóa file không dùng).
 
 ## 2. Kiểm lại báo cáo (mục 6)
 
@@ -40,7 +40,7 @@ Phát hiện thêm:
 
 | # | Vấn đề | Bằng chứng |
 | --- | --- | --- |
-| N1 | Sidebar luôn hiện, mặc định rộng `w-64`; không có class ẩn trên màn nhỏ | `sidebar.tsx`, `WEB/store/ui.store.ts` (thiếu cookie thì mở rộng) |
+| N1 | Sidebar luôn hiện, mặc định rộng `w-64`; không có class ẩn trên màn nhỏ | `sidebar.tsx`, `WEB/store/ui.store.ts` (thiếu cookie thì mở rộng). Đo ở 375 px: sidebar 256, khung 95, nội dung 47 px, giống nhau ở tổng quan, từ vựng, thư mục, chủ đề, danh sách từ, cần ôn và cài đặt. Ảnh `*--375.jpg` |
 | N2 | Viền focus `ring-primary/40` chỉ 1,33–1,38 ở light và khoảng 2,2 ở dark; chuẩn là 3 | `button.tsx`, `switch.tsx`, `tabs.tsx`, `input.tsx`, `segmented-tabs.tsx` |
 | N3 | Bốn phần tử bấm được nhưng tắt hẳn viền focus | link ở `sidebar.tsx`, `mastery-overview-card.tsx`, `plant-mastery-ring.tsx`, `segmented-mastery-gauge.tsx` |
 | N4 | Thẻ chuỗi ngày: chữ trắng trên cam 1,71–3,59, sai ở cả hai theme | `hero-streak-card.tsx` |
@@ -135,7 +135,10 @@ Nền nhạt đậm tới 20% (hover, nhấn), thấp nhất trên bốn nền `
 | Nhãn nhóm ở sidebar | **2,42** | 5,24 | **3,38** | 7,48 |
 | Chữ `HighlightText` | **1,99** | 6,08 | 5,12 | 5,12 |
 
-## 4. Gói commit cho FE, theo thứ tự
+## 4. Gói commit cho FE
+
+**Thứ tự làm (BA chốt):** UI-01a → UI-08 → UI-10 → UI-01b → UI-02 → UI-03 → UI-09 → UI-04 → UI-05a → UI-05b → UI-06 → UI-07.
+Số gói bên dưới chỉ là tên để `backlog.md` tham chiếu, không phải thứ tự.
 
 Mỗi gói là một commit trong submodule `frontend`, nhánh `lumen-complete`. Kiểm chung cho mọi gói:
 
@@ -209,7 +212,7 @@ AC:
 - Khi xem ảnh ở thang xám, thì vẫn phân biệt được đúng và sai nhờ icon và chữ.
 - Khi nhấn Space hoặc Enter, thì sang câu tiếp như hiện nay.
 
-### Gói 5. UI-09: focus, ô nhập và chữ mờ (chờ BA thêm mã)
+### Gói 5. UI-09: focus, ô nhập và chữ mờ
 
 | File | Đổi |
 | --- | --- |
@@ -226,9 +229,9 @@ AC:
 - Khi đi bằng Tab qua đăng nhập, sidebar, tổng quan, thư mục và phiên học, thì mọi điểm dừng có viền focus nhìn thấy ở hai theme.
 - Khi chạy `contrast.spec.ts`, thì `--ring` và `--input` đạt ≥ 3 trên `card`, `background`, `popover`.
 
-### Gói 6. UI-08: điện thoại (chờ BA thêm mã)
+### Gói 6. UI-08: điện thoại
 
-Hiện trạng ở 375 px: 375 − lề 24 − sidebar 256 − padding 48 = **47 px**. Khi đã thu gọn còn 223 px, trong khi riêng ô tìm kiếm đã rộng 240 px.
+Hiện trạng ở 375 px: 375 − lề 24 − sidebar 256 − padding 48 = **47 px**, đúng với số đo trên trình duyệt. Tài liệu không cuộn ngang (`scrollWidth` 375) nhưng nội dung bên trong bị cắt: trang cần ôn cần 344 px, khung chỉ có 95 px. Ảnh cho thấy tiêu đề vỡ từng chữ, các ô chủ đề đè nhau, thanh nút học và hộp thông báo bị cắt. Khi đã thu gọn còn 223 px, trong khi riêng ô tìm kiếm đã rộng 240 px.
 
 | File | Đổi |
 | --- | --- |
@@ -241,7 +244,7 @@ Hiện trạng ở 375 px: 375 − lề 24 − sidebar 256 − padding 48 = **47
 Ẩn hiện bằng class Tailwind, không rẽ nhánh JSX theo kích thước màn hình.
 
 AC:
-- Khi mở mọi trang chính ở 375 px, tiếng Anh và tiếng Việt, thì `scrollWidth` của tài liệu không vượt 375 và nội dung rộng ít nhất 340 px.
+- Khi mở mọi trang chính ở 375 px, tiếng Anh và tiếng Việt, thì `scrollWidth` của tài liệu và của `#main-content` đều không vượt chiều rộng hiển thị, nội dung rộng ít nhất 340 px. Chỉ đo tài liệu là không đủ: bản hiện tại đã qua phép đo đó.
 - Khi mở menu bằng bàn phím, thì Escape đóng được và mục đang ở được đánh dấu.
 - Khi xem ở 1440 px, thì bố cục như trước.
 
@@ -336,6 +339,12 @@ AC:
 - Khi từ không có ví dụ, thì mặt sau không có khoảng trống thừa.
 - Khi ảnh bìa trắng hoàn toàn, thì tên thư mục vẫn đạt ≥ 4,5 (lớp phủ đen 60% cho 5,74).
 
+### Gói 11a. UI-10: xóa 9 file không dùng
+
+Theo `D-48`: `study-page`, `study-session-action-card`, `review-readiness-chart`, `daily-goal-widget`, `study-goal-consistency-chart`, `neon-gradient-card`, `highlighter`, `flashcard-review`, `flashcard-grade-buttons`. Commit riêng, kèm các khóa dịch chỉ những file này dùng.
+
+AC: theo UI-10 trong `backlog.md`.
+
 ### Gói 11. UI-07: màu thô còn lại
 
 | Đang dùng | Thay bằng | File trong `WEB/features` |
@@ -350,8 +359,6 @@ AC:
 | `emerald-400`, `amber-400` trên ảnh bìa | `text-white` cho icon | `folder-card` |
 
 Bản đồ hoạt động: năm mức trên `card` đạt 1,36 / 1,94 / 2,89 / 4,49 / 7,12 ở light và 1,44 / 2,25 / 3,48 / 5,18 / 7,39 ở dark. Mức thấp nhất nhạt có chủ ý; số chính xác nằm trong tooltip mở được bằng bàn phím.
-
-Chín file không có nơi nào import: `study-page`, `study-session-action-card`, `review-readiness-chart`, `daily-goal-widget`, `study-goal-consistency-chart`, `neon-gradient-card`, `highlighter`, cùng `flashcard-review` và `flashcard-grade-buttons` (chỉ `study-page` dùng). Đề nghị BA quyết: xóa trong một commit riêng, hoặc giữ thì phải đổi màu như trên. Không nên sửa đẹp rồi để đó.
 
 AC:
 - Khi tìm màu Tailwind thô trong `WEB/`, thì không còn kết quả, trừ màu thương hiệu của bên thứ ba.
@@ -377,37 +384,40 @@ Tham khảo nguyên tắc, không sao chép hình ảnh hay bố cục, từ cá
 
 ## 7. Ảnh trước và sau
 
-Trạng thái: **chưa chụp**. Chờ QA dựng app. Lưu ở `docs/plans/lumen-complete/ui-before/` và `ui-after/`.
-Tên file: `<man>--<theme>--<rong>.png`, ví dụ `overview--light--375.png`.
-Mỗi màn chụp ở `light` và `dark`, rộng 1440 và 375. Dùng tài khoản test có tên và email giả.
+Ảnh trước: `ui-before/`, chụp ngày 2026-12-24 trên bản mốc frontend `e417bc4`, tài khoản test. Ảnh sau: `ui-after/`, cùng tên file.
+Tên file: `<man>--<theme>--<rong>.jpg`. Mỗi màn có `light`, `dark` và rộng 1440, 375.
 
-| Màn | Đường dẫn hoặc cách mở | Gói 1 | Gói 3 |
-| --- | --- | :-: | :-: |
-| `login` | `/login` | x | |
-| `login-error` | `/login`, gửi ô trống | | x |
-| `welcome` | `/welcome` | x | |
-| `overview` | `/` | x | x |
-| `overview-empty` | `/`, tài khoản chưa học | x | x |
-| `vocabulary` | `/vocabulary` | x | x |
-| `folders` | `/vocabulary/folders` | x | |
-| `topics` | `/vocabulary/folders/:id` | x | x |
-| `words` | `/vocabulary/folders/:id/topics/:topic` | x | |
-| `word-detail` | Bấm một từ | x | |
-| `due` | `/vocabulary/due` | x | |
-| `study-front`, `study-back` | Học từ mới, trước và sau khi lật | | x |
-| `study-choice` | Câu trắc nghiệm | x | x |
-| `study-correct`, `study-wrong` | Khung phản hồi | x | x |
-| `study-completed` | Cuối phiên | x | x |
-| `delete-folder` | Hộp xác nhận xóa thư mục của mình | | x |
-| `notifications` | Mở chuông, có thông báo chưa đọc | | x |
-| `settings` | `/settings` | x | x |
+| Màn | Đường dẫn hoặc cách mở | Gói 1 | Gói 3 | Ảnh trước |
+| --- | --- | :-: | :-: | --- |
+| `login` | `/login` | x | | Đủ |
+| `login-error` | `/login`, gửi ô trống | | x | Đủ |
+| `welcome` | `/welcome` | x | | Đủ |
+| `overview` | `/` | x | x | Đủ |
+| `overview-empty` | `/`, tài khoản chưa học | x | x | Đủ |
+| `vocabulary` | `/vocabulary` | x | x | Đủ |
+| `folders` | `/vocabulary/folders` | x | | Đủ |
+| `topics` | `/vocabulary/folders/:id` | x | x | Đủ |
+| `words` | `/vocabulary/folders/:id/topics/:topic` | x | | Đủ |
+| `word-detail` | Bấm một từ | x | | Đủ |
+| `due` | `/vocabulary/due` | x | | **Thiếu dữ liệu:** chỉ có trạng thái rỗng, chưa có từ đến hạn |
+| `study-front`, `study-back` | Thẻ ghi nhớ, trước và sau khi lật | | x | Đủ |
+| `study-wrong` | Khung phản hồi khi sai (câu nhập từ) | x | x | Đủ |
+| `study-choice`, `study-correct` | Câu trắc nghiệm; khung phản hồi khi đúng | x | x | **Chưa chụp**, công cụ chụp tạm hết phiên; chụp bù trên bản mốc |
+| `study-completed` | Cuối phiên | x | x | Đủ, không có danh sách từ sai |
+| `delete-folder` | Hộp xác nhận xóa thư mục của mình | | x | Đủ |
+| `notifications` | Mở chuông | | x | **Thiếu dữ liệu:** chưa có thông báo chưa đọc, không thấy chấm số |
+| `settings` | `/settings` | x | x | Đủ |
 
-Backlog yêu cầu tối thiểu ba màn cho Gói 1 và Gói 3: tổng quan, danh sách từ, phiên học.
+Lưu ý khi chụp ảnh sau:
+- Tắt tiện ích ép tối (Dark Reader) trên trang, nếu không cả hai theme đều sai màu.
+- Chờ dữ liệu tải xong. API giới hạn 100 yêu cầu mỗi phút; mở nhiều trang cùng lúc sẽ bị từ chối và ảnh chỉ có khung chờ.
+- Tắt hiệu ứng chuyển màu khi đổi theme rồi chụp ngay.
+- Ảnh phục vụ so sánh bằng mắt, là JPEG; không dùng để lấy mã màu.
 
 ## 8. Chưa kiểm được
 
-- Chưa nhìn màn hình nào trong trình duyệt. Kết luận về 375 px suy từ class.
-- Tương phản tính từ token; các chỗ có `backdrop-blur`, bóng hoặc ảnh nền cần xem bằng ảnh.
-- Lớp phủ thư mục tính cho trường hợp xấu nhất là ảnh trắng, chưa đối chiếu ảnh bìa thật.
-- `font-mono` khai báo Cousine nhưng web không tải phông này, nên phiên âm IPA dùng phông mono của máy. Cần xem ký tự IPA trên Windows, macOS và điện thoại.
+- Tương phản tính từ token; các chỗ có `backdrop-blur`, bóng hoặc ảnh nền chưa đo trên ảnh.
+- Lớp phủ thư mục tính cho trường hợp xấu nhất là ảnh trắng, chưa đối chiếu mọi ảnh bìa thật.
+- `font-mono` khai báo Cousine nhưng web không tải phông này, nên phiên âm IPA dùng phông mono của máy. Mới xem trên Windows; chưa xem trên macOS và điện thoại.
 - `prefers-reduced-motion` và thứ tự Tab chỉ đọc từ code.
+- 375 px là khung trình duyệt thu nhỏ trên máy tính, chưa thử trên điện thoại thật.
