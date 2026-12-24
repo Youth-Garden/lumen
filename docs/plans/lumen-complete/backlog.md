@@ -434,8 +434,8 @@ The owner allows the team to make its own images. Decision: `D-34`.
 | Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
 | IMG-01 | List the old images, settle the style, trial of 20 images | UI | None | `docs/plans/lumen-complete` | done (QA: 19/20 images pass) |
-| IMG-02 | Topic images and system folder covers | IMAGE draws, DATA attaches them to the data set | IMG-01, SEED-03 | `frontend/apps/web/public/images/vocabulary`, `BE/seed/` | images done (QA: all 35 topics and 6 covers pass); DATA attaches them with SEED-05, then QA looks at them in the app |
-| IMG-03 | Images for 300 concrete words | IMAGE draws, DATA attaches them to the data set | IMG-02 | Same as above | images done (QA: all 301 pass, with alt text); DATA attaches them with SEED-05, then QA looks at them in the app |
+| IMG-02 | Topic images and system folder covers | IMAGE draws, DATA attaches them to the data set | IMG-01, SEED-03 | `frontend/apps/web/public/images/vocabulary`, `BE/seed/` | attached (frontend `3ec46b8`, backend `e3c2d5d`); QA looks at them in the app |
+| IMG-03 | Images for 300 concrete words | IMAGE draws, DATA attaches them to the data set | IMG-02 | Same as above | 299 attached (frontend `3ec46b8`, backend `e3c2d5d`), `watch` and `swing` left out (`D-185`); QA looks at them in the app |
 | IMG-05 | Covers for folders users create, without calling dicebear.com | UI, FE | None | `WEB/features/vocabulary/utils/folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | ready · FE 2 |
 | IMG-04 | Empty states and old images of unclear origin | UI, FE | IMG-01 | `frontend/apps/web/public/images/common`, `frontend/apps/web/public/images/plants`, places in `WEB/` that use the images | waiting |
 
@@ -455,12 +455,14 @@ The owner allows the team to make its own images. Decision: `D-34`.
 - When looking at the trial, then it has 8 topics, 10 concrete words and 2 empty states, in one style, clear at 64 px and suited to light and dark backgrounds.
 - When QA looks at the 20 images, then at least 18 pass; each failed image has a reason. Otherwise the prompt is adjusted and the trial repeated before running a batch.
 
-**IMG-02** (6 folder covers and all 35 topic images passed by QA on a mockup: round frames of 96, 64 and 40 px, light and dark. Still to do: attach them with SEED-05, then look at them in the app)
+**IMG-02** (6 folder covers and all 35 topic images passed by QA on a mockup: round frames of 96, 64 and 40 px, light and dark. Still to do: look at them in the app)
 - When a topic image is shown anywhere, then the topic name is visible as text next to it, at every width. The images for `states`, `qualities`, `adverbs`, `common` and `grammar` cannot be understood without the name.
 - When opening the topic grid and the system folder grid, then every tile has an image that fits its content.
 - When searching the vocabulary seed configuration, then no Unsplash, Pixabay or Cloudinary URL remains: 98 URLs in `ngsl-datasets.config.ts` and 4 in `ngsl-seeder.service.ts`.
 
-**IMG-03** (all 301 images, `handoff.json` and the 336 alt texts of words and topics passed by QA. Still to do: attach them with SEED-05, then look at them in the app)
+**IMG-03** (all 301 images, `handoff.json` and the 336 alt texts of words and topics passed by QA. Still to do: look at them in the app)
+- When a word has an image, then the image shows the first definition of the word. `watch` and `swing` have no image, because their first definition is a verb. The 299 attached images count as the 300 of the completion gate.
+- AC-586: When a word, topic or folder image has its word or name as text beside it, or shows the meaning written beside it, then its `alt` is empty, so a screen reader says the word or name once and never reads an image as extra content. This covers the study card, the answer feedback, word detail, "often missed" words, the topic grid, folder cards and the "save to folder" list. If an image ever stands alone, its `alt` is the word or name, except in a question (AC-581). FE 1 does it with UI-09; the files in `WEB/features/study` are done by FE 2 with MEM-05 (`D-184`).
 - When choosing words, then only words naming a thing, person, place or easily pictured action are taken, A1 and A2 first. Abstract words are left empty.
 - When QA takes 30 random images, then at least 29 match the word's first definition.
 - When 300 words are done and quota and size allow, then more may be made under the same rules. The extra part does not block the completion gate.

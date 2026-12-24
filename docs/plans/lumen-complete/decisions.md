@@ -688,6 +688,18 @@ Corrections to the mockup:
 - **Limit:** the session stays on the server until it expires, but no one has its token. From EXP-04 on, it can be ended from the device list on another device.
 - **To reverse:** keep the person signed in and show an error with retry.
 
+### D-184. Does the app store alt text for vocabulary images?
+
+- **Choice:** no. There is no new field and no migration. These images get an empty `alt` wherever the word, name or meaning is written beside them (AC-586). The 336 alt texts stay in `image-sources/manifest.json` as a record.
+- **Why:** everywhere the app shows these images today, that text is there, so the image adds nothing a screen reader needs. Reading "watch, a round watch with a strap" would repeat the word. The texts exist only in English, while the app opens in Vietnamese, and images added in the admin app would have none.
+- **To reverse:** when a screen needs an image to be understood by itself, add a text in both languages with a migration, and an input in the admin app.
+
+### D-185. What happens to the images of `watch` and `swing`?
+
+- **Choice:** they are not attached, and the order of the definitions stays.
+- **Why:** an image belongs to the whole word and appears beside its first definition. For both words that is a verb ("xem", "đu đưa"), while the image shows a wristwatch and a playground swing. The verb is the meaning to learn first, so the order should not follow the image. An image per definition would need a new field for two words.
+- **To reverse:** the files and their rows in `curated/images.tsv` stay. Each row names its definition, so the image can be attached if that definition becomes the first.
+
 ### D-99. How are the gaps found while writing the privacy page closed?
 
 BA-2 compared the page with the code and found seven gaps (`content/privacy-evidence.md`).
