@@ -10,48 +10,124 @@
 <div id="app"></div>
 <script src="admin.js"></script>
 <script>
-// ?state=edit|error|conflict|delete
-const state = query.get('state') || 'edit';
+// ?state=edit|error|conflict|delete   ?state=sound|first: "record", whose verb sounds different; "first" moves the verb to the top and saves
+const state = query.get('state') || 'edit', second = ['sound', 'first'].includes(state);
 const pageTitle = () => t('Sửa từ', 'Edit word');
-const defs = [
-  { id: 1, pos: 'noun', en: 'a set of printed pages held together in a cover', vi: 'quyển sách', source: 'Open English WordNet', status: 'ok', syn: ['volume'], ant: [], ex: [['I read this book twice.', 'Tôi đã đọc cuốn sách này hai lần.', 'Tatoeba, CK']] },
-  { id: 2, pos: 'verb', en: 'to arrange to have something at a later time', vi: 'đặt trước', source: 'Open English WordNet', status: 'ai', syn: ['reserve'], ant: ['cancel'], ex: [['We booked a table for four.', 'Chúng tôi đã đặt bàn cho bốn người.', '']] },
-];
-const changed = new Set(state === 'edit' ? [] : ['vi-1']);
-const status = (value) => (value === 'ok' ? badge('ok', 'check', t('Đã duyệt', 'Reviewed')) : badge('wait', 'sparkles', t('AI, chờ duyệt', 'AI, to review')));
-const source = (id, name) => (name ? `<span class="h ${changed.has(id) ? 'warn' : ''}" id="h-${id}">${changed.has(id) ? t('Nguồn sẽ bị bỏ khi lưu', 'The source will be removed') : `${t('Nguồn', 'Source')}: ${name}`}</span>` : '');
-const area = (id, label, value, language, name) => `<div class="f"><label for="${id}">${label}</label><textarea id="${id}" lang="${language}" data-edit ${name ? `aria-describedby="h-${id}" data-source="${name}"` : ''}>${value}</textarea>${source(id, name)}</div>`;
-const input = (id, label, value, name, more = '') => `<div class="f"><label for="${id}">${label}</label><input id="${id}" value="${value}" data-edit ${name ? `aria-describedby="h-${id}" data-source="${name}"` : ''} ${more}>${source(id, name)}</div>`;
+const copy = (value) => JSON.parse(JSON.stringify(value));
+const esc = (value) => String(value).replace(/[&<>"]/g, (sign) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[sign]);
+const OEWN = 'Open English WordNet';
+// Each Vietnamese text has its own status. "src" is where the English comes from, "viSrc" where the Vietnamese comes from.
+let data = second ? {
+  word: { term: 'record', us: '/ˈrek.ɚd/', uk: '/ˈrek.ɔːd/', usSrc: 'CMUdict', ukSrc: 'Wiktionary', audioUs: true, audioUk: true, image: '', level: 'A2', estimated: false },
+  defs: [
+    { id: 1, pos: 'noun', en: 'a written account of something that happened', vi: 'bản ghi chép', src: OEWN, viSrc: 'Wiktionary', status: 'source', syn: ['account'], ant: [], own: null, ex: [{ id: 1, en: 'Keep a record of what you spend.', vi: 'Hãy ghi lại những gì bạn chi tiêu.', src: 'Tatoeba, CK', status: 'ok' }] },
+    { id: 2, pos: 'verb', en: 'to store sound or pictures so that they can be played later', vi: 'ghi âm, ghi hình', src: OEWN, viSrc: '', status: 'ai', syn: [], ant: ['erase'], own: { us: '/rɪˈkɔːrd/', uk: '/rɪˈkɔːd/', usSrc: 'Wiktionary', ukSrc: 'Wiktionary', audioUs: true, audioUk: false }, ex: [{ id: 2, en: 'They recorded the song in one day.', vi: 'Họ đã kỷ lục bài hát trong một ngày.', src: 'Tatoeba, CK', status: 'rejected', reason: 0 }] },
+  ],
+} : {
+  word: { term: 'book', us: '/bʊk/', uk: '/bʊk/', usSrc: 'CMUdict', ukSrc: 'Wiktionary', audioUs: true, audioUk: true, image: 'img/book.webp', level: 'A1', estimated: true },
+  defs: [
+    { id: 1, pos: 'noun', en: 'a set of printed pages held together in a cover', vi: 'quyển sách', src: OEWN, viSrc: 'Wiktionary', status: 'source', syn: ['volume'], ant: [], own: null, ex: [{ id: 1, en: 'I read this book twice.', vi: 'Tôi đã đọc cuốn sách này hai lần.', src: 'Tatoeba, CK', status: 'ok' }, { id: 2, en: 'She borrowed a book from the library.', vi: 'Cô ấy mượn một cuốn sách ở thư viện.', src: 'Tatoeba, CK', status: 'ai' }] },
+    { id: 2, pos: 'verb', en: 'to arrange to have something at a later time', vi: 'đặt trước', src: OEWN, viSrc: '', status: 'rejected', reason: 1, syn: ['reserve'], ant: ['cancel'], own: null, ex: [{ id: 3, en: 'We booked a table for four.', vi: 'Chúng tôi đã đặt bàn cho bốn người.', src: '', status: 'unknown' }] },
+  ],
+};
+let saved = copy(data), errors = {}, nextId = 10;
+const kept = new Map(); // pronunciation typed before the switch was turned off
+const dirty = () => JSON.stringify(data) !== JSON.stringify(saved);
+const byId = (list, id) => list.find((item) => item.id === id);
+// A path is "word|us", "d|2|en", "d|2|own|us" or "x|2|3|en" (definition 2, example 3).
+function at(root, path) {
+  const [kind, id, ...rest] = path.split('|');
+  if (kind === 'word') return [root.word, id];
+  const def = byId(root.defs, +id);
+  if (kind === 'x') return [def && byId(def.ex, +rest[0]), rest[1]];
+  return rest[0] === 'own' ? [def?.own, rest[1]] : [def, rest[0]];
+}
+const valueOf = (root, path) => { const [item, key] = at(root, path); return item?.[key]; };
+const idOf = (path) => path.replace(/\|/g, '-');
+// D-89: the seed stops adding to the word when sourced English is changed or removed.
+const stopsSeed = () => saved.defs.some((old) => { const now = byId(data.defs, old.id); return (old.src && (!now || now.en !== old.en)) || old.ex.some((example) => example.src && byId(now?.ex || [], example.id)?.en !== example.en); });
+const reasons = () => [t('Sai nghĩa', 'Wrong meaning'), t('Không tự nhiên', 'Unnatural'), t('Ví dụ không khớp', 'Example does not match'), t('Lỗi chính tả', 'Spelling')];
+const status = (item) => ({ ok: badge('ok', 'check', t('Đã duyệt', 'Reviewed')), ai: badge('wait', 'sparkles', t('AI, chờ duyệt', 'AI, to review')), source: badge('', 'book', t('Có nguồn', 'Sourced')), rejected: badge('err', 'x', t('Bị từ chối', 'Rejected')), unknown: badge('', '', t('Chưa rõ nguồn', 'Origin unknown')) })[item.status] || '';
+const why = (item) => (item.status === 'rejected' ? `<p class="small sub" style="margin-bottom:8px">${t('Lý do', 'Reason')}: ${reasons()[item.reason].toLowerCase()}</p>` : '');
+function hint(path) {
+  if (errors[path]) return `<span class="h err">${errors[path]}</span>`;
+  const [item, key] = at(data, path), changed = valueOf(saved, path) !== undefined && valueOf(saved, path) !== item[key], lines = [];
+  const name = { en: item.src, vi: item.viSrc, us: item.usSrc, uk: item.ukSrc }[key];
+  if (name) lines.push(changed ? `<span class="h warn">${t('Nguồn sẽ bị bỏ khi lưu', 'The source will be removed')}</span>` : `<span class="h">${t('Nguồn', 'Source')}: ${name}</span>`);
+  if (key === 'vi' && changed && item.status !== 'ok') lines.push(`<span class="h">${t('Sau khi lưu, bản dịch này được tính là đã duyệt.', 'After you save, this translation counts as reviewed.')}</span>`);
+  return lines.join('');
+}
+const shared = (path) => `id="${idOf(path)}" data-path="${path}" aria-describedby="h-${idOf(path)}" ${errors[path] ? 'aria-invalid="true"' : ''}`;
+const under = (path) => `<div id="h-${idOf(path)}">${hint(path)}</div>`;
+const area = (path, label, language) => `<div class="f"><label for="${idOf(path)}">${label}</label><textarea ${shared(path)} lang="${language}">${esc(valueOf(data, path))}</textarea>${under(path)}</div>`;
+const input = (path, label, more = '') => `<div class="f"><label for="${idOf(path)}">${label}</label><input ${shared(path)} value="${esc(valueOf(data, path))}" ${more}>${under(path)}</div>`;
+const sounds = (path) => `<div style="display:grid;gap:8px;flex:1;min-width:220px">${['Us', 'Uk'].map((key) => { const accent = key.toUpperCase(), full = `${path}|audio${key}`; return `<div class="row" style="gap:8px">${valueOf(data, full) ? `<button class="btn">${icon('volume')}${t('Nghe', 'Play')} ${accent}</button><button class="btn ghost" data-file="${full}">${t('Đổi file', 'Change file')}<span class="sr"> ${accent}</span></button><button class="btn ghost" data-mute="${full}">${t('Bỏ âm thanh', 'Remove audio')}<span class="sr"> ${accent}</span></button>` : `<button class="btn" data-file="${full}">${icon('plus')}${t('Chọn âm thanh', 'Choose audio')} ${accent}</button>`}</div>`; }).join('')}</div>`;
 const related = (def, key, label, add) => `<div class="f"><span class="lab">${label}</span><div class="chips">${def[key].map((term) => `<span class="badge" lang="en">${term}<button class="rm" data-drop="${term}" data-def="${def.id}" data-kind="${key}" aria-label="${t('Bỏ', 'Remove')} ${term}">${icon('x')}</button></span>`).join('')}<button class="btn ghost">${icon('plus')}${add}</button></div></div>`;
+const order = (kind, id, position, length, name) => `${length > 1 ? `<button class="icon" data-move="-1" data-key="${kind}${id}" ${position ? '' : 'disabled'} aria-label="${t('Đưa lên', 'Move up')}: ${name}">${icon('up')}</button><button class="icon" data-move="1" data-key="${kind}${id}" ${position < length - 1 ? '' : 'disabled'} aria-label="${t('Đưa xuống', 'Move down')}: ${name}">${icon('down')}</button>` : ''}`;
+const firstRule = () => t('Nghĩa đầu tiên không được có phát âm riêng. Chuyển nghĩa khác lên đầu, hoặc sửa phát âm của từ rồi tắt “Nghĩa này đọc khác”.', 'The first meaning cannot have its own pronunciation. Move another meaning to the top, or change the pronunciation of the word and turn off “This meaning sounds different”.');
+function pronunciation(def, position) {
+  if (!position && !def.own) return data.defs.length > 1 ? `<p class="small sub">${t('Nghĩa đầu tiên luôn dùng phát âm của từ.', 'The first meaning always uses the pronunciation of the word.')}</p>` : '';
+  return `<label class="row" style="min-height:44px;cursor:pointer;gap:10px"><span class="sw"><input type="checkbox" role="switch" data-own="${def.id}" id="own-${def.id}" ${def.own ? 'checked' : ''} ${position ? '' : `aria-invalid="true" aria-describedby="first"`}><i></i></span><b style="font-weight:600">${t('Nghĩa này đọc khác', 'This meaning sounds different')}</b></label>
+  ${position ? '' : `<p class="errs" id="first" style="margin:0 0 12px">${firstRule()}</p>`}
+  ${def.own ? `<p class="small sub" style="margin-bottom:8px">${t('Chỉ nhập phần bạn biết chắc. Phần để trống sẽ không hiện cho người học.', 'Enter only what you are sure of. Learners do not see an empty part.')}</p><div class="g2">${input(`d|${def.id}|own|us`, 'IPA US', 'maxlength="100"')}${input(`d|${def.id}|own|uk`, 'IPA UK', 'maxlength="100"')}</div>${sounds(`d|${def.id}|own`)}` : ''}`;
+}
 function definition(def, position) {
-  const missing = state === 'error' && def.id === 2;
-  return `<div class="def" role="group" aria-label="${t('Nghĩa', 'Definition')} ${position + 1}"><div class="r"><b>${t('Nghĩa', 'Definition')} ${position + 1}</b>&nbsp;${status(def.status)}<span class="sp"></span>
-    <button class="icon" data-move="-1" data-id="${def.id}" ${position ? '' : 'disabled'} aria-label="${t('Đưa lên', 'Move up')}">${icon('up')}</button><button class="icon" data-move="1" data-id="${def.id}" ${position < defs.length - 1 ? '' : 'disabled'} aria-label="${t('Đưa xuống', 'Move down')}">${icon('down')}</button><button class="icon" aria-label="${t('Xóa nghĩa này', 'Remove this definition')}">${icon('trash')}</button></div>
-    <div class="g2"><div class="f"><label for="pos-${def.id}">${t('Loại từ', 'Part of speech')}</label><select id="pos-${def.id}" data-edit><option>${def.pos}</option><option>adjective</option></select></div></div>
-    <div class="g2">${area(`en-${def.id}`, t('Tiếng Anh', 'English'), def.en, 'en', def.source)}${missing ? `<div class="f"><label for="vi-2">${t('Tiếng Việt', 'Vietnamese')}</label><textarea id="vi-2" lang="vi" data-edit aria-invalid="true" aria-describedby="e-vi-2"></textarea><span class="h err" id="e-vi-2">${t('Nhập nghĩa tiếng Việt.', 'Enter the Vietnamese meaning.')}</span></div>` : area(`vi-${def.id}`, t('Tiếng Việt', 'Vietnamese'), def.vi, 'vi', def.id === 1 ? 'Wiktionary' : '')}</div>
-    <div class="exs">${def.ex.map(([en, vi, from], index) => `<div class="g2">${area(`xen-${def.id}-${index}`, t('Ví dụ tiếng Anh', 'English example'), en, 'en', from)}${area(`xvi-${def.id}-${index}`, t('Bản dịch ví dụ', 'Example translation'), vi, 'vi', from)}</div>`).join('')}<button class="btn ghost">${icon('plus')}${t('Thêm ví dụ', 'Add example')}</button></div><div class="g2" style="margin-top:8px">${related(def, 'syn', t('Đồng nghĩa', 'Synonyms'), t('Thêm từ đồng nghĩa', 'Add synonym'))}${related(def, 'ant', t('Trái nghĩa', 'Antonyms'), t('Thêm từ trái nghĩa', 'Add antonym'))}</div></div>`;
+  const name = `${t('Nghĩa', 'Definition')} ${position + 1}`;
+  return `<div class="def" role="group" aria-label="${name}" id="def-${def.id}" tabindex="-1"><div class="r"><b>${name}</b>&nbsp;${status(def)}<span class="ops">${order('d', def.id, position, data.defs.length, name)}${data.defs.length > 1 ? `<button class="icon" data-gone="d${def.id}" aria-label="${t('Xóa nghĩa này', 'Remove this definition')}">${icon('trash')}</button>` : ''}</span></div>${why(def)}
+    <div class="g2"><div class="f"><label for="pos-${def.id}">${t('Loại từ', 'Part of speech')}</label><select id="pos-${def.id}" data-path="d|${def.id}|pos">${['noun', 'verb', 'adjective'].map((pos) => `<option ${pos === def.pos ? 'selected' : ''}>${pos}</option>`).join('')}</select></div></div>
+    <div class="g2">${area(`d|${def.id}|en`, t('Tiếng Anh', 'English'), 'en')}${area(`d|${def.id}|vi`, t('Tiếng Việt', 'Vietnamese'), 'vi')}</div>
+    ${pronunciation(def, position)}
+    <div class="exs">${def.ex.map((example, index) => { const label = `${t('Ví dụ', 'Example')} ${index + 1}`; return `<div class="def" role="group" aria-label="${name}, ${label}"><div class="r"><b>${label}</b>&nbsp;${status(example)}<span class="ops">${order('x', `${def.id}|${example.id}`, index, def.ex.length, label)}<button class="icon" data-gone="x${def.id}|${example.id}" aria-label="${t('Xóa ví dụ này', 'Remove this example')}">${icon('trash')}</button></span></div>${why(example)}<div class="g2">${area(`x|${def.id}|${example.id}|en`, t('Ví dụ tiếng Anh', 'English example'), 'en')}${area(`x|${def.id}|${example.id}|vi`, t('Bản dịch ví dụ', 'Example translation'), 'vi')}</div></div>`; }).join('')}<button class="btn ghost" data-add="${def.id}">${icon('plus')}${t('Thêm ví dụ', 'Add example')}</button></div>
+    <div class="g2" style="margin-top:8px">${related(def, 'syn', t('Đồng nghĩa', 'Synonyms'), t('Thêm từ đồng nghĩa', 'Add synonym'))}${related(def, 'ant', t('Trái nghĩa', 'Antonyms'), t('Thêm từ trái nghĩa', 'Add antonym'))}</div></div>`;
 }
+const summary = () => { const list = Object.entries(errors); if (!list.length) return ''; const count = list.length; return `<div class="errs" role="alert" tabindex="-1" id="errs"><b>${t(`Có ${count} chỗ cần sửa`, `${count} ${count === 1 ? 'thing' : 'things'} to fix`)}</b>${list.map(([path, text]) => { const [kind, id] = path.split('|'); const place = kind === 'word' ? t('Từ', 'Word') : `${t('Nghĩa', 'Definition')} ${data.defs.findIndex((def) => def.id === +id) + 1}`; return `<br><a href="#${path === 'first' ? `own-${data.defs[0].id}` : idOf(path)}">${path === 'first' ? text : `${place}: ${text.charAt(0).toLowerCase()}${text.slice(1)}`}</a>`; }).join('')}</div>`; };
 function mount(main) {
-  main.innerHTML = `<div class="narrow"><div class="head" style="margin-bottom:0"><div><a class="sub row" style="gap:6px;min-height:32px" href="vocabulary.html">${icon('back')}${t('Từ vựng', 'Vocabulary')}</a><h1 lang="en">book</h1></div><button class="btn bad" id="del">${icon('trash')}${t('Xóa từ', 'Delete word')}</button></div>
-  ${state === 'error' ? `<div class="errs" role="alert" tabindex="-1" id="errs"><b>${t('Chưa lưu được. Sửa 1 lỗi:', 'Not saved. Fix 1 problem:')}</b><br><a href="#vi-2">${t('Nghĩa 2: nhập nghĩa tiếng Việt', 'Definition 2: enter the Vietnamese meaning')}</a></div>` : ''}
+  const { word, defs } = data;
+  main.innerHTML = `<div class="narrow"><div class="head" style="margin-bottom:0"><div><a class="sub row" style="gap:6px;min-height:32px" href="vocabulary.html">${icon('back')}${t('Từ vựng', 'Vocabulary')}</a><h1 lang="en">${saved.word.term}</h1></div><button class="btn bad" id="del">${icon('trash')}${t('Xóa từ', 'Delete word')}</button></div>${summary()}
   ${state === 'conflict' ? `<div class="note warn" role="alert" style="margin:12px 0;flex-wrap:wrap">${icon('alert')}<span style="flex:1;min-width:200px">${t('Người khác đã sửa từ này trong lúc bạn đang sửa. Phần bạn gõ vẫn còn ở đây.', 'Someone else changed this word while you were editing. What you typed is still here.')}</span><button class="btn">${t('Tải bản mới nhất', 'Load the latest version')}</button></div>` : ''}
-  <section class="sec"><h2>${t('Từ và phát âm', 'Word and pronunciation')}</h2><div class="g3">${input('term', t('Từ', 'Word'), 'book', '', 'lang="en"')}${input('us', 'IPA US', '/bʊk/', 'CMUdict')}${input('uk', 'IPA UK', '/bʊk/', 'Wiktionary')}</div>
-    <div class="f"><label for="cefr">${t('Cấp CEFR', 'CEFR level')}</label><div class="row"><select id="cefr" style="width:120px" data-edit><option>A1</option><option>A2</option></select><span class="sub" id="est">${t('Cấp ước lượng', 'Estimated level')}</span><button class="btn" id="sure">${icon('check')}${t('Xác nhận cấp này', 'Confirm this level')}</button></div></div></section>
-  <section class="sec"><h2>${t('Nghĩa', 'Definitions')}</h2>${defs.map(definition).join('')}<button class="btn">${icon('plus')}${t('Thêm nghĩa', 'Add definition')}</button></section>
-  <section class="sec"><h2>${t('Ảnh và âm thanh', 'Image and audio')}</h2><div class="row" style="align-items:flex-start"><img class="pic" src="img/book.webp" width="120" height="120" alt="${t('Ảnh hiện tại của từ book', 'Current image of the word book')}"><div style="display:grid;gap:8px;justify-items:start"><button class="btn">${t('Chọn ảnh khác', 'Choose another image')}</button><button class="btn ghost">${t('Bỏ ảnh', 'Remove image')}</button></div>
-    <div style="display:grid;gap:8px;flex:1;min-width:220px">${['US', 'UK'].map((accent) => `<div class="row"><button class="btn">${icon('volume')}${t('Nghe', 'Play')} ${accent}</button><button class="btn ghost">${t('Đổi file', 'Change file')}</button></div>`).join('')}</div></div></section>
+  <section class="sec"><h2>${t('Từ và phát âm', 'Word and pronunciation')}</h2><div class="g3">${input('word|term', t('Từ', 'Word'), 'lang="en"')}${input('word|us', 'IPA US')}${input('word|uk', 'IPA UK')}</div>
+    <div class="f"><label for="cefr">${t('Trình độ CEFR', 'CEFR level')}</label><div class="row"><select id="cefr" style="width:120px" data-path="word|level">${['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((level) => `<option ${level === word.level ? 'selected' : ''}>${level}</option>`).join('')}</select>${word.estimated ? `<span class="sub">${t('Trình độ ước lượng', 'Estimated level')}</span><button class="btn" id="sure">${icon('check')}${t('Xác nhận trình độ này', 'Confirm this level')}</button>` : ''}</div></div></section>
+  <section class="sec"><h2>${t('Nghĩa', 'Definitions')}</h2>${defs.map(definition).join('')}<button class="btn" id="more">${icon('plus')}${t('Thêm nghĩa', 'Add definition')}</button></section>
+  <section class="sec"><h2>${t('Ảnh và âm thanh', 'Image and audio')}</h2><div class="row" style="align-items:flex-start">${word.image ? `<img class="pic" src="${word.image}" width="120" height="120" alt="${t('Ảnh hiện tại của từ', 'Current image of the word')} ${word.term}"><div style="display:grid;gap:8px;justify-items:start"><button class="btn">${t('Chọn ảnh khác', 'Choose another image')}</button><button class="btn ghost" id="noimage">${t('Bỏ ảnh', 'Remove image')}</button></div>` : `<button class="btn" id="image">${icon('plus')}${t('Chọn ảnh', 'Choose an image')}</button>`}${sounds('word')}</div></section>
   <section class="sec"><h2>${t('Có trong thư mục', 'In folders')}</h2><div class="chips"><a class="badge" href="folder.html">${t('Từ thông dụng', 'Common words')} · ${t('Học tập', 'Education')}</a></div></section>
-  <div class="save" role="region" aria-label="${t('Lưu thay đổi', 'Save changes')}" id="bar" ${changed.size ? '' : 'hidden'}><b class="hide-m">${t('Có thay đổi chưa lưu', 'Unsaved changes')}</b><span style="flex:1" class="hide-m"></span><button class="btn" id="drop">${t('Bỏ thay đổi', 'Discard')}</button><button class="btn pri" id="save">${t('Lưu', 'Save')} <kbd class="hide-m">Ctrl S</kbd></button></div></div>
-  ${dialog('dd', t('Xóa từ "book"?', 'Delete the word "book"?'), `<p>${t('124 người đang học từ này. Tiến độ của họ với từ này sẽ mất hẳn. Từ cũng có trong 3 thư mục.', '124 learners are studying this word. Their progress on it is lost for good. It is also in 3 folders.')}</p><div class="f"><label for="typed">${t('Gõ "book" để xác nhận', 'Type "book" to confirm')}</label><input id="typed" autocomplete="off"></div><button class="btn bad" id="yes" disabled>${icon('trash')}${t('Xóa từ này', 'Delete this word')}</button>`)}`;
-  main.querySelectorAll('[data-edit]').forEach((field) => { field.oninput = () => { changed.add(field.id); $('#bar').hidden = false; const hint = $(`#h-${field.id}`); if (hint) hint.outerHTML = source(field.id, field.dataset.source); }; });
-  main.querySelectorAll('[data-move]').forEach((button) => { button.onclick = () => { const id = +button.dataset.id, from = defs.findIndex((def) => def.id === id), to = from + +button.dataset.move; defs.splice(to, 0, defs.splice(from, 1)[0]); changed.add('order'); const top = main.scrollTop; mount(main); main.scrollTop = top; const same = $(`[data-id="${id}"][data-move="${button.dataset.move}"]`); (same.disabled ? $(`[data-id="${id}"]:not(:disabled)`) : same).focus(); say(`${t('Nghĩa đã chuyển tới vị trí', 'Definition moved to position')} ${to + 1}`); }; });
-  main.querySelectorAll('[data-drop]').forEach((button) => { button.onclick = () => { const def = defs.find((item) => item.id === +button.dataset.def), key = button.dataset.kind; def[key] = def[key].filter((term) => term !== button.dataset.drop); changed.add(key); const next = button.closest('.chips').lastElementChild; button.parentElement.remove(); next.focus(); $('#bar').hidden = false; }; });
-  $('#sure').onclick = () => { $('#est').remove(); $('#sure').remove(); changed.add('cefr'); $('#bar').hidden = false; };
-  $('#drop').onclick = () => { changed.clear(); mount(main); }; $('#save').onclick = () => { changed.clear(); $('#bar').hidden = true; toast(t('Đã lưu', 'Saved')); };
-  $('#del').onclick = () => $('#dd').showModal(); $('#typed').oninput = (event) => { $('#yes').disabled = event.target.value.trim().toLowerCase() !== 'book'; };
-  if (state === 'delete') $('#dd').showModal(); if (state === 'error') $('#errs').focus();
+  <div class="dock" id="bar"><p class="note warn" id="seed" role="status">${t('Sau khi lưu, Lumen không tự thêm nghĩa hay ví dụ mới cho từ này nữa.', 'After you save, Lumen no longer adds new meanings or examples to this word by itself.')}</p><div class="save" role="region" aria-label="${t('Lưu thay đổi', 'Save changes')}"><b class="hide-m">${t('Có thay đổi chưa lưu', 'Unsaved changes')}</b><span style="flex:1" class="hide-m"></span><button class="btn" id="drop">${t('Bỏ thay đổi', 'Discard')}</button><button class="btn pri" id="save">${t('Lưu', 'Save')} <kbd class="hide-m">Ctrl S</kbd></button></div></div></div>
+  ${dialog('dd', t(`Xóa từ "${saved.word.term}"?`, `Delete the word "${saved.word.term}"?`), `<p>${t('124 người đang học từ này. Tiến độ của họ với từ này sẽ mất hẳn. Từ cũng có trong 3 thư mục.', '124 learners are studying this word. Their progress on it is lost for good. It is also in 3 folders.')}</p><div class="f"><label for="typed">${t(`Gõ "${saved.word.term}" để xác nhận`, `Type "${saved.word.term}" to confirm`)}</label><input id="typed" autocomplete="off"></div><button class="btn bad" id="yes" disabled>${icon('trash')}${t('Xóa từ này', 'Delete this word')}</button>`)}`;
+  const every = (selector, run) => main.querySelectorAll(selector).forEach(run);
+  every('[data-path]', (field) => { field[field.tagName === 'SELECT' ? 'onchange' : 'oninput'] = () => { const path = field.dataset.path, [item, key] = at(data, path); item[key] = field.value; delete errors[path]; field.removeAttribute('aria-invalid'); const box = $(`#h-${idOf(path)}`); if (box) box.innerHTML = hint(path); if (path === 'word|level') { data.word.estimated = false; redraw('#cefr'); } bar(); }; });
+  every('[data-move]', (button) => { button.onclick = () => { const [list, position] = find(button.dataset.key), to = position + +button.dataset.move; list.splice(to, 0, list.splice(position, 1)[0]); delete errors.first; const same = `[data-key="${button.dataset.key}"]`; redraw(`${same}[data-move="${button.dataset.move}"]:not(:disabled)`, `${same}:not(:disabled)`); say(`${button.dataset.key[0] === 'd' ? t('Nghĩa đã chuyển tới vị trí', 'Definition moved to position') : t('Ví dụ đã chuyển tới vị trí', 'Example moved to position')} ${to + 1}`); }; });
+  every('[data-gone]', (button) => { button.onclick = () => { const key = button.dataset.gone, [list, position] = find(key); list.splice(position, 1); errors = {}; const isDef = key[0] === 'd', near = list[Math.min(position, list.length - 1)]; redraw(isDef ? `#def-${near.id}` : near ? `[data-gone="x${key.slice(1).split('|')[0]}|${near.id}"]` : `[data-add="${key.slice(1).split('|')[0]}"]`); say(isDef ? t('Đã bỏ nghĩa', 'Definition removed') : t('Đã bỏ ví dụ', 'Example removed')); }; });
+  every('[data-add]', (button) => { button.onclick = () => { const def = byId(data.defs, +button.dataset.add), id = nextId++; def.ex.push({ id, en: '', vi: '', src: '', status: '' }); redraw(`#x-${def.id}-${id}-en`); }; });
+  every('[data-own]', (box) => { box.onchange = () => { const def = byId(data.defs, +box.dataset.own); if (box.checked) def.own = kept.get(def.id) || { us: '', uk: '', usSrc: '', ukSrc: '', audioUs: false, audioUk: false }; else { kept.set(def.id, def.own); def.own = null; } delete errors.first; redraw(`#own-${def.id}`, `#def-${def.id}`); }; });
+  every('[data-mute],[data-file]', (button) => { button.onclick = () => { const path = button.dataset.mute || button.dataset.file, [item, key] = at(data, path); item[key] = Boolean(button.dataset.file); redraw(`[data-file="${path}"]`); }; });
+  every('[data-drop]', (button) => { button.onclick = () => { const def = byId(data.defs, +button.dataset.def), key = button.dataset.kind; def[key] = def[key].filter((term) => term !== button.dataset.drop); const next = button.closest('.chips').lastElementChild; button.parentElement.remove(); next.focus(); bar(); }; });
+  $('#more').onclick = () => { const id = nextId++; data.defs.push({ id, pos: 'noun', en: '', vi: '', src: '', viSrc: '', status: '', syn: [], ant: [], own: null, ex: [] }); redraw(`#d-${id}-en`); };
+  if ($('#sure')) $('#sure').onclick = () => { data.word.estimated = false; redraw('#cefr'); };
+  if ($('#noimage')) $('#noimage').onclick = () => { data.word.image = ''; redraw('#image'); };
+  if ($('#image')) $('#image').onclick = () => { data.word.image = 'img/book.webp'; redraw('#noimage'); };
+  $('#drop').onclick = () => { data = copy(saved); errors = {}; kept.clear(); redraw('#word-term'); }; $('#save').onclick = save;
+  $('#del').onclick = () => $('#dd').showModal(); $('#typed').oninput = (event) => { $('#yes').disabled = event.target.value.trim().toLowerCase() !== saved.word.term; };
+  bar();
 }
+function find(key) { const [id, child] = key.slice(1).split('|').map(Number); const list = key[0] === 'd' ? data.defs : byId(data.defs, id).ex; return [list, list.findIndex((item) => item.id === (key[0] === 'd' ? id : child))]; }
+function redraw(...focus) { const main = $('#main'), top = main.scrollTop; mount(main); main.scrollTop = top; focus.map((selector) => $(selector)).find(Boolean)?.focus({ preventScroll: focus[0] !== '#errs' }); }
+function bar() { $('#bar').hidden = !dirty(); $('#seed').hidden = !stopsSeed(); }
+function save() {
+  errors = {};
+  const needed = (path, text) => { if (!valueOf(data, path).trim()) errors[path] = text; }, empty = t('Không được để trống.', 'This cannot be empty.');
+  needed('word|term', empty); if (data.defs[0].own) errors.first = firstRule();
+  data.defs.forEach((def) => { needed(`d|${def.id}|en`, empty); needed(`d|${def.id}|vi`, t('Nhập nghĩa tiếng Việt.', 'Enter the Vietnamese meaning.')); def.ex.forEach((example) => needed(`x|${def.id}|${example.id}|en`, empty)); });
+  if (Object.keys(errors).length) { redraw('#errs'); return; }
+  const settle = (item, old) => { if (old?.en !== item.en) item.src = ''; if (old?.vi !== item.vi) { item.viSrc = ''; item.status = 'ok'; } };
+  data.defs.forEach((def) => { const old = byId(saved.defs, def.id); settle(def, old); def.ex.forEach((example) => settle(example, byId(old?.ex || [], example.id))); ['us', 'uk'].forEach((key) => { if (def.own && old?.own?.[key] !== def.own[key]) def.own[`${key}Src`] = ''; }); });
+  ['us', 'uk'].forEach((key) => { if (data.word[key] !== saved.word[key]) data.word[`${key}Src`] = ''; });
+  saved = copy(data); redraw('#word-term'); toast(t('Đã lưu', 'Saved'));
+}
+document.addEventListener('keydown', (event) => { if (event.key.toLowerCase() === 's' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); if (dirty() && !document.querySelector('dialog[open]')) save(); } });
 shell();
+if (state === 'delete') $('#dd').showModal();
+if (state === 'conflict') { data.defs[0].vi = 'cuốn sách'; redraw(); }
+if (state === 'error') { data.defs[1].vi = ''; save(); }
+if (state === 'first') { data.defs.reverse(); save(); }
 </script>
 </body>
 </html>

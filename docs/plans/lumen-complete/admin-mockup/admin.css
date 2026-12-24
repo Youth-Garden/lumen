@@ -214,3 +214,13 @@ progress{accent-color:var(--primary-strong);width:120px}
 @media(max-width:767px){.dl{grid-template-columns:minmax(0,1fr);gap:2px}.dl dd{margin-bottom:12px}.sent li{grid-template-columns:44px minmax(0,1fr)}.sent li>:last-child{grid-column:2}.pv .stagebox{padding:16px}.seg button{min-height:44px}.days{grid-template-columns:repeat(15,minmax(0,1fr))}.head .btn{flex:1}}
 [hidden]{display:none!important}.pv{grid-template-columns:minmax(0,1fr)}.cols{touch-action:pan-y}
 @media(max-width:767px){.top .btn,.seg button{min-width:44px}.pv .seg button{justify-content:center;display:inline-grid;place-items:center}}
+
+/* action menu, filter sheet, save bar with a line above it */
+.mn{position:relative;display:inline-block}.head .mn{flex:none}.mn [role=menu]{position:absolute;right:0;top:calc(100% + 4px);z-index:5;min-width:180px;padding:6px;border-radius:16px;background:var(--popover);box-shadow:var(--shadow)}.mn [role=menuitem]{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 12px;border-radius:12px;font-weight:500;white-space:nowrap}.mn [role=menuitem]:hover,.mn [role=menuitem]:focus{background:color-mix(in srgb,var(--muted) 70%,transparent)}
+dialog.low{margin:auto 0 0;width:100%;max-width:none;border-radius:24px 24px 0 0}.icon.on{position:relative}.icon.on::after{content:"";position:absolute;right:8px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--primary-strong)}
+.dock{position:sticky;bottom:0;margin-top:12px;z-index:3}.dock .save{position:static;margin:0}.dock .note{margin:0 0 6px;background:color-mix(in srgb,var(--warning) 14%,var(--popover));box-shadow:var(--shadow)}
+.head .do{flex:none}.exs .def{padding:10px 0}.def:focus{outline:none}
+.pick{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 12px;align-items:center}.pick legend{float:left;font-weight:600;margin-right:8px;padding:0}.pick label{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 10px;border-radius:14px;background:color-mix(in srgb,var(--muted) 50%,transparent);cursor:pointer}.pick label:has(:checked){background:color-mix(in srgb,var(--primary) 18%,transparent)}.pick input{width:18px;height:18px;accent-color:var(--primary-strong)}
+@media(max-width:767px){.mn [role=menuitem],.pick label{min-height:44px}.pick legend{float:none;width:100%;margin-bottom:8px}.head .do{flex:1 1 100%}.head .do:empty{display:none}.def>.r{flex-wrap:wrap}}
+@media(max-width:767px){th button{min-height:44px;min-width:44px}.pages button{min-width:44px;height:44px}}
+h1:focus{outline:none}.def>.r .ops{display:inline-flex;gap:4px;margin-left:auto}

@@ -31,6 +31,7 @@ function navigation() {
   <h3>${t('Nội dung', 'Content')}</h3>
   ${link('words', 'book', t('Từ vựng', 'Vocabulary'), 'vocabulary.html')}
   ${link('review', 'sparkles', t('Duyệt nội dung', 'Review'), 'review.html', 128)}
+  ${link('reports', 'alert', t('Báo lỗi từ vựng', 'Word reports'))}
   ${link('folders', 'folder', t('Thư mục và chủ đề', 'Folders and topics'), 'folder.html?state=list')}
   ${link('media', 'image', t('Ảnh và âm thanh', 'Images and audio'), 'media.html')}
   ${link('dictation', 'headphones', t('Nghe chép', 'Dictation'), 'lesson.html')}
@@ -73,6 +74,16 @@ document.addEventListener('click', (event) => {
 });
 // Shared dialog markup. No Cancel button: X and Escape close it.
 const dialog = (id, title, body) => `<dialog id="${id}" aria-labelledby="${id}-t"><h2 id="${id}-t"><span>${title}</span><button class="icon" data-do="close" aria-label="${t('Đóng', 'Close')}">${icon('x')}</button></h2><div class="dlg">${body}</div></dialog>`;
+// Button that opens a short list of actions. Escape and a click outside close it.
+const actionMenu = (id, label, items) => `<div class="mn"><button class="icon" id="${id}" aria-haspopup="menu" aria-expanded="false" aria-label="${label}">${icon('more')}</button><div role="menu" aria-labelledby="${id}" hidden>${items.map(([key, iconName, text, href]) => `<${href ? `a href="${href}"` : 'button'} role="menuitem" tabindex="-1" data-item="${key}">${icon(iconName)}${text}</${href ? 'a' : 'button'}>`).join('')}</div></div>`;
+function bindMenu(id) {
+  const button = $(`#${id}`), list = button.nextElementSibling, items = [...list.children];
+  const close = (back) => { list.hidden = true; button.setAttribute('aria-expanded', 'false'); if (back) button.focus(); };
+  button.onclick = () => { if (!list.hidden) { close(); return; } list.hidden = false; button.setAttribute('aria-expanded', 'true'); items[0].focus(); };
+  list.onkeydown = (event) => { const step = { ArrowDown: 1, ArrowUp: -1 }[event.key]; if (step) { event.preventDefault(); items[(items.indexOf(document.activeElement) + step + items.length) % items.length].focus(); } if (event.key === 'Escape') close(true); };
+  list.addEventListener('click', () => close(true));
+  list.parentElement.addEventListener('focusout', (event) => { if (!list.parentElement.contains(event.relatedTarget)) close(); });
+}
 const say = (text) => { $('#live').textContent = text; };
 let toastTimer;
 function toast(text, undo) {

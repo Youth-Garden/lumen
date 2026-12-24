@@ -11,7 +11,7 @@
 <script src="admin.js"></script>
 <script>
 // Permission codes come from spec-rbac.md. The four common actions are columns; the rest go in "Other".
-const names = { read: ['Xem', 'View'], create: ['Thêm', 'Create'], update: ['Sửa', 'Edit'], delete: ['Xóa', 'Delete'], review: ['Duyệt', 'Approve'], import: ['Nhập file', 'Import'], export: ['Xuất file', 'Export'], upload: ['Tải lên', 'Upload'], 'read-contact': ['Xem email, điện thoại', 'See email and phone'], 'read-progress': ['Xem tiến độ', 'See progress'], lock: ['Khóa tài khoản', 'Lock account'], 'revoke-sessions': ['Đăng xuất mọi nơi', 'Sign out everywhere'], publish: ['Đăng', 'Publish'], send: ['Gửi', 'Send'], assign: ['Gán vai', 'Assign roles'] };
+const names = { read: ['Xem', 'View'], create: ['Thêm', 'Create'], update: ['Sửa', 'Edit'], delete: ['Xóa', 'Delete'], review: ['Duyệt', 'Approve'], import: ['Nhập file', 'Import'], export: ['Xuất file', 'Export'], upload: ['Tải lên', 'Upload'], 'read-contact': ['Xem email, điện thoại', 'See email and phone'], 'read-progress': ['Xem tiến độ', 'See progress'], lock: ['Khóa tài khoản', 'Lock account'], 'revoke-sessions': ['Đăng xuất mọi thiết bị', 'Sign out everywhere'], publish: ['Đăng', 'Publish'], send: ['Gửi', 'Send'], assign: ['Gán vai', 'Assign roles'] };
 const common = ['read', 'create', 'update', 'delete'];
 const areas = [['vocabulary', 'Từ vựng', 'Vocabulary', 'read create update delete review import export'], ['folder', 'Thư mục', 'Folders', 'read create update delete'], ['topic', 'Chủ đề', 'Topics', 'create update delete'], ['material', 'Bài nghe chép', 'Dictation', 'read update'], ['media', 'Ảnh và âm thanh', 'Media library', 'read delete upload'], ['banner', 'Banner', 'Banners', 'read create update delete publish'], ['campaign', 'Chiến dịch', 'Campaigns', 'read create update delete publish'], ['notification', 'Thông báo', 'Notifications', 'read create update delete send'], ['analytics', 'Số liệu', 'Analytics', 'read'], ['user', 'Người học', 'Learners', 'read update read-contact read-progress lock revoke-sessions'], ['role', 'Vai và quyền', 'Roles', 'read create update delete assign'], ['setting', 'Cài đặt', 'Settings', 'read update'], ['audit', 'Nhật ký thao tác', 'Audit log', 'read']]
   .map(([id, vi, en, list]) => ({ id, name: () => t(vi, en), list: list.split(' ') }));
@@ -29,7 +29,10 @@ if (query.get('changed')) { current.draft.add('vocabulary.delete'); current.draf
 const readKey = (area) => (area === 'topic' ? 'folder.read' : `${area}.read`);
 const actionName = (action) => t(...names[action]);
 const pageTitle = () => t('Vai và quyền', 'Roles and permissions');
-const changes = () => [...new Set([...current.has, ...current.draft])].filter((key) => current.has.has(key) !== current.draft.has(key));
+const changesOf = (role) => [...new Set([...role.has, ...role.draft])].filter((key) => role.has.has(key) !== role.draft.has(key));
+const changes = () => changesOf(current);
+// Only one role can have unsaved changes: a wide window does not switch away from it.
+const unsaved = () => roles.find((role) => changesOf(role).length);
 const label = (key) => { const [area, action] = key.split('.'); return `${areas.find(({ id }) => id === area).name()}: ${actionName(action).toLowerCase()}`; };
 const losesProgress = (list) => list.includes('vocabulary.delete') && current.draft.has('vocabulary.delete');
 const people = (count) => `${count} ${t('người', count === 1 ? 'person' : 'people')}`;
@@ -41,7 +44,8 @@ function permissionTable(list) {
 const grantedList = () => `<dl class="granted">${areas.map((area) => [area, area.list.filter((action) => current.has.has(`${area.id}.${action}`))]).filter(([, list]) => list.length).map(([area, list]) => `<dt>${area.name()}</dt><dd>${list.map(actionName).join(', ')}</dd>`).join('')}</dl>`;
 function mount(main) {
   const list = changes();
-  main.innerHTML = `<div class="head"><div><h1>${pageTitle()}</h1><p class="sub">${t('Một người có thể có nhiều vai. Quyền của các vai được cộng lại.', 'A person can have several roles. Their permissions add up.')}</p></div><button class="btn pri hide-m">${icon('plus')}${t('Tạo vai', 'New role')}</button></div>
+  main.innerHTML = `<div class="head"><div><h1>${pageTitle()}</h1><p class="sub">${t('Một người có thể có nhiều vai. Quyền của các vai được cộng lại.', 'A person can have several roles. Their permissions add up.')}</p></div><button class="btn ${list.length ? '' : 'pri'} hide-m">${icon('plus')}${t('Tạo vai', 'New role')}</button></div>
+  ${narrow.matches && unsaved() ? `<p class="note warn" role="status">${icon('alert')}<span>${t(`Có ${changesOf(unsaved()).length} thay đổi chưa lưu. Mở rộng cửa sổ để lưu hoặc bỏ.`, `${changesOf(unsaved()).length} unsaved ${changesOf(unsaved()).length === 1 ? 'change' : 'changes'}. Widen the window to save or discard.`)}</span></p>` : ''}
   <div class="roles"><nav class="card rl" aria-label="${t('Danh sách vai', 'Roles')}">${roles.map((role) => `<button data-role="${role.id}" ${role === current ? 'aria-current="true"' : ''}><b>${role.name()}${role.locked ? icon('lock') : ''}</b><span class="small sub d">${people(role.people)}</span></button>`).join('')}</nav>
   <div><section class="card" aria-labelledby="rn"><div class="bar" style="padding:16px"><div style="flex:1;min-width:200px"><h2 id="rn">${current.name()}</h2><p class="sub">${current.about()}</p></div><a class="btn" href="staff.html">${icon('users')}${people(current.people)}</a>${current.locked ? '' : `<button class="icon hide-m" aria-haspopup="menu" aria-label="${t('Thao tác với vai', 'Role actions')}">${icon('more')}</button>`}</div>
     ${narrow.matches ? grantedList() : permissionTable(list)}
@@ -49,7 +53,7 @@ function mount(main) {
   ${list.length && !narrow.matches ? `<div class="save" role="region" aria-label="${t('Thay đổi chưa lưu', 'Unsaved changes')}"><b class="num">${list.length} ${t('thay đổi chưa lưu', list.length === 1 ? 'unsaved change' : 'unsaved changes')}</b><span style="flex:1"></span><button class="btn" id="drop">${t('Bỏ thay đổi', 'Discard')}</button><button class="btn pri" id="check">${t('Xem lại và lưu', 'Review and save')}</button></div>` : ''}</div></div>
   <dialog id="confirm" aria-labelledby="ct"><h2 id="ct">${t('Lưu thay đổi quyền?', 'Save permission changes?')}<button class="icon" data-do="close" aria-label="${t('Đóng', 'Close')}">${icon('x')}</button></h2><p class="sub">${t(`Áp dụng ngay cho ${current.people} người có vai "${current.name()}".`, `Applies right away to ${people(current.people)} with the "${current.name()}" role.`)}</p><ul>${list.map((key) => `<li>${current.draft.has(key) ? badge('ok', 'plus', t('Thêm', 'Added')) : badge('err', 'x', t('Bỏ', 'Removed'))}${label(key)}</li>`).join('')}</ul>${losesProgress(list) ? `<div class="note warn">${icon('alert')}<span>${t('Xóa một từ cũng xóa tiến độ học từ đó của mọi người học, không khôi phục được.', 'Deleting a word also deletes every learner’s progress on it, for good.')}</span></div>` : ''}<button class="btn pri" id="ok" style="width:100%">${t('Lưu thay đổi', 'Save changes')}</button></dialog>`;
   $('[data-role][aria-current]').scrollIntoView({ block: 'nearest', inline: 'center' });
-  main.querySelectorAll('[data-role]').forEach((button) => { button.onclick = () => { if (changes().length) { toast(t('Hãy lưu hoặc bỏ thay đổi trước khi đổi vai.', 'Save or discard your changes before switching roles.')); return; } current = roles.find((role) => role.id === button.dataset.role); mount(main); $(`[data-role=${current.id}]`).focus(); }; });
+  main.querySelectorAll('[data-role]').forEach((button) => { button.onclick = () => { if (changes().length && !narrow.matches) { toast(t('Hãy lưu hoặc bỏ thay đổi trước khi đổi vai.', 'Save or discard your changes before switching roles.')); return; } current = roles.find((role) => role.id === button.dataset.role); mount(main); $(`[data-role=${current.id}]`).focus(); }; });
   main.querySelectorAll('[data-key]').forEach((input) => { input.onchange = () => {
     const [resource, action] = input.dataset.key.split('.');
     if (input.checked) { current.draft.add(input.dataset.key); current.draft.add(readKey(resource)); }
@@ -62,7 +66,7 @@ function mount(main) {
   $('#ok').onclick = () => { current.has = new Set(current.draft); mount(main); toast(t('Đã lưu quyền', 'Permissions saved')); };
 }
 const narrow = matchMedia('(max-width:767px)');
-narrow.onchange = () => mount($('#main'));
+narrow.onchange = () => { document.querySelector('dialog[open]')?.close(); if (!narrow.matches) current = unsaved() || current; mount($('#main')); };
 shell();
 </script>
 </body>

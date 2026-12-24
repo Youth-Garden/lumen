@@ -12,19 +12,19 @@ Open the files in `admin-mockup/` directly in a browser. No build or server is n
 
 | File | Shows | URL parameters |
 | --- | --- | --- |
-| `vocabulary.html` | Data table with search, filters, sort, selection, paging and every state | `state=data\|loading\|empty\|error\|denied\|readonly`, `selected=1` |
+| `vocabulary.html` | Data table with search, filters, sort, selection, paging and every state | `state=data\|loading\|empty\|error\|denied\|readonly`, `selected=1`, `level`, `status`, `missing=audio`, `folder`, `topic` |
 | `review.html` | Reviewing AI translations with the keyboard | `mode=edit\|reject` |
 | `roles.html` | Roles and the permission table. The four roles and 49 permissions are real; people counts are samples | `changed=1` |
-| `word.html` | Word editor: definitions, examples, sources, synonyms, save bar, delete | `state=edit\|error\|conflict\|delete` |
+| `word.html` | Word editor: definitions, examples, sources, synonyms, save bar, delete | `state=edit\|error\|conflict\|delete`; `state=sound\|first`: a meaning that sounds different |
 | `folder.html` | Folder list, and one folder with topics and words | `state=list\|view\|add` |
-| `media.html` | Images and audio, uploads with one error per file, file details | `state=view\|upload\|detail`, `tab=audio` |
+| `media.html` | Images and audio, uploads with one error per file, file details | `state=view\|upload\|detail\|nochoice`, `tab=audio`, `role=marketing` |
 | `staff.html` | People with roles: assign, remove, lock an account | `state=view\|add\|roles\|lock` |
-| `user.html` | One learner: account, contact, learning, access | `state=contact\|locked\|staff\|nolearning\|learnfail\|loading\|missing`, `open=lock\|revoke\|edit` |
+| `user.html` | One learner: account, contact, learning, access | `state=picture\|noname\|contact\|locked\|staff\|staffadmin\|self\|nolearning\|learnfail\|loading\|missing`, `open=lock\|revoke\|edit`, `can=update,lock,revoke,contact` |
 | `lesson.html` | Dictation lesson: titles, translations, approval | `state=changed\|error\|reviewed\|readonly\|loading` |
-| `marketing.html` | Banner and notification editors with preview | `screen=banner\|broadcast`, `state=draft\|running\|paused\|badpath\|small\|scheduled\|sent`, `open=publish\|send` |
+| `marketing.html` | Banner and notification editors with preview | `screen=banner`: `state=draft\|unsaved\|badpath\|baddates\|upcoming\|running\|paused\|ended\|readonly`; `screen=broadcast`: `state=draft\|small\|unsaved\|scheduled\|sending\|sent\|readonly`; `open=publish\|send\|delete`, `can=edit` |
 | `overview.html` | Learner numbers and content to work on | `state=content\|learners\|loading\|error`, `days=7\|30\|90`, `table=1` |
-| `settings.html` | Registration, support email, notice | `state=closed\|bademail\|readonly\|loading`, `open=close` |
-| `import.html` | Import: file, preview, result | `state=start\|checking\|ready\|errors\|badfile\|changed\|saving\|done` |
+| `settings.html` | Registration, support email, notice | `state=closed\|bademail\|onelanguage\|readonly\|loading`, `open=close` |
+| `import.html` | Import: file, preview, result | `state=start\|checking\|ready\|errors\|badfile\|toobig\|nocolumn\|changed\|nonew\|saving\|done\|donehuman`, `can=import` |
 
 All pages also take `theme=light|dark` and `lang=vi|en`. The dashed strip at the bottom of the vocabulary page only switches mockup states; it is not part of the product.
 
@@ -56,7 +56,7 @@ The mockups show layout and behaviour. Build with uikit components, not by copyi
 | Group | Items, in order |
 | --- | --- |
 | None | Overview |
-| Content | Vocabulary, Review, Folders and topics, Images and audio, Dictation |
+| Content | Vocabulary, Review, Word reports, Folders and topics, Images and audio, Dictation |
 | Users | Learners |
 | Access | Roles and permissions, Staff, Audit log |
 | Marketing | Campaigns, Banners, Notifications |
@@ -66,7 +66,8 @@ The mockups show layout and behaviour. Build with uikit components, not by copyi
 - Addresses and permissions are in `spec-admin.md`, "Screens". A group with no visible item is hidden.
 - Review shows the number of waiting items. It is the only item with a count, because that number is a to-do list.
 - Add an item only when its screen exists. Do not ship "coming soon" items.
-- Import is a button on the Vocabulary page, not a navigation item.
+- Import and export are buttons on the Vocabulary page, not navigation items. On phones they are in a menu beside "Add word" (AC-267).
+- Word reports needs `vocabulary.review`. The page is described in `ui-coverage.md`.
 
 ## 4. Density and type
 
@@ -109,6 +110,8 @@ Behaviour is fixed in `spec-admin.md`, "Data table", "States" and "Bulk actions"
 - Search first, then filters. Page actions such as "Add word" are in the page header, not here.
 - Search is 280 px wide on desktop. `Escape` clears it.
 - Filters that take several values, such as level, use a `Popover` with checkboxes. The button shows the choice: "Level: A1, B1", or "Level: 3" from three values on. The mockup uses plain selects to save effort.
+- Words can be filtered by level (also "No level"), translation, missing part, folder and topic. The topic filter appears after a folder is chosen. Filters are on the URL, so the numbers of the overview open the filtered list.
+- Export follows the search and the filters.
 - "Clear filters" appears only when something is filtered.
 - On phones, filters and sort open in a bottom `Sheet`. The button shows a dot, and its accessible label has the number of active filters.
 
@@ -188,7 +191,11 @@ Used for a word, a folder, a dictation lesson, a banner and a campaign.
 - Synonyms and antonyms are chosen from existing words, with search.
 - The source is one small line under the field. When the field changes, that line becomes "The source will be removed" in the warning colour.
 - An estimated level has a "Confirm this level" button beside it.
-- Rejected text shows its badge and reason next to the field.
+- Every meaning and every example has its own badge: "AI, to review", "Reviewed", "Sourced", "Rejected" with its reason, or "Origin unknown". New text has no badge until it is saved.
+- Examples have the same up, down and remove buttons as meanings. Up and down are absent when there is only one.
+- **Own pronunciation (`D-95`):** a switch "This meaning sounds different" on every meaning after the first. On, it shows IPA and audio, US and UK. Turning it off and on again before saving brings back what was typed. If such a meaning is moved to the top, the switch stays, the rule shows at once, and saving is refused (AC-358).
+- **Seed (`D-89`):** one line in the warning colour above the save bar, only while the changes include removed or rewritten sourced English. It goes away when the text is restored (AC-359).
+- Audio can be removed for each accent.
 
 **Saving**
 - A save bar sticks to the bottom once something changes: "Unsaved changes", "Discard", "Save". `Ctrl S` saves.
@@ -246,6 +253,7 @@ Folders, media and one dictation lesson are drawn in `folder.html`, `media.html`
 - **Add words:** a dialog with search, results with checkboxes, and a topic field. Words already in the folder are marked and cannot be ticked.
 - `VOCAB_TOPIC_ORDER_CHANGED`: reload the topics and say "The topic list changed. Set the order again."
 - **Images:** a grid of square thumbnails with file name and size; **audio:** a table with a play button. Both keep search, filter, sort and paging from `DataTable`.
+- **What the files are for:** a choice above the drop area, with nothing chosen at first. Uploading without a choice sends nothing, says why and moves focus to the choice. With one possible purpose, it is plain text; with none, there is no drop area. The file picker inside a form already knows the purpose and does not ask.
 - **Upload:** a drop area that is also a button. Each file has its own row with name, progress and error. One failed file does not stop the others.
 - **File picker:** the same library in a dialog, used by the word, folder and banner forms.
 - **Dictation lesson:** sentences in a table with the English text and audio as read-only, and the Vietnamese as a field. A line at the top explains why the English cannot be changed.
@@ -261,7 +269,7 @@ Folders, media and one dictation lesson are drawn in `folder.html`, `media.html`
 - A permission the person does not have is locked with a tooltip: "You can only grant permissions you have yourself."
 - "Review and save" lists each added and removed permission and the number of people affected. When `vocabulary.delete` is added, it warns that deleting a word also deletes learners' progress on it.
 - Switching roles with unsaved changes is blocked with a message.
-- Below 768 px the permissions are a read-only list with no edit or save control, and one line says that editing needs a wider screen (D-143, AC-355). Unsaved changes are kept when the window narrows and come back when it widens.
+- Below 768 px the permissions are a read-only list with no edit or save control, and one line says that editing needs a wider screen (D-143, AC-355). Unsaved changes are kept when the window narrows: one line gives their number, and other roles can be opened and read. When it widens, the page returns to the role with the changes (AC-361).
 
 **Staff**
 - A table of people with their roles as badges. "Add" opens a dialog with an exact email and a role. A person can have several roles, so adding never replaces.
@@ -290,6 +298,9 @@ Folders, media and one dictation lesson are drawn in `folder.html`, `media.html`
 - One column of sections, no cards. A block the person may not see is absent, without a message (AC-316).
 - "Show contact details" says beforehand that each view is logged. The details replace the masked email in place and hide again on leaving.
 - A staff account has the badge "Staff" and one line on top. Its actions show only to an administrator.
+- Each action needs its own permission. An administrator has no "Lock" on their own account. While an account is locked, "Sign out everywhere" is absent.
+- Without a name, the title is "No name" with the masked email under it; dialogs name the person with both.
+- "Remove the picture" shows only with a picture and says that it cannot be restored (AC-573). An empty name is an error, except for someone who had none and only removes the picture.
 - The lock dialog is the one from the staff page. Words by memory level are bars of one colour with their numbers; the 30 study days repeat a sentence, so they are hidden from screen readers.
 
 **Dictation lesson**
@@ -299,6 +310,11 @@ Folders, media and one dictation lesson are drawn in `folder.html`, `media.html`
 **Banner and notification**
 - Form on the left, preview on the right, above 1200 px; below that the preview follows the form. The preview switches language, and for a banner also the screen size. It uses the learner app's own component.
 - In the learner app the banner goes below the steps of "Today" and above the activity calendar, so it never pushes the main task down. Its button is neutral: the page already has a main button.
+- A save bar, as in section 8. With unsaved changes, "Publish", "Show again" and "Send" are replaced by one line that says to save first. "Pause" stays, because it may be urgent.
+- "Upcoming", "Running" and "Ended" come from the saved dates (AC-363). An ended banner has no action; a later end date makes it run again.
+- In a campaign the audience is text with "Set by the chosen campaign" (AC-362). Notifications also have a campaign.
+- Drafts can be deleted, after a dialog. A published banner shows views and clicks; 1 to 4 reads "fewer than 5".
+- When texts cannot be edited, the other fields become plain lines, not locked fields.
 - Counters show the length of each text. The audience size stands under the field; 1 to 4 people reads "fewer than 5 people".
 - Sending: the dialog shows the size first, then "Send now" or "Schedule". The button repeats the choice.
 - A sent notification is read only. A scheduled one must be cancelled before editing.
@@ -311,9 +327,9 @@ Folders, media and one dictation lesson are drawn in `folder.html`, `media.html`
 - A day with 1 to 4 people has a low striped mark and one line that explains it. A day with none has no column.
 - "Content to work on" is a list of links. A number of 0 stays, so nobody wonders whether it is missing.
 
-**Settings:** the switch saves at once; closing registration asks first, opening does not. The two texts have their own save buttons. The notice appears in the learner app as one line above the top bar, in the `info` colour, and has no close button.
+**Settings:** the switch saves at once; closing registration asks first, opening does not. The two texts have their own save buttons. A notice in one language only is an error under the two fields. The notice appears in the learner app as one line above the top bar, in the `info` colour, and has no close button.
 
-**Import:** one page that grows: file, result of the check, two choices, one button that names the number. With errors, the choices and the button are absent. Changing the file starts again. The write is one request, so there is no percentage.
+**Import:** one page that grows: file, result of the check, two choices, one button that names the number. With errors, with no new word, or when the file changed, the choices and the button are absent. The two choices each need a permission (AC-364). After importing text written by a person, nothing points to the review queue. Changing the file starts again. The write is one request, so there is no percentage.
 
 ## 12. uikit components
 
@@ -342,7 +358,7 @@ Use existing components with their variants. Do not override their look with cla
 
 **Phones**
 - Everything can be viewed. Editing works on every screen except the role permission table.
-- Import and export stay available but are not optimised for phones.
+- Import and export stay available, in the menu of the Vocabulary page.
 
 **Accessibility**
 - WCAG 2.2 AA. Every control has a visible `ring-2 ring-ring` focus ring and is at least 24 px, 44 px on phones. A checkbox in a row has a 44 px touch area around it.
@@ -352,7 +368,7 @@ Use existing components with their variants. Do not override their look with cla
 
 ## 14. Acceptance criteria
 
-`spec-admin.md` (AC-250 to AC-354) is what QA tests. These add only what it does not cover:
+`spec-admin.md` (AC-250 to AC-364) is what QA tests. These add only what it does not cover:
 
 - At 375, 768, 1024 and 1440 px, in both languages and themes, no text is cut or smaller than 12 px, and the content area does not scroll sideways.
 - After selecting all matching rows or more than 100 rows, there is no Delete action.
@@ -368,6 +384,8 @@ The mockups ran in headless Edge. The first three pages were checked in ten view
 
 These worked at 375 px: assign a role, remove a role, lock an account. The permission table had no edit control at 375 px and kept its unsaved changes when widened again.
 
-Not checked: real data and response times, screen readers, a real phone, and an automated accessibility scan. Not drawn: dictation, audit log, learners, marketing, overview, settings and import.
+Not checked: real data and response times, screen readers, a real phone, and an automated accessibility scan. Not drawn: audit log, campaign and word reports, which use the shared table and forms.
 
 The learner, lesson, marketing, overview, settings and import pages were checked in 588 views: 49 states, three widths, both languages and themes. No sideways overflow, no text under 12 px, no cut button, no console error, one main button per view. On phones buttons are at least 44 px, except chart columns, where the whole chart reacts to touch. Not checked: a real phone, a screen reader, an automated accessibility scan.
+
+After the check in `admin-review.md`, all 18 rows were changed in the mockups and tried in the browser: 116 checks of behaviour, none failing. The layout check ran again on every admin page, 1,164 views, with the same result as above. Views in English still show Vietnamese where it is content, such as the meaning of a word.

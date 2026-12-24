@@ -17,13 +17,18 @@ const rows = [
   ['customer', '/ˈkʌs.tə.mər/', 'noun', 'khách hàng', 'A2', 'human', ['audio'], 4], ['habit', '/ˈhæb.ɪt/', 'noun', 'thói quen', 'A2', 'rejected', [], 6],
   ['important', '/ɪmˈpɔː.tənt/', 'adjective', 'quan trọng', 'A1', 'source', [], 12], ['market', '/ˈmɑː.kɪt/', 'noun', 'chợ, thị trường', 'A2', 'ai', [], 2],
   ['schedule', '/ˈʃed.juːl/', 'noun', 'lịch trình', 'B1', 'ai', ['audio'], 7], ['strategy', '', 'noun', 'chiến lược', '~B2', 'ai', ['ipa'], 8],
-].map(([term, ipa, pos, meaning, level, status, missing, days]) => ({ term, ipa, pos, meaning, level, status, missing, days }));
-let view = query.get('state') || 'data', selected = new Set(query.get('selected') ? ['budget', 'market'] : []), all = false, sort = ['term', 1], text = '', level = '', status = '';
+  ['thesis', '/ˈθiː.sɪs/', 'noun', 'luận văn', 'C1', 'unknown', ['example'], 10], ['ubiquitous', '/juːˈbɪk.wɪ.təs/', 'adjective', '', 'C2', 'unknown', ['definition'], 11], ['webinar', '/ˈweb.ɪ.nɑːr/', 'noun', 'hội thảo trực tuyến', '', 'human', ['cefr', 'image'], 3],
+].map(([term, ipa, pos, meaning, level, status, missing, days], index) => ({ term, ipa, pos, meaning, level, status, missing, days, rank: (index * 7) % 16, folder: index % 3 ? 'common' : 'work', topic: index % 2 ? 'education' : 'money' }));
+let view = query.get('state') || 'data', selected = new Set(query.get('selected') ? ['budget', 'market'] : []), all = false, sort = ['term', 1], text = '';
+// Filters are on the URL, so the numbers of the overview can open this list filtered.
+const none = { level: '', status: '', missing: '', folder: '', topic: '' };
+let filter = Object.fromEntries(Object.keys(none).map((key) => [key, query.get(key) || '']));
+const active = () => Object.values(filter).filter(Boolean).length;
 const pageTitle = () => t('Từ vựng', 'Vocabulary');
-const statusBadge = (value) => ({ rejected: badge('err', 'x', t('Bị từ chối', 'Rejected')), human: badge('ok', 'check', t('Đã duyệt', 'Reviewed')), ai: badge('wait', 'sparkles', t('AI, chờ duyệt', 'AI, to review')), source: badge('', 'book', t('Có nguồn', 'Sourced')) })[value];
-const missingText = { ipa: () => t('phiên âm', 'IPA'), audio: () => t('âm thanh', 'audio'), image: () => t('ảnh', 'image') };
+const statusBadge = (value) => ({ rejected: badge('err', 'x', t('Bị từ chối', 'Rejected')), human: badge('ok', 'check', t('Đã duyệt', 'Reviewed')), ai: badge('wait', 'sparkles', t('AI, chờ duyệt', 'AI, to review')), source: badge('', 'book', t('Có nguồn', 'Sourced')), unknown: badge('', '', t('Chưa rõ nguồn', 'Origin unknown')) })[value];
+const missingText = { ipa: () => t('phiên âm', 'IPA'), audio: () => t('âm thanh', 'audio'), image: () => t('ảnh', 'image'), definition: () => t('nghĩa', 'definition'), example: () => t('ví dụ', 'example'), cefr: () => t('trình độ', 'level') };
 const ago = (days) => t(`${days} ngày trước`, days === 1 ? '1 day ago' : `${days} days ago`);
-const shown = () => rows.filter((row) => (!text || (row.term + row.meaning).toLowerCase().includes(text.toLowerCase())) && (!level || row.level.replace('~', '') === level) && (!status || row.status === status))
+const shown = () => rows.filter((row) => (!text || (row.term + row.meaning).toLowerCase().includes(text.toLowerCase())) && (!filter.level || (row.level.replace('~', '') || 'none') === filter.level) && (!filter.status || row.status === filter.status) && (!filter.missing || row.missing.includes(filter.missing)) && (!filter.folder || row.folder === filter.folder) && (!filter.topic || row.topic === filter.topic))
   .sort((first, second) => (first[sort[0]] > second[sort[0]] ? 1 : -1) * sort[1]);
 function mount(main) {
   $('#mock').hidden = false;
@@ -31,46 +36,72 @@ function mount(main) {
   $('#view').onchange = (event) => { view = event.target.value; selected.clear(); mount(main); };
   if (view === 'denied') { main.innerHTML = `<div class="card state" style="margin-top:32px">${icon('lock')}<h1>${t('Bạn chưa có quyền xem trang này', 'You do not have access to this page')}</h1><p>${t('Cần quyền "Xem từ vựng". Hãy nhờ quản trị viên cấp quyền cho bạn.', 'You need the "View vocabulary" permission. Ask an administrator to grant it.')}</p><a class="btn" href="#">${t('Về trang quản trị', 'Back to admin')}</a></div>`; return; }
   main.innerHTML = `<div class="head"><div><h1>${pageTitle()}</h1><p class="sub">${t('Kho từ chung cho mọi người học.', 'The shared word bank for all learners.')}</p></div>
-    ${view === 'readonly' ? '' : `<button class="btn hide-m">${t('Nhập từ file', 'Import')}</button><button class="btn pri">${icon('plus')}${t('Thêm từ', 'Add word')}</button>`}</div>
-    ${view === 'readonly' ? `<div class="note" role="status">${icon('lock')}<span>${t('Bạn chỉ có quyền xem. Các nút sửa được ẩn.', 'You have read-only access. Editing is hidden.')}</span></div>` : ''}
-    <section class="card" aria-label="${pageTitle()}"><div id="bar"></div><div id="grid"></div></section>`;
+    ${view === 'readonly' ? '' : `${view === 'empty' ? '' : `<button class="btn hide-m" id="export">${icon('download')}${t('Xuất file', 'Export')}</button>`}<a class="btn hide-m" href="import.html">${icon('upload')}${t('Nhập từ file', 'Import')}</a>${view === 'empty' ? '' : `<button class="btn pri">${icon('plus')}${t('Thêm từ', 'Add word')}</button>`}<span class="only-m">${actionMenu('file', t('Nhập và xuất file', 'Import and export'), [['import', 'upload', t('Nhập từ file', 'Import'), 'import.html'], ...(view === 'empty' ? [] : [['export', 'download', t('Xuất file', 'Export')]])])}</span>`}</div>
+    ${view === 'readonly' ? `<div class="note" role="status">${icon('lock')}<span>${t('Bạn chỉ có quyền xem màn này.', 'You can only view this screen.')}</span></div>` : ''}
+    <section class="card" aria-label="${pageTitle()}"><div id="bar"></div><div id="grid"></div></section><dialog class="low" id="filters" aria-labelledby="filters-t"></dialog>`;
+  if ($('#file')) bindMenu('file');
+  main.querySelectorAll('#export,[data-item=export]').forEach((button) => { button.onclick = download; });
   bar(); grid();
 }
 function bar() {
   if (selected.size) {
     $('#bar').innerHTML = `<div class="bar bulk" role="region" aria-label="${t('Thao tác với mục đã chọn', 'Bulk actions')}"><button class="icon" id="clear" aria-label="${t('Bỏ chọn', 'Clear selection')}">${icon('x')}</button><b class="num">${all ? '2.845' : selected.size} ${t('từ đã chọn', 'selected')}</b>
       ${selected.size === shown().length && !all ? `<button class="btn ghost" id="all">${t('Chọn cả 2.845 từ khớp bộ lọc', 'Select all 2,845 matching words')}</button>` : ''}<span class="sp"></span>
-      <button class="btn">${t('Đổi cấp', 'Change level')}</button><button class="btn">${t('Thêm vào thư mục', 'Add to folder')}</button>${all ? '' : `<button class="btn bad" id="del">${icon('trash')}${t('Xóa', 'Delete')}</button>`}</div>`;
+      <button class="btn">${t('Đổi trình độ', 'Change level')}</button><button class="btn">${t('Thêm vào thư mục', 'Add to folder')}</button>${all ? '' : `<button class="btn bad" id="del">${icon('trash')}${t('Xóa', 'Delete')}</button>`}</div>`;
     $('#clear').onclick = () => { selected.clear(); all = false; bar(); grid(); };
     if ($('#all')) $('#all').onclick = () => { all = true; bar(); };
     return;
   }
-  const options = (label, value, list) => `<option value="">${label}</option>` + list.map(([key, name]) => `<option value="${key}" ${key === value ? 'selected' : ''}>${name}</option>`).join('');
   $('#bar').innerHTML = `<div class="bar"><label class="field">${icon('search')}<span class="sr">${t('Tìm từ hoặc nghĩa', 'Search word or meaning')}</span><input id="q" type="search" value="${text}" placeholder="${t('Tìm từ hoặc nghĩa', 'Search word or meaning')}"></label>
-    <button class="icon only-m" aria-label="${t('Bộ lọc', 'Filters')}">${icon('filter')}</button>
-    <select class="sel hide-m" id="level" aria-label="${t('Cấp', 'Level')}">${options(t('Mọi cấp', 'All levels'), level, ['A1', 'A2', 'B1', 'B2'].map((name) => [name, name]))}</select>
-    <select class="sel hide-m" id="status" aria-label="${t('Bản dịch', 'Translation')}">${options(t('Mọi bản dịch', 'All translations'), status, [['ai', t('AI, chờ duyệt', 'AI, to review')], ['rejected', t('Bị từ chối', 'Rejected')], ['human', t('Đã duyệt', 'Reviewed')], ['source', t('Có nguồn', 'Sourced')]])}</select>
-    ${text || level || status ? `<button class="btn ghost" id="reset">${t('Xóa bộ lọc', 'Clear filters')}</button>` : ''}</div>`;
+    <button class="icon only-m ${active() ? 'on' : ''}" id="open" aria-haspopup="dialog" aria-label="${t('Bộ lọc', 'Filters')}${active() ? `, ${t(`đang dùng ${active()}`, `${active()} active`)}` : ''}">${icon('filter')}</button>
+    ${choices().map(([key, label, all, list]) => `<select class="sel hide-m" data-filter="${key}" aria-label="${label}">${options(all, list, valueOf(key))}</select>`).join('')}
+    ${text || active() ? `<button class="btn ghost hide-m" id="reset">${t('Xóa bộ lọc', 'Clear filters')}</button>` : ''}</div>`;
   $('#q').oninput = (event) => { text = event.target.value; selected.clear(); grid(); };
-  $('#level').onchange = (event) => { level = event.target.value; selected.clear(); bar(); grid(); };
-  $('#status').onchange = (event) => { status = event.target.value; selected.clear(); bar(); grid(); };
+  bindFilters($('#bar'), () => bar());
+  $('#open').onclick = () => { sheet(); $('#filters').showModal(); };
   if ($('#reset')) $('#reset').onclick = reset;
 }
-function reset() { text = level = status = ''; bar(); grid(); $('#q').focus(); }
+const options = (all, list, value) => (all ? `<option value="">${all}</option>` : '') + list.map(([key, name]) => `<option value="${key}" ${key === value ? 'selected' : ''}>${name}</option>`).join('');
+const valueOf = (key) => (key === 'sort' ? sort[0] : filter[key]);
+// The topic filter appears once a folder is chosen, because a topic belongs to a folder.
+const choices = () => [
+  ['level', t('Trình độ', 'Level'), t('Mọi trình độ', 'All levels'), [...['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((name) => [name, name]), ['none', t('Chưa có trình độ', 'No level')]]],
+  ['status', t('Bản dịch', 'Translation'), t('Mọi bản dịch', 'All translations'), [['ai', t('AI, chờ duyệt', 'AI, to review')], ['rejected', t('Bị từ chối', 'Rejected')], ['human', t('Đã duyệt', 'Reviewed')], ['source', t('Có nguồn', 'Sourced')], ['unknown', t('Chưa rõ nguồn', 'Origin unknown')]]],
+  ['missing', t('Còn thiếu', 'Missing'), t('Đủ và thiếu', 'Complete and missing'), Object.keys(missingText).map((key) => [key, `${t('Thiếu', 'No')} ${missingText[key]()}`])],
+  ['folder', t('Thư mục', 'Folder'), t('Mọi thư mục', 'All folders'), [['common', t('Từ thông dụng', 'Common words')], ['work', t('Công việc', 'Work')]]],
+  ...(filter.folder ? [['topic', t('Chủ đề', 'Topic'), t('Mọi chủ đề', 'All topics'), [['education', t('Học tập', 'Education')], ['money', t('Tiền bạc', 'Money')]]]] : []),
+  ['sort', t('Sắp xếp', 'Sort'), '', [['term', t('Theo chữ cái', 'Alphabetical')], ['rank', t('Từ phổ biến trước', 'Most common first')], ['level', t('Theo trình độ', 'By level')], ['days', t('Mới sửa trước', 'Last edited first')]]],
+];
+function bindFilters(root, redraw) {
+  root.querySelectorAll('[data-filter]').forEach((field) => { field.onchange = () => { const key = field.dataset.filter; if (key === 'sort') sort = [field.value, 1]; else { filter[key] = field.value; if (key === 'folder') filter.topic = ''; selected.clear(); all = false; } redraw(); grid(); $(`[data-filter=${key}]`, root)?.focus(); }; });
+}
+function sheet() {
+  $('#filters').innerHTML = `<h2 id="filters-t"><span>${t('Bộ lọc', 'Filters')}</span><button class="icon" data-do="close" aria-label="${t('Đóng', 'Close')}">${icon('x')}</button></h2><div class="dlg">${choices().map(([key, label, all, list]) => `<div class="f"><label for="s-${key}">${label}</label><select id="s-${key}" data-filter="${key}">${options(all, list, valueOf(key))}</select></div>`).join('')}${active() ? `<button class="btn" id="wipe">${t('Xóa bộ lọc', 'Clear filters')}</button>` : ''}</div>`;
+  bindFilters($('#filters'), () => { sheet(); bar(); });
+  if ($('#wipe')) $('#wipe').onclick = () => { filter = { ...none }; sheet(); bar(); grid(); $('#s-level').focus(); };
+}
+// Exports the words that match the search and filters.
+function download() {
+  const cell = (value) => `"${(/^[=+\-@\t\r]/.test(value) ? `'${value}` : value).replace(/"/g, '""')}"`;
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob(['\ufeff', [['term', 'phoneticUk', 'cefrLevel', 'partOfSpeech', 'definitionVi'], ...shown().map((row) => [row.term, row.ipa, row.level.replace('~', ''), row.pos, row.meaning])].map((line) => line.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
+  link.download = 'vocabulary.csv'; link.click(); URL.revokeObjectURL(link.href);
+}
+function reset() { text = ''; filter = { ...none }; bar(); grid(); $('#q').focus(); }
 function grid() {
   const box = $('#grid'), list = shown(), edit = view !== 'readonly';
   const state = (visual, heading, body, action) => `<div class="state">${visual}<h2>${heading}</h2><p>${body}</p>${action}</div>`;
-  if (view === 'error') { box.innerHTML = state(icon('alert'), t('Chưa tải được danh sách', 'Could not load the list'), t('Kiểm tra kết nối rồi thử lại. Bộ lọc của bạn vẫn được giữ.', 'Check your connection and try again. Your filters are kept.'), `<button class="btn">${icon('refresh')}${t('Thử lại', 'Try again')}</button>`); return; }
+  if (view === 'error') { box.innerHTML = state(icon('alert'), t('Không tải được danh sách', 'Could not load the list'), t('Kiểm tra kết nối rồi thử lại. Bộ lọc của bạn vẫn được giữ.', 'Check your connection and try again. Your filters are kept.'), `<button class="btn">${icon('refresh')}${t('Thử lại', 'Try again')}</button>`); return; }
   if (view === 'empty') { box.innerHTML = state(icon('book'), t('Kho từ chưa có từ nào', 'The word bank is empty'), t('Thêm từng từ hoặc nhập từ một file.', 'Add words one by one or import a file.'), `<button class="btn pri">${icon('plus')}${t('Thêm từ', 'Add word')}</button>`); return; }
   if (!list.length) { box.innerHTML = state(icon('search'), t('Không có từ nào khớp', 'No matching words'), t('Thử từ khóa khác hoặc bỏ bớt bộ lọc.', 'Try another keyword or remove some filters.'), `<button class="btn" id="none">${t('Xóa bộ lọc', 'Clear filters')}</button>`); $('#none').onclick = reset; return; }
   const head = (key, label, extra = '') => `<th scope="col" class="${extra}" aria-sort="${sort[0] === key ? (sort[1] > 0 ? 'ascending' : 'descending') : 'none'}"><button data-sort="${key}">${label}${icon(sort[0] === key ? (sort[1] > 0 ? 'up' : 'down') : 'sort')}</button></th>`;
   const loading = view === 'loading';
-  box.innerHTML = `<div class="scroll"><table aria-busy="${loading}"><thead><tr>${edit ? `<th class="ck"><input type="checkbox" id="each" aria-label="${t('Chọn cả trang', 'Select page')}"></th>` : ''}${head('term', t('Từ', 'Word'))}<th scope="col" class="hide-m">${t('Nghĩa', 'Meaning')}</th>${head('level', t('Cấp', 'Level'), 'hide-m')}<th scope="col">${t('Bản dịch', 'Translation')}</th><th scope="col" class="hide-m hide-l">${t('Còn thiếu', 'Missing')}</th>${head('days', t('Sửa lần cuối', 'Last edited'), 'hide-m')}<th class="act"><span class="sr">${t('Thao tác', 'Actions')}</span></th></tr></thead><tbody>
+  box.innerHTML = `<div class="scroll"><table aria-busy="${loading}"><thead><tr>${edit ? `<th class="ck"><input type="checkbox" id="each" aria-label="${t('Chọn cả trang', 'Select page')}"></th>` : ''}${head('term', t('Từ', 'Word'))}<th scope="col" class="hide-m">${t('Nghĩa', 'Meaning')}</th>${head('level', t('Trình độ', 'Level'), 'hide-m')}<th scope="col">${t('Bản dịch', 'Translation')}</th><th scope="col" class="hide-m hide-l">${t('Còn thiếu', 'Missing')}</th>${head('days', t('Sửa lần cuối', 'Last edited'), 'hide-m')}<th class="act"><span class="sr">${t('Thao tác', 'Actions')}</span></th></tr></thead><tbody>
   ${loading ? Array.from({ length: 8 }, (_, index) => `<tr aria-hidden="true">${edit ? '<td class="ck"></td>' : ''}<td><div class="sk" style="width:${70 + (index * 23) % 50}px"></div></td><td class="hide-m"><div class="sk" style="width:${90 + (index * 31) % 70}px"></div></td><td class="hide-m"><div class="sk" style="width:26px"></div></td><td><div class="sk" style="width:96px"></div></td><td class="hide-m hide-l"><div class="sk" style="width:60px"></div></td><td class="hide-m"><div class="sk" style="width:80px"></div></td><td></td></tr>`).join('')
     : list.map((row) => `<tr aria-selected="${selected.has(row.term)}">${edit ? `<td class="ck"><input type="checkbox" data-row="${row.term}" ${selected.has(row.term) ? 'checked' : ''} aria-label="${t('Chọn', 'Select')} ${row.term}"></td>` : ''}
-      <td><a class="term" href="word.html">${row.term}</a><div class="small sub ipa hide-m">${row.ipa || '&nbsp;'}</div><div class="small sub only-m">${row.level} · ${row.meaning}</div></td><td class="hide-m">${row.meaning}<div class="small sub">${row.pos}</div></td><td class="num hide-m">${row.level}</td><td>${statusBadge(row.status)}</td>
+      <td><a class="term" href="word.html">${row.term}</a><div class="small sub ipa hide-m">${row.ipa || '&nbsp;'}</div><div class="small sub only-m">${[row.level, row.meaning].filter(Boolean).join(' · ')}</div></td><td class="hide-m">${row.meaning}<div class="small sub">${row.pos}</div></td><td class="num hide-m">${row.level || t('Chưa có', 'None')}</td><td>${statusBadge(row.status)}</td>
       <td class="hide-m hide-l sub">${row.missing.map((key) => missingText[key]()).join(', ') || t('Đủ', 'None')}</td><td class="hide-m sub num">${ago(row.days)}</td><td class="act"><button class="icon" aria-haspopup="menu" aria-label="${t('Thao tác với', 'Actions for')} ${row.term}">${icon('more')}</button></td></tr>`).join('')}</tbody></table></div>
-  <div class="foot"><span class="sub num">${text || level || status ? `${list.length} ${t('từ khớp', 'matching')}` : t('1–20 trong 2.845 từ (mẫu chỉ có 12 dòng)', '1–20 of 2,845 words (12 sample rows)')}</span><nav class="pages" aria-label="${t('Phân trang', 'Pagination')}"><button class="icon" disabled aria-label="${t('Trang trước', 'Previous page')}">${icon('left')}</button><button aria-current="page">1</button><button class="n">2</button><button class="n">3</button><span class="n sub" style="align-self:center">…</span><button class="n">143</button><button class="icon" aria-label="${t('Trang sau', 'Next page')}">${icon('right')}</button></nav></div>`;
+  <div class="foot"><span class="sub num">${text || active() ? `${list.length} ${t('từ khớp', 'matching')}` : t('1–20 trong 2.845 từ (mẫu chỉ có 15 dòng)', '1–20 of 2,845 words (15 sample rows)')}</span><nav class="pages" aria-label="${t('Phân trang', 'Pagination')}"><button class="icon" disabled aria-label="${t('Trang trước', 'Previous page')}">${icon('left')}</button><button aria-current="page">1</button><button class="n">2</button><button class="n">3</button><span class="n sub" style="align-self:center">…</span><button class="n">143</button><button class="icon" aria-label="${t('Trang sau', 'Next page')}">${icon('right')}</button></nav></div>`;
   box.querySelectorAll('[data-sort]').forEach((button) => { button.onclick = () => { const key = button.dataset.sort; sort = [key, sort[0] === key ? -sort[1] : 1]; grid(); $(`[data-sort=${key}]`).focus(); }; });
   const each = $('#each');
   if (each) { each.checked = list.every((row) => selected.has(row.term)); each.indeterminate = !each.checked && selected.size > 0; each.onchange = () => { all = false; selected = new Set(each.checked ? list.map((row) => row.term) : []); bar(); grid(); $('#each').focus(); }; }

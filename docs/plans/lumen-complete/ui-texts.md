@@ -379,3 +379,26 @@ The word, review, folder, media, staff and role mockups were drawn before this f
 | Upload: what the files are for | Dùng cho | Use for |
 | Choices | Ảnh của từ · Ảnh chủ đề · Ảnh bìa thư mục · Ảnh banner | Word image · Topic image · Folder cover · Banner image |
 | Role changes not saved, narrow screen | Có {count} thay đổi chưa lưu. Mở rộng cửa sổ để lưu hoặc bỏ. | {count} unsaved change / changes. Widen the window to save or discard. |
+
+## Admin: texts added with the 18 changes
+
+Not approved yet. The changes in `admin-review.md` needed these, and no text above covers them.
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Learner, empty name | Nhập họ và tên. | Enter a full name. |
+| Any required field left empty | Không được để trống. | This cannot be empty. |
+| Word editor | Xóa ví dụ này | Remove this example |
+| Word editor, announced | Ví dụ đã chuyển tới vị trí {position} · Đã bỏ nghĩa · Đã bỏ ví dụ | Example moved to position {position} · Definition removed · Example removed |
+| Word editor, nothing chosen yet | Chọn ảnh · Chọn âm thanh {accent} | Choose an image · Choose audio {accent} |
+| Draft: dialog title | Xóa bản nháp này? | Delete this draft? |
+| Draft: dialog text | Bản nháp bị xóa hẳn. Người học chưa từng thấy nội dung này. | The draft is deleted for good. No learner has seen it. |
+| Draft: afterwards | Đã xóa bản nháp | Draft deleted |
+| Upload without a choice | Chọn file dùng cho việc gì trước khi tải lên. | Choose what the files are for before uploading. |
+| Upload, the only choice for audio | Âm thanh của từ | Word audio |
+| Vocabulary, level filter and empty level | Chưa có trình độ · Chưa có | No level · None |
+| Vocabulary, missing filter | Đủ và thiếu · Thiếu phiên âm · Thiếu âm thanh · Thiếu ảnh · Thiếu nghĩa · Thiếu ví dụ · Thiếu trình độ | Complete and missing · No IPA · No audio · No image · No definition · No example · No level |
+| Vocabulary, folder and topic filters | Mọi thư mục · Mọi chủ đề | All folders · All topics |
+| Vocabulary, sort | Theo chữ cái · Từ phổ biến trước · Theo trình độ · Mới sửa trước | Alphabetical · Most common first · By level · Last edited first |
+| Vocabulary, menu on phones | Nhập và xuất file | Import and export |
+| Filter button, for screen readers | Bộ lọc, đang dùng {count} | Filters, {count} active |

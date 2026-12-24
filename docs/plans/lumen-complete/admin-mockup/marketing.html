@@ -10,39 +10,145 @@
 <div id="app"></div>
 <script src="admin.js"></script>
 <script>
-// ?screen=banner: state=draft|running|paused|badpath  ?screen=broadcast: state=draft|small|scheduled|sent &open=publish|send
-const screen = query.get('screen') || 'banner'; let state = query.get('state') || 'draft', view = lang, device = 'desktop', audience = state === 'small' ? 'NEW' : 'ACTIVE';
-document.body.dataset.page = screen === 'banner' ? 'banners' : 'notifications';
-const pageTitle = () => (screen === 'banner' ? t('Sửa banner', 'Edit banner') : t('Sửa thông báo', 'Edit notification'));
-const text = screen === 'banner' ? { title: { vi: 'Bài nghe chép mới', en: 'New dictation lessons' }, body: { vi: 'Luyện nghe với các đoạn hội thoại ngắn.', en: 'Practise listening with short dialogues.' }, label: { vi: 'Xem bài', en: 'See lessons' } } : { title: { vi: 'Có bài nghe chép mới', en: 'New dictation lessons are here' }, body: { vi: 'Mỗi bài chỉ mất vài phút.', en: 'Each one takes a few minutes.' } };
+// ?screen=banner: state=draft|unsaved|badpath|baddates|upcoming|running|paused|ended|readonly
+// ?screen=broadcast: state=draft|small|unsaved|scheduled|sending|sent|readonly   &open=publish|send|delete   &can=edit: no permission to publish or send
+const screen = query.get('screen') || 'banner', banner = screen === 'banner', start = query.get('state') || 'draft', readonly = start === 'readonly', mayPublish = query.get('can') !== 'edit' && !readonly;
+const now = '2026-12-24T22:00'; // the mockup always runs at this moment
+let status = { running: 'PUBLISHED', upcoming: 'PUBLISHED', ended: 'PUBLISHED', paused: 'PAUSED', scheduled: 'SCHEDULED', sending: 'SENDING', sent: 'SENT' }[start] || 'DRAFT', view = lang, device = 'desktop', at = '2026-12-26T08:00', errors = {};
+document.body.dataset.page = banner ? 'banners' : 'notifications';
+const pageTitle = () => (banner ? t('Sửa banner', 'Edit banner') : t('Sửa thông báo', 'Edit notification'));
+const copy = (value) => JSON.parse(JSON.stringify(value));
+const esc = (value) => String(value).replace(/[&<>"]/g, (sign) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[sign]);
+let data = banner ? { title: { vi: 'Bài nghe chép mới', en: 'New dictation lessons' }, body: { vi: 'Luyện nghe với các đoạn hội thoại ngắn.', en: 'Practise listening with short dialogues.' }, label: { vi: 'Xem bài', en: 'See lessons' }, path: '/dictation', from: ['running', 'paused', 'ended'].includes(start) ? '2026-12-10T08:00' : '2026-12-26T08:00', to: start === 'ended' ? '2026-12-20T23:59' : '2027-01-05T23:59', priority: '10', campaign: '1', audience: 'ALL' }
+  : { title: { vi: 'Có bài nghe chép mới', en: 'New dictation lessons are here' }, body: { vi: 'Mỗi bài chỉ mất vài phút.', en: 'Each one takes a few minutes.' }, path: '/dictation', campaign: '', audience: start === 'small' ? 'NEW' : 'ACTIVE' };
+let saved = copy(data);
+const dirty = () => JSON.stringify(data) !== JSON.stringify(saved);
+const number = (value) => new Intl.NumberFormat(lang).format(value);
+const people = (value) => (value === null ? t('dưới 5 người', 'fewer than 5 people') : t(`${number(value)} người`, `${number(value)} ${value === 1 ? 'person' : 'people'}`));
+const audiences = () => ({ ALL: [t('Mọi người học', 'All learners'), 5210], NEW: [t('Tham gia trong 7 ngày qua', 'Joined in the last 7 days'), null], ACTIVE: [t('Có học trong 7 ngày qua', 'Studied in the last 7 days'), 1840], INACTIVE: [t('Tham gia hơn 7 ngày trước và không học trong 7 ngày qua', 'Joined over 7 days ago and has not studied in the last 7 days'), 3100] });
+const campaigns = () => ({ 1: [t('Nghe chép tháng 12', 'December dictation'), 'ACTIVE'], 2: [t('Chào người mới', 'Welcome'), 'NEW'] });
+const audience = (item = data) => audiences()[item.campaign ? campaigns()[item.campaign][1] : item.audience];
+const time = (value) => value.slice(11), day = (value) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long' }).format(new Date(value));
+// Upcoming, running and ended are never stored: they come from the saved dates.
+const phase = () => (['PUBLISHED', 'PAUSED'].includes(status) && now > saved.to ? 'ENDED' : status === 'PUBLISHED' ? (now < saved.from ? 'UPCOMING' : 'RUNNING') : status);
+const mark = () => ({ DRAFT: badge('', '', t('Bản nháp', 'Draft')), UPCOMING: badge('info', 'clock', t('Sắp hiện', 'Upcoming')), RUNNING: badge('ok', 'check', t('Đang hiện', 'Running')), ENDED: badge('', '', t('Đã kết thúc', 'Ended')), PAUSED: badge('wait', 'clock', t('Đang dừng', 'Paused')), SCHEDULED: badge('info', 'clock', t('Đã hẹn giờ', 'Scheduled')), SENDING: badge('info', 'send', t('Đang gửi', 'Sending')), SENT: badge('ok', 'check', t('Đã gửi', 'Sent')) })[phase()];
 const show = (id, title, body) => { $('#slot').innerHTML = dialog(id, title, body); $(`#${id}`).showModal(); };
 const names = () => ({ title: [t('Tiêu đề', 'Title'), 80], body: [t('Nội dung', 'Text'), 300], label: [t('Chữ trên nút', 'Button label'), 30] });
-const audiences = () => ({ ALL: [t('Mọi người học', 'All learners'), 5210], NEW: [t('Mới tham gia trong 7 ngày', 'Joined in the last 7 days'), null], ACTIVE: [t('Có học trong 7 ngày qua', 'Studied in the last 7 days'), 1840], INACTIVE: [t('Tham gia hơn 7 ngày và không học trong 7 ngày qua', 'Joined over 7 days ago, no study in the last 7 days'), 3100] });
-const size = (value) => (value === null ? t('dưới 5 người', 'fewer than 5 people') : t(`${new Intl.NumberFormat(lang).format(value)} người`, `${new Intl.NumberFormat(lang).format(value)} people`));
-const pair = (key, readOnly) => { const [name, max] = names()[key]; return `<div class="g2">${['vi', 'en'].map((code) => { const id = `${key}-${code}`, shared = `id="${id}" lang="${code}" data-key="${key}" data-code="${code}" maxlength="${max}" aria-describedby="${id}-h" ${readOnly ? 'readonly' : ''}`; return `<div class="f"><label for="${id}">${name} (${code === 'vi' ? t('tiếng Việt', 'Vietnamese') : t('tiếng Anh', 'English')})</label>${key === 'body' ? `<textarea ${shared}>${text[key][code]}</textarea>` : `<input ${shared} value="${text[key][code]}">`}<span class="h num" id="${id}-h">${text[key][code].length}/${max}</span></div>`; }).join('')}</div>`; };
-const select = (id, label, options, chosen, hint = '') => `<div class="f"><label for="${id}">${label}</label><select id="${id}" ${hint ? `aria-describedby="${id}-h"` : ''}>${options.map(([value, name]) => `<option value="${value}" ${value === chosen ? 'selected' : ''}>${name}</option>`).join('')}</select>${hint ? `<span class="h" id="${id}-h">${hint}</span>` : ''}</div>`;
-const path = (bad) => `<div class="f" style="margin-bottom:12px"><label for="path">${t('Trang mở ra khi bấm', 'Page it opens')}</label><input id="path" value="${bad ? 'https://example.com' : '/dictation'}" ${bad ? 'aria-invalid="true"' : ''} aria-describedby="path-h"><span class="h ${bad ? 'err' : ''}" id="path-h">${bad ? t('Chỉ nhận trang trong Lumen, bắt đầu bằng một dấu /.', 'Use a page inside Lumen, starting with one /.') : t('Một trang trong Lumen, ví dụ /dictation.', 'A page inside Lumen, such as /dictation.')}</span></div>`;
-const when = (id, label, value) => `<div class="f"><label for="${id}">${label}</label><input id="${id}" type="datetime-local" value="${value}"></div>`;
-const preview = () => { const word = (key) => `<span lang="${view}">${text[key][view] || '…'}</span>`; return `<div class="row"><h2 style="flex:1">${t('Xem trước', 'Preview')}</h2><div class="seg" role="group" aria-label="${t('Ngôn ngữ xem trước', 'Preview language')}">${['vi', 'en'].map((code) => `<button data-view="${code}" aria-pressed="${view === code}">${code.toUpperCase()}</button>`).join('')}</div>${screen === 'banner' ? `<div class="seg" role="group" aria-label="${t('Cỡ màn hình', 'Screen size')}">${[['desktop', 'monitor', t('Máy tính', 'Computer')], ['phone', 'phone', t('Điện thoại', 'Phone')]].map(([id, iconName, label]) => `<button data-device="${id}" aria-pressed="${device === id}" aria-label="${label}" style="padding:0 10px">${icon(iconName)}</button>`).join('')}</div>` : ''}</div>
-  <div class="stagebox" data-vi>${screen === 'banner' ? `<div class="bn ${device === 'phone' ? 'ph' : ''}"><img src="img/book.webp" alt=""><div class="tx"><b>${word('title')}</b><span class="small sub">${word('body')}</span></div><span class="btn">${word('label')}</span><span class="icon" aria-hidden="true">${icon('x')}</span></div>` : `<div class="nt">${icon('bell')}<div><b>${word('title')}</b><p class="sub">${word('body')}</p></div></div>`}</div>`; };
-const status = () => ({ draft: badge('', '', t('Bản nháp', 'Draft')), badpath: badge('', '', t('Bản nháp', 'Draft')), small: badge('', '', t('Bản nháp', 'Draft')), running: badge('ok', 'check', t('Đang hiện', 'Running')), paused: badge('wait', 'clock', t('Đang dừng', 'Paused')), scheduled: badge('info', 'clock', t('Đã hẹn giờ', 'Scheduled')), sent: badge('ok', 'check', t('Đã gửi', 'Sent')) }[state]);
+const language = (code) => (code === 'vi' ? t('tiếng Việt', 'Vietnamese') : t('tiếng Anh', 'English'));
+const note = (id, text = '', extra = '') => `<span class="h ${errors[id] ? 'err' : ''}" id="${id}-h">${errors[id] || text}</span>${extra}`;
+const describe = (id) => `id="${id}" aria-describedby="${id}-h" ${errors[id] ? 'aria-invalid="true"' : ''}`;
+const pair = (key, fixed) => { const [name, max] = names()[key]; return `<div class="g2">${['vi', 'en'].map((code) => { const id = `${key}-${code}`, more = `${describe(id)} lang="${code}" data-text="${key}" data-code="${code}" maxlength="${max}" ${fixed ? 'readonly' : ''}`, value = esc(data[key][code]); return `<div class="f"><label for="${id}">${name} (${language(code)})</label>${key === 'body' ? `<textarea ${more}>${value}</textarea>` : `<input ${more} value="${value}">`}${note(id, `${data[key][code].length}/${max}`)}</div>`; }).join('')}</div>`; };
+const pathHint = () => t('Một trang trong Lumen, ví dụ /dictation.', 'A page inside Lumen, such as /dictation.');
+const priorityHint = () => t('Từ 0 đến 100. Khi nhiều banner cùng chạy, banner có số lớn nhất được hiện.', 'From 0 to 100. When several banners run, the one with the highest number shows.');
+const path = () => `<div class="f" style="margin-bottom:12px"><label for="path">${banner ? t('Trang mở ra khi bấm', 'Page it opens') : t('Trang mở ra khi bấm (không bắt buộc)', 'Page it opens (optional)')}</label><input ${describe('path')} data-field="path" value="${esc(data.path)}">${note('path', pathHint())}</div>`;
+const when = (id, label) => `<div class="f"><label for="${id}">${label}</label><input ${describe(id)} data-field="${id}" type="datetime-local" value="${data[id]}">${note(id)}</div>`;
+const audienceLabel = () => (banner ? t('Người xem', 'Audience') : t('Người nhận', 'Audience'));
+function group() {
+  const campaign = `<div class="f"><label for="camp">${t('Chiến dịch', 'Campaign')}</label><select id="camp"><option value="">${t('Không thuộc chiến dịch nào', 'No campaign')}</option>${Object.entries(campaigns()).map(([id, [name]]) => `<option value="${id}" ${id === data.campaign ? 'selected' : ''}>${name}</option>`).join('')}</select></div>`;
+  const [name, size] = audience();
+  return campaign + (data.campaign ? `<div class="f" id="fixed"><span class="lab">${audienceLabel()}</span><p>${name}</p><span class="h">${people(size)}. ${t('Theo chiến dịch đã chọn.', 'Set by the chosen campaign.')}</span></div>`
+    : `<div class="f"><label for="who">${audienceLabel()}</label><select id="who" aria-describedby="who-h">${Object.entries(audiences()).map(([id, [label]]) => `<option value="${id}" ${id === data.audience ? 'selected' : ''}>${label}</option>`).join('')}</select><span class="h" id="who-h">${people(size)}</span></div>`);
+}
+const picture = (change) => `<div class="f" style="margin-bottom:12px"><span class="lab">${t('Ảnh', 'Image')}</span><div class="row"><img class="pic" src="img/book.webp" width="56" height="56" alt="">${change ? `<button type="button" class="btn">${t('Chọn ảnh khác', 'Choose another image')}</button>` : ''}</div></div>`;
+// Read only: the same texts, and the rest as plain lines instead of locked fields.
+function facts() {
+  const list = [];
+  if (data.path) list.push([t('Trang mở ra khi bấm', 'Page it opens'), data.path]);
+  if (banner) list.push([t('Bắt đầu', 'Starts'), `${time(data.from)}, ${day(data.from)}`], [t('Kết thúc', 'Ends'), `${time(data.to)}, ${day(data.to)}`]);
+  if (data.campaign) list.push([t('Chiến dịch', 'Campaign'), campaigns()[data.campaign][0]]);
+  list.push([audienceLabel(), audience()[0]], [status === 'SENT' ? t('Đã gửi cho', 'Sent to') : t('Số người hiện tại', 'Current size'), people(audience()[1])]);
+  if (banner) list.push([t('Độ ưu tiên', 'Priority'), data.priority]);
+  return `<dl class="dl">${list.map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`).join('')}</dl>`;
+}
+function form(fixed) {
+  const message = readonly ? t('Bạn chỉ có quyền xem màn này.', 'You can only view this screen.') : status === 'SENT' ? t('Thông báo đã gửi nên không sửa hay thu hồi được.', 'This notification has been sent, so it cannot be edited or recalled.') : status === 'SCHEDULED' ? t(`Sẽ gửi lúc ${time(at)}, ${day(at)}. Hủy lịch gửi để sửa.`, `Goes out at ${time(at)} on ${day(at)}. Cancel the schedule to edit it.`) : '';
+  const texts = pair('title', fixed) + pair('body', fixed) + (banner ? pair('label', fixed) : '');
+  if (fixed) return `${message ? `<p class="note">${message}</p>` : ''}${texts}${banner ? picture(false) : ''}${facts()}`;
+  return texts + path() + (banner ? `${picture(true)}<div class="g2">${when('from', t('Bắt đầu', 'Starts'))}${when('to', t('Kết thúc', 'Ends'))}${group()}<div class="f"><label for="priority">${t('Độ ưu tiên', 'Priority')}</label><input ${describe('priority')} data-field="priority" type="number" min="0" max="100" value="${data.priority}">${note('priority', priorityHint())}</div></div>` : `<div class="g2">${group()}</div>`);
+}
+const preview = () => { const word = (key) => `<span lang="${view}">${esc(data[key][view]) || '…'}</span>`; return `<div class="row"><h2 style="flex:1">${t('Xem trước', 'Preview')}</h2><div class="seg" role="group" aria-label="${t('Ngôn ngữ xem trước', 'Preview language')}">${['vi', 'en'].map((code) => `<button data-view="${code}" aria-pressed="${view === code}">${code.toUpperCase()}</button>`).join('')}</div>${banner ? `<div class="seg" role="group" aria-label="${t('Cỡ màn hình', 'Screen size')}">${[['desktop', 'monitor', t('Máy tính', 'Computer')], ['phone', 'phone', t('Điện thoại', 'Phone')]].map(([id, iconName, label]) => `<button data-device="${id}" aria-pressed="${device === id}" aria-label="${label}" style="padding:0 10px">${icon(iconName)}</button>`).join('')}</div>` : ''}</div>
+  <div class="stagebox" data-vi>${banner ? `<div class="bn ${device === 'phone' ? 'ph' : ''}"><img src="img/book.webp" alt=""><div class="tx"><b>${word('title')}</b><span class="small sub">${word('body')}</span></div><span class="btn">${word('label')}</span><span class="icon" aria-hidden="true">${icon('x')}</span></div>` : `<div class="nt">${icon('bell')}<div><b>${word('title')}</b><p class="sub">${word('body')}</p></div></div>`}</div>`; };
+function actions() {
+  const list = [];
+  if (status === 'DRAFT' && !readonly) list.push(`<button class="btn bad" id="erase">${icon('trash')}${t('Xóa bản nháp', 'Delete the draft')}</button>`);
+  if (!mayPublish) return list.join('');
+  const next = phase();
+  // Publishing and sending use the saved text, so they wait until everything is saved.
+  if (['DRAFT', 'PAUSED'].includes(next)) list.push(dirty() ? `<p class="sub" id="wait" style="align-self:center">${banner ? t('Lưu thay đổi trước khi đăng.', 'Save your changes before publishing.') : t('Lưu thay đổi trước khi gửi.', 'Save your changes before sending.')}</p>` : `<button class="btn pri" id="go">${banner ? '' : icon('send')}${next === 'PAUSED' ? t('Hiện lại', 'Show again') : banner ? t('Đăng banner', 'Publish') : t('Gửi', 'Send')}</button>`);
+  if (['UPCOMING', 'RUNNING'].includes(next)) list.push(`<button class="btn" id="pause">${t('Dừng', 'Pause')}</button>`);
+  if (next === 'SCHEDULED') list.push(`<button class="btn" id="cancel">${t('Hủy lịch gửi', 'Cancel the schedule')}</button>`);
+  return list.join('');
+}
+function results() { // counts from 1 to 4 come back hidden, as for people
+  if (!banner || ['DRAFT'].includes(status)) return '';
+  const [views, clicks] = phase() === 'UPCOMING' ? [0, 0] : [12480, start === 'ended' ? null : 1920], shown = (value) => (value === null ? t('dưới 5', 'fewer than 5') : number(value));
+  return `<div class="figs num" style="margin-bottom:20px"><div><b>${shown(views)}</b><span class="small sub">${t('Lượt xem', 'Views')}</span></div><div><b>${shown(clicks)}</b><span class="small sub">${t('Lượt bấm', 'Clicks')}</span></div></div>`;
+}
+const fieldName = (id) => { const [key, code] = id.split('-'); return names()[key] ? `${names()[key][0]} (${language(code)})` : { path: t('Trang mở ra khi bấm', 'Page it opens'), from: t('Bắt đầu', 'Starts'), to: t('Kết thúc', 'Ends'), priority: t('Độ ưu tiên', 'Priority') }[id]; };
+const summary = () => { const list = Object.keys(errors), count = list.length; return count ? `<div class="errs" role="alert" tabindex="-1" id="errs"><b>${t(`Có ${count} chỗ cần sửa`, `${count} ${count === 1 ? 'thing' : 'things'} to fix`)}</b>${list.map((id) => `<br><a href="#${id}">${fieldName(id)}</a>`).join('')}</div>` : ''; };
 function mount(main) {
-  const banner = screen === 'banner', fixed = ['sent', 'scheduled'].includes(state);
-  const action = banner ? { running: `<button class="btn" id="pause">${t('Dừng', 'Pause')}</button>` }[state] || `<button class="btn pri" id="go">${state === 'paused' ? t('Hiện lại', 'Show again') : t('Đăng banner', 'Publish')}</button>` : { sent: '', scheduled: `<button class="btn" id="cancel">${t('Hủy lịch gửi', 'Cancel the schedule')}</button>` }[state] ?? `<button class="btn pri" id="go">${icon('send')}${t('Gửi', 'Send')}</button>`;
-  const form = banner ? `${pair('title')}${pair('body')}${pair('label')}${path(state === 'badpath')}<div class="f" style="margin-bottom:12px"><span class="lab">${t('Ảnh', 'Image')}</span><div class="row"><img class="pic" src="img/book.webp" width="56" height="56" alt=""><button class="btn">${t('Chọn ảnh khác', 'Choose another image')}</button></div></div>
-    <div class="g2">${when('from', t('Bắt đầu', 'Starts'), '2026-12-26T08:00')}${when('to', t('Kết thúc', 'Ends'), '2027-01-05T23:59')}${select('who', t('Người xem', 'Audience'), Object.entries(audiences()).map(([id, [name]]) => [id, name]), audience, size(audiences()[audience][1]))}${select('camp', t('Chiến dịch', 'Campaign'), [['', t('Không thuộc chiến dịch nào', 'No campaign')], ['1', t('Nghe chép tháng 12', 'December dictation')]], '1')}<div class="f"><label for="pri">${t('Độ ưu tiên', 'Priority')}</label><input id="pri" type="number" min="0" max="100" value="10" aria-describedby="pri-h"><span class="h" id="pri-h">${t('Khi có nhiều banner, số lớn hơn được hiện.', 'When several banners run, the highest number shows.')}</span></div></div>`
-    : `${state === 'sent' ? `<p class="note">${t('Thông báo đã gửi nên không sửa hay thu hồi được.', 'This notification has been sent, so it cannot be edited or recalled.')}</p>` : ''}${state === 'scheduled' ? `<p class="note">${t('Sẽ gửi lúc 08:00, 26 tháng 12. Hủy lịch gửi để sửa.', 'Goes out at 08:00 on December 26. Cancel the schedule to edit it.')}</p>` : ''}${pair('title', fixed)}${pair('body', fixed)}${fixed ? `<dl class="dl"><dt>${t('Người nhận', 'Audience')}</dt><dd>${audiences().ACTIVE[0]}</dd><dt>${state === 'sent' ? t('Đã gửi cho', 'Sent to') : t('Hiện có', 'Size now')}</dt><dd>${size(1840)}</dd></dl>` : `${path()}${select('who', t('Người nhận', 'Audience'), Object.entries(audiences()).map(([id, [name]]) => [id, name]), audience, size(audiences()[audience][1]))}`}`;
-  main.innerHTML = `<div class="head"><div><h1>${text.title[lang]}</h1><div class="chips" style="margin-top:6px">${status()}</div></div>${action}</div><div class="edit"><form onsubmit="return false">${form}</form><aside class="pv" aria-label="${t('Xem trước', 'Preview')}">${preview()}</aside></div><div id="slot"></div>`;
+  const fixed = readonly || ['SENT', 'SCHEDULED', 'SENDING'].includes(status);
+  main.innerHTML = `<div class="head"><div><h1 tabindex="-1">${esc(saved.title[lang])}</h1><div class="chips" style="margin-top:6px">${mark()}</div></div><div class="row do" id="do"></div></div>${summary()}${results()}<div class="edit"><form onsubmit="return false">${form(fixed)}</form><aside class="pv" aria-label="${t('Xem trước', 'Preview')}">${preview()}</aside></div>
+  ${fixed ? '' : `<div class="save" id="bar" role="region" aria-label="${t('Lưu thay đổi', 'Save changes')}"><b class="hide-m">${t('Có thay đổi chưa lưu', 'Unsaved changes')}</b><span style="flex:1" class="hide-m"></span><button class="btn" id="drop">${t('Bỏ thay đổi', 'Discard')}</button><button class="btn pri" id="save">${t('Lưu', 'Save')}</button></div>`}<div id="slot"></div>`;
   const bind = () => main.querySelectorAll('[data-view],[data-device]').forEach((button) => { button.onclick = () => { if (button.dataset.view) view = button.dataset.view; else device = button.dataset.device; const key = button.dataset.view ? `[data-view=${view}]` : `[data-device=${device}]`; $('.pv').innerHTML = preview(); bind(); $(key).focus(); }; }); bind();
-  main.querySelectorAll('[data-key]').forEach((field) => { field.oninput = () => { text[field.dataset.key][field.dataset.code] = field.value.replace(/[<>&]/g, ''); $(`#${field.id}-h`).textContent = `${field.value.length}/${field.maxLength}`; $('.pv').innerHTML = preview(); bind(); }; });
-  if ($('#who')) $('#who').onchange = (event) => { audience = event.target.value; $('#who-h').textContent = size(audiences()[audience][1]); };
-  const publish = () => { show('pb', t('Đăng banner này?', 'Publish this banner?'), `<p>${t(`Banner hiện từ 08:00, 26 tháng 12 cho nhóm "${audiences()[audience][0]}" (${size(audiences()[audience][1])}).`, `It shows from 08:00 on December 26 to "${audiences()[audience][0]}" (${size(audiences()[audience][1])}).`)}</p><p class="sub">${t('Sau khi đăng, mỗi lần lưu sẽ đổi ngay banner người học đang thấy.', 'After publishing, every save changes what learners see right away.')}</p><button class="btn pri" id="yes">${t('Đăng banner', 'Publish')}</button>`); $('#yes').onclick = () => { state = 'running'; mount(main); toast(t('Đã đăng banner', 'Banner published')); }; };
-  const send = () => { show('sd', t('Gửi thông báo?', 'Send this notification?'), `<p><b>${size(audiences()[audience][1])}</b><br><span class="sub">${audiences()[audience][0]}</span></p><fieldset class="rad" aria-label="${t('Thời điểm gửi', 'When to send')}"><label><input type="radio" name="w" value="now" checked>${t('Gửi ngay', 'Send now')}</label><label><input type="radio" name="w" value="later">${t('Hẹn giờ', 'Schedule')}</label></fieldset><div class="f" id="at" hidden><label for="time">${t('Giờ gửi', 'Time')}</label><input id="time" type="datetime-local" value="2026-12-26T08:00"></div><p class="small sub">${t('Sau khi gửi thì không sửa hay thu hồi được.', 'After sending it cannot be edited or recalled.')}</p><button class="btn pri" id="yes">${t('Gửi ngay', 'Send now')}</button>`); document.querySelectorAll('[name=w]').forEach((input) => { input.onchange = () => { $('#at').hidden = input.value === 'now'; $('#yes').textContent = input.value === 'now' ? t('Gửi ngay', 'Send now') : t('Hẹn giờ gửi', 'Schedule'); }; }); $('#yes').onclick = () => { state = $('[name=w]:checked').value === 'now' ? 'sent' : 'scheduled'; audience = 'ACTIVE'; mount(main); toast(state === 'sent' ? t('Đang gửi thông báo', 'Sending the notification') : t('Đã hẹn giờ gửi', 'Notification scheduled')); }; };
-  if ($('#go')) $('#go').onclick = banner ? publish : send;
-  if ($('#pause')) $('#pause').onclick = () => { state = 'paused'; mount(main); toast(t('Đã dừng banner', 'Banner paused')); }; if ($('#cancel')) $('#cancel').onclick = () => { state = 'draft'; mount(main); toast(t('Đã hủy lịch gửi', 'Schedule cancelled')); };
-  if (query.get('open') === 'publish') publish(); if (query.get('open') === 'send') send();
+  const clear = (field, hintText) => { delete errors[field.id]; field.removeAttribute('aria-invalid'); const box = $(`#${field.id}-h`); box.className = 'h'; box.textContent = hintText; refresh(); };
+  main.querySelectorAll('[data-text]').forEach((field) => { field.oninput = () => { data[field.dataset.text][field.dataset.code] = field.value; clear(field, `${field.value.length}/${field.maxLength}`); $('.pv').innerHTML = preview(); bind(); }; });
+  main.querySelectorAll('[data-field]').forEach((field) => { field.oninput = () => { data[field.dataset.field] = field.value; clear(field, { path: pathHint(), priority: priorityHint() }[field.id] || ''); }; });
+  if ($('#who')) $('#who').onchange = (event) => { data.audience = event.target.value; $('#who-h').textContent = people(audience()[1]); refresh(); };
+  if ($('#camp')) $('#camp').onchange = (event) => { data.campaign = event.target.value; redraw('#camp'); };
+  if ($('#drop')) { $('#drop').onclick = () => { data = copy(saved); errors = {}; redraw('h1'); }; $('#save').onclick = save; }
+  refresh();
+}
+function redraw(focus) { const main = $('#main'), top = main.scrollTop; mount(main); main.scrollTop = focus === '#errs' ? 0 : top; $(focus)?.focus({ preventScroll: true }); }
+function refresh() {
+  if ($('#bar')) $('#bar').hidden = !dirty();
+  $('#do').innerHTML = actions();
+  const on = (id, run) => { if ($(id)) $(id).onclick = run; };
+  on('#go', banner ? publish : send); on('#erase', erase);
+  on('#pause', () => { status = 'PAUSED'; redraw('h1'); toast(t('Đã dừng banner', 'Banner paused')); });
+  on('#cancel', () => { status = 'DRAFT'; redraw('h1'); toast(t('Đã hủy lịch gửi', 'Schedule cancelled')); });
+}
+function save() {
+  errors = {};
+  ['title', 'body', ...(banner ? ['label'] : [])].forEach((key) => ['vi', 'en'].forEach((code) => { if (!data[key][code].trim()) errors[`${key}-${code}`] = t('Không được để trống.', 'This cannot be empty.'); }));
+  if ((banner || data.path) && !/^\/(?![/\\])[^\\\s]*$/.test(data.path)) errors.path = t('Chỉ nhận trang trong Lumen, bắt đầu bằng một dấu /.', 'Use a page inside Lumen, starting with one /.');
+  if (banner) {
+    ['from', 'to'].forEach((id) => { if (!data[id]) errors[id] = t('Không được để trống.', 'This cannot be empty.'); });
+    if (data.from && data.to && data.to <= data.from) errors.to = t('Thời điểm kết thúc phải sau thời điểm bắt đầu.', 'The end must be after the start.');
+    if (!/^\d+$/.test(data.priority) || +data.priority > 100) errors.priority = priorityHint();
+  }
+  if (Object.keys(errors).length) { redraw('#errs'); return; }
+  saved = copy(data); redraw('h1'); toast(t('Đã lưu', 'Saved'));
+}
+function publish() {
+  const [name, size] = audience();
+  if (status === 'PAUSED') { status = 'PUBLISHED'; redraw('h1'); toast(t('Đã đăng banner', 'Banner published')); return; }
+  show('pb', t('Đăng banner này?', 'Publish this banner?'), `<p>${t(`Banner hiện từ ${time(data.from)}, ${day(data.from)} cho nhóm “${name}” (${people(size)}).`, `It shows from ${time(data.from)} on ${day(data.from)} to “${name}” (${people(size)}).`)}</p><p class="sub">${t('Sau khi đăng, mỗi lần lưu sẽ đổi ngay banner người học đang thấy.', 'After publishing, every save changes what learners see right away.')}</p><button class="btn pri" id="yes">${t('Đăng banner', 'Publish')}</button>`);
+  $('#yes').onclick = () => { status = 'PUBLISHED'; redraw('h1'); toast(t('Đã đăng banner', 'Banner published')); };
+}
+function send() {
+  const [name, size] = audience();
+  show('sd', t('Gửi thông báo?', 'Send this notification?'), `<p><b>${people(size)}</b><br><span class="sub">${name}</span></p><fieldset class="rad" aria-label="${t('Thời điểm gửi', 'When to send')}"><label><input type="radio" name="w" value="now" checked>${t('Gửi ngay', 'Send now')}</label><label><input type="radio" name="w" value="later">${t('Hẹn giờ', 'Schedule')}</label></fieldset><div class="f" id="at" hidden><label for="time">${t('Giờ gửi', 'Time')}</label><input id="time" type="datetime-local" value="${at}" aria-describedby="time-h"><span class="h" id="time-h">${t('Chọn thời điểm từ 1 phút đến 90 ngày kể từ bây giờ.', 'Choose a time from 1 minute to 90 days from now.')}</span></div><p class="small sub">${t('Sau khi gửi thì không sửa hay thu hồi được.', 'After sending it cannot be edited or recalled.')}</p><button class="btn pri" id="yes">${t('Gửi ngay', 'Send now')}</button>`);
+  document.querySelectorAll('[name=w]').forEach((input) => { input.onchange = () => { $('#at').hidden = input.value === 'now'; $('#yes').textContent = input.value === 'now' ? t('Gửi ngay', 'Send now') : t('Hẹn giờ gửi', 'Schedule'); }; });
+  $('#time').oninput = () => { $('#time').removeAttribute('aria-invalid'); $('#time-h').className = 'h'; };
+  $('#yes').onclick = () => {
+    if ($('[name=w]:checked').value === 'later') {
+      const value = $('#time').value, ahead = (new Date(value) - new Date(now)) / 6e4;
+      if (!(ahead >= 1 && ahead <= 90 * 1440)) { $('#time').setAttribute('aria-invalid', 'true'); $('#time-h').className = 'h err'; $('#time').focus(); say($('#time-h').textContent); return; }
+      at = value; status = 'SCHEDULED'; redraw('h1'); toast(t('Đã hẹn giờ gửi', 'Notification scheduled')); return;
+    }
+    status = 'SENDING'; redraw('h1'); toast(t('Đang gửi thông báo', 'Sending the notification')); setTimeout(() => { if (status === 'SENDING') { status = 'SENT'; redraw('h1'); say(t('Đã gửi', 'Sent')); } }, 1500);
+  };
+}
+function erase() {
+  show('er', t('Xóa bản nháp này?', 'Delete this draft?'), `<p>${t('Bản nháp bị xóa hẳn. Người học chưa từng thấy nội dung này.', 'The draft is deleted for good. No learner has seen it.')}</p><button class="btn bad" id="yes">${icon('trash')}${t('Xóa bản nháp', 'Delete the draft')}</button>`);
+  $('#yes').onclick = () => { $('#main').innerHTML = `<h1 tabindex="-1">${banner ? t('Banner', 'Banners') : t('Thông báo', 'Notifications')}</h1>`; $('#main h1').focus(); toast(t('Đã xóa bản nháp', 'Draft deleted')); }; // back to the list
 }
 shell();
+if (start === 'unsaved') { data.title.vi = 'Bài nghe chép tháng 12'; redraw('h1'); }
+if (start === 'badpath') { data.path = 'https://example.com'; save(); }
+if (start === 'baddates') { data.to = '2026-12-20T23:59'; save(); }
+({ publish, send, delete: erase }[query.get('open')] || (() => {}))();
 </script>
 </body>
 </html>
