@@ -83,7 +83,7 @@ Nguồn, số đo và luật kiểm tra: báo cáo `lumen-seed-and-style.md` c�
 | SEED-04 | Nghĩa Việt và câu ví dụ có dịch | DATA | SEED-03 | `BE/seed/` | chờ |
 | SEED-05 | Nạp bộ dữ liệu vào DB, chạy lại an toàn | DATA | SEED-02, SEED-03 | `BE/seed.ts`, `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | chờ |
 | SEED-06 | Âm thanh US và UK | DATA | SEED-03 | `BE/seed/`, `BE/scripts/` | chờ |
-| SEED-07 | 30 bài nghe chép | DATA | SEED-05, SEED-06 | `BE/seed/` | chờ |
+| SEED-07 | 30 bài nghe chép | DATA | SEED-01 và SEED-06 (nghe thử giọng) để soạn; FEAT-02 để nạp | `BE/seed/`, `frontend/apps/web/public/audio/dictation` | chờ |
 | SEED-08 | Huy hiệu và dữ liệu demo hợp lệ | DATA | SEED-05 | `BE/seed/` | chờ |
 | SEED-09 | Trang "Nguồn dữ liệu" và ghi công trên từng từ | FE | SEED-02, SEED-03 | `WEB/app`, `WEB/features/settings`, `WEB/features/vocabulary`, `WEB/services`, `WEB/shared` | chờ |
 | SEED-10 | Kiểm mẫu độc lập | QA | SEED-04, SEED-06 | Báo cáo QA | chờ |
@@ -134,9 +134,7 @@ Nguồn, số đo và luật kiểm tra: báo cáo `lumen-seed-and-style.md` c�
 - Khi từ có URL âm thanh, thì file tồn tại, không rỗng và phát được. Khi chưa có file, thì URL để trống và giao diện dùng giọng đọc của trình duyệt như hiện nay.
 - Khi dựng từ checkout sạch, thì tài liệu chỉ đủ lệnh để tạo lại âm thanh. Không tải file lên dịch vụ ngoài.
 
-**SEED-07**
-- Khi đếm bài, thì có 30 bài, 5 bài mỗi cấp CEFR.
-- Khi nghe một câu bất kỳ, thì lời đọc khớp bản chép và mốc thời gian; bản dịch là tiếng Việt thật.
+**SEED-07:** AC-70 đến AC-74 trong `spec-dictation.md`; cấu trúc file ở mục "Nghe chép" của `api-contract.md`.
 
 **SEED-08**
 - Khi xem huy hiệu ở tiếng Việt, thì tên và mô tả là tiếng Việt.
@@ -209,8 +207,8 @@ AC đầy đủ ở `spec.md`; hợp đồng ở `api-contract.md`.
 | Mã | Việc | Nguồn | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
 | FEAT-01 | Sửa thư mục, gỡ từ khỏi thư mục | `vocabulary-and-folder-management.md`, `delete-custom-folder-and-empty-state.md` | BE, FE | FIX-FE-03, FIX-BE-03 | `CTX/vocabulary`, `WEB/features/vocabulary`, `WEB/services/vocabulary` | chờ |
-| FEAT-02 | Nghe chép: API | README mục 3 | BE | BASE-02 | `CTX/material`, `CTX/progress` | chờ |
-| FEAT-03 | Nghe chép: danh sách và làm bài | README mục 3 | UI, FE | FEAT-02, SEED-07 | `WEB/features/dictation`, `WEB/services/material`, `WEB/app` | chờ |
+| FEAT-02 | Nghe chép: API | README mục 3 | BE | BASE-02, ENG-BE-02 | `CTX/material`, `CTX/progress`, `BE/shared/domain/events`, `backend/migrations` | chờ |
+| FEAT-03 | Nghe chép: danh sách và làm bài | README mục 3 | UI, FE | FEAT-02, UI-08 để bắt đầu; SEED-07 để kiểm trọn | `WEB/features/dictation`, `WEB/services/material`, `WEB/app`, `sidebar-nav.tsx` | chờ |
 | FEAT-04 | Bảng xếp hạng: API theo kỳ và phân trang | README mục 4 | BE | ENG-BE-02 | `CTX/progress` | chờ |
 | FEAT-05 | Bảng xếp hạng, huy hiệu, hoạt động gần đây: giao diện | README mục 4, `gamification-and-progress-tracking.md` | UI, FE | FEAT-04, SEED-08, UI-04 | `WEB/features/dashboard`, `WEB/services/progress` | chờ |
 | FEAT-06 | Mua lượt đóng băng chuỗi | `gamification-and-progress-tracking.md` | FE | ENG-BE-02 | `WEB/features/settings`, `WEB/services/progress` | chờ |
@@ -219,7 +217,7 @@ AC đầy đủ ở `spec.md`; hợp đồng ở `api-contract.md`.
 | FEAT-09 | Một nguồn chủ đề cho từ và thẻ | `vocabulary-topic-deduplication-and-enrichment.md` | BE | SEED-05, ENG-BE-01 | `CTX/vocabulary`, `backend/migrations` | chờ |
 | FEAT-10 | Đối chiếu và chốt trạng thái tài liệu tính năng | `documents/features/` | BA | Các mục trên | `documents/features` | chờ |
 
-BA viết đặc tả và hợp đồng riêng cho FEAT-02 đến FEAT-05 trước khi giao.
+FEAT-02 và FEAT-03 đã có đặc tả ở `spec-dictation.md`. BA viết đặc tả FEAT-04 và FEAT-05 trước khi giao.
 
 **FEAT-01**
 - Khi xóa trống mô tả rồi lưu, thì mô tả bị xóa. Khi chỉ đổi tên, thì mô tả giữ nguyên.
@@ -229,15 +227,9 @@ BA viết đặc tả và hợp đồng riêng cho FEAT-02 đến FEAT-05 trư�
 - Khi mở thư mục hệ thống, thì không có nút sửa hoặc gỡ.
 - Khi thư mục của mình trống, thì có nút "Thêm từ vựng".
 
-**FEAT-02**
-- Khi xem bài chưa nộp, thì phản hồi không chứa đáp án.
-- Khi nộp bài, thì trả điểm và chỗ sai từng câu; khác biệt chữ hoa, dấu câu và khoảng trắng thừa không bị tính sai.
-- Khi thiếu hoặc sai kiểu câu trả lời, thì trả 400.
-- Khi hoàn thành bài, thì có XP và một hoạt động trong ngày.
+**FEAT-02:** AC-38 đến AC-52 trong `spec-dictation.md`.
 
-**FEAT-03**
-- Khi vào mục Nghe chép, thì thấy danh sách bài; chọn bài thì nghe lại được từng câu, nhập, nộp và xem chỗ sai.
-- Khi âm thanh không tải được, thì có thông báo và nút thử lại.
+**FEAT-03:** AC-53 đến AC-69 trong `spec-dictation.md`.
 
 **FEAT-04**
 - Khi chọn kỳ, thì thứ hạng chỉ tính XP trong kỳ đó; người dùng ngoài trang hiện tại vẫn thấy hạng của mình.
@@ -436,7 +428,7 @@ Lưu ý khi chia việc:
 - `en.json` và `vi.json` chỉ FE sửa; mỗi lúc một người.
 - Nếu có FE thứ hai, người đó làm UI-01a → UI-08 → UI-10 ngay; ba mục này không chung file với nhóm sửa lỗi, trừ `en.json` và `vi.json`.
 - `globals.css` và `badge.tsx` của uikit chỉ một người sửa tại một thời điểm.
-- DATA chỉ thêm file vào `frontend/apps/web/public/images/vocabulary`, không sửa phần khác của `frontend/`.
+- DATA chỉ thêm file vào `frontend/apps/web/public/images/vocabulary` và `frontend/apps/web/public/audio/dictation`, không sửa phần khác của `frontend/`.
 - `backend/package.json` có cả BE (BASE-02) và DATA (SEED-01) sửa: commit riêng từng thay đổi nhỏ.
 
 ## Để lại sau

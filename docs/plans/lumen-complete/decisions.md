@@ -179,12 +179,13 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 
 - **Chọn:** tự sinh bằng Kokoro cho cả hai giọng, giữ ở local. Từ chưa có file thì dùng giọng đọc của trình duyệt, vốn đã có trong app. Chưa tải lên R2.
 - **Vì sao:** giấy phép Apache 2.0 rõ ràng; tải lên dịch vụ ngoài vượt quá phạm vi local.
+- **Ngoại lệ:** âm thanh của 30 bài nghe chép được đưa vào repo, xem `D-53`.
 - **Đảo lại:** chủ duyệt thì tải lên R2 và đổi URL. Nếu giọng Anh-Anh không đạt khi nghe thử, chỉ dùng giọng trình duyệt.
 
 ### D-34. Ảnh minh họa lấy từ đâu?
 
 - **Chọn:** đội tự tạo ảnh, theo cho phép của chủ ngày 2026-12-24. Làm chủ đề và thư mục trước, rồi 300 từ cụ thể, rồi trạng thái rỗng và ảnh cũ không rõ nguồn. Từ trừu tượng không cần ảnh.
-- **Công cụ:** chủ chỉ định Antigravity, Copilot và Claude. Mỗi bên thử một ảnh, UI so sánh trong `image-style.md`. Chưa chọn bên nào; BA ghi vào đây khi có kết quả. Backlog không gắn với một công cụ.
+- **Công cụ:** chủ chỉ định Antigravity, Copilot và Claude. Copilot đã loại vì không có công cụ tạo ảnh trong session. Antigravity đang thử. Chưa chọn cuối cùng; UI so sánh trong `image-style.md`. Backlog không gắn với một công cụ.
 - **Dự phòng:** SVG tự vẽ, hoặc ảnh có giấy phép cho dùng lại.
 - **Cách làm:** đợt thử 20 ảnh phải được QA duyệt trước khi chạy lô.
 - **Nơi lưu:** trong `frontend/apps/web/public/images/`, tổng tối đa 40 MB, không cần dịch vụ ngoài.
@@ -279,6 +280,44 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 - **Chọn:** QA báo BA, BA phân loại và giao vai, Lead chuyển tới dev, QA kiểm lại. Theo yêu cầu của chủ. Chi tiết ở mục "Lỗi QA báo" trong `backlog.md`.
 - **Vì sao:** một nơi quyết mức ưu tiên và sửa đặc tả, tránh dev tự đoán.
 - **Đảo lại:** cho QA giao thẳng dev với lỗi có AC rõ ràng.
+
+## Nghe chép
+
+### D-52. Có giấu đáp án trước khi nộp không?
+
+- **Chọn:** có, API chi tiết không trả lời câu. Ngoại lệ: bài chưa có file âm thanh phải gửi câu tiếng Anh để trình duyệt đọc.
+- **Vì sao:** đáp án hiện đang nằm trong phản hồi công khai. Ở bài chưa có file, ai mở công cụ của trình duyệt vẫn xem được câu; chấp nhận vì chỉ là phương án dự phòng.
+- **Đảo lại:** ẩn hẳn các bài chưa có file.
+
+### D-53. Âm thanh nghe chép để ở đâu?
+
+- **Chọn:** đưa 30 file MP3 vào repo, tối đa 15 MB.
+- **Vì sao:** bản checkout sạch phải nghe chép được ngay mà không cần cài công cụ tạo giọng hay dịch vụ ngoài.
+- **Đảo lại:** chuyển file ra nơi lưu riêng và đổi `mediaUrl`.
+
+### D-54. Chấm thế nào?
+
+- **Chọn:** chấm theo từng từ, có xét thứ tự. Bỏ qua chữ hoa, dấu câu, dấu nháy và khoảng trắng. Câu trống được 0 điểm.
+- **Vì sao:** mục tiêu là nghe đúng từ. Bỏ dấu nháy nghĩa là `its` và `it's` được coi như nhau; chấp nhận vì hai từ đọc giống nhau. Mặt trái là `were` và `we're` cũng được coi như nhau.
+- **Đảo lại:** sửa bước chuẩn hóa, một chỗ duy nhất.
+
+### D-55. Nghe chép được bao nhiêu XP?
+
+- **Chọn:** 1 XP mỗi câu đúng, 1 phút mỗi câu có trả lời, mỗi bài một lần mỗi ngày.
+- **Vì sao:** cùng mức với ôn thẻ (1 XP, 1 phút mỗi thẻ). Giới hạn theo ngày để không nộp lại bài đã biết đáp án mà lấy XP.
+- **Đảo lại:** đổi hằng số hoặc bỏ điều kiện theo ngày.
+
+### D-56. Nộp từng câu hay cả bài?
+
+- **Chọn:** làm từng câu, nộp cả bài một lần. Bài làm dở không được lưu khi đóng trang.
+- **Vì sao:** khớp với API hiện có, và chỉ cần một lần ghi điểm.
+- **Đảo lại:** thêm API chấm từng câu.
+
+### D-57. Lời bài nghe chép lấy từ đâu?
+
+- **Chọn:** AI soạn cả lời và bản dịch, gắn nhãn chưa có người duyệt.
+- **Vì sao:** bài cần các câu nối thành một tình huống; Tatoeba chỉ có câu rời, còn dữ liệu cũ có bản dịch giả và âm thanh không khớp.
+- **Đảo lại:** thay nội dung theo `slug`, điểm cũ vẫn giữ.
 
 ## Mặc định kỹ thuật
 

@@ -345,6 +345,195 @@ Quyền làm trong FIX-BE-02; phần request làm trong FEAT-01.
 
 ---
 
+# Nghe chép (FEAT-02, FEAT-03, SEED-07)
+
+Đặc tả: `spec-dictation.md`.
+
+## GET /api/materials
+
+**Quyền:** đã đăng nhập. Trước đây là công khai.
+
+**Request (query)**
+
+| Trường | Kiểu | Bắt buộc | Giới hạn |
+| --- | --- | --- | --- |
+| `type` | enum `AUDIO`, `VIDEO`, `TEXT` | Không | Trang nghe chép luôn gửi `AUDIO` |
+| `level` | enum `A1`…`C2` | Không | |
+| `page`, `limit` | integer | Không | Theo quy ước chung |
+
+Chỉ trả bài có `slug` và có ít nhất một câu. Thứ tự: cấp, rồi `slug`; bài không có cấp nằm cuối.
+
+**Response 200:** cấu trúc phân trang chung, mỗi phần tử:
+
+| Trường | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `id` | uuid | |
+| `title` | I18nString | |
+| `description` | I18nString hoặc null | |
+| `type` | enum | |
+| `level` | enum hoặc null | |
+| `duration` | integer hoặc null | Giây |
+| `thumbnailUrl` | string hoặc null | Đường dẫn tương đối hoặc `https` |
+| `sentenceCount` | integer | |
+| `hasAudio` | boolean | `false` thì dùng giọng của trình duyệt |
+| `bestScore` | integer 0–100 hoặc null | Của người đang đăng nhập; `null` khi chưa làm |
+
+Không trả lời câu, `tags`, `viewCount`, `slug`, `sources`.
+
+**Lỗi:** 400 `VALIDATION_ERROR` khi `type` hoặc `level` sai. FE bỏ lọc và tải lại.
+
+## GET /api/materials/:id
+
+**Quyền:** đã đăng nhập. Trước đây là công khai.
+
+**Request:** `id` là uuid trên đường dẫn.
+
+**Response 200:** các trường của danh sách, thêm:
+
+| Trường | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `mediaUrl` | string hoặc null | Một file cho cả bài |
+| `translationStatus` | enum hoặc null | Như dữ liệu từ; FE hiện nhãn AI khi là `AI_UNREVIEWED` |
+| `sentences[].id` | uuid | Dùng làm `transcriptId` khi nộp |
+| `sentences[].sequenceNumber` | integer | Từ 1; mảng đã xếp sẵn |
+| `sentences[].startTime`, `endTime` | number hoặc null | Giây; `null` khi `mediaUrl` là `null` |
+| `sentences[].speechText` | string hoặc null | Câu tiếng Anh, chỉ có khi `mediaUrl` là `null` |
+
+Trường `transcripts` được thay bằng `sentences`.
+
+**Lỗi**
+
+| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| --- | --- | --- | --- |
+| 400 | `VALIDATION_ERROR` | `id` không phải uuid | Trang không tìm thấy |
+| 404 | `MATERIAL_NOT_FOUND` | Không có, không có `slug` hoặc không có câu | Trang không tìm thấy |
+
+## POST /api/materials/dictation
+
+**Quyền:** đã đăng nhập.
+
+**Request**
+
+| Trường | Kiểu | Bắt buộc | Giới hạn |
+| --- | --- | --- | --- |
+| `materialId` | uuid | Có | Bài loại `AUDIO` |
+| `answers` | mảng | Có | 1–100 phần tử, không trùng `transcriptId` |
+| `answers[].transcriptId` | uuid | Có | Thuộc bài |
+| `answers[].userInput` | string | Có | Tối đa 500 ký tự, được trống |
+
+Ít nhất một câu có nội dung sau khi chuẩn hóa. Câu không gửi được coi là trống.
+
+**Response 201**
+
+| Trường | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `materialId` | uuid | |
+| `score` | integer 0–100 | Điểm lần này |
+| `bestScore` | integer 0–100 | Đã gồm lần này |
+| `correctCount` | integer | Số câu 100 điểm |
+| `sentenceCount` | integer | |
+| `xpEarned` | integer | 0 khi đã được tính trong ngày hoặc không câu nào đúng |
+| `alreadyRewardedToday` | boolean | `true` khi bài này đã được tính trước đó trong ngày |
+| `results[]` | mảng | Mọi câu của bài, theo `sequenceNumber` |
+| `results[].transcriptId` | uuid | |
+| `results[].sequenceNumber` | integer | |
+| `results[].userInput` | string | Nguyên văn; trống khi không gửi |
+| `results[].text` | I18nString | Câu gốc và bản dịch |
+| `results[].score` | integer 0–100 | |
+| `results[].isCorrect` | boolean | `true` khi 100 điểm |
+| `results[].tokens[]` | mảng | `{ status, expected, typed }`, xem dưới |
+
+Bỏ `correctAnswer` và `diff` cũ.
+
+| `status` | `expected` | `typed` |
+| --- | --- | --- |
+| `CORRECT` | Từ gốc, giữ dấu câu | Từ đã gõ |
+| `WRONG` | Từ gốc | Từ đã gõ |
+| `MISSING` | Từ gốc | `null` |
+| `EXTRA` | `null` | Từ đã gõ |
+
+**Lỗi**
+
+| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| --- | --- | --- | --- |
+| 400 | `VALIDATION_ERROR` | Sai giới hạn, trùng câu, hoặc trống hết | Thông báo, giữ bài làm |
+| 404 | `MATERIAL_NOT_FOUND` | Bài không có hoặc không phải `AUDIO` | Thông báo, giữ bài làm |
+| 404 | `MATERIAL_TRANSCRIPT_NOT_FOUND` | Có câu không thuộc bài | Thông báo, giữ bài làm |
+
+## Cách chấm
+
+1. **Chuẩn hóa** cả câu gốc và câu gõ: Unicode NFKC, chữ thường, bỏ dấu nháy (`don't` thành `dont`), đổi gạch nối và mọi dấu câu khác thành khoảng trắng, gộp khoảng trắng, tách thành từ. Từ gốc có gạch nối thành nhiều từ.
+2. **So khớp** bằng dãy con chung dài nhất. Từ khớp là `CORRECT`. Có nhiều cách khớp thì lấy cách khớp sớm nhất trong câu gốc.
+3. **Phần giữa hai từ khớp:** ghép lần lượt từ gốc với từ gõ thành `WRONG`; phần dư là `MISSING` hoặc `EXTRA`.
+4. **Điểm câu:** `floor(100 × số CORRECT / max(số từ gốc, số từ gõ))`. Trống là 0.
+5. **Điểm bài:** `floor(tổng điểm các câu / số câu của bài)`.
+
+| Câu gốc | Đã gõ | Điểm | Kết quả từng từ |
+| --- | --- | ---: | --- |
+| Sure, what do you need? | `sure what do you need` | 100 | Đúng hết |
+| Sure, what do you need? | `sure what you needs` | 60 | `do` thiếu, `need` sai |
+| I don't know. | `i dont know` | 100 | Đúng hết |
+| I don't know. | `I do not know` | 50 | `don't` sai với `do`, `not` thừa |
+| It is late. | `late is it` | 33 | Chỉ một từ khớp |
+| Good morning. | `good morning everyone` | 66 | `everyone` thừa |
+
+## XP và hoạt động
+
+- **XP:** 1 cho mỗi câu đúng hoàn toàn. **Phút học:** 1 cho mỗi câu có trả lời, cùng cách tính với ôn thẻ.
+- Mỗi bài chỉ được tính một lần mỗi ngày cho mỗi người. "Ngày" cắt theo cùng cách với tổng quan.
+- `DictationCompletedEvent` có `userId`, `materialId`, `title` (tiếng Anh), `xpEarned`, `durationMinutes`; chỉ phát ở lần được tính.
+- `progress` ghi một dòng `activities` với `type = 'dictation_completed'` và cập nhật hồ sơ học tập. FE hiện tên hoạt động theo `type`, không dùng `title` tiếng Anh làm câu thông báo.
+
+## Cột lưu trữ và dữ liệu SEED-07
+
+BE thêm bằng migration trong FEAT-02:
+
+| Bảng | Cột hoặc index | Ghi chú |
+| --- | --- | --- |
+| `materials` | `slug` varchar(120), null được, unique | Khóa nạp lại |
+| `materials` | `sources` jsonb, null được | Khóa `text`, `translation`, `audio`; giá trị `{ source, license }` |
+| `materials` | `translationStatus` varchar, null được | |
+| `transcripts` | unique (`materialId`, `sequenceNumber`) | Khóa nạp lại |
+| `activity_logs` | `rewardedOn` date, null được | Ngày được tính XP; `null` ở các lần sau trong ngày |
+| `activity_logs` | unique (`userId`, `materialId`, `rewardedOn`) | Chặn tính hai lần khi gửi cùng lúc |
+
+Mỗi bài trong `BE/seed/`:
+
+```json
+{
+  "slug": "a2-a-quick-question-at-work",
+  "level": "A2",
+  "title": { "en": "A Quick Question at Work", "vi": "Hỏi nhanh ở chỗ làm" },
+  "description": { "en": "Two colleagues talk about a deadline.", "vi": "Hai đồng nghiệp nói về hạn chót." },
+  "duration": 32,
+  "mediaUrl": "/audio/dictation/a2-a-quick-question-at-work.mp3",
+  "thumbnailUrl": null,
+  "translationStatus": "AI_UNREVIEWED",
+  "sources": {
+    "text": { "source": "AI", "license": "Original content" },
+    "translation": { "source": "AI", "license": "Original content" },
+    "audio": { "source": "Kokoro-82M", "license": "Apache-2.0" }
+  },
+  "transcripts": [
+    {
+      "sequenceNumber": 1,
+      "text": { "en": "Sure, what do you need?", "vi": "Được chứ, bạn cần gì?" },
+      "startTime": 0.3,
+      "endTime": 2.1
+    }
+  ]
+}
+```
+
+- `type` luôn là `AUDIO`. `slug` bắt đầu bằng cấp, chữ thường, không dấu.
+- Số từ mỗi câu: A1–A2 3–8, B1–B2 6–14, C1–C2 8–20. Các câu trong bài nối thành một tình huống.
+- Không dùng chữ số, ký hiệu, chữ viết tắt, từ có hai cách viết Anh và Mỹ, hay tên riêng khó đoán.
+- `endTime` lớn hơn `startTime`; giữa hai câu có ít nhất 0,6 giây im lặng; mốc cách lời đọc 0,1–0,2 giây ở hai đầu.
+- File MP3 một kênh, giọng Mỹ, tối đa 500 KB mỗi bài và 15 MB cả bộ, đặt ở `frontend/apps/web/public/audio/dictation/` và đưa vào repo.
+- Không tạo được âm thanh thì để `mediaUrl`, `startTime`, `endTime` là `null`; bài vẫn dùng được bằng giọng của trình duyệt.
+
+---
+
 ## Thay đổi (ngày, lý do, ai cần cập nhật)
 
 | Ngày | Thay đổi | Lý do | Ai cập nhật |
@@ -363,3 +552,4 @@ Quyền làm trong FIX-BE-02; phần request làm trong FEAT-01.
 | 2026-12-24 | Thêm và sửa từ: chuyển đủ bốn trường US/UK, không gọi mạng | Trường bị bỏ rơi; nguồn ngoài chưa rõ giấy phép | BE, QA |
 | 2026-12-24 | Mô tả request `PUT folders/:id`, giới hạn tên và mô tả thư mục | FEAT-01 cần, hiện không xóa được mô tả | BE, FE, QA |
 | 2026-12-24 | `/due` trả `examples`; thêm `cefrLevelEstimated`; mở rộng `attribution` | Flashcard cần ví dụ; phải ghi công cả câu dịch | BE, DATA, FE, QA |
+| 2026-12-24 | Nghe chép: ba API cần đăng nhập, không trả đáp án trước khi nộp, chấm theo từ, tính XP mỗi bài một lần mỗi ngày | FEAT-02, FEAT-03 | BE, DATA, FE, QA |
