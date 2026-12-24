@@ -112,7 +112,24 @@ Each feature is checked against every group that applies.
 | Item | Method | Pass when |
 | --- | --- | --- |
 | SEED-03, 04, 06, 07 | Count words, folders, topics, exercises; measure missing fields; find duplicates; check that files exist | Backlog criteria and AC-70–74 |
-| SEED-10 | 200 random words per batch with a recorded random seed. Check meaning, part of speech, topic, IPA, CEFR, examples and audio against an independent source | At most 3% of words have an error. Otherwise the whole batch goes back |
+| SEED-10 | 200 random words per batch with a recorded random seed, without the 400 words of `content-review.md`. Check meaning, part of speech, topic, IPA, examples and audio against an independent source. Each word counts once, by its worst error (`D-96`) | At most 2 words with a severe error and at most 20 with only minor ones; otherwise the batch goes back and a new sample uses another seed (AC-553). Repeated errors are fixed in the whole set (AC-554) |
+| SEED-12 | See below | AC-552, AC-555 to AC-560 |
+
+Severe errors in a sample: wrong meaning or translation, IPA or audio of another word or form, wrong main stress, a lost or wrong sound, wrong part of speech, or an example that uses another meaning. Minor errors: loose Vietnamese, a poor English definition, IPA notation, a rare meaning too early, an unexpected topic. The report gives the random seed, the words read, both counts, and each error with its fix.
+
+An error is repeated when a rule, script or source causes it, or when 3 words of the sample have it. QA then searches the whole set again; every word still found must be on the list of checked exceptions.
+
+**SEED-12, words with two pronunciations**
+
+| AC | Check |
+| --- | --- |
+| 552 | Each pronunciation and accent has its own file; same sound, same file; no file without IPA. Listen to every file against its IPA, for example `object`, `tear`, `wind`, `separate` |
+| 555 | Read all SEED-12 words, not a sample. One wrong word sends the list back |
+| 556 | Compare the set with the full list in `content-review.md`: each word has its own pronunciation or a written reason. Every IPA has a source; no value equals the word's own |
+| 557 | Row counts and hashes of words, definitions and learning state before and after migration `0019`, on an empty database, one with data, and one where `0011` to `0018` arrive later. The field is present in the four word APIs and the study queue, as an object with four keys or `null` |
+| 558 | `ADMIN` changes one value, clears one, and sets one to `null`; load the seed twice; none comes back. An object on the first definition, also after reordering, gives 400 on `definitions[0].pronunciation` and nothing is saved. Also: 101 characters, an unknown key, a wrong type |
+| 559 | `object` in word detail and on the study card, 375 and 1440 px, both themes and languages: noun at the word, verb beside its meaning. A word without the field looks as before |
+| 560 | Count browser voice calls: always 0 for these words, on tap, autoplay and replay. One accent missing: only that button is absent. File gives 404 or the network is lost: the button says so. A word outside the list still uses the voice (AC-542) |
 
 The reviewer is not the author. Passing this check does not change the "not reviewed by a person" label.
 
