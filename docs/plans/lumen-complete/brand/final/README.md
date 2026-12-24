@@ -18,7 +18,9 @@ Xem nhanh: `preview.png` (hàng dưới, từ trái: icon app, favicon 16 px ph�
 | `logo/*.svg` | Không cần chép nếu dùng component bên dưới | Nguồn để sửa |
 
 Xóa trong cùng commit: `WEB/app/icon.tsx`, `WEB/app/apple-icon.tsx`, `WEB/app/icon.png`, `public/logo.png`, `public/icons/icon-192x192.png`, `public/icons/icon-512x512.png`, `public/site.webmanifest`.
-`opengraph-image.tsx` đang đọc `public/logo.png`, nên phải sửa cùng lúc (BRAND-04) hoặc xóa `logo.png` ở BRAND-04.
+`opengraph-image.tsx` đang đọc `public/logo.png`, nên chỉ xóa `logo.png` khi làm xong BRAND-04.
+
+Banner: `banner/README.md` (BRAND-03). Ảnh chia sẻ: `og/README.md` (BRAND-04).
 
 **`manifest.ts`**
 
