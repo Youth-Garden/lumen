@@ -1,155 +1,155 @@
-# Quyết định của BA
+# BA decisions
 
-Ngày chốt: 2026-12-24. Người chốt: BA, theo ủy quyền của chủ dự án khi chủ không theo dõi.
+Decided on 2026-12-24 by BA, with the owner's delegation while the owner is away.
 
-Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc định do Research đề xuất. Đội vẫn làm theo các mục này cho đến khi chủ đổi. Chủ cũng nên xem lại `D-02`, `D-50` và `D-63`.
+Three items marked "owner must confirm" (`D-29`, `D-31`, `D-37`) are defaults proposed by Research. The team follows them until the owner changes them. The owner should also look at `D-02`, `D-50` and `D-63`.
 
 `D-100` to `D-149` belong to BA-2: RBAC decisions are in `spec-rbac.md`, admin decisions in `spec-admin.md`. BA accepts `D-100` to `D-111` and `D-120` to `D-143` and, for the learner experience in `spec-experience.md`, `D-150` to `D-166`.
 
-## Phạm vi
+## Scope
 
-### D-01. Lumen "hoàn thành" gồm những gì?
+### D-01. What does a "complete" Lumen include?
 
-- **Chọn (đổi ngày 2026-12-24 theo yêu cầu của chủ):** một nền tảng học từ vựng dùng được thật. Gồm các tính năng README gốc nêu, tài liệu trong `documents/features/`, và bốn phần mới: thuật toán ghi nhớ FSRS, phân quyền RBAC, app quản trị, trọn vòng trải nghiệm từ đăng ký tới xuất và xóa dữ liệu cá nhân.
-- **Để lại sau:** kiểm tra đầu vào, ngữ pháp, đọc hiểu, đề thi thử, trắc nghiệm riêng, nói và viết với AI, thanh toán, ứng dụng di động.
-- **Vì sao:** chủ yêu cầu bốn phần mới. README gọi Lumen là nền tảng học từ vựng. Các phần kia chỉ có trong `01-product-idea.md` hoặc README của web; code cũ của chúng đã bị chủ động gỡ (`bfb964f` ở frontend, `a5c74bc` ở backend). Làm lại cần nội dung có bản quyền hoặc dịch vụ trả phí.
-- **Đảo lại:** thêm mục vào backlog và viết đặc tả riêng. Không có gì bị xóa.
+- **Choice (changed on 2026-12-24 at the owner's request):** a vocabulary learning platform that people can really use. It has the features named in the root README, the documents in `documents/features/`, and four new parts: the FSRS memory algorithm, RBAC permissions, the admin app, and the whole learner experience from sign-up to exporting and deleting personal data.
+- **Left for later:** placement test, grammar, reading, mock exams, separate quizzes, speaking and writing with AI, payment, mobile app.
+- **Why:** the owner asked for the four new parts. The README calls Lumen a vocabulary learning platform. The other parts appear only in `01-product-idea.md` or the web README; their old code was removed on purpose (`bfb964f` in the frontend, `a5c74bc` in the backend). Rebuilding them needs licensed content or paid services.
+- **To reverse:** add items to the backlog and write separate specs. Nothing is deleted.
 
-### D-02. Có làm lại nghe chép không, dù FE đã bị gỡ?
+### D-02. Rebuild dictation, although FE was removed?
 
-- **Chọn:** có, ở P2.
-- **Vì sao:** README gốc vẫn ghi đây là tính năng chính và backend vẫn còn API. Đây là quyết định dễ gây tranh cãi nhất, chủ nên xem lại khi quay về.
-- **Đảo lại:** bỏ FEAT-02, FEAT-03, SEED-07 và xóa mục này khỏi README. Quyết trước khi bắt đầu FEAT-02 thì không tốn công.
+- **Choice:** yes, in P2.
+- **Why:** the root README still lists it as a main feature and the backend still has the API. This is the most debatable decision; the owner should look at it on returning.
+- **To reverse:** drop FEAT-02, FEAT-03 and SEED-07 and remove this part from the README. Deciding before FEAT-02 starts costs nothing.
 
-### D-03. Thứ tự ưu tiên?
+### D-03. What is the order of priority?
 
-- **Chọn (đổi ngày 2026-12-24):** RBAC và thuật toán ghi nhớ trước, rồi phần Content của trang quản trị, rồi các phần quản trị khác và trải nghiệm. Dữ liệu mẫu, sửa lỗi và giao diện đang làm vẫn chạy song song, trừ các mục bị thay thế nêu ở đầu `backlog.md`.
-- **Vì sao:** đúng thứ tự chủ giao. Hai phần đầu đổi bảng dữ liệu và tiến độ của người dùng, làm sau sẽ phải sửa lại mọi thứ xây trên chúng.
-- **Đảo lại:** đổi thứ tự trong `backlog.md`.
+- **Choice (changed on 2026-12-24):** RBAC and the memory algorithm first, then the Content part of the admin app, then the other admin parts and the experience. Seed data, bug fixes and interface work under way continue in parallel, except the replaced items listed at the top of `backlog.md`.
+- **Why:** this is the order the owner gave. The first two parts change data tables and user progress; done later, everything built on them would have to be changed again.
+- **To reverse:** change the order in `backlog.md`.
 
-### D-04. Dùng thuật toán ôn nào? (đã thay bằng `D-74`)
+### D-04. Which review algorithm? (replaced by `D-74`)
 
-- **Chọn:** SRS tự viết theo `documents/srs-specification.md`. Sửa README bỏ `ts-fsrs`.
-- **Vì sao:** code và dữ liệu tiến độ đã theo đặc tả này; `ts-fsrs` không được dùng ở đâu.
-- **Đảo lại:** cần đặc tả mới và chuyển đổi dữ liệu tiến độ.
+- **Choice:** the home-made SRS in `documents/srs-specification.md`. Remove `ts-fsrs` from the README.
+- **Why:** the code and progress data already follow this spec; `ts-fsrs` is not used anywhere.
+- **To reverse:** needs a new spec and a conversion of progress data.
 
-## Sửa lệch FE/BE
+## FE/BE mismatches
 
-### D-05. Cập nhật hồ sơ dùng `PUT` hay `POST`?
+### D-05. Does updating the profile use `PUT` or `POST`?
 
-- **Chọn:** `PUT`, sửa ở FE.
-- **Vì sao:** đây là thao tác sửa và backend đã công bố `PUT`.
-- **Đảo lại:** đổi decorator ở backend và lời gọi ở FE.
+- **Choice:** `PUT`, fixed in FE.
+- **Why:** this is an edit, and the backend already publishes `PUT`.
+- **To reverse:** change the decorator in the backend and the call in FE.
 
-### D-06. Ô ảnh đại diện hoặc số điện thoại để trống nghĩa là gì?
+### D-06. What does an empty photo or phone field mean?
 
-- **Chọn:** gỡ giá trị; FE gửi `null`. Chuỗi rỗng là không hợp lệ.
-- **Vì sao:** phân biệt rõ "không đổi" với "gỡ bỏ" và giữ kiểm tra URL.
-- **Đảo lại:** cho DTO tự đổi chuỗi rỗng thành `null`.
+- **Choice:** remove the value; FE sends `null`. An empty string is invalid.
+- **Why:** it separates "unchanged" from "removed" and keeps the URL check.
+- **To reverse:** let the DTO turn an empty string into `null`.
 
-### D-07. Có giữ số điện thoại không?
+### D-07. Keep the phone number?
 
-- **Chọn:** giữ, trả về trong API và cho sửa trong form hồ sơ.
-- **Vì sao:** cột, DTO nhận vào và kiểu dữ liệu FE đã có. Commit backend `49835ba` (2026-09-20) đã chủ động bỏ `phone` khỏi phản hồi nhưng không ghi lý do. BA vẫn trả lại vì chỉ chủ tài khoản đọc được số của mình, và không trả thì form lưu xong sẽ hiện ô trống. Chủ nên xem lại nếu từng có lý do riêng.
-- **Đảo lại:** bỏ ô nhập và trường trong phản hồi.
+- **Choice:** keep it, return it in the API and let the profile form edit it.
+- **Why:** the column, the input DTO and the FE type exist. Backend commit `49835ba` (2026-09-20) removed `phone` from the response on purpose but gave no reason. BA returns it because only the account owner can read their own number, and without it the form would show an empty field after saving. The owner should look at this if there was a special reason.
+- **To reverse:** remove the field from the form and the response.
 
-### D-08. Ai được sửa kho từ chung?
+### D-08. Who may edit the shared word library?
 
 **Replaced** by `D-103` (permissions instead of the `ADMIN` role) and `D-123` (words are changed only through `/api/admin/vocabulary/words`). The text below applies until ADM-BE-01 ships.
 
-- **Chọn:** chỉ `ADMIN`. Khi có RBAC thì đổi thành quyền theo hành động; `@Roles(ADMIN)` giữ nguyên tới lúc đó.
-- **Vì sao:** một người dùng thường có thể xóa từ của mọi người.
-- **Đảo lại:** gỡ `@Roles` ở ba API.
+- **Choice:** only `ADMIN`. With RBAC this becomes a permission per action; `@Roles(ADMIN)` stays until then.
+- **Why:** an ordinary user could delete everyone's words.
+- **To reverse:** remove `@Roles` from the three APIs.
 
-### D-09. Ai được thêm thẻ vào thư mục?
+### D-09. Who may add cards to a folder?
 
 **Partly replaced** by `spec-admin.md`: staff with `folder.*` or `topic.*` edit system folders through the admin APIs, not only the seed. The learner APIs keep this rule for everyone, staff included.
 
-- **Chọn:** chỉ người tạo thư mục. `ADMIN` không có ngoại lệ; thư mục hệ thống được cập nhật bằng seed.
-- **Vì sao:** cùng quy tắc với gỡ thẻ, sửa và xóa thư mục.
-- **Đảo lại:** thêm điều kiện vai trò trong handler.
+- **Choice:** only the folder's creator. `ADMIN` is no exception; system folders are updated by the seed.
+- **Why:** the same rule as removing cards and editing or deleting a folder.
+- **To reverse:** add a role condition in the handler.
 
-### D-10. Thư mục riêng của người khác trả 403 hay 404?
+### D-10. Does someone else's private folder answer 403 or 404?
 
-- **Chọn:** 404. Thư mục hệ thống trả 403 khi cố sửa, vì ai cũng thấy nó.
-- **Vì sao:** 403 cho biết thư mục đó có tồn tại. API chi tiết thư mục đã trả 404.
-- **Đảo lại:** đổi mã lỗi trong handler.
+- **Choice:** 404. A system folder answers 403 when someone tries to edit it, because everyone can see it.
+- **Why:** 403 reveals that the folder exists. The folder detail API already answers 404.
+- **To reverse:** change the error code in the handler.
 
-### D-11. Xử lý hai đường dẫn không hoạt động thế nào?
+### D-11. What happens to the two paths that do not work?
 
-- **Chọn:** bỏ `folders/:id/flashcards` và `flashcards/due`.
-- **Vì sao:** chưa từng hoạt động, FE không gọi, và quy tắc dự án cấm bí danh tương thích.
-- **Đảo lại:** dùng `@Get([...])` với nhiều đường dẫn.
+- **Choice:** remove `folders/:id/flashcards` and `flashcards/due`.
+- **Why:** they never worked, FE does not call them, and the project rules forbid compatibility aliases.
+- **To reverse:** use `@Get([...])` with several paths.
 
-### D-12. Một thẻ lỗi trong lô ôn thì sao? (đã thay bằng `D-82`)
+### D-12. What if one card in a review batch fails? (replaced by `D-82`)
 
-- **Chọn:** không ghi cả lô.
-- **Vì sao:** FE giữ được toàn bộ kết quả và gửi lại mà không ghi trùng.
-- **Đảo lại:** trả danh sách thẻ lỗi và ghi phần còn lại.
+- **Choice:** record nothing of the batch.
+- **Why:** FE keeps every result and can send again without recording twice.
+- **To reverse:** return the list of failed cards and record the rest.
 
-### D-13. `limit` tối đa là bao nhiêu?
+### D-13. What is the maximum `limit`?
 
-- **Chọn:** 500.
-- **Vì sao:** đây là mức cao nhất FE đang dùng (`topic-detail-page.tsx:129`).
-- **Đảo lại:** đổi hằng số. Muốn giảm thì FE phải tải theo trang trước.
+- **Choice:** 500.
+- **Why:** it is the highest value FE uses today (`topic-detail-page.tsx:129`).
+- **To reverse:** change the constant. To lower it, FE must load page by page first.
 
-### D-38. Mã không phải uuid thì trả gì?
+### D-38. What does an id that is not a uuid answer?
 
-- **Chọn:** 400 `VALIDATION_ERROR` ở mọi API vocabulary. FE hiện trang không tìm thấy khi mã nằm trên địa chỉ trang.
-- **Vì sao:** hiện Postgres báo lỗi và API trả 500.
-- **Đảo lại:** gỡ phần kiểm tra ở DTO và tham số đường dẫn.
+- **Choice:** 400 `VALIDATION_ERROR` in every vocabulary API. FE shows the not-found page when the id is in the page address.
+- **Why:** today Postgres raises an error and the API answers 500.
+- **To reverse:** remove the check in the DTOs and path parameters.
 
-### D-39. Người tạo thư mục hệ thống có được sửa không?
+### D-39. May the creator of a system folder edit it?
 
 **Partly replaced**, same as `D-09`: kept in the learner APIs, while the admin APIs follow permissions.
 
-- **Chọn:** không. Mọi người đều nhận `isSystem: true` và bị 403.
-- **Vì sao:** đúng D-09. Người dùng không tự đặt được `category`, nên không ai mất quyền với thư mục riêng.
-- **Đảo lại:** thêm ngoại lệ cho người tạo trong một hàm kiểm tra dùng chung.
+- **Choice:** no. Everyone gets `isSystem: true` and 403.
+- **Why:** it follows D-09. Users cannot set `category` themselves, so nobody loses rights to a private folder.
+- **To reverse:** add an exception for the creator in one shared check function.
 
-### D-40. Thêm từ có tự lấy âm thanh từ mạng không?
+### D-40. Does adding a word fetch audio from the network?
 
-- **Chọn:** không. Bỏ lời gọi tới dictionaryapi.dev; trường thiếu thì để trống.
-- **Vì sao:** đúng D-19 và D-32. Việc thêm từ cũng không còn phụ thuộc dịch vụ ngoài.
-- **Đảo lại:** khôi phục hàm trong `dictionary-audio.helper.ts` sau khi duyệt nguồn.
+- **Choice:** no. Remove the call to dictionaryapi.dev; missing fields stay empty.
+- **Why:** it follows D-19 and D-32. Adding a word also no longer depends on an outside service.
+- **To reverse:** restore the function in `dictionary-audio.helper.ts` after approving the source.
 
-### D-41. Sửa thư mục nhận gì?
+### D-41. What does editing a folder accept?
 
-- **Chọn:** `name` 1–100 ký tự, `description` tối đa 500 ký tự, `null` để xóa mô tả. Tạo thư mục dùng cùng giới hạn.
-- **Vì sao:** cùng quy tắc với D-06. Form tạo hiện bắt tên từ 3 ký tự, chặn các tên hợp lệ như "IT".
-- **Đảo lại:** đổi giới hạn ở DTO và schema của form.
+- **Choice:** `name` 1–100 characters, `description` at most 500 characters, `null` to remove the description. Creating a folder has the same limits.
+- **Why:** the same rule as D-06. The create form requires at least 3 characters today, which blocks valid names such as "IT".
+- **To reverse:** change the limits in the DTO and the form schema.
 
-### D-58. BUG-01 sửa ở đâu?
+### D-58. Where is BUG-01 fixed?
 
-- **Chọn:** chỉ sửa backend: bỏ đọc cookie `jwta` và `jwtr`. Frontend giữ nguyên cookie cờ `jwta`.
-- **Vì sao:** đúng D-27. Backend không còn ghi hai cookie này nên việc đọc chúng là code thừa. Chỉ đổi thứ tự đọc thì chưa đủ, vì cookie rác vẫn được dùng khi thiếu Bearer. Đổi tên cookie ở frontend không sửa được gốc và làm người đang đăng nhập phải đăng nhập lại.
-- **Đảo lại:** nếu sau này chuyển sang cookie HttpOnly thì làm trọn cả hai phía, kèm chống CSRF, và dùng tên khác với cookie cờ.
+- **Choice:** only in the backend: stop reading the cookies `jwta` and `jwtr`. The frontend keeps the flag cookie `jwta`.
+- **Why:** it follows D-27. The backend no longer writes these two cookies, so reading them is leftover code. Changing only the reading order is not enough, because a junk cookie would still be used when there is no Bearer. Renaming the cookie in the frontend does not fix the cause and signs everyone out.
+- **To reverse:** if HttpOnly cookies are adopted later, do both sides completely, with CSRF protection, and use a name different from the flag cookie.
 
-## Lõi học tập
+## Learning core
 
-### D-14. Ôn đúng trước hạn được tính thế nào? (đã thay bằng `D-74`)
+### D-14. How does a correct review before the due time count? (replaced by `D-74`)
 
-- **Chọn:** vẫn tính là hoạt động và có XP, nhưng không đổi cấp, điểm hay hạn ôn. Trả lời sai thì luôn bị trừ.
-- **Vì sao:** đặc tả SRS chỉ công nhận lần ôn khi đã đến hạn, nhưng không nói rõ trường hợp ôn sớm.
-- **Đảo lại:** bỏ điều kiện trong `user-progress.aggregate.ts`.
+- **Choice:** it still counts as activity and gives XP, but does not change level, score or due time. A wrong answer always lowers the score.
+- **Why:** the SRS spec only accepts a review once it is due, but does not say what an early review does.
+- **To reverse:** remove the condition in `user-progress.aggregate.ts`.
 
-### D-15. Ôn đúng hạn nhưng chưa đủ lần để lên cấp thì hẹn khi nào? (đã thay bằng `D-74`)
+### D-15. When is the next review after a correct one on time that is not enough to level up? (replaced by `D-74`)
 
-- **Chọn:** hiện tại cộng khoảng cách của cấp hiện tại.
-- **Vì sao:** code hiện không dời hạn, nên từ vẫn báo cần ôn ngay sau khi vừa ôn đúng. Đặc tả không nêu.
-- **Đảo lại:** sửa cùng chỗ với D-14.
+- **Choice:** now plus the interval of the current level.
+- **Why:** the code does not move the due time today, so a word still shows as due right after a correct review. The spec does not say.
+- **To reverse:** change it in the same place as D-14.
 
-### D-16. Khi nào một từ được tính là "đã học"? (đã thay bằng `D-77`)
+### D-16. When does a word count as "learned"? (replaced by `D-77`)
 
-- **Chọn:** từ cấp 1 trở lên.
-- **Vì sao:** đặc tả cần 6 lần đúng để lên cấp 1, còn truy vấn đang tính từ 5 lần. Số "đã học" của một số người có thể giảm nhẹ.
-- **Đảo lại:** trả lại điều kiện trong bốn truy vấn.
+- **Choice:** from level 1.
+- **Why:** the spec needs 6 correct answers for level 1, while the queries count from 5. The "learned" number of some users may drop slightly.
+- **To reverse:** put the condition back in the four queries.
 
-### D-17. Mức tối đa của lượt đóng băng chuỗi?
+### D-17. What is the maximum number of streak freezes?
 
-- **Chọn:** 5 lượt, giá 500 XP, áp dụng cả khi mua.
-- **Vì sao:** theo tài liệu tính năng. Người đang có hơn 5 lượt được giữ nguyên.
-- **Đảo lại:** đổi hằng số.
+- **Choice:** 5, at 500 XP each, also enforced when buying.
+- **Why:** from the feature document. Users who have more than 5 keep them.
+- **To reverse:** change the constant.
 
 ## Memory algorithm
 
@@ -252,322 +252,322 @@ Full rules: `spec-memory.md`.
 - **Why:** they are legal commitments made in the owner's name.
 - **To reverse:** replace the text.
 
-## Dữ liệu mẫu
+## Seed data
 
-### D-18. Seed có được xóa dữ liệu cũ không?
+### D-18. May the seed delete existing data?
 
-- **Chọn:** không. Seed chỉ thêm hoặc cập nhật dữ liệu hệ thống và từ chối chạy ở production. Chạy lại không đổi người dùng, tiến độ hay flashcard. Cấm chạy bản seed hiện tại cho đến khi SEED-01 xong.
-- **Vì sao:** `seed.ts` hiện xóa toàn bộ người dùng và tiến độ.
-- **Đảo lại:** thêm lệnh xóa riêng chỉ cho local.
+- **Choice:** no. The seed only adds or updates system data and refuses to run in production. Running it again does not change users, progress or flashcards. The current seed must not be run until SEED-01 is done.
+- **Why:** `seed.ts` deletes all users and progress today.
+- **To reverse:** add a separate delete command for local use only.
 
-### D-19. Nội dung lấy từ đâu?
+### D-19. Where does the content come from?
 
-- **Chọn:** NGSL, CEFR-J, Octanove, Open English WordNet, CMUdict, Britfone, Tatoeba, và Wiktionary tiếng Anh cho phần nêu ở D-29. File nguồn được khóa phiên bản và checksum; seed đọc bộ dữ liệu trong repo, không gọi mạng.
-- **Không dùng:** audio gstatic, Google `gtx`, MyMemory, Oxford, TFLAT, audio Tatoeba.
-- **Vì sao:** các nguồn được chọn cho phép dùng thương mại; các nguồn bị loại không có giấy phép rõ hoặc cấm.
-- **Đảo lại:** đổi nguồn trong pipeline rồi dựng lại bộ dữ liệu.
+- **Choice:** NGSL, CEFR-J, Octanove, Open English WordNet, CMUdict, Britfone, Tatoeba, and English Wiktionary for the part named in D-29. Source files are locked by version and checksum; the seed reads the data set in the repo and makes no network calls.
+- **Not used:** gstatic audio, Google `gtx`, MyMemory, Oxford, TFLAT, Tatoeba audio.
+- **Why:** the chosen sources allow commercial use; the rejected ones have no clear licence or forbid it.
+- **To reverse:** change the source in the pipeline and rebuild the data set.
 
-### D-29. Nghĩa tiếng Việt lấy từ đâu? (chờ chủ xác nhận)
+### D-29. Where do the Vietnamese meanings come from? (owner must confirm)
 
-- **Chọn:** bản dịch Việt trong Wiktionary tiếng Anh; phần thiếu do AI soạn và gắn nhãn "AI, chưa có người duyệt". Không nạp FVDP hay Wiktionary tiếng Việt.
-- **Vì sao:** Wiktionary tiếng Việt phủ khoảng 98% nhưng lấy từ FVDP, nơi có ba tuyên bố giấy phép không khớp nhau. Wiktionary tiếng Anh chỉ phủ khoảng 61% trong mẫu 150 từ, nên phần AI soạn sẽ lớn.
-- **Đảo lại:** mỗi nghĩa có ghi nguồn, nên lọc và thay được mà không đụng tiến độ học.
+- **Choice:** the Vietnamese translations in English Wiktionary; AI writes what is missing, labelled "AI, not reviewed by a person". FVDP and Vietnamese Wiktionary are not loaded.
+- **Why:** Vietnamese Wiktionary covers about 98% but takes it from FVDP, which has three licence statements that do not agree. English Wiktionary covers only about 61% of a sample of 150 words, so the AI part will be large.
+- **To reverse:** every definition records its source, so it can be filtered and replaced without touching learning progress.
 
-### D-30. Nhãn AI hiện ở đâu?
+### D-30. Where does the AI label appear?
 
-- **Chọn:** lưu trong dữ liệu và hiện một dòng nhỏ ở chi tiết từ. Kiểm mẫu bởi worker khác không làm mất nhãn; chỉ người thật duyệt mới đổi được.
-- **Vì sao:** người học cần biết phần nào chưa được người duyệt.
-- **Đảo lại:** ẩn dòng chữ ở FE, vẫn giữ nhãn trong dữ liệu.
+- **Choice:** stored in the data and shown as a small line in the word details. A sample check by another worker does not remove the label; only a review by a real person can.
+- **Why:** learners need to know which part has not been reviewed by a person.
+- **To reverse:** hide the line in FE and keep the label in the data.
 
-### D-31. Bao nhiêu từ? (chờ chủ xác nhận)
+### D-31. How many words? (owner must confirm)
 
-- **Chọn:** 5.693 từ của 6 bộ NGSL trước. Đạt kiểm mẫu mới mở lên khoảng 10.000. Phần mở rộng không chặn việc báo hoàn thành.
-- **Vì sao:** lỗi chính hiện nay là chất lượng, và công soạn nghĩa tăng theo số từ.
-- **Đảo lại:** đưa SEED-11 vào định nghĩa hoàn thành.
+- **Choice:** the 5,693 words of the 6 NGSL sets first. Only after passing the sample check, extend to about 10,000. The extension does not block reporting completion.
+- **Why:** the main problem today is quality, and the work of writing meanings grows with the number of words.
+- **To reverse:** put SEED-11 into the definition of done.
 
-### D-32. Khi thiếu dữ liệu thì làm gì?
+### D-32. What happens when data is missing?
 
-- **Chọn:** để trống và ghi vào danh sách thiếu. Không đoán URL, không chép IPA Mỹ sang Anh, không dùng câu khuôn mẫu.
-- **Vì sao:** đây là nguyên nhân của phần lớn nội dung sai hiện nay.
-- **Đảo lại:** không nên đảo.
+- **Choice:** leave it empty and record it in the missing list. No guessed URLs, no American IPA copied to British, no template sentences.
+- **Why:** this caused most of the wrong content today.
+- **To reverse:** should not be reversed.
 
-### D-33. Âm thanh lấy từ đâu?
+### D-33. Where does the audio come from?
 
-- **Chọn:** tự sinh bằng Kokoro cho cả hai giọng, giữ ở local. Từ chưa có file thì dùng giọng đọc của trình duyệt, vốn đã có trong app. Chưa tải lên R2.
-- **Vì sao:** giấy phép Apache 2.0 rõ ràng; tải lên dịch vụ ngoài vượt quá phạm vi local.
-- **Ngoại lệ:** âm thanh của 30 bài nghe chép được đưa vào repo, xem `D-53`.
-- **Đảo lại:** chủ duyệt thì tải lên R2 và đổi URL. Nếu giọng Anh-Anh không đạt khi nghe thử, chỉ dùng giọng trình duyệt.
+- **Choice:** generated with Kokoro for both voices, kept locally. A word without a file uses the browser's voice, which the app already has. Nothing is uploaded to R2 yet.
+- **Why:** the Apache 2.0 licence is clear; uploading to an outside service goes beyond the local scope.
+- **Exception:** the audio of the 30 dictation lessons goes into the repo, see `D-53`.
+- **To reverse:** with the owner's approval, upload to R2 and change the URLs. If the British voice fails the listening trial, use only the browser's voice.
 
-### D-34. Ảnh minh họa lấy từ đâu?
+### D-34. Where do the illustrations come from?
 
-- **Chọn:** đội tự tạo ảnh, theo cho phép của chủ ngày 2026-12-24. Làm chủ đề và thư mục trước, rồi 300 từ cụ thể, rồi trạng thái rỗng và ảnh cũ không rõ nguồn. Từ trừu tượng không cần ảnh.
-- **Công cụ (chốt sau đợt thử, QA chấm 19/20 ảnh đạt, mức cần là 18):** SVG do Claude vẽ là cách chính cho mọi loại ảnh. Copilot không có công cụ tạo ảnh. Antigravity cho ảnh tốt nhưng hết hạn mức sau một ảnh.
-- **Chưa xác minh:** điều khoản dùng ảnh của Antigravity. Phải kiểm trước khi phát hành ảnh tạo bằng công cụ này.
-- **Dự phòng:** ảnh có giấy phép cho dùng lại.
-- **Cách làm:** đợt thử 20 ảnh phải được QA duyệt trước khi chạy lô.
-- **Nơi lưu:** trong `frontend/apps/web/public/images/`, tổng tối đa 40 MB, không cần dịch vụ ngoài.
-- **Vì sao:** Pixabay cấm tải hàng loạt, Unsplash bắt buộc dùng URL gốc. Mức 300 từ là lựa chọn của BA để giữ repo nhẹ và đủ sức xem từng ảnh. Quyết định này thay mục tiêu "0 từ thiếu ảnh" trong tài liệu cũ.
-- **Ghi rõ với người dùng:** trang "Nguồn dữ liệu" nêu ảnh do AI tạo.
-- **Đảo lại:** xóa đường dẫn ảnh trong bộ dữ liệu; giao diện tự ẩn phần ảnh. Muốn nhiều ảnh hơn thì chuyển file sang nơi lưu riêng.
+- **Choice:** the team makes them, as the owner allowed on 2026-12-24. Topics and folders first, then 300 concrete words, then empty states and old images of unclear origin. Abstract words need no image.
+- **Tool (settled after the trial, where QA passed 19/20 images and 18 were needed):** SVG drawn by Claude is the main way for every kind of image. Copilot has no image tool. Antigravity makes good images but ran out of quota after one.
+- **Not verified:** Antigravity's terms for using its images. This must be checked before releasing any image made with it.
+- **Fallback:** images whose licence allows reuse.
+- **Method:** QA must approve the trial of 20 images before any batch.
+- **Storage:** in `frontend/apps/web/public/images/`, at most 40 MB in total, with no outside service.
+- **Why:** Pixabay forbids bulk downloads and Unsplash requires using the original URLs. 300 words is BA's choice, to keep the repo small and to be able to look at every image. This decision replaces the goal of "0 words without an image" in the old document.
+- **Told to users:** the "Data sources" page says the images were made by AI.
+- **To reverse:** remove the image paths from the data set; the interface hides the image part by itself. For more images, move the files to separate storage.
 
-### D-35. API key Pixabay viết cứng xử lý thế nào?
+### D-35. What happens to the hard-coded Pixabay API key?
 
-- **Chọn:** chuyển sang biến môi trường. Không ghi giá trị ở bất kỳ đâu.
-- **Cần chủ làm:** thu hồi key cũ trên Pixabay, vì key vẫn còn trong lịch sử git.
-- **Đảo lại:** không nên đảo.
+- **Choice:** move it to an environment variable. The value is not written anywhere.
+- **The owner must:** revoke the old key on Pixabay, because it is still in the git history.
+- **To reverse:** should not be reversed.
 
-### D-36. Có trang ghi nguồn không?
+### D-36. Is there a page that credits sources?
 
-- **Chọn:** có, mở từ Cài đặt. Đây là tính năng duy nhất không có trong tài liệu cũ.
-- **Vì sao:** các giấy phép được chọn bắt buộc ghi nguồn.
-- **Đảo lại:** chỉ bỏ được nếu bỏ các nguồn đó.
+- **Choice:** yes, opened from Settings. This is the only feature that is not in the old documents.
+- **Why:** the chosen licences require credit.
+- **To reverse:** only possible if those sources are dropped.
 
-### D-42. Lưu và trả thông tin nguồn thế nào?
+### D-42. How is source information stored and returned?
 
-- **Chọn:** lưu nguồn cho từng trường theo bảng "Cột lưu trữ" trong `api-contract.md`. API chỉ trả ghi công của câu ví dụ, gồm cả tác giả câu dịch; các nguồn khác ghi chung ở trang "Nguồn dữ liệu".
-- **Vì sao:** Tatoeba yêu cầu ghi tác giả từng câu; các nguồn còn lại ghi công theo bộ dữ liệu. DATA đã xác nhận cấu trúc đủ dùng.
-- **Đảo lại:** cột đã có sẵn, chỉ cần thêm trường vào phản hồi.
+- **Choice:** store the source of each field as in the "Storage columns" table of `api-contract.md`. The API returns credit only for example sentences, including the author of the translation; the other sources are credited together on the "Data sources" page.
+- **Why:** Tatoeba requires crediting the author of each sentence; the other sources are credited per data set. DATA has confirmed the structure is enough.
+- **To reverse:** the columns exist, so only the response needs more fields.
 
-### D-43. Cấp CEFR ước lượng có được dùng không?
+### D-43. May estimated CEFR levels be used?
 
-- **Chọn:** được, nếu có đánh dấu trong dữ liệu và hiện dấu `~` cho người học. Đây là ngoại lệ của D-32.
-- **Vì sao:** nếu chỉ đánh dấu trong DB thì người học sẽ hiểu nhầm là cấp chính thức.
-- **Đảo lại:** đặt các cấp ước lượng về `null`.
+- **Choice:** yes, if they are marked in the data and learners see `~`. This is an exception to D-32.
+- **Why:** if they were marked only in the DB, learners would take them for official levels.
+- **To reverse:** set the estimated levels to `null`.
 
-### D-44. Danh sách từ cần ôn có trả ví dụ không?
+### D-44. Does the list of due words return examples?
 
-- **Chọn:** có, trả đủ `examples` như API từ trong thư mục, làm trong SEED-02.
-- **Vì sao:** flashcard ở UI-06 cần ví dụ. Chi tiết từ mở trong phiên học cũng dùng dữ liệu này và hiện đang thiếu ví dụ.
-- **Đảo lại:** nếu phản hồi quá nặng, chỉ trả ví dụ đầu tiên của nghĩa đầu tiên.
+- **Choice:** yes, all `examples`, as in the folder word API, done in SEED-02.
+- **Why:** the flashcard in UI-06 needs examples. The word details opened in a study session use the same data and lack examples today.
+- **To reverse:** if the response is too large, return only the first example of the first definition.
 
-## Cơ sở dữ liệu
+## Database
 
-### D-45. Chạy migration bằng gì?
+### D-45. What runs the migrations?
 
-- **Chọn:** file SQL và lệnh `pnpm db:migrate` dùng thư viện `pg` có sẵn. Thêm `0000_baseline_schema.sql`; mỗi file một transaction; có bảng ghi file đã chạy kèm checksum.
-- **DB đã có bảng:** lệnh dừng. Dựng lại nếu là DB local, hoặc dùng `--baseline` nếu muốn giữ dữ liệu.
-- **Vì sao:** `0001` lỗi trên DB trống vì chưa có bảng. Cách này giữ quy ước SQL của dự án và không thêm thư viện.
-- **Đảo lại:** các file SQL vẫn chạy được bằng `psql`.
+- **Choice:** SQL files and the command `pnpm db:migrate`, using the `pg` library already present. Add `0000_baseline_schema.sql`; one transaction per file; a table records the files that ran, with a checksum.
+- **DB that already has tables:** the command stops. Rebuild it if it is local, or use `--baseline` to keep the data.
+- **Why:** `0001` fails on an empty DB because the table does not exist yet. This keeps the project's SQL convention and adds no library.
+- **To reverse:** the SQL files can still be run with `psql`.
 
-### D-46. App có tự đổi bảng khi chạy không?
+### D-46. Does the app alter tables when it runs?
 
-- **Chọn:** không, tắt `synchronize` ở mọi môi trường.
-- **Vì sao:** tự đổi bảng sẽ bỏ qua migration, không tạo index chống trùng hoa thường và có thể làm mất dữ liệu.
-- **Ảnh hưởng:** ai kéo code mới đều phải chạy `pnpm db:migrate`. DB dev hiện có của chủ cần `--baseline` hoặc dựng lại sau khi gộp nhánh. Với `--baseline`, cần so bảng với entity trước vì DB cũ có thể thiếu cột.
-- **Đảo lại:** bật lại một dòng trong `database.module.ts`.
+- **Choice:** no, `synchronize` is off in every environment.
+- **Why:** automatic changes would bypass migrations, would not create the index against duplicates that differ by case, and could lose data.
+- **Effect:** everyone who pulls the new code must run `pnpm db:migrate`. The owner's existing dev DB needs `--baseline` or a rebuild after the branch is merged. With `--baseline`, compare the tables with the entities first, because an old DB may lack columns.
+- **To reverse:** turn one line in `database.module.ts` back on.
 
-## Giao diện
+## Interface
 
-### D-37. Thứ tự nâng giao diện? (chờ chủ xác nhận)
+### D-37. In what order is the interface improved? (owner must confirm)
 
-- **Chọn:** theo `ui-direction.md`: tương phản trước, bố cục sau. Tách UI-01 thành a/b và UI-05 thành a/b. Màu nút chính (UI-01a) và màu trạng thái (UI-02) ở commit riêng, có ảnh trước và sau.
-- **Khác với UI đề xuất:** đưa UI-08 lên ngay sau UI-01a.
-- **Giá trị màu:** dùng bảng 3.1 của `ui-direction.md` thay cho màu trong báo cáo Research, vì UI tính lại thấy các màu đó chưa đủ đạt ở mép dưới nút và trên nền nhạt.
-- **Vì sao:** chữ trắng trên nút chính chỉ đạt khoảng 2,4:1, chuẩn cần 4,5:1.
-- **Đảo lại:** revert từ mục sau về trước.
+- **Choice:** as in `ui-direction.md`: contrast first, layout later. UI-01 and UI-05 are each split into a and b. The primary button colour (UI-01a) and the status colours (UI-02) are in separate commits, with before and after images.
+- **Different from UI's proposal:** UI-08 moves up to right after UI-01a.
+- **Colour values:** use table 3.1 of `ui-direction.md` instead of the colours in Research's report, because UI recalculated them and found them not good enough at the bottom edge of buttons and on pale backgrounds.
+- **Why:** white text on the primary button reaches only about 2.4:1; the standard needs 4.5:1.
+- **To reverse:** revert from the last item to the first.
 
-### D-47. Có thêm UI-08 (điện thoại) và UI-09 (focus, ô nhập, chữ mờ) không?
+### D-47. Add UI-08 (phones) and UI-09 (focus, inputs, faint text)?
 
-- **Chọn:** có cả hai.
-- **Vì sao:** ở 375 px, sidebar chiếm gần hết màn hình nên app gần như không dùng được trên điện thoại. BA đã đọc code và thấy sidebar không có class ẩn trên màn nhỏ; con số 47 px chưa được đo trên trình duyệt. UI-09 cần để dùng bàn phím và đọc được ô nhập. Đây là sửa khả năng dùng của phần đã có, không phải tính năng mới.
-- **Đảo lại:** revert commit tương ứng.
+- **Choice:** both.
+- **Why:** at 375 px the sidebar takes almost the whole screen, so the app is hardly usable on a phone. BA read the code and saw no class that hides the sidebar on small screens; the figure of 47 px has not been measured in a browser. UI-09 is needed for keyboard use and readable inputs. These make existing parts usable; they are not new features.
+- **To reverse:** revert the matching commit.
 
-### D-48. Giữ hay xóa 9 file giao diện không dùng?
+### D-48. Keep or delete the 9 unused interface files?
 
-- **Chọn:** xóa trong một commit riêng (UI-10), trước khi đổi màu để không tốn công sửa.
-- **File:** `study-page`, `study-session-action-card`, `review-readiness-chart`, `daily-goal-widget`, `study-goal-consistency-chart`, `neon-gradient-card`, `highlighter`, `flashcard-review`, `flashcard-grade-buttons`.
-- **Vì sao:** BA đã tìm toàn bộ `frontend/apps` và `frontend/packages`: 7 file không được import ở đâu. `flashcard-review` chỉ được `study-page` dùng, `flashcard-grade-buttons` chỉ được `flashcard-review` dùng. `locale-display-behavior-refinement.md` có nhắc `flashcard-review.tsx`; flashcard đang dùng (`study-flashcard.tsx`) chỉ hiện một nghĩa theo ngôn ngữ đang chọn nên không mất hành vi nào. BA cập nhật tài liệu đó trong FEAT-10.
-- **Đảo lại:** `git revert` commit xóa.
+- **Choice:** delete them in a separate commit (UI-10), before changing colours, so no work is wasted on them.
+- **Files:** `study-page`, `study-session-action-card`, `review-readiness-chart`, `daily-goal-widget`, `study-goal-consistency-chart`, `neon-gradient-card`, `highlighter`, `flashcard-review`, `flashcard-grade-buttons`.
+- **Why:** BA searched all of `frontend/apps` and `frontend/packages`: 7 files are not imported anywhere. `flashcard-review` is used only by `study-page`, and `flashcard-grade-buttons` only by `flashcard-review`. `locale-display-behavior-refinement.md` mentions `flashcard-review.tsx`; the flashcard in use (`study-flashcard.tsx`) shows only one meaning in the chosen language, so no behaviour is lost. BA updates that document in FEAT-10.
+- **To reverse:** `git revert` the deletion commit.
 
-### D-49. Thay logo thế nào?
+### D-49. How is the logo replaced?
 
-- **Chọn:** hướng B, "Trang sáng": chữ L là gáy sách, ôm một phần tư mặt trời. BA chọn ngày 2026-12-24 sau khi xem ảnh so sánh của UI.
-- **Theo tiêu chí:**
+- **Choice:** direction B, "Bright page": the letter L is the spine of a book and holds a quarter of a sun. BA chose it on 2026-12-24 after seeing UI's comparison images.
+- **By criterion:**
 
-| Tiêu chí, theo thứ tự | A. Chim cánh cụt | B. Trang sáng | C. Lời nảy mầm |
+| Criterion, in order | A. Penguin | B. Bright page | C. Sprouting word |
 | --- | --- | --- | --- |
-| Đọc được ở 16 px | Còn mặt chim, mất quyển sách | Còn đủ hình | Mầm cây nhòe |
-| Không giống bên khác | Có app học từ và bộ sách cũng dùng chim cánh cụt | Lumen Labs cũng dùng chữ L và ánh sáng, hình khác | Bong bóng lời nói rất phổ biến |
-| Hợp với học từ và tên Lumen | Chỉ nói về đọc | Có cả sách và ánh sáng | Có học, không có ánh sáng |
-| Một màu, hai nền | Nhiều chi tiết nhỏ | Rõ nhất | Nhận ra được |
+| Readable at 16 px | The penguin's face stays, the book is lost | The whole shape stays | The sprout blurs |
+| Not like others | A vocabulary app and a book series also use a penguin | Lumen Labs also uses an L and light, with a different shape | Speech bubbles are very common |
+| Fits word learning and the name Lumen | Only about reading | Has both book and light | Has learning, no light |
+| One colour, two backgrounds | Many small details | Clearest | Recognisable |
 
-- **Về việc giữ chú chim:** hướng A giữ được sự quen thuộc và thân thiện, nhưng thua ở hai tiêu chí đầu. Chủ đã yêu cầu bộ nhận diện mới nên chấp nhận bỏ. Phần thân thiện do ảnh minh họa và bộ cây đảm nhận.
-- **Hạn chế:** khối vàng đứng riêng giống biểu đồ tròn, nên luôn đi cùng chữ L. UI chỉ so bằng mắt và tìm web, chưa tra cứu nhãn hiệu chính thức.
-- **Đảo lại:** revert commit BRAND-02; bản cũ có trong `brand-old/`. Hướng A vẫn còn đủ file để dùng.
+- **On keeping the penguin:** direction A keeps what is familiar and friendly but loses on the first two criteria. The owner asked for a new identity, so dropping it is accepted. The illustrations and the plants carry the friendliness.
+- **Limits:** the yellow shape alone looks like a pie chart, so it always goes with the letter L. UI only compared by eye and web search; no official trademark search was done.
+- **To reverse:** revert the BRAND-02 commit; the old version is in `brand-old/`. Direction A still has all the files needed.
 
-### D-69. Tên hiển thị là gì?
+### D-69. What is the display name?
 
-- **Chọn:** chỉ "Lumen", bỏ "Lumen Learning" ở bốn chỗ trong app. Làm trong BRAND-02.
-- **Vì sao:** "Lumen Learning" trùng tên một công ty giáo dục đang hoạt động, và phần lớn app đã ghi "Lumen".
-- **Chủ cần biết:** "Lumen" cũng là tên nhiều công ty khác dùng. Trước khi phát hành công khai nên tra cứu nhãn hiệu; đổi tên sản phẩm là việc của chủ.
-- **Đảo lại:** sửa bốn chỗ đó.
+- **Choice:** only "Lumen"; "Lumen Learning" is removed from four places in the app. Done in BRAND-02.
+- **Why:** "Lumen Learning" is the name of an active education company, and most of the app already says "Lumen".
+- **The owner should know:** many other companies also use "Lumen". A trademark search should be done before a public release; renaming the product is the owner's decision.
+- **To reverse:** change those four places.
 
-### D-50. "Trang chủ" nào nhận banner?
+### D-50. Which "home page" gets the banner?
 
-- **Chọn:** trang đăng nhập và trang chọn ngôn ngữ. Không làm trang giới thiệu công khai. Trang tổng quan không có banner.
-- **Vì sao:** app không có trang giới thiệu; khách mở `/` được chuyển tới trang chọn ngôn ngữ hoặc đăng nhập, nên đó là nơi đầu tiên họ thấy Lumen. Ở tổng quan, banner sẽ đẩy việc ôn hôm nay xuống, trái với UI-04.
-- **Đảo lại:** nếu chủ muốn có trang giới thiệu, thêm mục mới ở route công khai và dùng lại banner này.
+- **Choice:** the sign-in page and the language page. No public landing page is made. The overview has no banner.
+- **Why:** the app has no landing page; a visitor who opens `/` is sent to the language page or sign-in, so that is where they first see Lumen. In the overview, a banner would push today's reviews down, against UI-04.
+- **To reverse:** if the owner wants a landing page, add a new item on a public route and reuse this banner.
 
-### D-73. Chữ trên banner và nền chuyển động Silk?
+### D-73. The banner text and the moving Silk background?
 
-- **Chọn:** duyệt ba dòng chữ mới của UI, cả tiếng Việt và tiếng Anh: "Học từ mới mỗi ngày. / Ôn đúng lúc sắp quên. / Nhớ được lâu hơn." Bỏ nền Silk và các lớp hiệu ứng đi kèm ở trang đăng nhập; gỡ `three` và `@react-three/fiber` nếu không còn nơi nào dùng.
-- **Vì sao:** "Làm Chủ Ngôn Ngữ" hứa nhiều hơn phạm vi học từ vựng; ba dòng mới nói đúng việc app làm. Silk nặng và chỉ để trang trí.
-- **Đảo lại:** revert commit BRAND-03.
+- **Choice:** approve UI's three new lines, in Vietnamese and English. The Vietnamese text is: "Học từ mới mỗi ngày. / Ôn đúng lúc sắp quên. / Nhớ được lâu hơn." (learn new words every day, review just before you forget, remember for longer). Remove the Silk background and its effect layers from the sign-in page; remove `three` and `@react-three/fiber` if nothing else uses them.
+- **Why:** "Làm Chủ Ngôn Ngữ" ("Master the language") promises more than vocabulary learning; the three new lines say what the app does. Silk is heavy and only decoration.
+- **To reverse:** revert the BRAND-03 commit.
 
-### D-51. Lỗi QA tìm thấy đi theo đường nào?
+### D-51. Which way do bugs found by QA go?
 
-- **Chọn:** QA báo BA, BA phân loại và giao vai, Lead chuyển tới dev, QA kiểm lại. Theo yêu cầu của chủ. Chi tiết ở mục "Lỗi QA báo" trong `backlog.md`.
-- **Vì sao:** một nơi quyết mức ưu tiên và sửa đặc tả, tránh dev tự đoán.
-- **Đảo lại:** cho QA giao thẳng dev với lỗi có AC rõ ràng.
+- **Choice:** QA reports to BA, BA classifies and assigns them, Lead passes them to the developer, QA checks again. The owner asked for this. Details are in "Bugs reported by QA" in `backlog.md`.
+- **Why:** one place decides priority and corrects the spec, so developers do not guess.
+- **To reverse:** let QA assign bugs with clear AC straight to developers.
 
-## Nghe chép
+## Dictation
 
-### D-52. Có giấu đáp án trước khi nộp không?
+### D-52. Are the answers hidden before submitting?
 
-- **Chọn:** có, API chi tiết không trả lời câu. Ngoại lệ: bài chưa có file âm thanh phải gửi câu tiếng Anh để trình duyệt đọc.
-- **Vì sao:** đáp án hiện đang nằm trong phản hồi công khai. Ở bài chưa có file, ai mở công cụ của trình duyệt vẫn xem được câu; chấp nhận vì chỉ là phương án dự phòng.
-- **Đảo lại:** ẩn hẳn các bài chưa có file.
+- **Choice:** yes, the detail API does not return the sentences. Exception: a lesson without an audio file must send the English sentence so the browser can read it aloud.
+- **Why:** the answers are in the public response today. In a lesson without a file, anyone who opens the browser's tools can still see the sentence; this is accepted because it is only a fallback.
+- **To reverse:** hide the lessons without files completely.
 
-### D-53. Âm thanh nghe chép để ở đâu?
+### D-53. Where is the dictation audio kept?
 
-- **Chọn:** đưa 30 file MP3 vào repo, tối đa 15 MB.
-- **Vì sao:** bản checkout sạch phải nghe chép được ngay mà không cần cài công cụ tạo giọng hay dịch vụ ngoài.
-- **Đảo lại:** chuyển file ra nơi lưu riêng và đổi `mediaUrl`.
+- **Choice:** 30 MP3 files in the repo, at most 15 MB.
+- **Why:** a clean checkout must have working dictation at once, without installing a voice generator or using an outside service.
+- **To reverse:** move the files to separate storage and change `mediaUrl`.
 
-### D-54. Chấm thế nào?
+### D-54. How is it scored?
 
-- **Chọn:** chấm theo từng từ, có xét thứ tự. Bỏ qua chữ hoa, dấu câu, dấu nháy và khoảng trắng. Câu trống được 0 điểm.
-- **Vì sao:** mục tiêu là nghe đúng từ. Bỏ dấu nháy nghĩa là `its` và `it's` được coi như nhau; chấp nhận vì hai từ đọc giống nhau. Mặt trái là `were` và `we're` cũng được coi như nhau.
-- **Đảo lại:** sửa bước chuẩn hóa, một chỗ duy nhất.
+- **Choice:** word by word, in order. Capitals, punctuation, apostrophes and spaces are ignored. An empty sentence scores 0.
+- **Why:** the goal is to hear the right words. Ignoring apostrophes means `its` and `it's` count as the same; accepted, because they sound the same. The downside is that `were` and `we're` also count as the same.
+- **To reverse:** change the clean-up step, in one place.
 
-### D-55. Nghe chép được bao nhiêu XP?
+### D-55. How much XP does dictation give?
 
-- **Chọn:** 1 XP mỗi câu đúng, 1 phút mỗi câu có trả lời, mỗi bài một lần mỗi ngày.
-- **Vì sao:** cùng mức với ôn thẻ (1 XP, 1 phút mỗi thẻ). Giới hạn theo ngày để không nộp lại bài đã biết đáp án mà lấy XP.
-- **Đảo lại:** đổi hằng số hoặc bỏ điều kiện theo ngày.
+- **Choice:** 1 XP per correct sentence, 1 minute per answered sentence, once per lesson per day.
+- **Why:** the same level as reviewing cards (1 XP and 1 minute per card). The daily limit stops people from resubmitting a lesson they already know for XP.
+- **To reverse:** change the constants or remove the daily condition.
 
-### D-56. Nộp từng câu hay cả bài?
+### D-56. Submit sentence by sentence or the whole lesson?
 
-- **Chọn:** làm từng câu, nộp cả bài một lần. Bài làm dở không được lưu khi đóng trang.
-- **Vì sao:** khớp với API hiện có, và chỉ cần một lần ghi điểm.
-- **Đảo lại:** thêm API chấm từng câu.
+- **Choice:** work sentence by sentence, submit the whole lesson once. Unfinished work is not kept when the page is closed.
+- **Why:** it matches the existing API, and the score is written only once.
+- **To reverse:** add an API that scores one sentence.
 
-### D-57. Lời bài nghe chép lấy từ đâu?
+### D-57. Where do the dictation texts come from?
 
-- **Chọn:** AI soạn cả lời và bản dịch, gắn nhãn chưa có người duyệt.
-- **Vì sao:** bài cần các câu nối thành một tình huống; Tatoeba chỉ có câu rời, còn dữ liệu cũ có bản dịch giả và âm thanh không khớp.
-- **Đảo lại:** thay nội dung theo `slug`, điểm cũ vẫn giữ.
+- **Choice:** AI writes both the text and the translation, labelled as not reviewed by a person.
+- **Why:** a lesson needs sentences that form one situation; Tatoeba has only separate sentences, and the old data has fake translations and audio that does not match.
+- **To reverse:** replace the content by `slug`; old scores are kept.
 
-## Rà lại phần BE đã làm (backend `d19f5c4`)
+## Review of finished BE work (backend `d19f5c4`)
 
-### D-59. `ADMIN` sửa một trường đã có nguồn thì sao?
+### D-59. What if an `ADMIN` edits a field that has a source?
 
 **Extended** by `spec-admin.md` to definitions, examples, folders and topics. The limit below is closed by `D-131`: the editor can confirm an estimated level.
 
-- **Chọn:** đồng ý với BE. Đổi cấp CEFR, IPA hoặc âm thanh thì bỏ nguồn cũ của đúng trường đó, và cấp mới không còn là ước lượng. Gửi lại đúng giá trị cũ thì giữ nguyên nguồn. Seed nạp lại không ghi đè giá trị `ADMIN` đã sửa.
-- **Vì sao:** giữ nguồn cũ là ghi công sai. Khi giá trị không đổi thì chưa có ai xác nhận lại nó.
-- **Hạn chế:** muốn xác nhận một cấp ước lượng là đúng thì chưa có cách qua API. Chưa cần, vì chưa có màn hình quản trị.
-- **Đảo lại:** ghi nguồn là `ADMIN` thay vì bỏ khóa.
+- **Choice:** agree with BE. Changing the CEFR level, IPA or audio drops the old source of exactly that field, and the new level is no longer an estimate. Sending the same value again keeps the source. Running the seed again does not overwrite a value an `ADMIN` edited.
+- **Why:** keeping the old source would be wrong credit. When the value has not changed, nobody has confirmed it.
+- **Limit:** the API has no way to confirm that an estimated level is right. Not needed yet, because there is no admin screen.
+- **To reverse:** record the source as `ADMIN` instead of dropping the key.
 
-### D-60. Các thay đổi khác của BE có được nhận không?
+### D-60. Are BE's other changes accepted?
 
-| Thay đổi | Kết luận |
+| Change | Verdict |
 | --- | --- |
-| `/due` trả `cefrLevel` cùng `cefrLevelEstimated` | Đồng ý. Có nhãn ước lượng mà thiếu cấp thì không dùng được; hợp đồng trước đây ghi thiếu |
-| Unique trên `term` thay bằng `uq_words_term_lower` | Đồng ý. Index mới chặn cả trùng y hệt lẫn trùng khác hoa thường, nên ràng buộc cũ thừa |
-| Image Docker cần thư mục `migrations` | Đồng ý giao trong BASE-03, nhưng chỉ chép thư mục thì chưa chạy được: image không có `ts-node`. AC đã bổ sung |
+| `/due` returns `cefrLevel` with `cefrLevelEstimated` | Agreed. An estimate label without the level is useless; the contract had left it out |
+| The unique constraint on `term` replaced by `uq_words_term_lower` | Agreed. The new index blocks both exact duplicates and those that differ by case, so the old constraint is not needed |
+| The Docker image needs the `migrations` folder | Agreed, assigned to BASE-03, but copying the folder is not enough to run it: the image has no `ts-node`. AC added |
 
-- **Container có tự chạy migration không:** không. Nhiều bản chạy cùng lúc hoặc file lỗi sẽ làm app không lên; người deploy chạy một lệnh riêng trước.
-- **Đảo lại:** thêm bước migration vào lệnh khởi động của container.
+- **Does the container run migrations by itself?** No. Several copies starting together, or a failing file, would stop the app from starting; whoever deploys runs a separate command first.
+- **To reverse:** add the migration step to the container's start command.
 
-### D-67. BUG-04 lọc chủ đề ở đâu?
+### D-67. Where does BUG-04 filter by topic?
 
-- **Chọn:** thêm `topic` vào `/due`, cùng cách nhận mã hoặc tên như API từ trong thư mục. FE bỏ bước lọc lại trong phiên học.
-- **Vì sao:** chỉ thêm trường chủ đề rồi lọc ở FE thì vẫn thiếu từ khi thư mục có hơn 500 thẻ. Có hai nơi lọc bằng hai kiểu giá trị là nguyên nhân gốc.
-- **Đảo lại:** `topic` là tham số tùy chọn, bỏ đi không ảnh hưởng nơi gọi khác.
+- **Choice:** add `topic` to `/due`, accepting an id or name like the folder word API. FE drops its second filter in the study session.
+- **Why:** adding only a topic field and filtering in FE would still miss words when a folder has more than 500 cards. Two places filtering by two kinds of value is the root cause.
+- **To reverse:** `topic` is optional; removing it does not affect other callers.
 
-## Bảng xếp hạng, huy hiệu, hoạt động
+## Leaderboard, badges, activity
 
-### D-61. Xếp hạng theo XP nào?
+### D-61. Which XP decides the ranking?
 
-- **Chọn:** XP đã kiếm, không phải XP còn lại. Thêm cột `totalXpEarned`; huy hiệu XP cũng dùng cột này.
-- **Vì sao:** mua lượt đóng băng tốn 500 XP. Xếp theo XP còn lại thì người mua bị tụt hạng và có thể không bao giờ đạt huy hiệu 1.000 XP dù đã kiếm đủ.
-- **Đảo lại:** đổi cột dùng để xếp hạng; `totalPoints` không bị đụng tới.
+- **Choice:** XP earned, not XP left. Add a column `totalXpEarned`; XP badges use it too.
+- **Why:** a streak freeze costs 500 XP. Ranking by XP left would lower people who buy one, and they might never reach the 1,000 XP badge although they earned enough.
+- **To reverse:** change the column used for ranking; `totalPoints` is not touched.
 
-### D-62. "Tuần" tính thế nào, bằng điểm thì sao?
+### D-62. How is a "week" counted, and what about ties?
 
-- **Chọn:** từ 0 giờ thứ Hai, theo ngày của máy chủ như tổng quan. Bằng XP thì cùng hạng, hạng sau bị bỏ qua (1, 1, 3); không dùng chuỗi ngày để phân định. Người có 0 XP không có hạng.
-- **Vì sao:** chuỗi ngày lưu trong DB có thể đã cũ, dùng để xếp hạng sẽ sai. Nếu máy chủ chạy giờ UTC thì tuần bắt đầu lúc 7 giờ sáng thứ Hai ở Việt Nam; chấp nhận để khớp với các số liệu khác.
-- **Đảo lại:** sửa hàm tính ngày dùng chung.
+- **Choice:** from 00:00 on Monday, by the server's day, as in the overview. Equal XP shares a rank and the next one is skipped (1, 1, 3); the streak does not break ties. People with 0 XP have no rank.
+- **Why:** the streak stored in the DB may be out of date, so ranking by it would be wrong. If the server runs in UTC, the week starts at 7 a.m. on Monday in Vietnam; accepted so that it matches the other numbers.
+- **To reverse:** change the shared date function.
 
-### D-63. Người khác thấy gì của tôi trên bảng xếp hạng? (chờ chủ xác nhận)
+### D-63. What do others see of me on the leaderboard? (owner must confirm)
 
-- **Chọn:** tên, ảnh đại diện, hạng và XP. Không có email; chưa đặt tên thì hiện "Người học". Form hồ sơ có dòng báo trước điều này. Chưa có tùy chọn ẩn.
-- **Vì sao:** bảng xếp hạng cần tên để có nghĩa, và người dùng tự đổi được tên. Tên của tài khoản Google được lấy tự động khi đăng ký, nên phải báo cho họ biết.
-- **Đảo lại:** thêm tùy chọn ẩn, hoặc chỉ hiện "Người học" cho mọi người trừ chính mình.
+- **Choice:** name, avatar, rank and XP. No email; without a name, "Learner" is shown. The profile form has a line saying this in advance. There is no option to hide yet.
+- **Why:** a leaderboard needs names to mean anything, and users can change their name. The name of a Google account is taken automatically at sign-up, so people must be told.
+- **To reverse:** add an option to hide, or show "Learner" for everyone except oneself.
 
-### D-64. Hoạt động gần đây hiện từng dòng hay gộp?
+### D-64. Is recent activity shown line by line or grouped?
 
-- **Chọn:** gộp theo ngày và loại, gộp ở backend.
-- **Vì sao:** mỗi thẻ ôn là một dòng, nên một phiên 20 thẻ chiếm hết trang đầu. Gộp ở FE thì phân trang sai.
-- **Đảo lại:** thêm API chi tiết theo ngày; dữ liệu gốc vẫn còn.
+- **Choice:** grouped by day and type, in the backend.
+- **Why:** each reviewed card is one line, so a session of 20 cards fills the first page. Grouping in FE would break the paging.
+- **To reverse:** add a detail API per day; the original data is still there.
 
-### D-65. Đặt ba phần này ở đâu?
+### D-65. Where do these three parts go?
 
-- **Chọn:** trang riêng "Thành tích" tại `/achievements`, ba tab.
-- **Vì sao:** UI-04 đang rút tổng quan về một việc chính; thêm ba khối vào đó là đi ngược lại. Trang riêng cũng không phải chờ UI-04.
-- **Đảo lại:** đưa từng tab vào tổng quan; hook và API dùng lại được.
+- **Choice:** a separate "Achievements" page at `/achievements`, with three tabs.
+- **Why:** UI-04 is reducing the overview to one main task; adding three blocks there would go against it. A separate page also does not wait for UI-04.
+- **To reverse:** move each tab into the overview; the hooks and APIs can be reused.
 
-### D-66. Huy hiệu nào được hiện?
+### D-66. Which badges are shown?
 
-- **Chọn:** sáu huy hiệu có điều kiện mở khóa trong code, kèm tiến độ. Đã đạt thì không mất. Bỏ `GRAMMAR_MASTER` và `VOCAB_NOVICE`.
-- **Vì sao:** hai huy hiệu đó không ai đạt được; ngữ pháp không thuộc phạm vi đợt này. Chưa hiện ngày đạt vì chưa lưu.
-- **Đảo lại:** thêm một điều kiện vào danh sách trong domain và một dòng dữ liệu huy hiệu.
+- **Choice:** the six badges whose unlock condition is in the code, with progress. Once earned, a badge is not lost. `GRAMMAR_MASTER` and `VOCAB_NOVICE` are dropped.
+- **Why:** nobody can earn those two; grammar is outside this phase. The date earned is not shown because it is not stored yet.
+- **To reverse:** add a condition to the list in the domain and a row of badge data.
 
-## Đối chiếu lỗi QA
+## Decisions from QA bugs
 
-### D-68. Đăng nhập ở local khi không có dịch vụ email thì sao?
+### D-68. How do people sign in locally without an email service?
 
-- **Chọn:** chỉ khi `NODE_ENV=development` và không đặt `RESEND_API_KEY`, mã đăng nhập được ghi ra log của server. Môi trường khác bắt buộc có key. Gửi lỗi thì API trả 503 thay cho báo thành công.
-- **Vì sao:** sau khi sửa BUG-06, máy không có key sẽ không đăng nhập được, nên không ai làm trọn README.
-- **Đảo lại:** bỏ nhánh ghi log; người chạy local phải tự có key.
+- **Choice:** only when `NODE_ENV=development` and `RESEND_API_KEY` is not set, the sign-in code is written to the server log. Other environments must have the key. When sending fails, the API answers 503 instead of reporting success.
+- **Why:** after BUG-06 is fixed, a machine without a key could not sign in, so nobody could complete the README.
+- **To reverse:** remove the logging branch; anyone running locally must have a key.
 
-### D-70. Đo "Hay sai" thế nào?
+### D-70. How is "Often missed" measured?
 
-- **Chọn (đổi ngày 2026-12-24):** đếm từ nhật ký ôn của thuật toán mới, không thêm cột đếm.
-- **Vì sao:** độ thuộc thấp có thể chỉ vì từ còn mới. Dữ liệu cũ không khôi phục được số lần sai.
-- **Đảo lại:** bỏ thẻ "Hay sai".
+- **Choice (changed on 2026-12-24):** counted from the review log of the new algorithm, without a counter column.
+- **Why:** a low mastery score may only mean the word is new. The number of wrong answers cannot be recovered from old data.
+- **To reverse:** remove the "Often missed" card.
 
-### D-71. Ảnh bìa thư mục tự tạo lấy từ đâu?
+### D-71. Where do the covers of folders users create come from?
 
-- **Chọn:** app tự vẽ từ mã thư mục, không gọi dịch vụ ngoài (IMG-05).
-- **Vì sao:** hiện mã thư mục bị gửi tới dicebear.com và mất ảnh khi ngắt mạng ngoài.
-- **Đảo lại:** không nên đảo.
+- **Choice:** the app draws them from the folder id, with no outside service (IMG-05).
+- **Why:** today the folder id is sent to dicebear.com, and the image is lost when the outside network is cut.
+- **To reverse:** should not be reversed.
 
-### D-72. Khi có hai BE hoặc hai FE thì chia thế nào?
+### D-72. How is work split between two BE or two FE developers?
 
-- **Chọn:** BE chia theo context, FE chia theo loại việc. FE 1 giữ giao diện chung và uikit; FE 2 làm phần logic và trang mới. BE 1 giữ `vocabulary`; BE 2 giữ `iam`, `notification`, `progress`, `material` và phần nền. Chi tiết trong `backlog.md`.
-- **Vì sao:** việc còn lại của BE 1 đều nằm trong `vocabulary`, nên hai người gần như không chung file. Xung đột còn lại là số migration, đã giữ trước. Các mục UI nối tiếp nhau trên cùng file nên không tách cho hai FE được.
-- **Đảo lại:** giao lại các mục cho một người theo đúng thứ tự đó.
+- **Choice:** BE by context, FE by kind of work. FE 1 keeps the shared interface and uikit; FE 2 does logic and new pages. BE 1 keeps `vocabulary`; BE 2 keeps `iam`, `notification`, `progress`, `material` and the foundation. Details in `backlog.md`.
+- **Why:** all the work left for BE 1 is in `vocabulary`, so the two hardly share files. What can still conflict is migration numbers, which are reserved. The UI items follow each other in the same files, so they cannot be split between two FE developers.
+- **To reverse:** give the items back to one person in the same order.
 
-### D-85. Từ vựng nhập thế nào là hợp lệ? (BUG-13)
+### D-85. What is a valid word entry? (BUG-13)
 
-- **Chọn:** cắt khoảng trắng hai đầu, gộp nhiều khoảng trắng ở giữa thành một, rồi mới kiểm. Dài 1 đến 100 ký tự. Kiểm trùng trên giá trị đã làm sạch.
-- **Vì sao:** `uq_words_term_lower` chỉ bỏ qua hoa thường nên không thấy khoảng trắng thừa. 100 ký tự đủ cho cụm từ, và đủ ngắn để không vỡ giao diện.
-- **Đảo lại:** đổi hằng số trong DTO.
+- **Choice:** trim both ends, merge several spaces in the middle into one, then check. 1 to 100 characters. Duplicates are checked on the cleaned value.
+- **Why:** `uq_words_term_lower` ignores only case, so it does not see extra spaces. 100 characters are enough for phrases and short enough not to break the interface.
+- **To reverse:** change the constants in the DTO.
 
-## Mặc định kỹ thuật
+## Technical defaults
 
-BA đồng ý với các mặc định ở cuối `projects/lumen.md`.
+BA agrees with the defaults at the end of `projects/lumen.md`.
 
-| Mã | Chọn | Vì sao | Đảo lại |
+| Id | Choice | Why | To reverse |
 | --- | --- | --- | --- |
-| D-20 | Hook trả dữ liệu đã bóc; service trả `BaseResponse` | Component không phải biết cấu trúc phản hồi | Đổi từng hook |
-| D-21 | `useRouter` lấy từ `@/shared/i18n/routing` | Giữ đúng ngôn ngữ khi chuyển trang | Đổi import |
-| D-22 | Mapper FE mới nhận `raw: any` như code đang có; không sửa hàng loạt. Ngoại lệ này không áp dụng cho backend | Theo mẫu sẵn có, giảm thay đổi ngoài phạm vi | Lập mục dọn kiểu riêng |
-| D-23 | DTO phản hồi mới theo kiểu của context chứa nó | Mỗi context đang nhất quán nội bộ | Lập mục chuẩn hóa riêng |
-| D-24 | Handler `progress` mới đi qua port và repository | Đúng DDD của dự án | Không nên đảo |
-| D-25 | Local: FE 3000, BE 8080 | Khớp cả hai file env mẫu, tránh trùng cổng | Sửa env mẫu và README |
-| D-26 | Thêm lệnh `db:up` | README đã hướng dẫn lệnh này nhưng chưa có | Sửa README thay cho thêm lệnh |
-| D-27 | Token trả trong body, gửi bằng Bearer. Backend không đọc token từ cookie (`D-58`) | Đổi sang cookie ảnh hưởng toàn bộ đăng nhập | Lập mục bảo mật riêng |
-| D-28 | Không chạy migration, seed hay deploy lên production | Chủ yêu cầu chỉ làm local | Chủ tự duyệt và chạy |
+| D-20 | Hooks return unwrapped data; services return `BaseResponse` | Components need not know the response structure | Change hook by hook |
+| D-21 | `useRouter` comes from `@/shared/i18n/routing` | Keeps the language when changing pages | Change the import |
+| D-22 | New FE mappers take `raw: any` like the existing code; no bulk change. This exception does not apply to the backend | Follows the existing pattern and limits changes outside the scope | Make a separate item to clean up types |
+| D-23 | New response DTOs follow the style of their context | Each context is consistent within itself | Make a separate item to standardise |
+| D-24 | New `progress` handlers go through a port and repository | It is the project's DDD | Should not be reversed |
+| D-25 | Local: FE 3000, BE 8080 | Matches both sample env files and avoids a port clash | Change the sample env files and README |
+| D-26 | Add the command `db:up` | The README tells people to use it but it did not exist | Change the README instead of adding the command |
+| D-27 | Tokens are returned in the body and sent as Bearer. The backend does not read tokens from cookies (`D-58`) | Moving to cookies affects all of sign-in | Make a separate security item |
+| D-28 | No migration, seed or deployment on production | The owner asked for local work only | The owner approves and runs it |
