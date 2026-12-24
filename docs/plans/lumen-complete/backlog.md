@@ -429,7 +429,8 @@ The owner allows the team to make its own images. Decision: `D-34`.
 - When looking at the trial, then it has 8 topics, 10 concrete words and 2 empty states, in one style, clear at 64 px and suited to light and dark backgrounds.
 - When QA looks at the 20 images, then at least 18 pass; each failed image has a reason. Otherwise the prompt is adjusted and the trial repeated before running a batch.
 
-**IMG-02** (6 folder covers: passed by QA; topic images not checked yet)
+**IMG-02** (6 folder covers and all 35 topic images passed by QA on a mockup: round frames of 96, 64 and 40 px, light and dark. `describing`, `objects` and `grammar` are getting small corrections. Still to do: look at them in the app once they are in the repo)
+- When a topic image is shown anywhere, then the topic name is visible as text next to it, at every width. The images for `states`, `qualities`, `adverbs`, `common` and `grammar` cannot be understood without the name.
 - When opening the topic grid and the system folder grid, then every tile has an image that fits its content.
 - When searching the vocabulary seed configuration, then no Unsplash, Pixabay or Cloudinary URL remains: 98 URLs in `ngsl-datasets.config.ts` and 4 in `ngsl-seeder.service.ts`.
 
