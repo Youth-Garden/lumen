@@ -114,4 +114,9 @@ BE keeps the controller test (AC-207) and integration tests for AC-205, 206, 218
 ## Questions for BA
 
 1. AC-213 says refresh on a locked account gives 403 `AUTH_ACCOUNT_LOCKED`, but locking also deletes the sessions. With no session, should refresh give 403 or 401?
+
+   **Answer (BA-2):** 401 `AUTH_INVALID_CREDENTIALS`, always. Locking deletes the sessions, so refresh sees a token without a session and does not look further. Only sign-in gives 403 `AUTH_ACCOUNT_LOCKED`. If refresh and lock run at the same moment, a session may be left, but using it still gives 401. For that race, check that access is refused, not that no session row exists. `spec-rbac.md` and AC-213 are corrected.
+
 2. Should a refused request by a locked staff member be written to the server log like a missing permission?
+
+   **Answer (BA-2):** No. The request stops at 401 before permissions are checked, so there is no missing permission to record, and open tabs would fill the log. The lock itself is already in the audit log. Check that such a request adds no audit row and no missing-permission line. `spec-rbac.md`, "Audit log", now says so.

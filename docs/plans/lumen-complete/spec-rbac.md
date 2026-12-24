@@ -117,7 +117,7 @@ Every HTTP handler has **exactly one** of:
 
 - The access token no longer carries a role. For each request with a valid token, the backend reads account state and permissions from the database in **one query**, without a cache.
 - Assigning, removing or editing a role takes effect on the **next request**, in every session and device, without signing in again. A request that already passed the guard finishes, except the commands under "Preventing privilege escalation", which check again inside their transaction.
-- Locking an account: the next request answers 401 and all sessions of that person are deleted, so the token cannot be refreshed.
+- Locking an account: the next request answers 401 and all sessions of that person are deleted, so the token cannot be refreshed: refresh answers 401 `AUTH_INVALID_CREDENTIALS`, like any other token without a session. If a refresh runs at the same moment as the lock and leaves a new session behind, the lock check still refuses that session with the same 401.
 - Old tokens that still contain `role` work until they expire; the field is ignored.
 - The admin app reloads permissions when it opens, when the tab regains focus and after a 403.
 
@@ -285,7 +285,7 @@ The command prints the database host and name before writing, never the connecti
 - **Never recorded:** email, phone, full name, avatar, IP, sign-in codes, tokens, secrets. When a learner's field changes, record only `{ "fullName": "[changed]" }`.
 - **Bulk:** one row per target, sharing `batchId`.
 - **Retention:** nothing is deleted automatically in this phase.
-- A request refused for lack of permission goes to the server log only: user id, endpoint, missing permission.
+- A request refused for lack of permission (403) goes to the server log only: user id, endpoint, missing permission. A request refused with 401, including from a locked account, is not logged this way: it stops before permissions are checked.
 
 ## API contract
 
@@ -300,7 +300,8 @@ Conventions are in `api-contract.md`. Common errors added for every API:
 ### Changes to existing APIs
 
 - `GET /api/iam/me`, `PUT /api/iam/profile` and `user` in sign-in responses: **remove `role`**.
-- `POST /api/iam/login`, `google-login`, `refresh`: add 403 `AUTH_ACCOUNT_LOCKED`. `login` returns it only after the code is correct, so strangers cannot probe account state.
+- `POST /api/iam/login`, `google-login`: add 403 `AUTH_ACCOUNT_LOCKED`. `login` returns it only after the code is correct, so strangers cannot probe account state.
+- `POST /api/iam/refresh`: a locked account answers 401 `AUTH_INVALID_CREDENTIALS`. The person returns to the sign-in page and learns the reason when signing in again.
 - `POST /api/iam/google-login`: a token not issued for `GOOGLE_CLIENT_ID`, or an unverified email, answers 401 `AUTH_INVALID_CREDENTIALS`. The email is lower-cased before looking up the account.
 
 ### GET /api/iam/me/access
@@ -397,7 +398,7 @@ Conventions are in `api-contract.md`. Common errors added for every API:
 - AC-210: When a Content member calls the word update API, then it works; the delete API answers 403. CS and Marketing members get 403 on both.
 - AC-211: When a person has two roles, then they can use the permissions of both.
 - AC-212: When an admin removes Content from a person with an open session, then that person's next word edit answers 403 without signing in again; once reassigned, the next request works.
-- AC-213: When a person has a `lockedAt` value, then every signed-in request answers 401, and sign-in and refresh answer 403 `AUTH_ACCOUNT_LOCKED`; a wrong code still only says the code is wrong.
+- AC-213: When a person has a `lockedAt` value, then every signed-in request and refresh answer 401, and sign-in answers 403 `AUTH_ACCOUNT_LOCKED`; a wrong code still only says the code is wrong.
 - AC-214: When an account has `deleted_at`, then it cannot sign in and its old token stops working.
 - AC-215: When the catalog gains a permission, then admins have it at once, without a migration.
 - AC-216: When a stored role contains a code that is no longer in the catalog, then the code is ignored without an error.
