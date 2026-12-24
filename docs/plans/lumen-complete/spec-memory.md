@@ -345,7 +345,7 @@ There is no review history, so the exact FSRS state cannot be known. The library
 - AC-188: When a review was just graded, then "Undo" is available until the next word is graded and returns the word to the session.
 - AC-189: When the daily limit is reached or new words are paused because of overdue reviews, then the app says which, and offers "Study more".
 - AC-190: When opening study settings, then the learner can change both limits and the time zone mode; errors appear under the field.
-- AC-191: When looking at the app in both languages, then no text mentions "temporary memory", 6 correct answers, or fixed intervals per level.
+- AC-191: When looking at the app in both languages, then no text mentions "temporary memory", 6 correct answers, or fixed intervals. The plant dialog (`intervalNote` in `vi.json` and `en.json` says 2 hours to 5 days) explains the new levels.
 
 ## How QA checks the algorithm (MEM-06)
 

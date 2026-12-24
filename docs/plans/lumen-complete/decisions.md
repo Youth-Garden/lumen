@@ -216,6 +216,26 @@ Full rules: `spec-memory.md`.
 - **Why:** training parameters later needs the full history.
 - **To reverse:** add a cleanup job.
 
+## Learner experience
+
+### D-86. How are learners reminded?
+
+- **Choice:** in the app and by email, at an hour the learner picks, only when there is something to review. Email is off until the learner turns it on. No browser push in this phase.
+- **Why:** email sending already exists. Push needs keys and a subscription store, and on iPhone it works only after installing the app.
+- **To reverse:** add push as a third channel; the schedule is shared.
+
+### D-87. What happens when a learner deletes the account?
+
+- **Choice:** the learner confirms with a new email code. Personal data, private folders, memory states, review log, activity and sessions are deleted at once and cannot be restored. Words and system folders stay. Admin audit entries stay without personal data. The last active admin cannot delete their account.
+- **Why:** the owner asked for deletion of personal data. A waiting period would keep data the person asked to remove.
+- **To reverse:** add a waiting period before deletion.
+
+### D-88. Who writes the terms and privacy pages? (owner must confirm)
+
+- **Choice:** BA drafts them from what the app really stores and sends. They are marked as a draft until the owner approves.
+- **Why:** they are legal commitments made in the owner's name.
+- **To reverse:** replace the text.
+
 ## Dữ liệu mẫu
 
 ### D-18. Seed có được xóa dữ liệu cũ không?

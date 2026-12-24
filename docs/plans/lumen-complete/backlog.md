@@ -247,7 +247,7 @@ ENG-BE-03b, `CTX/vocabulary`:
 | MEM-01 | Thêm `ts-fsrs`, bảng trạng thái và nhật ký, lớp tính lịch, bộ so với thư viện gốc | BE | Không | `CTX/vocabulary/domain`, `CTX/vocabulary/infrastructure/entities`, `backend/migrations`, `backend/package.json` | sẵn sàng · BE 1 |
 | MEM-02 | API hàng đợi ôn, ghi kết quả, hoàn tác, đặt lại, giới hạn ngày; thay mọi truy vấn cấp độ cũ | BE | MEM-01, MEM-04, FEAT-09 | `CTX/vocabulary` | chờ · BE 1 |
 | MEM-03 | Lệnh chuyển tiến độ cũ và lệnh quay lại | BE | MEM-01 | `CTX/vocabulary`, `BE/scripts` | chờ · BE 1 |
-| MEM-04 | Múi giờ của người dùng; ngày học, chuỗi ngày, bản đồ theo múi giờ đó | BE | FEAT-04 | `CTX/iam`, `CTX/progress`, `BE/shared/utils`, `backend/migrations` | sẵn sàng · BE 2 |
+| MEM-04 | Múi giờ của người dùng; ngày học, chuỗi ngày, bản đồ theo múi giờ đó | BE | FEAT-04, RBAC-BE-02 (cùng sửa `iam_users`) | `CTX/iam`, `CTX/progress`, `BE/shared/utils`, `backend/migrations` | chờ · BE 2 |
 | MEM-05 | Phiên học theo mức đánh giá, gửi lại khi mất mạng, hoàn tác, cài đặt giới hạn ngày; bỏ phần tính cấp độ ở FE | UI, FE | MEM-02 | `WEB/features/study`, `WEB/services/study`, `WEB/features/vocabulary`, `WEB/features/settings` | chờ · FE 2 |
 | MEM-06 | Kiểm độc lập thuật toán, chuyển dữ liệu, nửa đêm, múi giờ | QA | MEM-02, MEM-03 | Báo cáo QA | chờ |
 | RBAC-01 | Đặc tả quyền, vai, nhật ký thao tác | BA-2 | Không | `spec-rbac.md` | xong (`0217859`) |
@@ -273,6 +273,37 @@ AC theo mục:
 | RBAC-BE-01 đến RBAC-FE-01 | AC-200 đến AC-246 trong `spec-rbac.md` |
 
 MEM-02 và MEM-05 gộp cùng lúc, vì API cũ bị bỏ không giữ bí danh. MEM-02 thêm endpoint mới nên phải khai quyền theo `spec-rbac.md` nếu RBAC-BE-02 đã gộp trước.
+
+### Learner experience
+
+The loop the owner asked for: sign up, get started, choose a goal, study, review on time, see progress, get reminded, manage the profile, export and delete personal data. Checked against the code at frontend `ed15d75` and backend `41218bf`:
+
+| Step | Today | Missing | Item |
+| --- | --- | --- | --- |
+| Sign up | Works; the first sign-in creates the account | Terms and privacy pages. Only the labels exist | EXP-06 |
+| Get started | Only a language choice | Level, word set, daily goal, first session | EXP-01 |
+| Choose a goal | Daily minutes, in the overview and settings | Daily word limits, time zone | MEM-05 |
+| Study and review | Works with the old rules | FSRS, undo, no loss when offline | MEM-05 |
+| See progress | Overview, streak, heatmap | Leaderboard and badges; upcoming reviews | FEAT-05, EXP-05 |
+| Get reminded | Nothing sends reminders. A message key promises browser notifications | Reminder settings, scheduler, email | EXP-02 |
+| Profile | Name, photo, phone | Signed-in devices: the API exists, no screen | EXP-04 |
+| Personal data | Nothing | Export and account deletion | EXP-03 |
+| Get help | A short dialog about plants, with the old intervals | Learner guide, guides for each admin role, a way to report a wrong word or ask for help | EXP-07, EXP-08 |
+| Phone | Broken at 375 px | UI-08, then a full check of the loop | UI-08, EXP-09 |
+
+| Id | Work | Role | Depends on | Status |
+| --- | --- | --- | --- | --- |
+| EXP-01 | Getting started: language, level, word set, daily goal, then the first session. Every step after language can be skipped | UI, FE, BE | MEM-05, SEED-05, UI-08 | outline |
+| EXP-02 | Study reminders: learner's hour and days, in the app and by email, one-click unsubscribe (`D-86`) | BE, FE | MEM-04, BUG-06 | outline |
+| EXP-03 | Export personal data; delete the account (`D-87`) | BE, FE | MEM-02, RBAC-BE-02 | outline |
+| EXP-04 | Signed-in devices: view and sign out | BE, FE | RBAC-BE-02 | outline |
+| EXP-05 | Upcoming reviews for the next 7 days in the overview | BE, FE | MEM-02, UI-04 | outline |
+| EXP-06 | Terms and privacy pages in both languages, linked from sign-in and settings (`D-88`) | BA, FE | EXP-03 | outline |
+| EXP-07 | Report a wrong word; contact support. Received in the admin app | BE, FE | `spec-admin.md` | outline |
+| EXP-08 | Guides: one for learners inside the app, one per admin role | BA, FE | MEM-05, ADMIN-03 | outline |
+| EXP-09 | QA runs the whole loop with a new account, 375 px and 1440 px, both languages | QA | All above | waiting |
+
+"Outline" means the spec is not written yet, so developers do not start. Specs come after RBAC, MEM and admin Content. Order: EXP-03, EXP-01, EXP-02, then the rest.
 
 ## P2. Tính năng dở dang
 
@@ -558,7 +589,7 @@ Chủ cho phép thêm người khi máy đủ tài nguyên. BE 2 làm ở worktr
 
 | Thứ tự | Việc của BE 2 | File được sửa | Lưu ý |
 | --- | --- | --- | --- |
-| 1 | ENG-BE-03a, BUG-06. Sau đó RBAC-BE-01 đến RBAC-BE-04, rồi MEM-04, chen trước các dòng dưới | `CTX/iam`, `CTX/notification`, `BE/shared/infrastructure/mail`, `BE/shared/infrastructure/config` | Cùng luồng gửi mã nên một người làm |
+| 1 | ENG-BE-03a, BUG-06. Sau đó RBAC-BE-01 → RBAC-BE-02 → MEM-04 → RBAC-BE-03 → RBAC-BE-04, chen trước các dòng dưới | `CTX/iam`, `CTX/notification`, `BE/shared/infrastructure/mail`, `BE/shared/infrastructure/config` | Cùng luồng gửi mã nên một người làm |
 | 2 | BUG-02 | `BE/shared/infrastructure/database/migrations` | Không sửa file SQL đã có |
 | 3 | BASE-03 | README, file env mẫu, `backend/Dockerfile`, `validation.schema.ts` | Sửa cả repo gốc và README của `frontend` |
 | 4 | MEM-04 | `CTX/iam`, `CTX/progress`, `BE/shared/utils/date.util.ts`, migration `0005` | Múi giờ của người dùng; MEM-02 cần |
