@@ -248,6 +248,28 @@ Thứ tự ưu tiên khi có nhiều cờ: đặt lại, đã biết, nhớ tạ
 
 ---
 
+## Trường mới trong dữ liệu từ (SEED-02)
+
+Áp dụng cho `GET /api/vocabulary/words`, `GET /api/vocabulary/words/:id` và `GET /api/vocabulary/words/folders/:id/words`. `GET /api/vocabulary/words/due` chỉ nhận phần `definitions[]`.
+
+**Quyền, Request, Lỗi:** không đổi.
+
+**Response:** thêm các trường sau, không bỏ trường cũ.
+
+| Trường | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `definitions[].orderIndex` | integer | Từ 0; mảng đã xếp sẵn, phần tử đầu là nghĩa chính |
+| `definitions[].translationStatus` | enum | Trạng thái của `definition.vi` |
+| `definitions[].examples[].orderIndex` | integer | Từ 0; mảng đã xếp sẵn |
+| `definitions[].examples[].translationStatus` | enum | Trạng thái của `sentence.vi` |
+| `definitions[].examples[].attribution` | object hoặc null | `{ source, sourceRef, author, license }`, đều là string |
+
+- `translationStatus`: `SOURCED` (lấy từ nguồn có giấy phép), `AI_UNREVIEWED` (AI soạn, chưa có người duyệt), `HUMAN_REVIEWED` (người đã duyệt), hoặc `null` với dữ liệu cũ chưa rõ nguồn.
+- `definition.vi` là nghĩa ngắn, tối đa 60 ký tự; `definition.en` là câu định nghĩa tiếng Anh.
+- `cefrLevel`, IPA, URL âm thanh và ảnh đều có thể `null`. FE ẩn phần thiếu; thiếu âm thanh thì dùng giọng đọc của trình duyệt.
+
+---
+
 ## Thay đổi (ngày, lý do, ai cần cập nhật)
 
 | Ngày | Thay đổi | Lý do | Ai cập nhật |
@@ -260,3 +282,4 @@ Thứ tự ưu tiên khi có nhiều cờ: đặt lại, đã biết, nhớ tạ
 | 2026-12-24 | Thêm, sửa, xóa từ chung chỉ dành cho `ADMIN` | Người dùng thường đang xóa được kho từ | BE, QA |
 | 2026-12-24 | Bỏ hai đường dẫn không hoạt động | Code gây hiểu nhầm | BE, FE |
 | 2026-12-24 | `limit` tối đa 500 | Chưa có giới hạn | BE, FE, QA |
+| 2026-12-24 | Thêm thứ tự, trạng thái bản dịch và ghi công cho nghĩa, ví dụ | Dữ liệu mới có nhiều nghĩa và giấy phép buộc ghi tác giả | BE, DATA, FE, QA |

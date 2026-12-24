@@ -2,6 +2,8 @@
 
 Ngày chốt: 2026-12-24. Người chốt: BA, theo ủy quyền của chủ dự án khi chủ không theo dõi.
 
+Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc định do Research đề xuất. Đội vẫn làm theo các mục này cho đến khi chủ đổi. Chủ cũng nên xem lại `D-01` và `D-02`.
+
 ## Phạm vi
 
 ### D-01. Lumen "hoàn thành" gồm những gì?
@@ -14,7 +16,7 @@ Ngày chốt: 2026-12-24. Người chốt: BA, theo ủy quyền của chủ d�
 
 - **Chọn:** có, ở P2.
 - **Vì sao:** README gốc vẫn ghi đây là tính năng chính và backend vẫn còn API. Đây là quyết định dễ gây tranh cãi nhất, chủ nên xem lại khi quay về.
-- **Đảo lại:** bỏ FEAT-02, FEAT-03, SEED-03 và xóa mục này khỏi README. Quyết trước khi bắt đầu FEAT-02 thì không tốn công.
+- **Đảo lại:** bỏ FEAT-02, FEAT-03, SEED-07 và xóa mục này khỏi README. Quyết trước khi bắt đầu FEAT-02 thì không tốn công.
 
 ### D-03. Thứ tự ưu tiên?
 
@@ -114,15 +116,72 @@ Ngày chốt: 2026-12-24. Người chốt: BA, theo ủy quyền của chủ d�
 
 ### D-18. Seed có được xóa dữ liệu cũ không?
 
-- **Chọn:** không. Seed chỉ thêm hoặc cập nhật dữ liệu hệ thống và từ chối chạy ở production.
+- **Chọn:** không. Seed chỉ thêm hoặc cập nhật dữ liệu hệ thống và từ chối chạy ở production. Chạy lại không đổi người dùng, tiến độ hay flashcard. Cấm chạy bản seed hiện tại cho đến khi SEED-01 xong.
 - **Vì sao:** `seed.ts` hiện xóa toàn bộ người dùng và tiến độ.
 - **Đảo lại:** thêm lệnh xóa riêng chỉ cho local.
 
 ### D-19. Nội dung lấy từ đâu?
 
-- **Chọn:** chỉ dùng nguồn có giấy phép cho phép và ghi rõ nguồn. Dữ liệu cuối cùng lưu trong repo để dựng lại được, không tải lúc chạy. Nguồn cụ thể chờ báo cáo.
-- **Vì sao:** bản hiện tại tải từ web lúc chạy và dùng dịch vụ dịch, giọng đọc chưa rõ quyền sử dụng.
-- **Đảo lại:** đổi nguồn trong tài liệu dữ liệu rồi chạy lại seed.
+- **Chọn:** NGSL, CEFR-J, Octanove, Open English WordNet, CMUdict, Britfone, Tatoeba, và Wiktionary tiếng Anh cho phần nêu ở D-29. File nguồn được khóa phiên bản và checksum; seed đọc bộ dữ liệu trong repo, không gọi mạng.
+- **Không dùng:** audio gstatic, Google `gtx`, MyMemory, Oxford, TFLAT, audio Tatoeba.
+- **Vì sao:** các nguồn được chọn cho phép dùng thương mại; các nguồn bị loại không có giấy phép rõ hoặc cấm.
+- **Đảo lại:** đổi nguồn trong pipeline rồi dựng lại bộ dữ liệu.
+
+### D-29. Nghĩa tiếng Việt lấy từ đâu? (chờ chủ xác nhận)
+
+- **Chọn:** bản dịch Việt trong Wiktionary tiếng Anh; phần thiếu do AI soạn và gắn nhãn "AI, chưa có người duyệt". Không nạp FVDP hay Wiktionary tiếng Việt.
+- **Vì sao:** Wiktionary tiếng Việt phủ khoảng 98% nhưng lấy từ FVDP, nơi có ba tuyên bố giấy phép không khớp nhau. Wiktionary tiếng Anh chỉ phủ khoảng 61% trong mẫu 150 từ, nên phần AI soạn sẽ lớn.
+- **Đảo lại:** mỗi nghĩa có ghi nguồn, nên lọc và thay được mà không đụng tiến độ học.
+
+### D-30. Nhãn AI hiện ở đâu?
+
+- **Chọn:** lưu trong dữ liệu và hiện một dòng nhỏ ở chi tiết từ. Kiểm mẫu bởi worker khác không làm mất nhãn; chỉ người thật duyệt mới đổi được.
+- **Vì sao:** người học cần biết phần nào chưa được người duyệt.
+- **Đảo lại:** ẩn dòng chữ ở FE, vẫn giữ nhãn trong dữ liệu.
+
+### D-31. Bao nhiêu từ? (chờ chủ xác nhận)
+
+- **Chọn:** 5.693 từ của 6 bộ NGSL trước. Đạt kiểm mẫu mới mở lên khoảng 10.000. Phần mở rộng không chặn việc báo hoàn thành.
+- **Vì sao:** lỗi chính hiện nay là chất lượng, và công soạn nghĩa tăng theo số từ.
+- **Đảo lại:** đưa SEED-11 vào định nghĩa hoàn thành.
+
+### D-32. Khi thiếu dữ liệu thì làm gì?
+
+- **Chọn:** để trống và ghi vào danh sách thiếu. Không đoán URL, không chép IPA Mỹ sang Anh, không dùng câu khuôn mẫu.
+- **Vì sao:** đây là nguyên nhân của phần lớn nội dung sai hiện nay.
+- **Đảo lại:** không nên đảo.
+
+### D-33. Âm thanh lấy từ đâu?
+
+- **Chọn:** tự sinh bằng Kokoro cho cả hai giọng, giữ ở local. Từ chưa có file thì dùng giọng đọc của trình duyệt, vốn đã có trong app. Chưa tải lên R2.
+- **Vì sao:** giấy phép Apache 2.0 rõ ràng; tải lên dịch vụ ngoài vượt quá phạm vi local.
+- **Đảo lại:** chủ duyệt thì tải lên R2 và đổi URL. Nếu giọng Anh-Anh không đạt khi nghe thử, chỉ dùng giọng trình duyệt.
+
+### D-34. Ảnh minh họa thì sao?
+
+- **Chọn:** ảnh không bắt buộc. Không lấy thêm ảnh hàng loạt từ Pixabay hay Unsplash; từ không có ảnh hợp lệ thì để trống.
+- **Vì sao:** Pixabay cấm tải hàng loạt, Unsplash bắt buộc dùng URL gốc. Tài liệu cũ đặt mục tiêu 0 từ thiếu ảnh; quyết định này thay mục tiêu đó.
+- **Đảo lại:** chọn nguồn ảnh có giấy phép phù hợp rồi thêm mục vào backlog.
+
+### D-35. API key Pixabay viết cứng xử lý thế nào?
+
+- **Chọn:** chuyển sang biến môi trường. Không ghi giá trị ở bất kỳ đâu.
+- **Cần chủ làm:** thu hồi key cũ trên Pixabay, vì key vẫn còn trong lịch sử git.
+- **Đảo lại:** không nên đảo.
+
+### D-36. Có trang ghi nguồn không?
+
+- **Chọn:** có, mở từ Cài đặt. Đây là tính năng duy nhất không có trong tài liệu cũ.
+- **Vì sao:** các giấy phép được chọn bắt buộc ghi nguồn.
+- **Đảo lại:** chỉ bỏ được nếu bỏ các nguồn đó.
+
+## Giao diện
+
+### D-37. Thứ tự nâng giao diện? (chờ chủ xác nhận)
+
+- **Chọn:** sửa tương phản trước, sau đó mới tới bố cục. Màu nút chính (mục 1) và màu trạng thái (mục 3) nằm ở commit riêng, có ảnh trước và sau.
+- **Vì sao:** chữ trắng trên nút chính chỉ đạt 2,38:1, chuẩn cần 4,5:1. Hai mục này đổi diện mạo toàn app nên phải dễ xem lại và hoàn tác.
+- **Đảo lại:** revert đúng commit đó.
 
 ## Mặc định kỹ thuật
 
