@@ -155,7 +155,7 @@ After the first sign-in the learner sees four short steps on one page, `/start`,
 
 - The overview shows a small chart of the next 7 days, today first. Today includes overdue words. Each day has its number as text, not only a bar.
 - The chart counts words by their current due date. Reviews done meanwhile will add more; a line under the chart says "Based on what you have learned so far".
-- The main review card (UI-04) shows **how many reviews are offered today**: due words limited by what is left of the daily review limit. With a larger backlog, one line says "300 words are waiting. We spread them over the next days." This keeps the rule of one large number.
+- The main review card (UI-11) shows **how many reviews are offered today**: due words limited by what is left of the daily review limit. With a larger backlog, one line says "300 words are waiting. We spread them over the next days." This keeps the rule of one large number.
 - A learner with no started words sees the button to learn instead of an empty chart.
 
 - AC-423: When comparing with the study queue, then today's number equals `dueCount`, and each word is counted once even if it is in several folders.
@@ -420,7 +420,7 @@ All pages except `/terms`, `/privacy`, `/help` and the unsubscribe page need a s
 | `spec-memory.md`, "Daily limits" | New words below the learner's level come last (AC-417). BE 1 adds it to the queue with EXP-01 |
 | `api-contract.md`, study queue | No change in shape |
 | MEM-05 | Its settings dialog keeps the limits. EXP-10 replaces the content of the finished screen, not the session |
-| UI-04 | The large number becomes "offered today" (AC-426); the due and total numbers rule stays |
+| UI-11 | The large number becomes "offered today" (AC-426); the due and total numbers rule stays |
 | `D-86`, `D-87`, `D-88` | Followed. `D-87` is made precise by the deletion table |
 | Backlog outline of EXP-07 | "Contact support, received in the admin app" becomes an email link: see `D-162` |
 | `spec-admin.md` | `D-141` now uses the session id instead of `sessionsRevokedAt`; new screen `/vocabulary/reports` |
@@ -458,7 +458,7 @@ All pages except `/terms`, `/privacy`, `/help` and the unsubscribe page need a s
 | EXP-10 | End of session | UI, FE 2 | MEM-05, EXP-05-BE | `WEB/features/study` |
 | EXP-01-BE | `0014`, preferences, suggestions, onboarding, word order, language | BE 1; BE 2 for `CTX/iam` and `CTX/progress` | MEM-02, SEED-05 | `CTX/vocabulary`, `CTX/iam`, `CTX/progress` |
 | EXP-01-FE | `/start`, set in use from the server | UI, FE 2 | EXP-01-BE, MEM-05, UI-08 | `WEB/features/onboarding` (new), `WEB/features/vocabulary` |
-| EXP-05-FE | Chart and main card | FE 1 | EXP-05-BE, UI-04 | `WEB/features/dashboard` |
+| EXP-05-FE | Chart and main card | FE 1 | EXP-05-BE, UI-11 | `WEB/features/dashboard` |
 | EXP-04-BE | `0016`, session id, device APIs | BE 2 | RBAC-BE-02 | `CTX/iam`, `BE/shared/infrastructure/strategies` |
 | EXP-04-FE | Device list, one refresh across tabs | FE 2 | EXP-04-BE | `WEB/features/settings`, `core.service.ts` |
 | EXP-02-BE | `0017`, settings, job, email, unsubscribe | BE 2 | MEM-02, MEM-04, BUG-06, `0014` | `CTX/notification`, `BE/shared/infrastructure/mail` |
