@@ -66,7 +66,7 @@ Người vận hành kỹ thuật có thể truy cập trực tiếp cơ sở d�
 
 - **Google:** trang web tải mã đăng nhập từ Google trên mọi trang, nên Google nhận địa chỉ IP và thông tin trình duyệt của bạn, kể cả khi bạn đăng nhập bằng email. Khi bạn chọn đăng nhập bằng Google, Lumen nhận từ Google email, tên, ảnh đại diện và mã tài khoản. Xem [chính sách của Google](https://policies.google.com/privacy).
 - **Resend:** gửi email cho Lumen. Resend nhận địa chỉ email và nội dung thư. Thư chứa mã có thể có phần đứng trước @ trong email của bạn. Thư nhắc học chỉ có số từ cần ôn. Xem [chính sách của Resend](https://resend.com/legal/privacy-policy).
-- **[NHÀ CUNG CẤP LƯU TỆP]:** giữ bản sao ảnh đại diện lấy từ Google khi bạn tạo tài khoản. Ai có địa chỉ của ảnh đều mở được ảnh.
+- **[NHÀ CUNG CẤP LƯU TỆP]:** giữ bản sao ảnh đại diện lấy từ Google khi bạn tạo tài khoản. Ai có địa chỉ của ảnh đều mở được ảnh. Trình duyệt tải ảnh thẳng từ đây, nên bên này nhận địa chỉ IP của người xem.
 - **[NHÀ CUNG CẤP CƠ SỞ DỮ LIỆU]:** giữ dữ liệu nêu ở trên.
 - **[NHÀ CUNG CẤP BỘ NHỚ TẠM]:** giữ mã gửi qua email trong thời gian ngắn.
 - **[NHÀ CUNG CẤP MÁY CHỦ]:** chạy trang web và máy chủ của Lumen.
@@ -112,7 +112,7 @@ Các mục này ở lại trên thiết bị cho đến khi Lumen xóa hoặc b�
 
 Quản trị viên duy nhất đang hoạt động phải thêm một quản trị viên khác trước khi xóa tài khoản của mình.
 
-Với yêu cầu khác về dữ liệu cá nhân, hãy viết tới [EMAIL LIÊN HỆ].
+Nếu tài khoản của bạn đang bị khóa, hoặc bạn có yêu cầu khác về dữ liệu cá nhân, hãy viết tới [EMAIL LIÊN HỆ].
 
 ## Những gì còn lại sau khi xóa {#after-deletion}
 

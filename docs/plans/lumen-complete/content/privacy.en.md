@@ -66,7 +66,7 @@ Technical operators can access the database directly when they need to fix a fau
 
 - **Google:** the website loads Google's sign-in code on every page, so Google receives your IP address and browser information, even if you sign in by email. When you choose to sign in with Google, Lumen receives your email, name, picture and account ID from Google. See [Google's policy](https://policies.google.com/privacy).
 - **Resend:** sends Lumen's emails. Resend receives the email address and the message. A message with a code may contain the part of your email address before the @. A study reminder contains only the number of words to review. See [Resend's policy](https://resend.com/legal/privacy-policy).
-- **[FILE STORAGE PROVIDER]:** keeps the copy of your Google picture made when you create the account. Anyone who has the picture's address can open it.
+- **[FILE STORAGE PROVIDER]:** keeps the copy of your Google picture made when you create the account. Anyone who has the picture's address can open it. Browsers load the picture directly from this provider, so it receives the viewer's IP address.
 - **[DATABASE PROVIDER]:** keeps the data listed above.
 - **[TEMPORARY STORAGE PROVIDER]:** keeps the codes sent by email for a short time.
 - **[HOSTING PROVIDER]:** runs Lumen's website and server.
@@ -112,7 +112,7 @@ These stay on the device until Lumen removes them or you clear the site's data i
 
 The only active admin must add another admin before deleting their own account.
 
-For any other request about personal data, write to [CONTACT EMAIL].
+If your account is locked, or you have any other request about personal data, write to [CONTACT EMAIL].
 
 ## What remains after deletion {#after-deletion}
 
