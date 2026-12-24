@@ -92,10 +92,10 @@ One main button, chosen by the first matching row:
 
 | Situation | Main button | Second |
 | --- | --- | --- |
-| More due words can be offered today | Review more | Finish |
-| New words can still be offered today | Learn more, up to 5 words | Finish |
-| Every word in the set has been started | Choose another set | Finish |
-| Otherwise | Finish | Study more, as in AC-189 |
+| More due words can be offered today | Review more | Done |
+| New words can still be offered today | Learn more, up to 5 words | Done |
+| Every word in the set has been started | Choose another folder | Done |
+| Otherwise | Done | Study more, as in AC-189 |
 
 After the **first session ever**, one line below invites the learner to set a reminder (when EXP-02 is in). It does not appear again once used or dismissed.
 
@@ -105,7 +105,7 @@ After the **first session ever**, one line below invites the learner to set a re
 - AC-407: When words are due tomorrow, then the number equals the forecast for tomorrow; when none are due within 7 days, the line is absent.
 - AC-408: When each row of the button table applies, then its button appears and leads to a session or screen that is not empty.
 - AC-409: When results are still waiting to be sent, then the screen says so and shows neither the return line nor server totals that would be out of date.
-- AC-410: When the forecast or progress request fails, then the counts and the Finish button still work.
+- AC-410: When the forecast or progress request fails, then the counts and the Done button still work.
 
 ## EXP-01. Getting started
 
@@ -114,7 +114,7 @@ After the first sign-in the learner sees four short steps on one page, `/start`,
 | Step | Question | Default | Stored as |
 | --- | --- | --- | --- |
 | 1 | "How much English do you know?" A1 to C2 with one plain sentence each, or "Not sure" | Not sure | `level` |
-| 2 | "What do you want to learn?" Up to 3 suggested sets, and "See all sets" | First suggestion | `currentFolderId` |
+| 2 | "What do you want to learn?" Up to 3 suggested sets, and "See all folders" | First suggestion | `currentFolderId` |
 | 3 | "How much a day?" Four choices below | Normal | `newPerDay` and daily goal |
 | 4 | Summary and the button "Learn your first 5 words" | — | `onboardedAt` |
 
@@ -127,12 +127,7 @@ After the first sign-in the learner sees four short steps on one page, `/start`,
 
 - The review limit is set together with the choice: 10 times the new words, at least 100, so 100, 100, 200 and 300. With a fixed 100, the two larger choices would hold back new words most days (`D-94`).
 - The goal is never larger than the number of new words, so it can be reached on the first day.
-- Reviews grow over the first weeks, so the step says so before the learner chooses (`D-94`). One line under the choices changes with the selected one. `{count}` is 10 times the new words: 50, 100, 200 or 300.
-
-  | Language | Text |
-  | --- | --- |
-  | vi | Sau vài tuần, mỗi ngày bạn có thể ôn khoảng {count} lượt, nên sẽ lâu hơn những ngày đầu. Bạn đổi mức lúc nào cũng được. |
-  | en | After a few weeks you may have about {count} reviews a day, so it will take longer than the first days. You can change this at any time. |
+- Reviews grow over the first weeks, so the step says so before the learner chooses (`D-94`). One line under the choices changes with the selected one. `{count}` is 10 times the new words: 50, 100, 200 or 300. All texts of this page are in "Interface texts".
 - "Skip" on any step keeps the answers given, uses defaults for the rest, and opens the overview. It is not asked again.
 - Answers are saved together at the end, or on Skip. Closing the page halfway saves nothing, and `/start` appears at the next visit.
 - The first session has 5 new words whatever the choice, so it ends in a few minutes.
@@ -159,7 +154,7 @@ After the first sign-in the learner sees four short steps on one page, `/start`,
 - AC-419: When saving fails, then the answers stay on screen and can be sent again; nothing is half saved.
 - AC-420: When opening `/start` after finishing, then the overview opens.
 - AC-421: When using only the keyboard, or a 375 px screen, then every step can be completed without sideways scrolling, and focus moves to the new step's title.
-- AC-422: When no system set exists, then step 2 explains it and lets the learner continue.
+- AC-422: When no system set exists, then step 2 explains it and lets the learner continue, and the button of step 4 opens the Today page instead of a session.
 
 ## EXP-05. Upcoming reviews
 
@@ -372,6 +367,272 @@ New columns and tables. Entities extend `BaseEntity` unless noted.
 **`reminder_deliveries`**: primary key (`userId`, `localDate`, `channel`), `status` (`PENDING`, `SENT`, `FAILED`), `attempts`, `created_at`. Rows older than 90 days are deleted by the same job.
 
 **`content_reports`**: `userId` null, foreign key `ON DELETE SET NULL`; `wordId` with `ON DELETE CASCADE`; `reason`; `note` varchar(500) null; `status` (`OPEN`, `FIXED`, `REJECTED`); `closedAt`, `closedBy`. Unique (`userId`, `wordId`, `reason`) where `status = 'OPEN'`. Deletion of an account clears `note` before the user row goes.
+
+## Interface texts
+
+BA wrote these on 2026-12-24. FE and BE copy them as they are; a text not listed here, or one that does not fit, goes back to BA.
+
+- **Folder:** "set" in this document is a folder in the app, so every text says "thư mục" / "folder".
+- **Numbers:** `{count}` and similar are ICU arguments. The tables show the English plural; 1 uses the singular ("1 word comes back tomorrow"). Vietnamese has one form.
+- **Dates and times** follow the chosen language and the learner's time zone.
+- A `·` separates several texts of one row; it is not shown.
+- Texts that already exist in the dictionaries, such as "Thử lại", reuse their key.
+
+- AC-561: When comparing both dictionaries, the emails and the notifications with these tables, then every text exists in both languages and matches. In English, the numbers 0, 1 and 2 give correct sentences.
+
+### EXP-01, `/start`: every step
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Tab title | Bắt đầu | Getting started |
+| Back button, screen reader | Quay lại | Back |
+| Progress, screen reader | Bước {step} trong 4 | Step {step} of 4 |
+| Leave the questions | Bỏ qua | Skip |
+| Main button, steps 1 to 3 | Tiếp tục | Continue |
+| While saving | Đang lưu… | Saving… |
+| Saving failed, heading | Chưa lưu được lựa chọn của bạn | Could not save your choices |
+| Saving failed, text | Các lựa chọn vẫn còn đây. Kiểm tra mạng rồi thử lại. | Your choices are still here. Check your connection and try again. |
+| Button after an error | Thử lại | Try again |
+
+### EXP-01, step 1: level
+
+The row shows the code (A1 to C2) as its name and the sentence below it. "Not sure" comes first.
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Question | Bạn biết tiếng Anh đến đâu? | How much English do you know? |
+| Not sure, chosen first | Chưa rõ | Not sure |
+| Under "Not sure" | Bắt đầu với những từ thông dụng nhất. | Start with the most common words. |
+| A1 | Tôi biết vài từ và câu chào đơn giản. | I know a few words and simple greetings. |
+| A2 | Tôi nói được về những việc quen thuộc hằng ngày. | I can talk about familiar, everyday things. |
+| B1 | Tôi xoay xở được khi đi du lịch và kể được chuyện của mình. | I can get by when travelling and talk about my experiences. |
+| B2 | Tôi trò chuyện thoải mái và hiểu ý chính của bài viết khó. | I can talk comfortably and follow the main ideas of difficult texts. |
+| C1 | Tôi dùng tiếng Anh linh hoạt trong công việc và học tập. | I use English flexibly at work and in my studies. |
+| C2 | Tôi hiểu gần như mọi thứ tôi đọc và nghe. | I understand almost everything I read and hear. |
+
+### EXP-01, step 2: folder
+
+"See all folders" opens the full list inside the step, so no answer is lost.
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Question | Bạn muốn học gì? | What do you want to learn? |
+| Under a folder name | {count} từ | {count} words |
+| Added when a level was chosen | {count} từ hợp trình độ của bạn | {count} words that suit your level |
+| Show the rest | Xem tất cả thư mục | See all folders |
+| No folders, heading | Chưa có thư mục nào | No folders yet |
+| No folders, text | Bạn cứ tiếp tục và chọn thư mục sau ở trang Từ vựng. | You can continue and choose a folder later on the Vocabulary page. |
+| Loading failed | Không tải được danh sách thư mục. | Could not load the folders. |
+| The chosen folder was deleted meanwhile | Thư mục này không còn nữa. Hãy chọn thư mục khác. | This folder no longer exists. Choose another one. |
+
+### EXP-01, step 3: daily amount
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Question | Mỗi ngày học bao nhiêu? | How much a day? |
+| 5 new words | Nhẹ | Light |
+| 10 new words, chosen first | Vừa | Normal |
+| 20 new words | Nghiêm túc | Serious |
+| 30 new words | Dồn sức | Intense |
+| New words, in each row | {count} từ mới | {count} new words |
+| Goal, in each row | Mục tiêu ngày: {minutes} phút | Daily goal: {minutes} minutes |
+| Line under the choices (AC-550) | Sau vài tuần, mỗi ngày bạn có thể ôn khoảng {count} lượt, nên sẽ lâu hơn những ngày đầu. Bạn đổi mức lúc nào cũng được. | After a few weeks you may have about {count} reviews a day, so it will take longer than the first days. You can change this at any time. |
+
+### EXP-01, step 4: summary
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Heading | Bạn đã sẵn sàng | You are ready |
+| Level | Trình độ | Level |
+| Folder | Thư mục | Folder |
+| No folder chosen | Chọn sau | Choose later |
+| Amount | Mỗi ngày | Each day |
+| Value of the amount | {count} từ mới, mục tiêu {minutes} phút | {count} new words, goal of {minutes} minutes |
+| Text above the button | Phiên đầu chỉ có 5 từ và mất vài phút. Bạn có thể đổi các lựa chọn này sau. | The first session has only 5 words and takes a few minutes. You can change these choices later. |
+| Main button | Học 5 từ đầu tiên | Learn your first 5 words |
+| Main button when no folder exists | Về trang Hôm nay | Go to Today |
+
+### EXP-10, end of session
+
+A count of 0 is left out, not shown as "0 new words". The streak may show 0 (AC-405).
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Heading | Đã hoàn thành phiên học | Session finished |
+| New words | {count} từ mới | {count} new words |
+| Reviewed words | {count} từ đã ôn | {count} words reviewed |
+| Return, tomorrow | {count} từ quay lại vào ngày mai. | {count} words come back tomorrow. |
+| Return, later day | {count} từ quay lại vào {date}. | {count} words come back on {date}. |
+| Goal | Hôm nay: {minutes}/{goal} phút | Today: {minutes}/{goal} minutes |
+| Goal reached | Đã đạt mục tiêu hôm nay | Goal reached today |
+| Streak | Chuỗi {days} ngày | {days}-day streak |
+| Words answered wrong | Từ cần luyện thêm | Words to practise |
+| Every word started | Bạn đã bắt đầu học mọi từ trong thư mục này. | You have started every word in this folder. |
+| Button: more due words | Ôn tiếp | Review more |
+| Button: more new words | Học thêm {count} từ mới | Learn {count} more new words |
+| Button: all words started | Chọn thư mục khác | Choose another folder |
+| Button: finish | Xong | Done |
+| Button: beyond the limit | Học thêm | Study more |
+| Results waiting | {count} kết quả đang giữ trên máy này và sẽ được gửi khi có mạng. | {count} results are kept on this device and will be sent when you are back online. |
+| Forecast failed | Không tải được lịch ôn. | Could not load the schedule. |
+| Invitation after the first session | Bạn có muốn Lumen nhắc ôn bài không? | Would you like Lumen to remind you to review? |
+| Invitation, buttons | Đặt lời nhắc · Để sau | Set a reminder · Not now |
+
+### EXP-05, upcoming reviews
+
+As in the dashboard mockup.
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Heading | Sắp tới | Coming up |
+| Chart, screen reader | Số từ cần ôn trong 7 ngày tới | Words to review in the next 7 days |
+| First column | Nay | Today |
+| Under the chart | Tính theo những từ bạn đã học. | Based on what you have learned so far. |
+| Nothing due | 7 ngày tới chưa có từ nào cần ôn. Học thêm từ mới để có lịch ôn. | Nothing to review in the next 7 days. Learn new words to fill your schedule. |
+| Large backlog, on the main task | Còn {count} từ đang chờ. Lumen chia ra các ngày tới. | {count} words are waiting. We spread them over the next days. |
+| Loading failed | Không tải được lịch ôn. | Could not load the schedule. |
+
+### EXP-02, reminder settings
+
+Weekday buttons read the full day name to a screen reader.
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Section | Lời nhắc | Reminders |
+| Rule, under the heading | Lumen chỉ nhắc khi có từ cần ôn và hôm đó bạn chưa học. | Lumen reminds you only when words are due and you have not studied that day. |
+| App switch | Trong ứng dụng | In the app |
+| Under the app switch | Hiện trong mục Thông báo. | Shown in Notifications. |
+| Email switch | Qua email | By email |
+| Under the email switch | Gửi đến {email}. | Sent to {email}. |
+| Email on pause | Bạn đã nghỉ hơn 14 ngày nên email đang tạm ngừng. Email sẽ gửi lại sau phiên học tới. | You have been away for more than 14 days, so emails are on hold. They start again after your next session. |
+| Time | Giờ nhắc | Time |
+| Under the time | Theo múi giờ {timeZone}. | In the time zone {timeZone}. |
+| Weekdays | Ngày nhắc | Days |
+| Weekday buttons | T2, T3, T4, T5, T6, T7, CN | Mon, Tue, Wed, Thu, Fri, Sat, Sun |
+| Wrong time | Chọn giờ chẵn hoặc giờ rưỡi, từ 05:00 đến 23:00. | Choose a full or half hour from 05:00 to 23:00. |
+| No weekday | Chọn ít nhất một ngày. | Choose at least one day. |
+| Saved | Đã lưu lời nhắc. | Reminders saved. |
+| Saving failed | Chưa lưu được lời nhắc. Hãy thử lại. | Could not save the reminders. Try again. |
+| Invitation dialog, heading | Đặt lời nhắc ôn bài | Set a review reminder |
+| Invitation dialog, email choice | Gửi cả email | Send an email too |
+| Invitation dialog, button | Bật lời nhắc | Turn on reminders |
+
+### EXP-02, the reminder and unsubscribing
+
+The notification and email texts belong to the backend; the page belongs to the web app.
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Notification, title | Đến giờ ôn từ | Time to review |
+| Notification, text | {count} từ đang chờ bạn ôn. | {count} words are ready to review. |
+| Email, subject and heading | {count} từ đang chờ bạn ôn | {count} words are ready to review |
+| Email, button | Ôn ngay | Review now |
+| Email, why it was sent | Bạn nhận email này vì đã bật lời nhắc trong Lumen. | You get this email because you turned on reminders in Lumen. |
+| Email, link | Ngừng nhận email nhắc | Stop reminder emails |
+| Page, heading | Ngừng nhận email nhắc? | Stop reminder emails? |
+| Page, text | Lời nhắc trong ứng dụng không thay đổi. | Reminders in the app do not change. |
+| Page, button | Ngừng nhận email | Stop emails |
+| Page, done | Lumen sẽ không gửi email nhắc nữa. Bạn có thể bật lại trong Cài đặt. | Lumen will not send reminder emails any more. You can turn them on again in Settings. |
+| Page, failed | Chưa ngừng được. Hãy thử lại. | That did not work. Try again. |
+
+### EXP-03, your data
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Section | Dữ liệu của bạn | Your data |
+| Export button | Tải dữ liệu của tôi | Download my data |
+| Under the export button | Một tệp JSON gồm tài khoản, tiến độ, thư mục riêng và lịch sử ôn. | One JSON file with your account, progress, private folders and review history. |
+| While preparing | Đang chuẩn bị tệp… | Preparing the file… |
+| Export failed | Chưa tải được dữ liệu. Hãy thử lại. | Could not download your data. Try again. |
+| Too many exports | Bạn đã tải 3 lần trong một giờ. Thử lại lúc {time}. | You have downloaded 3 times within an hour. Try again at {time}. |
+| Delete button | Xóa tài khoản | Delete account |
+| Dialog, heading | Xóa tài khoản của bạn? | Delete your account? |
+| Dialog, before the list | Bạn sẽ mất vĩnh viễn: | You will lose for good: |
+| List, 1 | Tiến độ và lịch ôn của mọi từ | Your progress and review schedule for every word |
+| List, 2 | Thư mục riêng và các từ đã lưu trong đó | Your private folders and the words saved in them |
+| List, 3 | Chuỗi ngày, lượt giữ chuỗi, XP và huy hiệu | Your streak, streak freezes, XP and badges |
+| List, 4 | Kết quả nghe chép, thông báo và cài đặt | Your dictation results, notifications and settings |
+| Dialog, warning | Không thể hoàn tác việc này. | This cannot be undone. |
+| Dialog, export offer | Tải dữ liệu trước khi xóa | Download your data first |
+| Send the code | Gửi mã | Send code |
+| Code sent | Đã gửi mã đến {email}. Mã dùng được trong 10 phút. | We sent a code to {email}. It works for 10 minutes. |
+| Code field | Mã 6 chữ số | 6-digit code |
+| Final button | Xóa vĩnh viễn | Delete for good |
+| Cancel | Hủy | Cancel |
+| Wrong or expired code | Mã không đúng hoặc đã hết hạn. Kiểm tra lại hoặc gửi mã mới. | The code is wrong or has expired. Check it or send a new one. |
+| Too many codes | Bạn đã yêu cầu quá nhiều mã. Hãy thử lại sau 10 phút. | You have asked for too many codes. Try again in 10 minutes. |
+| Email failed | Chưa gửi được mã. Tài khoản của bạn vẫn còn nguyên. | Could not send the code. Your account is unchanged. |
+| Last admin | Bạn là quản trị viên duy nhất đang hoạt động. Hãy thêm một quản trị viên khác trước. | You are the only active admin. Add another admin first. |
+| Deletion failed | Chưa xóa được. Tài khoản của bạn vẫn còn nguyên. | Could not delete the account. It is unchanged. |
+| Sign-in page, afterwards | Đã xóa tài khoản của bạn. | Your account has been deleted. |
+| Email, subject | Mã xóa tài khoản Lumen | Code to delete your Lumen account |
+| Email, text | Nhập mã {code} để xóa tài khoản. Mã dùng được trong 10 phút. | Enter {code} to delete your account. It works for 10 minutes. |
+| Email, not requested | Nếu bạn không yêu cầu, hãy bỏ qua email này. Tài khoản của bạn không thay đổi. | If you did not ask for this, ignore this email. Your account stays as it is. |
+
+### EXP-04, devices
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Section | Thiết bị | Devices |
+| Name | {browser} trên {system} | {browser} on {system} |
+| Unknown browser | Thiết bị không rõ | Unknown device |
+| Mark | Thiết bị này | This device |
+| Signed in | Đăng nhập {date} | Signed in {date} |
+| Last used | Dùng gần nhất {time} | Last used {time} |
+| Button | Đăng xuất | Sign out |
+| Button, screen reader | Đăng xuất {device} | Sign out {device} |
+| All others | Đăng xuất mọi thiết bị khác | Sign out all other devices |
+| Done, one | Đã đăng xuất {device}. | Signed out {device}. |
+| Done, all others | Đã đăng xuất các thiết bị khác. | Signed out all other devices. |
+| Failed | Chưa đăng xuất được. Hãy thử lại. | Could not sign out the device. Try again. |
+| Loading failed | Không tải được danh sách thiết bị. | Could not load the devices. |
+
+### EXP-07, reporting and contact
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Open the form | Báo lỗi | Report an error |
+| Form, heading | “{term}” sai ở đâu? | What is wrong with “{term}”? |
+| Reasons | Nghĩa · Ví dụ · Phát âm hoặc âm thanh · Hình ảnh · Trình độ · Khác | Meaning · Example · Pronunciation or audio · Picture · Level · Other |
+| Note | Ghi chú (không bắt buộc) | Note (optional) |
+| Note for "other" | Mô tả lỗi | Describe the error |
+| Under the note | Tối đa 500 ký tự. Đừng ghi thông tin cá nhân. | Up to 500 characters. Do not include personal information. |
+| No reason chosen | Chọn chỗ bị sai. | Choose what is wrong. |
+| Note missing for "other" | Hãy mô tả lỗi. | Describe the error. |
+| Button | Gửi | Send |
+| Sent | Đã gửi báo lỗi. Cảm ơn bạn. | Report sent. Thank you. |
+| Daily limit | Hôm nay bạn đã gửi 20 báo lỗi. Hãy gửi tiếp vào ngày mai. | You have sent 20 reports today. You can send more tomorrow. |
+| Word gone | Không tìm thấy từ này. | This word was not found. |
+| Sending failed | Chưa gửi được. Hãy thử lại. | Could not send the report. Try again. |
+| Notification, fixed | Đã sửa từ “{term}”. Cảm ơn bạn đã báo lỗi. | “{term}” has been corrected. Thank you for reporting it. |
+| Notification, not an error | Lumen đã xem lại từ “{term}” và giữ nguyên nội dung. | We checked “{term}” and kept it as it is. |
+| Contact link | Liên hệ hỗ trợ | Contact support |
+| Admin, page | Báo lỗi từ vựng | Word reports |
+| Admin, columns | Từ · Lý do · Số báo lỗi · Mới nhất | Word · Reasons · Reports · Latest |
+| Admin, status | Đang mở · Đã sửa · Không phải lỗi | Open · Fixed · Not an error |
+| Admin, closing | Đánh dấu đã sửa · Không phải lỗi | Mark as fixed · Not an error |
+| Admin, empty | Không có báo lỗi nào đang mở | No open reports |
+
+### EXP-06 and EXP-08, legal pages and help
+
+The body of these pages is written in EXP-06 and EXP-08, when the behaviour they describe is finished.
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Under the sign-in button | Khi tiếp tục, bạn đồng ý với <terms>Điều khoản</terms> và <privacy>Chính sách quyền riêng tư</privacy>. | By continuing, you agree to the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>. |
+| Page titles | Điều khoản · Chính sách quyền riêng tư | Terms · Privacy Policy |
+| Not approved yet | Bản nháp | Draft |
+| Help, menu and title | Trợ giúp | Help |
+| Section 1 | Bắt đầu | Getting started |
+| Section 2 | Một phiên học diễn ra thế nào | How a session works |
+| Section 3 | Bốn mức đánh giá | The four ratings |
+| Section 4 | Vì sao từ quay lại và cây có nghĩa gì | Why words come back and what the plants mean |
+| Section 5 | Giới hạn mỗi ngày và học lại sau khi nghỉ | Daily limits and coming back after a break |
+| Section 6 | Mục tiêu, chuỗi ngày và lượt giữ chuỗi | Goal, streak and freezes |
+| Section 7 | Học khi không có mạng | Studying offline |
+| Section 8 | Lời nhắc | Reminders |
+| Section 9 | Dữ liệu của bạn | Your data |
+| Section 10 | Báo lỗi và liên hệ | Reporting an error and contact |
 
 ## API contract
 
