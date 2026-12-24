@@ -38,7 +38,7 @@ Words with at least one error of the type. One word can be in several rows.
 | Minor: topic | 12 (4.0%) | 3 (3.0%) |
 | **Any error** | 53 (17.7%) | 25 (25.0%) |
 
-"Level" remarks match the source, so they are not errors under SEED-03 and are left out of "Any error". Two notation habits (pattern 3) are not in the table; they touch 15 of the 400 words.
+"Level" remarks are about levels taken from the source, so they are not errors under SEED-03 and are left out of "Any error". Two notation habits (pattern 3) are not in the table; they touch 15 of the 400 words.
 
 | Random group | Words | With a severe error | With any error |
 | ---: | --- | ---: | ---: |
@@ -142,7 +142,7 @@ The rule looks at the WordNet group of the first sense, which is often not what 
 
 ## Level
 
-Every level matches CEFR-J or Octanove, as SEED-03 asks. Some look odd: goat B2 but cow and sheep A1, foot B1, user B2, community B2, and strict, contest and pray A1. Proposal: keep the source. EXP-01 orders new words by level, so a few common words may come late; an `ADMIN` can correct them later and the seed keeps the change (`D-59`).
+Every level in the file names CEFR-J or Octanove as its source and none is an estimate. I did not compare them with the source files. Some look odd: goat B2 but cow and sheep A1, foot B1, user B2, community B2, and strict, contest and pray A1. Proposal: keep the source. EXP-01 orders new words by level, so a few common words may come late; an `ADMIN` can correct them later and the seed keeps the change (`D-59`).
 
 ## Sensitive words
 
@@ -192,7 +192,7 @@ Every level matches CEFR-J or Octanove, as SEED-03 asks. Some look odd: goat B2 
 | 205 | fleet | Meaning | "hạm đội" is a navy fleet; the English is about ships of one owner | "đội tàu" |
 | 206 | flextime | Topic | Common Words | Business & Work |
 | 212 | garment | Meaning | "quần áo" means clothes in general, not one item | "món đồ may mặc" |
-| 214 | goat | Level | B2 for a common animal; "sheep" and "cow" are A1 | Matches the source; see "Level" |
+| 214 | goat | Level | B2 for a common animal; "sheep" and "cow" are A1 | Keep the source; see "Level" |
 | 215 | grid | Topic | Thinking & Ideas | Numbers & Measurement |
 | 218 | gut | Part of speech | "can đảm" is an adjective, the sense is a noun | "sự can đảm" |
 | 230 | intermediary | IPA | US lost its /t/: /ˌɪnɚˈmiːdieri/ | /ˌɪntɚˈmiːdieri/ |
