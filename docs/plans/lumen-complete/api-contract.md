@@ -534,7 +534,7 @@ The old `correctAnswer` and `diff` are removed.
 
 - **XP:** 1 for each fully correct sentence. **Study minutes:** 1 for each answered sentence, as for card reviews.
 - Each lesson is rewarded once per day per person. The "day" is cut the same way as in the overview.
-- `DictationCompletedEvent` has `userId`, `materialId`, `title` (English), `xpEarned`, `durationMinutes`; it is published only for the rewarded attempt.
+- `DictationCompletedEvent` has `userId`, `materialId`, `title` (English), `xpEarned`, `durationMinutes`, `completedAt`, `localDate`; it is published only for the rewarded attempt. `localDate` is the learner's day that got the reward and `completedAt` the time of the attempt. `progress` stores both as they are, so a lesson finished just before midnight cannot be rewarded on one day and counted on the next.
 - `progress` writes one `activities` row with `type = 'dictation_completed'` and updates the learning profile. FE names the activity from `type` and does not use the English `title` as a message.
 
 ## Storage columns and SEED-07 data
