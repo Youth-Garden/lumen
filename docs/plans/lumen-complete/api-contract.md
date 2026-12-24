@@ -855,7 +855,10 @@ The full contract is in `spec-experience.md`, "API contract", and is binding: st
 
 - `PUT /api/progress/settings`: `dailyGoalMinutes` must be 5 to 180.
 - `GET /api/iam/me` also returns `language`.
-- The session list no longer returns the IP address.
+- `GET /api/iam/sessions` returns `{ id, userAgent, signedInAt, lastUsedAt, isCurrent }[]`: valid sessions only, the current one first, then the last used first. `userAgent` can be `null`. The IP address is no longer returned.
+- `DELETE /api/iam/sessions/:id` signs out another device: 404 `IAM_SESSION_NOT_FOUND`, 409 `IAM_SESSION_CURRENT`. `DELETE /api/iam/sessions` signs out all devices except the current one. A signed-out device gets 401 on its next request.
+- A refresh token works once. When two requests send the same one, one gets new tokens and the other 401 `AUTH_INVALID_CREDENTIALS`.
+- Expired sessions are deleted every hour.
 - Access tokens carry the session id. A token issued before that release answers 401 once, and the web app refreshes it.
 
 ---
@@ -894,3 +897,5 @@ The full contract is in `spec-experience.md`, "API contract", and is binding: st
 | 2026-12-24 | Activity `date` is the learner's day and `count` is different words; the leaderboard week stays on the server's day | Specs disagreed (`D-62`, `D-79`, AC-171) | BE (MEM-02, MEM-04), FE, QA |
 | 2026-12-24 | Order of reviews with equal times; undo counts 24 hours from first receipt; reviews older than 72 hours update the schedule but give no XP, streak or heatmap | QA questions in `test-plan-memory.md`, `D-93` | BE (MEM-02, MEM-04), FE, QA |
 | 2026-12-24 | Sending a sign-in code accepts `language`; `topic` of a card in a private folder may be `null` | BUG-21, FEAT-09 | BE, FE, QA |
+| 2026-12-25 | Shape of the session list, two ways to sign out devices, one use per refresh token, hourly cleanup | EXP-04-BE, AC-574 | BE, FE, QA |
+| 2026-12-25 | A body nested more than 32 levels deep answers 400 `VALIDATION_ERROR` on every API | BUG-28 | BE, QA |
