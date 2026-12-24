@@ -45,7 +45,7 @@ Mọi thao tác đã có trên giao diện phải lưu đúng ở backend và hi
 | Ôn thẻ | Không (401) | Thẻ trong thư mục hệ thống hoặc thư mục của mình | Như người dùng |
 | Sửa hồ sơ | Không (401) | Chỉ của mình | Chỉ của mình |
 
-"Thư mục hệ thống" là thư mục có `isSystem = true` hoặc có `category`, giống điều kiện đang dùng trong `findFolderByIdAndUserId`. Mọi API trong bảng dùng chung một định nghĩa này.
+"Thư mục hệ thống" là thư mục có `isSystem = true` hoặc có `category`, giống điều kiện đang dùng trong `findFolderByIdAndUserId`. Định nghĩa này đúng với mọi người, kể cả tài khoản đã tạo thư mục. Mọi API trong bảng dùng chung một định nghĩa này.
 
 ## Hiện trạng
 
@@ -122,6 +122,17 @@ Lỗi cùng luồng, phát hiện thêm khi kiểm tra:
 - AC-28: Khi thao tác chạy ngoài một yêu cầu HTTP (ví dụ seed), thì vẫn lưu được và hai cột để trống.
 - AC-29: Khi mở Swagger, thì chỉ thấy `folders/{id}/words` và `due`; code FE không còn `VOCABULARY_FOLDER_FLASHCARDS`.
 
+### Bổ sung sau câu hỏi của BE
+
+- AC-30 (FIX-BE-02, FIX-BE-03): Khi gọi API vocabulary với mã không phải uuid, thì trả 400 `VALIDATION_ERROR` và server không ghi lỗi hệ thống. Khi mở trang thư mục bằng mã như vậy, thì thấy trang không tìm thấy.
+- AC-31 (FIX-BE-03): Khi một phần tử trong lô ôn thiếu `isCorrect`, thì trả 400 và không thẻ nào được ghi.
+- AC-32 (FIX-BE-02): Khi tài khoản đã tạo thư mục hệ thống sửa, xóa, thêm hoặc gỡ thẻ ở thư mục đó, thì trả 403. Danh sách và chi tiết trả `isSystem: true` cho tài khoản này.
+- AC-33 (FIX-BE-03): Khi người dùng có tiến độ ở thẻ thuộc thư mục riêng của người khác, thì `/overview` không đếm và không liệt kê thẻ đó; số từ cần ôn bằng số thẻ `/due` trả về khi lấy hết các trang.
+- AC-34 (FIX-BE-02): Khi `ADMIN` thêm từ thiếu phiên âm hoặc âm thanh, thì từ được lưu với `null` và server không gọi mạng ra ngoài.
+- AC-35 (FIX-BE-02): Khi `ADMIN` thêm hoặc sửa từ có `phoneticUs`, `phoneticUk`, `audioUsUrl`, `audioUkUrl`, thì đọc lại thấy đủ bốn giá trị.
+- AC-36 (FIX-BE-01): Khi lưu hồ sơ rồi gọi `GET /api/iam/me` ngay, thì nhận giá trị mới, không phải bản trong cache.
+- AC-37 (FIX-BE-02): Khi hai yêu cầu thêm cùng một từ vào một thư mục đến cùng lúc, thì chỉ có một thẻ và yêu cầu còn lại trả 400 `VOCAB_FLASHCARD_ALREADY_EXISTS`.
+
 ## Trạng thái giao diện
 
 | Nơi | Đang tải | Rỗng | Lỗi | Không có quyền |
@@ -152,8 +163,9 @@ Không gọi `toast.error` trong feature vì `CoreService` đã thông báo. Ch�
 - Bộ tìm kiếm nhanh dùng API chủ đề: vẫn thấy chủ đề hệ thống và chủ đề trong thư mục của mình.
 - Dữ liệu cũ có `createdBy` trống được giữ nguyên, không điền bù.
 - Hai đường dẫn bị bỏ vốn không hoạt động, nên không ai bị ảnh hưởng.
-- Không cần migration.
+- Nhóm này không cần đổi bảng.
+- Số liệu tổng quan có thể giảm với người từng học thẻ trong thư mục riêng của người khác. Tiến độ cũ không bị xóa.
 
 ## Quyết định
 
-Ngày 2026-12-24, BA chốt: `D-05` đến `D-13` trong `decisions.md`.
+Ngày 2026-12-24, BA chốt: `D-05` đến `D-13` và `D-38` đến `D-41` trong `decisions.md`.

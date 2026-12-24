@@ -47,7 +47,7 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 ### D-07. Có giữ số điện thoại không?
 
 - **Chọn:** giữ, trả về trong API và cho sửa trong form hồ sơ.
-- **Vì sao:** cột, DTO và kiểu dữ liệu FE đã có, chỉ thiếu phần trả về.
+- **Vì sao:** cột, DTO nhận vào và kiểu dữ liệu FE đã có. Commit backend `49835ba` (2026-09-20) đã chủ động bỏ `phone` khỏi phản hồi nhưng không ghi lý do. BA vẫn trả lại vì chỉ chủ tài khoản đọc được số của mình, và không trả thì form lưu xong sẽ hiện ô trống. Chủ nên xem lại nếu từng có lý do riêng.
 - **Đảo lại:** bỏ ô nhập và trường trong phản hồi.
 
 ### D-08. Ai được sửa kho từ chung?
@@ -85,6 +85,30 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 - **Chọn:** 500.
 - **Vì sao:** đây là mức cao nhất FE đang dùng (`topic-detail-page.tsx:129`).
 - **Đảo lại:** đổi hằng số. Muốn giảm thì FE phải tải theo trang trước.
+
+### D-38. Mã không phải uuid thì trả gì?
+
+- **Chọn:** 400 `VALIDATION_ERROR` ở mọi API vocabulary. FE hiện trang không tìm thấy khi mã nằm trên địa chỉ trang.
+- **Vì sao:** hiện Postgres báo lỗi và API trả 500.
+- **Đảo lại:** gỡ phần kiểm tra ở DTO và tham số đường dẫn.
+
+### D-39. Người tạo thư mục hệ thống có được sửa không?
+
+- **Chọn:** không. Mọi người đều nhận `isSystem: true` và bị 403.
+- **Vì sao:** đúng D-09. Người dùng không tự đặt được `category`, nên không ai mất quyền với thư mục riêng.
+- **Đảo lại:** thêm ngoại lệ cho người tạo trong một hàm kiểm tra dùng chung.
+
+### D-40. Thêm từ có tự lấy âm thanh từ mạng không?
+
+- **Chọn:** không. Bỏ lời gọi tới dictionaryapi.dev; trường thiếu thì để trống.
+- **Vì sao:** đúng D-19 và D-32. Việc thêm từ cũng không còn phụ thuộc dịch vụ ngoài.
+- **Đảo lại:** khôi phục hàm trong `dictionary-audio.helper.ts` sau khi duyệt nguồn.
+
+### D-41. Sửa thư mục nhận gì?
+
+- **Chọn:** `name` 1–100 ký tự, `description` tối đa 500 ký tự, `null` để xóa mô tả. Tạo thư mục dùng cùng giới hạn.
+- **Vì sao:** cùng quy tắc với D-06. Form tạo hiện bắt tên từ 3 ký tự, chặn các tên hợp lệ như "IT".
+- **Đảo lại:** đổi giới hạn ở DTO và schema của form.
 
 ## Lõi học tập
 
@@ -174,6 +198,40 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 - **Chọn:** có, mở từ Cài đặt. Đây là tính năng duy nhất không có trong tài liệu cũ.
 - **Vì sao:** các giấy phép được chọn bắt buộc ghi nguồn.
 - **Đảo lại:** chỉ bỏ được nếu bỏ các nguồn đó.
+
+### D-42. Lưu và trả thông tin nguồn thế nào?
+
+- **Chọn:** lưu nguồn cho từng trường theo bảng "Cột lưu trữ" trong `api-contract.md`. API chỉ trả ghi công của câu ví dụ, gồm cả tác giả câu dịch; các nguồn khác ghi chung ở trang "Nguồn dữ liệu".
+- **Vì sao:** Tatoeba yêu cầu ghi tác giả từng câu; các nguồn còn lại ghi công theo bộ dữ liệu. DATA đã xác nhận cấu trúc đủ dùng.
+- **Đảo lại:** cột đã có sẵn, chỉ cần thêm trường vào phản hồi.
+
+### D-43. Cấp CEFR ước lượng có được dùng không?
+
+- **Chọn:** được, nếu có đánh dấu trong dữ liệu và hiện dấu `~` cho người học. Đây là ngoại lệ của D-32.
+- **Vì sao:** nếu chỉ đánh dấu trong DB thì người học sẽ hiểu nhầm là cấp chính thức.
+- **Đảo lại:** đặt các cấp ước lượng về `null`.
+
+### D-44. Danh sách từ cần ôn có trả ví dụ không?
+
+- **Chọn:** có, trả đủ `examples` như API từ trong thư mục, làm trong SEED-02.
+- **Vì sao:** flashcard ở UI-06 cần ví dụ. Chi tiết từ mở trong phiên học cũng dùng dữ liệu này và hiện đang thiếu ví dụ.
+- **Đảo lại:** nếu phản hồi quá nặng, chỉ trả ví dụ đầu tiên của nghĩa đầu tiên.
+
+## Cơ sở dữ liệu
+
+### D-45. Chạy migration bằng gì?
+
+- **Chọn:** file SQL và lệnh `pnpm db:migrate` dùng thư viện `pg` có sẵn. Thêm `0000_baseline_schema.sql`; mỗi file một transaction; có bảng ghi file đã chạy kèm checksum.
+- **DB đã có bảng:** lệnh dừng. Dựng lại nếu là DB local, hoặc dùng `--baseline` nếu muốn giữ dữ liệu.
+- **Vì sao:** `0001` lỗi trên DB trống vì chưa có bảng. Cách này giữ quy ước SQL của dự án và không thêm thư viện.
+- **Đảo lại:** các file SQL vẫn chạy được bằng `psql`.
+
+### D-46. App có tự đổi bảng khi chạy không?
+
+- **Chọn:** không, tắt `synchronize` ở mọi môi trường.
+- **Vì sao:** tự đổi bảng sẽ bỏ qua migration, không tạo index chống trùng hoa thường và có thể làm mất dữ liệu.
+- **Ảnh hưởng:** ai kéo code mới đều phải chạy `pnpm db:migrate`. DB dev hiện có của chủ cần `--baseline` hoặc dựng lại sau khi gộp nhánh. Với `--baseline`, cần so bảng với entity trước vì DB cũ có thể thiếu cột.
+- **Đảo lại:** bật lại một dòng trong `database.module.ts`.
 
 ## Giao diện
 

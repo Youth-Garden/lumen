@@ -46,13 +46,19 @@ Lumen hoàn thành khi tất cả điều dưới đây đúng, đo trên một 
 - Khi ghi mốc xong, thì có kết quả thật của lint, typecheck, test và build cho cả FE và BE.
 
 **BASE-02**
-- Khi chạy migration trên Postgres trống, thì có đủ bảng mà entity cần, gồm `vocab_topics`, `vocab_word_relations`, bảng lịch sử mục tiêu ngày, và extension `pg_trgm`.
-- Khi chạy migration lần thứ hai, thì không có lỗi và không có thay đổi.
+- Khi chạy `pnpm db:migrate` trên Postgres trống, thì có đủ bảng mà entity cần, gồm `vocab_topics`, `vocab_word_relations`, bảng lịch sử mục tiêu ngày, và extension `pg_trgm`.
+- Khi chạy lần thứ hai, thì không file nào chạy lại và không có thay đổi.
+- Khi một file lỗi, thì thay đổi của file đó được hoàn tác, lệnh dừng với mã lỗi khác 0 và các file trước vẫn được ghi là đã chạy.
+- Khi một file đã chạy bị sửa nội dung, thì lệnh dừng và nêu tên file.
+- Khi DB đã có bảng nhưng chưa có bảng ghi migration, thì lệnh dừng, không sửa gì và hướng dẫn hai cách: dựng lại DB local, hoặc dùng `--baseline` để đánh dấu `0000` đã chạy.
 - Khi so sánh DB vừa dựng với entity, thì không có khác biệt.
+- Khi khởi động app ở bất kỳ `NODE_ENV` nào, thì app không tự đổi bảng.
 - Khi tìm từ gần đúng trên DB vừa dựng, thì có kết quả và không có lỗi SQL.
 - Khi chạy `pnpm run db:up`, thì Postgres và Redis trong docker-compose khởi động.
+- Không thêm thư viện mới.
 
 **BASE-03**
+- Khi đọc README, thì bước `pnpm db:migrate` nằm trước bước khởi động, kèm lưu ý chạy lại sau mỗi migration mới và cách xử lý DB local cũ.
 - Khi sao chép file env mẫu và chạy theo README, thì FE ở cổng 3000 gọi được BE ở cổng 8080.
 - Khi đọc README, thì không còn nhắc `ts-fsrs`, Billing, Grammar, Reading, TOEIC, Quiz, `middleware.ts` hay CI đã gỡ như thể đang có; đường dẫn Swagger là `/api/docs`.
 
@@ -79,7 +85,7 @@ Nguồn, số đo và luật kiểm tra: báo cáo `lumen-seed-and-style.md` c�
 | SEED-06 | Âm thanh US và UK | DATA | SEED-03 | `BE/seed/`, `BE/scripts/` | chờ |
 | SEED-07 | 30 bài nghe chép | DATA | SEED-05, SEED-06 | `BE/seed/` | chờ |
 | SEED-08 | Huy hiệu và dữ liệu demo hợp lệ | DATA | SEED-05 | `BE/seed/` | chờ |
-| SEED-09 | Trang "Nguồn dữ liệu" | FE | SEED-03 | `WEB/app`, `WEB/features/settings`, `WEB/shared/i18n` | chờ |
+| SEED-09 | Trang "Nguồn dữ liệu" và ghi công trên từng từ | FE | SEED-02, SEED-03 | `WEB/app`, `WEB/features/settings`, `WEB/features/vocabulary`, `WEB/services`, `WEB/shared` | chờ |
 | SEED-10 | Kiểm mẫu độc lập | QA | SEED-04, SEED-06 | Báo cáo QA | chờ |
 | SEED-11 | Mở rộng lên khoảng 10.000 từ | DATA | SEED-10 đạt | `BE/seed/` | chờ |
 
@@ -90,16 +96,18 @@ Nguồn, số đo và luật kiểm tra: báo cáo `lumen-seed-and-style.md` c�
 - Khi tìm trong code, thì không còn lời gọi tới audio gstatic, Google `gtx`/`clients5`, MyMemory, Oxford hay dữ liệu TFLAT; các lệnh `seed:enrich` và `seed:toeic` được gỡ.
 
 **SEED-02**
-- Khi chạy migration, thì có: `vocab_definitions.orderIndex`, `source`, `translationStatus`; `vocab_examples.orderIndex`, `source`, `sourceRef`, `attribution`, `translationStatus`; `vocab_words.frequencyRank`, `sources`.
+- Khi chạy migration, thì có đủ các cột ở mục "Cột lưu trữ" của `api-contract.md`.
 - Khi thêm `Apple` trong lúc đã có `apple`, thì bị từ chối.
 - Khi DB đang có hai từ chỉ khác hoa thường, thì migration dừng và nêu các từ đó, không tự xóa.
-- Khi gọi API từ, thì nghĩa và ví dụ theo `orderIndex`, có thêm các trường ở `api-contract.md`.
+- Khi gọi các API từ, gồm cả `/due`, thì nghĩa và ví dụ theo `orderIndex` và có các trường mới trong `api-contract.md`.
+- Khi ví dụ không có nguồn, thì `attribution` là `null`.
+- Khi gọi `/due` với `limit=500`, thì số truy vấn DB không tăng theo số thẻ.
 
 **SEED-03**
 - Khi dựng bộ dữ liệu hai lần từ cùng nguồn đã khóa, thì hai file kết quả giống hệt nhau.
 - Khi tải lỗi, sai checksum hoặc số dòng lệch quá 2%, thì lệnh dừng và không dùng danh sách dự phòng.
 - Khi đếm kết quả, thì có đủ 6 bộ NGSL và 5.693 từ; bộ NDL nạp từ CSV thật; có `a`, `I`, `café`, `résumé`, `ice cream` đúng chính tả nếu có trong nguồn.
-- Khi một từ có trong CEFR-J hoặc Octanove, thì cấp khớp nguồn. Khi không có, thì cấp để trống hoặc được đánh dấu là ước lượng.
+- Khi một từ có trong CEFR-J hoặc Octanove, thì cấp khớp nguồn. Khi không có, thì cấp để trống, hoặc là ước lượng và có `sources.cefrLevel.estimated = true`. Không ước lượng theo thứ hạng trong từng danh sách như bản cũ.
 - Khi từ không khớp chủ đề nào, thì nằm trong "Từ thông dụng". Không chia chủ đề bằng hash.
 - Khi thiếu IPA Anh-Anh, thì để trống, không chép từ Anh-Mỹ. Dấu nhấn đứng trước âm tiết được nhấn.
 - Khi xem một từ, thì có 1–3 nghĩa, mỗi nghĩa có loại từ; đồng nghĩa và trái nghĩa gắn đúng nghĩa.
@@ -136,7 +144,8 @@ Nguồn, số đo và luật kiểm tra: báo cáo `lumen-seed-and-style.md` c�
 
 **SEED-09**
 - Khi mở trang từ Cài đặt, thì thấy tên nguồn, giấy phép, đường dẫn và câu trích dẫn bắt buộc của mọi nguồn trong bộ dữ liệu, ở cả hai ngôn ngữ.
-- Khi mở chi tiết từ có nội dung `AI_UNREVIEWED`, thì có dòng nhỏ cho biết bản dịch do AI soạn, chưa có người duyệt. Ví dụ Tatoeba hiện tên tác giả.
+- Khi mở chi tiết từ có nội dung `AI_UNREVIEWED`, thì có dòng nhỏ cho biết bản dịch do AI soạn, chưa có người duyệt. Ví dụ Tatoeba hiện tác giả câu gốc, tác giả câu dịch và giấy phép.
+- Khi cấp CEFR là ước lượng, thì hiện dấu `~` trước cấp độ ở mọi nơi có nhãn CEFR.
 
 **SEED-10**
 - Khi kiểm mẫu, thì người kiểm không phải người soạn, lấy ngẫu nhiên 200 từ mỗi đợt, xem nghĩa, loại từ, chủ đề, IPA, ví dụ và âm thanh.
@@ -152,9 +161,9 @@ AC đầy đủ ở `spec.md`; hợp đồng ở `api-contract.md`.
 
 | Mã | Việc | Vai | AC | Phụ thuộc | Thư mục đụng tới | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
-| FIX-BE-01 | Hồ sơ: gỡ giá trị bằng `null`, trả `phone`, giới hạn | BE | 02–03, 05–06 | Không | `CTX/iam` | sẵn sàng |
-| FIX-BE-02 | Thêm thẻ và sửa kho từ đúng quyền | BE | 20–22 | Không | `CTX/vocabulary/application/commands`, `CTX/vocabulary/presentation` | sẵn sàng |
-| FIX-BE-03 | Không lộ thư mục riêng, giới hạn `limit` | BE | 23–25 | FIX-BE-02 | `CTX/vocabulary`, `BE/shared/presentation/dtos` | chờ |
+| FIX-BE-01 | Hồ sơ: gỡ giá trị bằng `null`, trả `phone`, giới hạn | BE | 02–03, 05–06, 36 | Không | `CTX/iam` | sẵn sàng |
+| FIX-BE-02 | Thêm thẻ và sửa kho từ đúng quyền | BE | 20–22, 30, 32, 34–35, 37 | Không | `CTX/vocabulary/application/commands`, `CTX/vocabulary/presentation` | sẵn sàng |
+| FIX-BE-03 | Không lộ thư mục riêng, giới hạn `limit` | BE | 23–25, 30–31, 33 | FIX-BE-02 | `CTX/vocabulary`, `BE/shared/presentation/dtos` | chờ |
 | FIX-BE-04 | `createdBy`, `updatedBy`; bỏ đường dẫn trùng | BE | 26–29 | FIX-BE-02 | `BE/shared`, `CTX/vocabulary/presentation` | chờ |
 | FIX-FE-01 | Lưu hồ sơ | FE | 01–07 | FIX-BE-01 để kiểm trọn luồng | `WEB/services/auth`, `WEB/features/settings`, `WEB/features/auth/hooks` | sẵn sàng |
 | FIX-FE-02 | Đặt lại, đánh dấu và làm mới khi ôn | FE | 08–13 | Không | `WEB/services/study`, `WEB/services/vocabulary`, `WEB/features/study/hooks`, `word-detail-sheet.tsx` | sẵn sàng |
@@ -199,7 +208,7 @@ AC đầy đủ ở `spec.md`; hợp đồng ở `api-contract.md`.
 
 | Mã | Việc | Nguồn | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
-| FEAT-01 | Sửa thư mục, gỡ từ khỏi thư mục | `vocabulary-and-folder-management.md`, `delete-custom-folder-and-empty-state.md` | FE | FIX-FE-03, FIX-BE-03 | `WEB/features/vocabulary`, `WEB/services/vocabulary` | chờ |
+| FEAT-01 | Sửa thư mục, gỡ từ khỏi thư mục | `vocabulary-and-folder-management.md`, `delete-custom-folder-and-empty-state.md` | BE, FE | FIX-FE-03, FIX-BE-03 | `CTX/vocabulary`, `WEB/features/vocabulary`, `WEB/services/vocabulary` | chờ |
 | FEAT-02 | Nghe chép: API | README mục 3 | BE | BASE-02 | `CTX/material`, `CTX/progress` | chờ |
 | FEAT-03 | Nghe chép: danh sách và làm bài | README mục 3 | UI, FE | FEAT-02, SEED-07 | `WEB/features/dictation`, `WEB/services/material`, `WEB/app` | chờ |
 | FEAT-04 | Bảng xếp hạng: API theo kỳ và phân trang | README mục 4 | BE | ENG-BE-02 | `CTX/progress` | chờ |
@@ -213,6 +222,8 @@ AC đầy đủ ở `spec.md`; hợp đồng ở `api-contract.md`.
 BA viết đặc tả và hợp đồng riêng cho FEAT-02 đến FEAT-05 trước khi giao.
 
 **FEAT-01**
+- Khi xóa trống mô tả rồi lưu, thì mô tả bị xóa. Khi chỉ đổi tên, thì mô tả giữ nguyên.
+- Khi tên trống hoặc quá 100 ký tự, hoặc mô tả quá 500 ký tự, thì lỗi hiện dưới ô theo ngôn ngữ đang chọn; form tạo và form sửa dùng chung quy tắc.
 - Khi đổi tên hoặc mô tả thư mục của mình, thì giá trị mới hiện ngay và còn sau khi tải lại trang.
 - Khi gỡ một từ, thì từ rời thư mục, số từ giảm một và từ vẫn còn trong kho chung.
 - Khi mở thư mục hệ thống, thì không có nút sửa hoặc gỡ.
@@ -294,7 +305,7 @@ Nguồn: mục 6 của báo cáo. UI đề xuất cụ thể, FE thi công. Làm
 - Khi hệ điều hành bật giảm chuyển động, thì hiệu ứng trang trí dừng và mọi thao tác vẫn dùng được.
 
 **UI-06**
-- Khi lật thẻ, thì mặt sau có tối đa một câu ví dụ; từ không có ví dụ thì không để khoảng trống.
+- Khi lật thẻ, thì mặt sau có tối đa một câu ví dụ, là ví dụ đầu tiên của nghĩa đầu tiên trong dữ liệu `/due`; từ không có ví dụ thì không để khoảng trống.
 - Khi dùng bàn phím, thì chọn được chủ đề và thấy rõ focus; chủ đề nên học tiếp có nhãn.
 
 **UI-07**
@@ -326,6 +337,7 @@ Nếu chỉ có một BE, chen BASE-02 lên trước FIX-BE-03, rồi SEED-02 ng
 
 Lưu ý khi chia việc:
 
+- Sau BASE-02, QA và DATA chạy `pnpm db:migrate` mỗi khi có migration mới. DB local dựng bằng cách cũ phải dựng lại.
 - Chỉ BE tạo file trong `backend/migrations`. DATA cần đổi bảng thì gửi yêu cầu cho BE.
 - `CTX/vocabulary` chỉ BE sửa, trừ `infrastructure/seed` thuộc DATA.
 - `en.json` và `vi.json` chỉ FE sửa.
