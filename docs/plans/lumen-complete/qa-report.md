@@ -37,9 +37,16 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | FEAT-01, backend | BE `60f266d` | Pass |
 | FEAT-09 | BE `60f266d` | Pass |
 | MEM-01 | BE `b1fdb89` | Pass; AC-147 waits for BASE-03 |
-| MEM-03 | BE `b1fdb89` | Fail: BUG-25. AC-185 belongs to MEM-02 (`D-180`) |
+| MEM-03, BUG-25 | BE `a517134` | Pass. AC-185 belongs to MEM-02 (`D-180`) |
 | SEED-12-BE | BE `b1fdb89` | Pass; loading the seed again waits for SEED-05 |
 | UI-01a | FE `356b7ea` | Pass |
+| RBAC-BE-03 | BE `a517134` | AC-224 to 229, 242 pass. AC-243 passes, except wrong page sizes (QA-N21) |
+| RBAC-BE-04 | BE `a517134` | Fail on AC-235: QA-N20. AC-230 to 234 and 236 to 241 pass |
+| EXP-04-BE | BE `a517134` | Pass (AC-455 to 458, 460 to 462, 574). AC-461 also in the browser with FE `356b7ea` |
+| BUG-23, BUG-24, BUG-28 | BE `a517134` | Pass, with a fake Google and a fake storage service |
+| ENG-BE-04 | BE `a517134` | Pass on a new Windows checkout |
+| FEAT-02 | BE `a517134` | Pass (AC-38 to 52) |
+| MEM-04 | BE `a517134` | AC-174, 176, 178 pass, and AC-177 with FE `356b7ea`. AC-512 waits for MEM-02 |
 
 ## Checks on whole commits
 
@@ -55,6 +62,7 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | BE `92a3990` | tsc, ESLint, build clean. 466 of 467 unit, 71 integration, 27 end-to-end tests pass. Prettier and one email test fail on a Windows checkout only, because Git writes CRLF; both pass on an LF copy |
 | FE `8eba501` | Lint, tsc, format, build clean. 72 files, 420 tests pass |
 | FE `356b7ea` | Lint, tsc, format, build clean. 76 files, 443 tests pass |
+| BE `a517134` | tsc, ESLint, Prettier, build clean. 547 of 548 unit tests pass; the last one fails only where files still have CRLF, and passes on a new checkout. 94 integration and 115 end-to-end tests pass |
 
 ## BUG-01: the `jwta` cookie broke sign-in
 
@@ -140,6 +148,22 @@ Backend `92a3990`, production build.
 - **Memory:** 20 reloads and 60 page changes leave the heap at 23 MB.
 - **Images:** the 35 topic and 301 word files have the approved sha256.
 
+## Backend `a517134`
+
+This commit is `cdaa59b` with FEAT-02 merged.
+
+- **Migrations** `0005`, `0007`, `0011`, `0016`, `0020`, on an empty database and on a copy of the QA database, 29 checks: both end with the same columns, indexes and constraints, and the entities need no change. No row is lost except 8 doubled sessions of 266. `0011` made to fail halfway leaves nothing behind. The SQL for going back works for all five, and they run forward again.
+- **AC-460:** five sessions from before `0016` still refresh. **AC-572:** ten picture addresses, among them another person's picture, an id that is the start of another id and an empty id; only the own ones get a key.
+- **RBAC-BE-04:** two admins remove each other's role, 50 runs, and three admins in a circle, 50 runs: one admin is always left, and each change has one log row. The same assignment three times at once, and deleting a role while it is assigned, 20 runs each: no 500 and no orphan. The API reaches `IAM_LAST_ADMIN` only through QA-N20, because the rule against changing oneself comes first. Tested that way with the other admin locked and deleted: 409, nothing changed.
+- **RBAC-BE-03:** with a trigger that refuses log rows, seven actions answer 500 and change nothing. 200 rows with one timestamp are paged without repeats or gaps. Marked name, phone and email, sign-in codes and tokens are in neither the log table nor the server log.
+- **Access:** 55 routes with 10 kinds of caller. Only the listed permission opens the nine new admin routes.
+- **EXP-04-BE:** signing out all others while a new device signs in, 50 runs: never signed in but unlisted. The cleanup job on two processes during a refresh, 50 runs: only expired rows go.
+- **BUG-23:** five forced database errors with marked values. The log has the request id, route, code and stack, and none of the values.
+- **BUG-25:** eight learners with 1 to 10,000 words, 26,701 states equal to their old rows, in 11 seconds. The old build stopped at the first learner. A failing later batch leaves that learner without states, and running it again finishes. Going back restores 14,300 rows.
+- **BUG-28:** 32 levels are accepted, 33 and more answer 400, signed in or not. A body over the size limit answers 413.
+- **FEAT-02:** the scoring table, 16 wrong requests that save nothing, three submissions at once for 15 people, and 8 lessons together with 10 reviews. XP always equals the sum of the activities.
+- **Regression:** sign-in 37, XP 47, admin commands and migration `0009` 28, earlier backend fixes 148 checks pass; two known differences are unchanged. Two tabs with an expired token send one refresh (FE `356b7ea`).
+
 ## Bugs found
 
 | Bug | What happens | Severity | Tested on |
@@ -163,6 +187,10 @@ Backend `92a3990`, production build.
 | QA-N17 | In Settings at 375 px a long email leaves its card and is cut | Minor | FE `356b7ea` |
 | QA-N18 | An address with `%25` answers 500; a topic with `%` in its name cannot be opened from quick search | Minor | FE `356b7ea` |
 | QA-N19 | At `/overview` the sidebar marks no item | Minor | FE `356b7ea` |
+| QA-N20 | People can remove their own role by writing their id in capitals: `DELETE /admin/role-assignments/<OWN ID>/:roleId` answers 200 instead of 403 (AC-235). The last admin is still protected | Medium | BE `a517134` |
+| QA-N21 | `/admin/audit-logs` and `/admin/role-assignments`: `limit=-1` answers 500; `limit=0` and `limit=1.5` are accepted, and `1.5` gives a wrong `totalItems`. Other lists answer 400 | Minor | BE `a517134` |
+| QA-N22 | `page=99999999999999999999` answers 500 on seven lists; the folder list does not read `page` | Minor | BE `a517134` |
+| QA-N23 | When the server and the database use different time zones, `createdAt` in the audit log is wrong by the difference, 7 hours on a computer in Vietnam. Migration `0016` shifts `lastUsedAt` of old sessions in the same way. No effect when both use UTC | Minor | BE `a517134` |
 
 For BUG-18 the expired token was simulated by answering 401 to the old access token; the refresh itself used the real server.
 
