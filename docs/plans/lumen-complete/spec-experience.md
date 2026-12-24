@@ -127,6 +127,12 @@ After the first sign-in the learner sees four short steps on one page, `/start`,
 
 - The review limit is set together with the choice: 10 times the new words, at least 100, so 100, 100, 200 and 300. With a fixed 100, the two larger choices would hold back new words most days (`D-94`).
 - The goal is never larger than the number of new words, so it can be reached on the first day.
+- Reviews grow over the first weeks, so the step says so before the learner chooses (`D-94`). One line under the choices changes with the selected one. `{count}` is 10 times the new words: 50, 100, 200 or 300.
+
+  | Language | Text |
+  | --- | --- |
+  | vi | Sau vài tuần, mỗi ngày bạn có thể ôn khoảng {count} lượt, nên sẽ lâu hơn những ngày đầu. Bạn đổi mức lúc nào cũng được. |
+  | en | After a few weeks you may have about {count} reviews a day, so it will take longer than the first days. You can change this at any time. |
 - "Skip" on any step keeps the answers given, uses defaults for the rest, and opens the overview. It is not asked again.
 - Answers are saved together at the end, or on Skip. Closing the page halfway saves nothing, and `/start` appears at the next visit.
 - The first session has 5 new words whatever the choice, so it ends in a few minutes.
@@ -144,6 +150,8 @@ After the first sign-in the learner sees four short steps on one page, `/start`,
 - AC-413: When skipping at step 1, 2 or 3, then the given answers are kept, defaults fill the rest, and the overview opens.
 - AC-414: When a learner chooses any row of the goal table and learns all new words offered on the first day, then the daily goal is reached.
 - AC-545: When finishing or skipping getting started, then `reviewsPerDay` is the larger of 100 and 10 × `newPerDay`, at most 1,000. The backend calculates it; the request does not carry it. Changing the limits later in Settings does not calculate it again.
+- AC-550: When selecting each of the four choices, then the line under them shows 50, 100, 200 or 300 reviews, in both languages. It is visible before continuing, uses no warning colour or icon, and a screen reader reads it when the choice changes.
+- AC-551: When reading the four choices, then the minutes are labelled as the daily goal. No text says or implies that they are the time needed each day.
 - AC-415: When an existing learner with activity signs in after release, then `/start` does not open and their goal, limits and set do not change.
 - AC-416: When choosing B1, then the suggested sets follow the ordering rule, checked against counts in the database.
 - AC-417: When a B1 learner studies a set, then no A1 or A2 word is introduced while a new word at B1 or above, or without a level, remains.

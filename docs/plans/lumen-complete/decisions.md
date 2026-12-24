@@ -218,8 +218,18 @@ QA simulated 180 days with `ts-fsrs` 6.0.1, 10 new words and 100 reviews a day:
 
 - **Choice:** keep 10 and 100, and keep the pause. Its message is rewritten to say what comes first and that new words return by themselves (AC-543, AC-544).
 - **Why:** memory holds in all three cases, and the backlog after two months away clears in about two and a half weeks. For the 85% learner a pause on about one day in five is what keeps the load level. A higher review limit would only move those words to the same day, and fewer new words would slow everyone down.
-- **Larger daily choices:** reviews grow with new words, so 20 or 30 new words with 100 reviews would be paused most of the time. Getting started therefore sets the review limit to 10 times the new words, and at least 100 (AC-545). This is reasoned from the numbers above; 20 and 30 new words were not simulated.
-- **Not known:** how long an answer takes, so whether 115 answers fit the time people have; and how real learners behave.
+- **Larger daily choices:** reviews grow with new words, so 20 or 30 new words with 100 reviews would be paused most of the time. Getting started therefore sets the review limit to 10 times the new words, and at least 100 (AC-545). QA then simulated both, for a learner who is right 85% of the time:
+
+  | New words, review limit | Answers a day from the second month | New words paused | Due after 60 days away |
+  | --- | ---: | ---: | ---: |
+  | 10, 100 | 115 | 39 of 180 days | 583 |
+  | 20, 200 | 231 | 44 of 180 days | 1,151 |
+  | 30, 300 | 350 | 45 of 180 days | 1,773 |
+
+  The factor of 10 holds: pauses stay at about one day in four or five.
+- **Say early that reviews grow:** the step "How much a day?" tells the learner before they choose, with the number for that choice (AC-550). The number for 5 new words, 50, is the same factor; it was not simulated. The first days are short and give no hint of this. All four choices stay, Normal stays the default, and the goal stays a goal: the page does not present its minutes as the time needed (AC-551).
+- **No minutes are promised.** 350 answers take 29 minutes at 5 seconds each and 58 at 10 seconds. Both speeds are assumptions, so the text gives a number of reviews instead.
+- **Not known:** how long an answer takes, so whether 115 to 350 answers fit the time people have; and how real learners behave.
 - **To reverse:** change the constants, the factor or the texts.
 
 ### D-82. How are repeats, late reviews and two devices handled? (replaces D-12 for reviews)
