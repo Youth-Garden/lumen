@@ -1,128 +1,128 @@
-# Đặc tả: nghe chép (FEAT-02, FEAT-03)
+# Spec: dictation (FEAT-02, FEAT-03)
 
-Hợp đồng API, cách chấm và cột dữ liệu: mục "Nghe chép" trong `api-contract.md`.
-Tài liệu tính năng: `documents/features/daily-dictation.md`. Quyết định: `D-02`, `D-52` đến `D-57`.
-Mốc code đã đọc: backend `cb5ac08`, frontend `336cb12`. Viết tắt đường dẫn như `spec.md`.
+API contract, scoring and storage columns: "Dictation" in `api-contract.md`.
+Feature document: `documents/features/daily-dictation.md`. Decisions: `D-02`, `D-52` to `D-57`.
+Code read at backend `cb5ac08`, frontend `336cb12`. Path abbreviations as in `spec.md`.
 
-## Mục tiêu
+## Goal
 
-Người học nghe từng câu tiếng Anh, gõ lại và thấy ngay mình sai từ nào. Bài làm được tính vào XP, chuỗi ngày và mục tiêu ngày.
+Learners listen to English one sentence at a time, type it, and see at once which words they got wrong. The work counts towards XP, the streak and the daily goal.
 
-## Phạm vi
+## Scope
 
-- Trang danh sách bài, lọc theo cấp CEFR.
-- Trang làm bài: nghe từng câu, nghe lại, gõ, nộp, xem kết quả, làm lại.
-- API danh sách, chi tiết, nộp bài. Chấm ở backend.
-- XP và hoạt động trong ngày.
-- Cấu trúc 30 bài mà SEED-07 nạp.
+- Lesson list, filtered by CEFR level.
+- Exercise page: listen sentence by sentence, replay, type, submit, see the result, do it again.
+- APIs for the list, the detail and submitting. Scoring is done in the backend.
+- XP and the day's activity.
+- The structure of the 30 lessons loaded by SEED-07.
 
-## Ngoài phạm vi
+## Out of scope
 
-- Chỉnh tốc độ đọc, gợi ý từng chữ, tìm kiếm bài.
-- Xem lại chi tiết các lần làm cũ. Chỉ lưu điểm từng lần và hiện điểm cao nhất.
-- Lưu bài làm dở khi đóng trang.
-- Huy hiệu riêng cho nghe chép, video, bài đọc.
-- Màn hình nhập bài cho quản trị.
+- Playback speed, letter-by-letter hints, searching lessons.
+- Reviewing earlier attempts in detail. Only the score of each attempt is stored, and the best score is shown.
+- Keeping unfinished work when the page is closed.
+- Badges for dictation, videos, reading passages.
+- An admin screen for entering lessons.
 
-## Vai người dùng và quyền
+## Roles and access
 
-| Việc | Khách | Người dùng và quản trị |
+| Action | Guest | Learners and admins |
 | --- | --- | --- |
-| Xem danh sách, mở bài | Không (401) | Có |
-| Nộp bài, xem điểm | Không (401) | Có, chỉ thấy điểm của mình |
+| See the list, open a lesson | No (401) | Yes |
+| Submit, see scores | No (401) | Yes, own scores only |
 
-## Hiện trạng
+## Current state
 
-- **Lộ đáp án:** `GET /materials/:id` là API công khai và trả cả `transcripts[].text`.
-- **Kiểm tra đầu vào:** `SubmitDictationDto` không có quy tắc nào; thiếu `answers` thì lỗi 500.
-- **Chấm sai:** so đúng từng ký tự; phần điểm tương đối chỉ đếm từ có xuất hiện, không xét thứ tự; câu bỏ trống không bị tính vào điểm nếu không gửi.
-- **Không có XP:** chỉ ghi `activity_logs`, không vào `activities`, nên không tính mục tiêu ngày.
-- **FE:** trang cũ đã gỡ ở `bfb964f`. Còn `WEB/services/material`, `RouteEnum.DICTATION`, metadata và nhóm chữ `Dictation`; kiểu dữ liệu đang coi chữ song ngữ là `string` và danh sách là mảng, không khớp API.
-- **Dữ liệu:** 12 bài dùng chung một file `Example.ogg` không khớp lời.
+- **Answers are exposed:** `GET /materials/:id` is a public API and returns every `transcripts[].text`.
+- **Input checks:** `SubmitDictationDto` has no rules; missing `answers` gives a 500 error.
+- **Wrong scoring:** it compares character by character; the partial score only counts words that appear, ignoring order; an empty sentence does not count towards the score if it is not sent.
+- **No XP:** it writes only `activity_logs`, not `activities`, so it does not count towards the daily goal.
+- **FE:** the old page was removed in `bfb964f`. `WEB/services/material`, `RouteEnum.DICTATION`, metadata and the `Dictation` text group remain. The data types treat bilingual text as `string` and the list as an array, which does not match the API.
+- **Data:** 12 lessons share one file, `Example.ogg`, which does not match the text.
 
-## Luồng chính
+## Main flow
 
-1. Mở "Nghe chép" ở menu, chọn cấp (không bắt buộc), chọn bài.
-2. Trang làm bài hiện một câu mỗi lần: nút nghe, ô gõ, "Câu 3/8", nút trước và sau.
-3. Bấm nghe thì phát đúng đoạn của câu đó rồi dừng. Nghe lại không giới hạn.
-4. Enter sang câu sau. Ở câu cuối, nút chính là "Nộp bài".
-5. Kết quả: điểm, số câu đúng, XP nhận được; từng câu có phần so sánh, câu đúng và bản dịch.
-6. Chọn làm lại hoặc quay về danh sách.
+1. Open "Nghe chép" in the menu, choose a level (optional), choose a lesson.
+2. The exercise page shows one sentence at a time: a listen button, an input, "Câu 3/8", and previous and next buttons.
+3. Pressing listen plays exactly that sentence, then stops. Replays are unlimited.
+4. Enter goes to the next sentence. On the last sentence, the main button is "Nộp bài".
+5. Result: score, number of correct sentences, XP received; for each sentence the comparison, the correct sentence and the translation.
+6. Do it again or go back to the list.
 
-## Yêu cầu
+## Requirements
 
 ### Backend (FEAT-02)
 
-- AC-38: Khi khách gọi ba API nghe chép, thì trả 401.
-- AC-39: Khi mở một bài có file âm thanh, thì phản hồi không chứa lời câu hay bản dịch ở bất kỳ trường nào.
-- AC-40: Khi mở một bài chưa có file âm thanh, thì mỗi câu có `speechText`; lời câu không xuất hiện ở trường khác.
-- AC-41: Khi xem danh sách, thì có số câu, thời lượng và điểm cao nhất của chính người đó; không có bài thiếu câu hoặc bài cũ không có `slug`. Thứ tự không đổi giữa các lần tải.
-- AC-42: Khi gõ khác câu gốc chỉ ở chữ hoa, dấu câu, dấu nháy hoặc khoảng trắng thừa, thì câu đó được 100 điểm.
-- AC-43: Khi câu gốc là "Sure, what do you need?" và người học gõ "sure what you needs", thì điểm là 60, "do" là thiếu, "need" là sai.
-- AC-44: Khi gõ đủ từ nhưng đảo thứ tự, thì không được 100 điểm.
-- AC-45: Khi bỏ trống hoặc không gửi một câu, thì câu đó 0 điểm và vẫn tính vào điểm cả bài.
-- AC-46: Khi còn sai dù chỉ một từ, thì điểm cả bài nhỏ hơn 100.
-- AC-47: Khi thiếu `answers`, mọi câu đều trống, trùng câu, quá 500 ký tự hoặc sai kiểu, thì trả 400 và không lưu gì.
-- AC-48: Khi gửi câu không thuộc bài, thì trả 404 `MATERIAL_TRANSCRIPT_NOT_FOUND` và không lưu gì.
-- AC-49: Khi nộp một bài lần đầu trong ngày, thì XP bằng số câu đúng hoàn toàn, số phút bằng số câu có trả lời, và có đúng một hoạt động `dictation_completed`.
-- AC-50: Khi nộp lại cùng bài trong ngày, thì điểm được lưu, điểm cao nhất cập nhật nếu cao hơn, nhưng không có thêm XP, phút hay hoạt động. Hai yêu cầu đến cùng lúc cũng vậy.
-- AC-51: Khi nộp bài đầu tiên trong ngày mà không câu nào đúng, thì XP là 0 nhưng chuỗi ngày vẫn được giữ.
-- AC-52: Khi nộp nghe chép và ôn từ cùng lúc, thì tổng XP không mất phần nào.
+- AC-38: When a guest calls any of the three dictation APIs, then the answer is 401.
+- AC-39: When opening a lesson that has an audio file, then no field of the response contains the sentence text or its translation.
+- AC-40: When opening a lesson without an audio file, then each sentence has `speechText`; the sentence text appears in no other field.
+- AC-41: When viewing the list, then it has the number of sentences, the duration and that person's own best score; lessons without sentences and old lessons without a `slug` are absent. The order does not change between loads.
+- AC-42: When the typed text differs from the original only in capitals, punctuation, apostrophes or extra spaces, then the sentence scores 100.
+- AC-43: When the original is "Sure, what do you need?" and the learner types "sure what you needs", then the score is 60, "do" is missing and "need" is wrong.
+- AC-44: When all words are typed but in a different order, then the score is not 100.
+- AC-45: When a sentence is left empty or not sent, then it scores 0 and still counts towards the lesson score.
+- AC-46: When even one word is still wrong, then the lesson score is below 100.
+- AC-47: When `answers` is missing, all sentences are empty, a sentence is repeated, a text is over 500 characters or a type is wrong, then the answer is 400 and nothing is saved.
+- AC-48: When sending a sentence that is not in the lesson, then the answer is 404 `MATERIAL_TRANSCRIPT_NOT_FOUND` and nothing is saved.
+- AC-49: When submitting a lesson for the first time that day, then XP equals the number of fully correct sentences, minutes equal the number of answered sentences, and there is exactly one `dictation_completed` activity.
+- AC-50: When submitting the same lesson again that day, then the score is saved and the best score is updated if higher, but there is no more XP, minutes or activity. The same holds for two requests arriving together.
+- AC-51: When the first lesson of the day is submitted with no correct sentence, then XP is 0 but the streak is still kept.
+- AC-52: When submitting dictation and reviewing words at the same time, then no part of the total XP is lost.
 
 ### Frontend (FEAT-03)
 
-- AC-53: Khi mở menu ở máy tính và điện thoại, thì có mục "Nghe chép"; mục này được đánh dấu ở cả trang danh sách và trang làm bài.
-- AC-54: Khi chọn cấp, thì danh sách lọc theo cấp và lựa chọn còn trên địa chỉ trang sau khi tải lại.
-- AC-55: Khi bấm nghe, thì phát từ đầu tới cuối câu đang làm, không lọt tiếng của câu sau. Bấm lại thì phát lại từ đầu câu.
-- AC-56: Khi chuyển câu, nộp bài hoặc rời trang, thì âm thanh dừng.
-- AC-57: Khi bài chưa có file, thì trình duyệt đọc `speechText` bằng giọng `en-US`, và có dòng cho biết đang dùng giọng máy của trình duyệt.
-- AC-58: Khi bài chưa có file và trình duyệt không hỗ trợ đọc, thì có thông báo thay nút nghe và không nộp bài được.
-- AC-59: Khi file có nhưng tải lỗi, thì hiện lỗi và nút thử lại; nội dung đã gõ còn nguyên. Không tự chuyển sang giọng trình duyệt.
-- AC-60: Khi gõ, thì trình duyệt không tự sửa, không gợi ý và không gạch chân lỗi chính tả.
-- AC-61: Khi nhấn Enter lúc bộ gõ tiếng Việt đang ghép chữ, thì không sang câu.
-- AC-62: Khi sang câu khác rồi quay lại, thì nội dung đã gõ còn nguyên.
-- AC-63: Khi nộp mà còn câu trống, thì có hộp xác nhận nêu số câu trống. Khi trống hết, thì nút nộp bị khóa.
-- AC-64: Khi đang nộp, thì nút bị khóa. Khi nộp lỗi, thì bài làm còn nguyên và nộp lại được.
-- AC-65: Khi rời trang lúc đã gõ mà chưa nộp, thì có hộp xác nhận. Đã nộp thì không hỏi.
-- AC-66: Khi xem kết quả, thì từ đúng, sai, thiếu và thừa phân biệt được bằng chữ hoặc ký hiệu, không chỉ bằng màu; trình đọc màn hình đọc được từng loại.
-- AC-67: Khi nhận 0 XP vì đã làm bài này trong ngày, thì màn hình kết quả nói rõ lý do.
-- AC-68: Khi nộp xong rồi mở tổng quan, thì XP, chuỗi ngày và số phút đã cập nhật.
-- AC-69: Khi dùng ở 375 px hoặc chỉ dùng bàn phím, thì làm trọn được một bài.
+- AC-53: When opening the menu on a computer or a phone, then it has the item "Nghe chép"; the item is marked as current on both the list and the exercise page.
+- AC-54: When choosing a level, then the list is filtered by it and the choice is still in the page address after a reload.
+- AC-55: When pressing listen, then it plays the current sentence from start to end, with no sound from the next sentence. Pressing again replays from the start of the sentence.
+- AC-56: When changing sentence, submitting or leaving the page, then the audio stops.
+- AC-57: When the lesson has no file, then the browser reads `speechText` with an `en-US` voice, and a line says that the browser's computer voice is in use.
+- AC-58: When the lesson has no file and the browser cannot read aloud, then a message replaces the listen button and the lesson cannot be submitted.
+- AC-59: When there is a file but it fails to load, then an error and a retry button appear; the typed text is kept. It does not switch to the browser voice by itself.
+- AC-60: When typing, then the browser does not autocorrect, suggest or underline spelling mistakes.
+- AC-61: When pressing Enter while a Vietnamese input method is composing a word, then it does not go to the next sentence.
+- AC-62: When going to another sentence and coming back, then the typed text is still there.
+- AC-63: When submitting with some sentences empty, then a confirmation states how many are empty. When all are empty, the submit button is disabled.
+- AC-64: When submitting is in progress, then the button is locked. When it fails, the answers are kept and can be submitted again.
+- AC-65: When leaving the page after typing but before submitting, then a confirmation appears. After submitting it does not.
+- AC-66: When viewing the result, then correct, wrong, missing and extra words can be told apart by text or symbols, not only by colour; a screen reader reads each kind.
+- AC-67: When 0 XP is received because the lesson was already done that day, then the result screen says why.
+- AC-68: When opening the overview after submitting, then XP, streak and minutes are up to date.
+- AC-69: When using a 375 px screen or only the keyboard, then a whole lesson can be completed.
 
-### Dữ liệu (SEED-07)
+### Data (SEED-07)
 
-- AC-70: Khi đếm bài, thì có 30 bài, 5 bài mỗi cấp, mỗi bài 5–8 câu, `slug` không trùng.
-- AC-71: Khi kiểm từng câu, thì không có chữ số, ký hiệu, chữ viết tắt hay từ có hai cách viết Anh và Mỹ; có bản dịch tiếng Việt khác câu tiếng Anh.
-- AC-72: Khi nghe đoạn từ `startTime` tới `endTime`, thì nghe trọn câu và chỉ câu đó.
-- AC-73: Khi ngắt mạng ngoài trên bản checkout sạch, thì cả 30 bài vẫn phát được.
-- AC-74: Khi nạp lại, thì `id` của bài và câu không đổi, điểm cũ của người dùng còn nguyên.
+- AC-70: When counting lessons, then there are 30, with 5 per level and 5–8 sentences each, and no repeated `slug`.
+- AC-71: When checking each sentence, then it has no digits, symbols, abbreviations or words spelled differently in British and American English; it has a Vietnamese translation that differs from the English sentence.
+- AC-72: When listening from `startTime` to `endTime`, then the whole sentence is heard, and only that sentence.
+- AC-73: When the outside network is off on a clean checkout, then all 30 lessons still play.
+- AC-74: When loading the data again, then the `id` of lessons and sentences does not change and learners' old scores are intact.
 
-## Trạng thái giao diện
+## Interface states
 
-| Nơi | Đang tải | Rỗng | Lỗi | Không có quyền |
+| Place | Loading | Empty | Error | No access |
 | --- | --- | --- | --- | --- |
-| Danh sách | Skeleton đúng bố cục lưới | Chưa có bài: ảnh trạng thái rỗng và câu ngắn. Lọc không ra: nêu cấp đang lọc và nút bỏ lọc | Trạng thái lỗi hiện có, nút thử lại | 401 về đăng nhập |
-| Trang làm bài | Skeleton khung câu | Bài không có câu: như không tìm thấy | 404 hoặc mã sai dạng: trang không tìm thấy, có nút về danh sách. Lỗi khác: nút thử lại | 401 về đăng nhập, xong quay lại đúng bài |
-| Nút nghe | Trạng thái chờ khi file chưa sẵn sàng | Theo AC-57, AC-58 | Theo AC-59 | Không áp dụng |
-| Nộp bài | Nút khóa, chữ "Đang chấm" | Theo AC-63 | `CoreService` thông báo một lần | 401 về đăng nhập |
+| List | Skeleton with the grid's layout | No lessons: empty-state image and a short sentence. Nothing matches the filter: names the level and offers a clear-filter button | Existing error state with a retry button | 401 leads to sign-in |
+| Exercise page | Skeleton of the sentence area | Lesson without sentences: same as not found | 404 or a malformed id: not-found page with a button to the list. Other errors: retry button | 401 leads to sign-in, then back to the same lesson |
+| Listen button | Waiting state until the file is ready | As AC-57, AC-58 | As AC-59 | Does not apply |
+| Submitting | Button locked, text "Đang chấm" | As AC-63 | `CoreService` shows one message | 401 leads to sign-in |
 
-## Hướng làm bắt buộc
+## Required approach
 
-- BE: hàm chấm là hàm thuần trong `CTX/material/domain`, có unit test cho mọi ví dụ ở hợp đồng. Lưu qua repository; phần chấm không nằm trong repository như hiện nay.
-- BE: `material` phát `DictationCompletedEvent` sau khi lưu; `progress` nghe sự kiện và cộng XP bằng cùng cách an toàn đã làm ở ENG-BE-02. Hai context không gọi thẳng nhau.
-- BE: đổi bảng bằng migration trước khi DATA nạp SEED-07.
-- FE: đặt ở `WEB/features/dictation`; dùng `RouteEnum.DICTATION` và `DICTATION_EXERCISE` có sẵn; chữ dùng lại nhóm `Dictation`, xóa khóa không còn dùng.
-- FE: dùng chung phần đọc bằng trình duyệt với `use-pronunciation.ts`, không viết bản thứ hai. Dùng lại hộp xác nhận rời trang và hook chặn quay lại của phiên học; đưa ra `shared` nếu cần.
-- FE: sửa `WEB/services/material` theo hợp đồng mới: chữ song ngữ qua `toI18nString`, danh sách qua `pagingMapper`. Ô gõ câu không cần `useZodForm` vì chỉ có một ô và không có lỗi nhập.
-- UI: trang làm bài chỉ có một việc chính, không thẻ lồng thẻ. Màu kết quả dùng token sau UI-02.
+- BE: scoring is a pure function in `CTX/material/domain`, with unit tests for every example in the contract. Saving goes through the repository; scoring is not in the repository as it is today.
+- BE: `material` publishes `DictationCompletedEvent` after saving; `progress` listens and adds XP in the same safe way as ENG-BE-02. The two contexts do not call each other directly.
+- BE: change the tables by migration before DATA loads SEED-07.
+- FE: put it in `WEB/features/dictation`; use the existing `RouteEnum.DICTATION` and `DICTATION_EXERCISE`; reuse the `Dictation` text group and delete keys no longer used.
+- FE: share the browser reading code with `use-pronunciation.ts`; do not write a second version. Reuse the leave-page confirmation and the back-button hook of the study session; move them to `shared` if needed.
+- FE: change `WEB/services/material` to the new contract: bilingual text through `toI18nString`, the list through `pagingMapper`. The sentence input does not need `useZodForm`, because it is a single field with no input errors.
+- UI: the exercise page has one main action and no nested cards. Result colours use the tokens from UI-02.
 
-## Ảnh hưởng tính năng cũ
+## Effect on existing features
 
-- `GET /materials` và `GET /materials/:id` không còn công khai và đổi cấu trúc. FE hiện không có màn hình nào gọi.
-- Tổng quan, bản đồ hoạt động và chuỗi ngày có thêm hoạt động nghe chép.
-- FE đang hiện mọi loại hoạt động lạ thành nghe chép (`WEB/services/progress/progress.mappers.ts:15`). FEAT-05 sửa phần này.
-- Bài cũ không có `slug` bị ẩn khỏi danh sách nhưng không bị xóa.
+- `GET /materials` and `GET /materials/:id` are no longer public and change structure. No FE screen calls them today.
+- The overview, heatmap and streak also include dictation activity.
+- FE shows every unknown activity type as dictation (`WEB/services/progress/progress.mappers.ts:15`). FEAT-05 fixes this.
+- Old lessons without a `slug` are hidden from the list but not deleted.
 
-## Quyết định
+## Decisions
 
-Ngày 2026-12-24, BA chốt: `D-52` đến `D-57` trong `decisions.md`. Chủ đã cho phép làm không chờ duyệt tài liệu tính năng.
+Settled by BA on 2026-12-24: `D-52` to `D-57` in `decisions.md`. The owner has allowed work to go ahead without waiting for approval of the feature document.
