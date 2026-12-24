@@ -14,16 +14,16 @@ const rows = [
   ['agreement', '/əˈɡriː.mənt/', 'noun', 'thỏa thuận', 'B1', 'ai', [], 2], ['apple', '/ˈæp.əl/', 'noun', 'quả táo', 'A1', 'human', [], 1],
   ['borrow', '/ˈbɒr.əʊ/', 'verb', 'mượn', 'A2', 'source', [], 5], ['bridge', '/brɪdʒ/', 'noun', 'cây cầu', 'A2', 'human', ['image'], 3],
   ['budget', '/ˈbʌdʒ.ɪt/', 'noun', 'ngân sách', 'B1', 'ai', [], 2], ['calculate', '', 'verb', 'tính toán', 'B1', 'ai', ['ipa', 'audio'], 9],
-  ['customer', '/ˈkʌs.tə.mər/', 'noun', 'khách hàng', 'A2', 'human', ['audio'], 4], ['habit', '/ˈhæb.ɪt/', 'noun', 'thói quen', 'A2', 'human', [], 6],
+  ['customer', '/ˈkʌs.tə.mər/', 'noun', 'khách hàng', 'A2', 'human', ['audio'], 4], ['habit', '/ˈhæb.ɪt/', 'noun', 'thói quen', 'A2', 'rejected', [], 6],
   ['important', '/ɪmˈpɔː.tənt/', 'adjective', 'quan trọng', 'A1', 'source', [], 12], ['market', '/ˈmɑː.kɪt/', 'noun', 'chợ, thị trường', 'A2', 'ai', [], 2],
-  ['schedule', '/ˈʃed.juːl/', 'noun', 'lịch trình', 'B1', 'ai', ['audio'], 7], ['strategy', '', 'noun', 'chiến lược', 'B2', 'ai', ['ipa'], 8],
+  ['schedule', '/ˈʃed.juːl/', 'noun', 'lịch trình', 'B1', 'ai', ['audio'], 7], ['strategy', '', 'noun', 'chiến lược', '~B2', 'ai', ['ipa'], 8],
 ].map(([term, ipa, pos, meaning, level, status, missing, days]) => ({ term, ipa, pos, meaning, level, status, missing, days }));
 let view = query.get('state') || 'data', selected = new Set(query.get('selected') ? ['budget', 'market'] : []), all = false, sort = ['term', 1], text = '', level = '', status = '';
 const pageTitle = () => t('Từ vựng', 'Vocabulary');
-const statusBadge = (value) => ({ human: badge('ok', 'check', t('Đã duyệt', 'Reviewed')), ai: badge('wait', 'sparkles', t('AI, chờ duyệt', 'AI, to review')), source: badge('', 'book', t('Có nguồn', 'Sourced')) })[value];
+const statusBadge = (value) => ({ rejected: badge('err', 'x', t('Bị từ chối', 'Rejected')), human: badge('ok', 'check', t('Đã duyệt', 'Reviewed')), ai: badge('wait', 'sparkles', t('AI, chờ duyệt', 'AI, to review')), source: badge('', 'book', t('Có nguồn', 'Sourced')) })[value];
 const missingText = { ipa: () => t('phiên âm', 'IPA'), audio: () => t('âm thanh', 'audio'), image: () => t('ảnh', 'image') };
 const ago = (days) => t(`${days} ngày trước`, days === 1 ? '1 day ago' : `${days} days ago`);
-const shown = () => rows.filter((row) => (!text || (row.term + row.meaning).toLowerCase().includes(text.toLowerCase())) && (!level || row.level === level) && (!status || row.status === status))
+const shown = () => rows.filter((row) => (!text || (row.term + row.meaning).toLowerCase().includes(text.toLowerCase())) && (!level || row.level.replace('~', '') === level) && (!status || row.status === status))
   .sort((first, second) => (first[sort[0]] > second[sort[0]] ? 1 : -1) * sort[1]);
 function mount(main) {
   $('#mock').hidden = false;
@@ -40,7 +40,7 @@ function bar() {
   if (selected.size) {
     $('#bar').innerHTML = `<div class="bar bulk" role="region" aria-label="${t('Thao tác với mục đã chọn', 'Bulk actions')}"><button class="icon" id="clear" aria-label="${t('Bỏ chọn', 'Clear selection')}">${icon('x')}</button><b class="num">${all ? '2.845' : selected.size} ${t('từ đã chọn', 'selected')}</b>
       ${selected.size === shown().length && !all ? `<button class="btn ghost" id="all">${t('Chọn cả 2.845 từ khớp bộ lọc', 'Select all 2,845 matching words')}</button>` : ''}<span class="sp"></span>
-      <button class="btn">${t('Đổi cấp', 'Change level')}</button><button class="btn">${t('Thêm vào thư mục', 'Add to folder')}</button><button class="btn bad" ${all ? 'disabled' : ''} id="del">${icon('trash')}${t('Xóa', 'Delete')}</button></div>`;
+      <button class="btn">${t('Đổi cấp', 'Change level')}</button><button class="btn">${t('Thêm vào thư mục', 'Add to folder')}</button>${all ? '' : `<button class="btn bad" id="del">${icon('trash')}${t('Xóa', 'Delete')}</button>`}</div>`;
     $('#clear').onclick = () => { selected.clear(); all = false; bar(); grid(); };
     if ($('#all')) $('#all').onclick = () => { all = true; bar(); };
     return;
@@ -49,11 +49,11 @@ function bar() {
   $('#bar').innerHTML = `<div class="bar"><label class="field">${icon('search')}<span class="sr">${t('Tìm từ hoặc nghĩa', 'Search word or meaning')}</span><input id="q" type="search" value="${text}" placeholder="${t('Tìm từ hoặc nghĩa', 'Search word or meaning')}"></label>
     <button class="icon only-m" aria-label="${t('Bộ lọc', 'Filters')}">${icon('filter')}</button>
     <select class="sel hide-m" id="level" aria-label="${t('Cấp', 'Level')}">${options(t('Mọi cấp', 'All levels'), level, ['A1', 'A2', 'B1', 'B2'].map((name) => [name, name]))}</select>
-    <select class="sel hide-m" id="status" aria-label="${t('Bản dịch', 'Translation')}">${options(t('Mọi bản dịch', 'All translations'), status, [['ai', t('AI, chờ duyệt', 'AI, to review')], ['human', t('Đã duyệt', 'Reviewed')], ['source', t('Có nguồn', 'Sourced')]])}</select>
+    <select class="sel hide-m" id="status" aria-label="${t('Bản dịch', 'Translation')}">${options(t('Mọi bản dịch', 'All translations'), status, [['ai', t('AI, chờ duyệt', 'AI, to review')], ['rejected', t('Bị từ chối', 'Rejected')], ['human', t('Đã duyệt', 'Reviewed')], ['source', t('Có nguồn', 'Sourced')]])}</select>
     ${text || level || status ? `<button class="btn ghost" id="reset">${t('Xóa bộ lọc', 'Clear filters')}</button>` : ''}</div>`;
-  $('#q').oninput = (event) => { text = event.target.value; grid(); };
-  $('#level').onchange = (event) => { level = event.target.value; bar(); grid(); };
-  $('#status').onchange = (event) => { status = event.target.value; bar(); grid(); };
+  $('#q').oninput = (event) => { text = event.target.value; selected.clear(); grid(); };
+  $('#level').onchange = (event) => { level = event.target.value; selected.clear(); bar(); grid(); };
+  $('#status').onchange = (event) => { status = event.target.value; selected.clear(); bar(); grid(); };
   if ($('#reset')) $('#reset').onclick = reset;
 }
 function reset() { text = level = status = ''; bar(); grid(); $('#q').focus(); }
@@ -65,12 +65,12 @@ function grid() {
   if (!list.length) { box.innerHTML = state(icon('search'), t('Không có từ nào khớp', 'No matching words'), t('Thử từ khóa khác hoặc bỏ bớt bộ lọc.', 'Try another keyword or remove some filters.'), `<button class="btn" id="none">${t('Xóa bộ lọc', 'Clear filters')}</button>`); $('#none').onclick = reset; return; }
   const head = (key, label, extra = '') => `<th scope="col" class="${extra}" aria-sort="${sort[0] === key ? (sort[1] > 0 ? 'ascending' : 'descending') : 'none'}"><button data-sort="${key}">${label}${icon(sort[0] === key ? (sort[1] > 0 ? 'up' : 'down') : 'sort')}</button></th>`;
   const loading = view === 'loading';
-  box.innerHTML = `<div class="scroll"><table aria-busy="${loading}"><thead><tr>${edit ? `<th class="ck hide-m"><input type="checkbox" id="each" aria-label="${t('Chọn cả trang', 'Select page')}"></th>` : ''}${head('term', t('Từ', 'Word'))}<th scope="col" class="hide-m">${t('Nghĩa', 'Meaning')}</th>${head('level', t('Cấp', 'Level'), 'hide-m')}<th scope="col">${t('Bản dịch', 'Translation')}</th><th scope="col" class="hide-m hide-l">${t('Còn thiếu', 'Missing')}</th>${head('days', t('Sửa lần cuối', 'Last edited'), 'hide-m')}<th class="act"><span class="sr">${t('Thao tác', 'Actions')}</span></th></tr></thead><tbody>
-  ${loading ? Array.from({ length: 8 }, (_, index) => `<tr aria-hidden="true">${edit ? '<td class="ck hide-m"></td>' : ''}<td><div class="sk" style="width:${70 + (index * 23) % 50}px"></div></td><td class="hide-m"><div class="sk" style="width:${90 + (index * 31) % 70}px"></div></td><td class="hide-m"><div class="sk" style="width:26px"></div></td><td><div class="sk" style="width:96px"></div></td><td class="hide-m hide-l"><div class="sk" style="width:60px"></div></td><td class="hide-m"><div class="sk" style="width:80px"></div></td><td></td></tr>`).join('')
-    : list.map((row) => `<tr aria-selected="${selected.has(row.term)}">${edit ? `<td class="ck hide-m"><input type="checkbox" data-row="${row.term}" ${selected.has(row.term) ? 'checked' : ''} aria-label="${t('Chọn', 'Select')} ${row.term}"></td>` : ''}
+  box.innerHTML = `<div class="scroll"><table aria-busy="${loading}"><thead><tr>${edit ? `<th class="ck"><input type="checkbox" id="each" aria-label="${t('Chọn cả trang', 'Select page')}"></th>` : ''}${head('term', t('Từ', 'Word'))}<th scope="col" class="hide-m">${t('Nghĩa', 'Meaning')}</th>${head('level', t('Cấp', 'Level'), 'hide-m')}<th scope="col">${t('Bản dịch', 'Translation')}</th><th scope="col" class="hide-m hide-l">${t('Còn thiếu', 'Missing')}</th>${head('days', t('Sửa lần cuối', 'Last edited'), 'hide-m')}<th class="act"><span class="sr">${t('Thao tác', 'Actions')}</span></th></tr></thead><tbody>
+  ${loading ? Array.from({ length: 8 }, (_, index) => `<tr aria-hidden="true">${edit ? '<td class="ck"></td>' : ''}<td><div class="sk" style="width:${70 + (index * 23) % 50}px"></div></td><td class="hide-m"><div class="sk" style="width:${90 + (index * 31) % 70}px"></div></td><td class="hide-m"><div class="sk" style="width:26px"></div></td><td><div class="sk" style="width:96px"></div></td><td class="hide-m hide-l"><div class="sk" style="width:60px"></div></td><td class="hide-m"><div class="sk" style="width:80px"></div></td><td></td></tr>`).join('')
+    : list.map((row) => `<tr aria-selected="${selected.has(row.term)}">${edit ? `<td class="ck"><input type="checkbox" data-row="${row.term}" ${selected.has(row.term) ? 'checked' : ''} aria-label="${t('Chọn', 'Select')} ${row.term}"></td>` : ''}
       <td><a class="term" href="#">${row.term}</a><div class="small sub ipa hide-m">${row.ipa || '&nbsp;'}</div><div class="small sub only-m">${row.level} · ${row.meaning}</div></td><td class="hide-m">${row.meaning}<div class="small sub">${row.pos}</div></td><td class="num hide-m">${row.level}</td><td>${statusBadge(row.status)}</td>
       <td class="hide-m hide-l sub">${row.missing.map((key) => missingText[key]()).join(', ') || t('Đủ', 'None')}</td><td class="hide-m sub num">${ago(row.days)}</td><td class="act"><button class="icon" aria-haspopup="menu" aria-label="${t('Thao tác với', 'Actions for')} ${row.term}">${icon('more')}</button></td></tr>`).join('')}</tbody></table></div>
-  <div class="foot"><span class="sub num">${text || level || status ? `${list.length} ${t('từ khớp', 'matching')}` : t('1–12 trong 2.845 từ', '1–12 of 2,845 words')}</span><nav class="pages" aria-label="${t('Phân trang', 'Pagination')}"><button class="icon" disabled aria-label="${t('Trang trước', 'Previous page')}">${icon('left')}</button><button aria-current="page">1</button><button class="n">2</button><button class="n">3</button><span class="n sub" style="align-self:center">…</span><button class="n">238</button><button class="icon" aria-label="${t('Trang sau', 'Next page')}">${icon('right')}</button></nav></div>`;
+  <div class="foot"><span class="sub num">${text || level || status ? `${list.length} ${t('từ khớp', 'matching')}` : t('1–20 trong 2.845 từ (mẫu chỉ có 12 dòng)', '1–20 of 2,845 words (12 sample rows)')}</span><nav class="pages" aria-label="${t('Phân trang', 'Pagination')}"><button class="icon" disabled aria-label="${t('Trang trước', 'Previous page')}">${icon('left')}</button><button aria-current="page">1</button><button class="n">2</button><button class="n">3</button><span class="n sub" style="align-self:center">…</span><button class="n">143</button><button class="icon" aria-label="${t('Trang sau', 'Next page')}">${icon('right')}</button></nav></div>`;
   box.querySelectorAll('[data-sort]').forEach((button) => { button.onclick = () => { const key = button.dataset.sort; sort = [key, sort[0] === key ? -sort[1] : 1]; grid(); $(`[data-sort=${key}]`).focus(); }; });
   const each = $('#each');
   if (each) { each.checked = list.every((row) => selected.has(row.term)); each.indeterminate = !each.checked && selected.size > 0; each.onchange = () => { all = false; selected = new Set(each.checked ? list.map((row) => row.term) : []); bar(); grid(); $('#each').focus(); }; }

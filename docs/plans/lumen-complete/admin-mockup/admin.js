@@ -26,22 +26,24 @@ function navigation() {
   const page = document.body.dataset.page;
   const link = (id, iconName, text, href, count) => `<a class="nav" href="${href || '#'}" ${id === page ? 'aria-current="page"' : ''}>${icon(iconName)}<span>${text}</span>${count ? `<span class="c num" aria-label="${count} ${t('chờ duyệt', 'to review')}">${count}</span>` : ''}</a>`;
   return `<div class="brand">${logo}<span>Lumen <small>${t('Quản trị', 'Admin')}</small></span></div>
+  ${link('overview', 'chart', t('Tổng quan', 'Overview'))}
   <h3>${t('Nội dung', 'Content')}</h3>
   ${link('words', 'book', t('Từ vựng', 'Vocabulary'), 'vocabulary.html')}
-  ${link('folders', 'folder', t('Thư mục và chủ đề', 'Folders and topics'))}
-  ${link('dictation', 'headphones', t('Bài nghe chép', 'Dictation'))}
   ${link('review', 'sparkles', t('Duyệt nội dung', 'Review'), 'review.html', 128)}
-  ${link('media', 'image', t('Ảnh và âm thanh', 'Media library'))}
-  <h3>${t('Tiếp thị', 'Marketing')}</h3>
-  ${link('banners', 'flag', t('Banner', 'Banners'))}
-  ${link('campaigns', 'send', t('Chiến dịch', 'Campaigns'))}
-  ${link('notifications', 'bell', t('Thông báo', 'Notifications'))}
-  ${link('analytics', 'chart', t('Số liệu', 'Analytics'))}
-  <h3>${t('Hệ thống', 'System')}</h3>
+  ${link('folders', 'folder', t('Thư mục và chủ đề', 'Folders and topics'))}
+  ${link('media', 'image', t('Ảnh và âm thanh', 'Images and audio'))}
+  ${link('dictation', 'headphones', t('Bài nghe chép', 'Dictation'))}
+  <h3>${t('Người dùng', 'Users')}</h3>
   ${link('users', 'users', t('Người học', 'Learners'))}
+  <h3>${t('Phân quyền', 'Access')}</h3>
   ${link('roles', 'shield', t('Vai và quyền', 'Roles and permissions'), 'roles.html')}
-  ${link('settings', 'sliders', t('Cài đặt', 'Settings'))}
+  ${link('staff', 'users', t('Nhân sự', 'Staff'))}
   ${link('audit', 'clock', t('Nhật ký thao tác', 'Audit log'))}
+  <h3>${t('Tiếp thị', 'Marketing')}</h3>
+  ${link('campaigns', 'send', t('Chiến dịch', 'Campaigns'))}
+  ${link('banners', 'flag', t('Banner', 'Banners'))}
+  ${link('notifications', 'bell', t('Thông báo', 'Notifications'))}
+  <div style="height:8px"></div>${link('settings', 'sliders', t('Cài đặt', 'Settings'))}
   <div class="end">${link('', 'back', t('Về trang học', 'Back to learning'))}</div>`;
 }
 
@@ -54,7 +56,6 @@ function shell() {
   <div class="body"><header class="top">
     <button class="icon menu" data-do="menu" aria-label="${t('Mở menu', 'Open menu')}">${icon('menu')}</button>
     <div class="crumb"><span class="hide-m">${t('Quản trị', 'Admin')}</span><span class="hide-m">/</span><b>${title}</b></div><div class="sp"></div>
-    <button class="btn ghost hide-m" data-do="find">${icon('search')}${t('Tìm nhanh', 'Quick find')} <kbd>Ctrl K</kbd></button>
     <button class="btn ghost" data-do="lang" aria-label="${t('Đổi ngôn ngữ', 'Change language')}">${lang.toUpperCase()}</button>
     <button class="icon" data-do="theme" aria-label="${t('Đổi giao diện sáng tối', 'Toggle theme')}">${icon(theme === 'light' ? 'moon' : 'sun')}</button>
   </header><main id="main"></main><div class="mock" id="mock" hidden></div></div>

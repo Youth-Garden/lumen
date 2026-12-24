@@ -18,7 +18,7 @@ const items = [
   ['schedule', 'noun', '/ˈʃed.juːl/', 'B1', 'A list of planned activities and times.', 'Danh sách các hoạt động và thời gian đã lên kế hoạch.', 'The schedule changed this morning.', 'Lịch trình đã thay đổi sáng nay.'],
   ['strategy', 'noun', '', 'B2', 'A plan for reaching a goal.', 'Kế hoạch để đạt được một mục tiêu.', 'They need a new strategy.', 'Họ cần một chiến lược mới.'],
 ].map(([term, pos, ipa, level, defEn, defVi, exEn, exVi]) => ({ term, pos, ipa, level, defEn, defVi, exEn, exVi, state: '' }));
-let index = 0, mode = query.get('mode') || 'view', history = [], shortcuts = true;
+let picked = new Set(), index = 0, mode = query.get('mode') || 'view', history = [], shortcuts = true;
 const reasons = () => [t('Sai nghĩa', 'Wrong meaning'), t('Không tự nhiên', 'Unnatural'), t('Ví dụ không khớp', 'Example does not match'), t('Lỗi chính tả', 'Spelling')];
 const pageTitle = () => t('Duyệt nội dung', 'Review');
 const waiting = () => 128 - items.filter((item) => item.state === 'ok' || item.state === 'no').length;
@@ -28,7 +28,7 @@ function mount(main) {
   const item = items[index], editing = mode === 'edit';
   const viet = (key, value, label) => editing ? `<textarea id="${key}" aria-label="${label}" lang="vi">${value}</textarea>` : `<p lang="vi">${value}</p>`;
   main.style.overflow = 'hidden';
-  main.innerHTML = `<div class="review"><aside class="card queue" aria-label="${t('Danh sách chờ', 'Queue')}">${items.map((row, position) => `<button data-go="${position}" ${position === index ? 'aria-current="true"' : ''}><span class="l"><b>${row.term}</b>${stateBadge(row.state) || `<span class="small sub">${row.level}</span>`}</span><span class="small sub">${row.defVi}</span></button>`).join('')}</aside>
+  main.innerHTML = `<div class="review"><aside class="card queue" aria-label="${t('Danh sách chờ', 'Queue')}"><div class="qbar">${picked.size ? `<b class="num">${picked.size} ${t('đã chọn', 'selected')}</b><button class="btn pri" id="some">${icon('check')}${t('Duyệt', 'Approve')}</button><button class="icon" id="none" aria-label="${t('Bỏ chọn', 'Clear selection')}">${icon('x')}</button>` : `<select class="sel" aria-label="${t('Trạng thái', 'Status')}"><option>${t('Chờ duyệt', 'Waiting')}</option><option>${t('Bị từ chối', 'Rejected')}</option></select><button class="icon" aria-label="${t('Lọc theo cấp và thư mục', 'Filter by level and folder')}">${icon('filter')}</button>`}</div>${items.map((row, position) => `<div class="q"><input type="checkbox" data-pick="${position}" ${picked.has(position) ? 'checked' : ''} ${row.state === 'ok' ? 'disabled' : ''} aria-label="${t('Chọn', 'Select')} ${row.term}"><button data-go="${position}" ${position === index ? 'aria-current="true"' : ''}><span class="l"><b>${row.term}</b>${stateBadge(row.state) || `<span class="small sub">${row.level}</span>`}</span><span class="small sub">${row.defVi}</span></button></div>`).join('')}</aside>
   <section class="card item" aria-label="${item.term}"><div class="in"><div class="head" style="margin:0"><div><h1 class="sr">${pageTitle()}</h1><h2 lang="en">${item.term}</h2><p class="sub"><span>${item.pos}</span>${item.ipa ? ` · <span class="ipa">${item.ipa}</span>` : ''} · ${t('cấp', 'level')}&nbsp;${item.level}</p></div>
     <span class="sub num">${waiting()} ${t('mục chờ duyệt', 'waiting')}</span><button class="icon hide-m" id="help" aria-label="${t('Phím tắt', 'Keyboard shortcuts')}">${icon('keyboard')}</button></div>
     <div class="pair"><h3 class="hide-m">${t('Tiếng Anh, có nguồn', 'English, sourced')}</h3><h3 class="hide-m">${t('Tiếng Việt, AI dịch', 'Vietnamese, AI translated')}</h3>
@@ -42,6 +42,9 @@ function mount(main) {
   main.querySelectorAll('[data-go]').forEach((button) => { button.onclick = () => { index = +button.dataset.go; mode = 'view'; mount(main); }; });
   main.querySelectorAll('[data-act]').forEach((button) => { button.onclick = () => act(button.dataset.act); });
   main.querySelectorAll('[data-why]').forEach((button) => { button.onclick = () => finish('no', reasons()[button.dataset.why]); });
+  main.querySelectorAll('[data-pick]').forEach((input) => { input.onchange = () => { const position = +input.dataset.pick; if (input.checked) picked.add(position); else picked.delete(position); redraw(); $(`[data-pick="${position}"]`).focus(); }; });
+  if ($('#none')) $('#none').onclick = () => { picked.clear(); redraw(); };
+  if ($('#some')) $('#some').onclick = approvePicked;
   $('#help').onclick = () => $('#keys').showModal();
   $('#on').onchange = (event) => { shortcuts = event.target.checked; };
   if ($('#cancel')) $('#cancel').onclick = () => { mode = 'view'; mount(main); };
@@ -49,20 +52,25 @@ function mount(main) {
   $('[data-go][aria-current]')?.scrollIntoView({ block: 'nearest' });
 }
 const redraw = () => mount($('#main'));
+function approvePicked() {
+  history.push([...picked].map((position) => ({ index: position, state: items[position].state, before: {} })));
+  const count = picked.size; picked.forEach((position) => { items[position].state = 'ok'; }); picked.clear();
+  index = Math.max(0, items.findIndex((item) => !item.state)); mode = 'view'; redraw(); toast(`${t('Đã duyệt', 'Approved')} ${count} ${t('mục', count === 1 ? 'item' : 'items')}`, undo);
+}
 function act(name) { if (name === 'approve') finish('ok'); else if (name === 'skip') finish('skip'); else { mode = name; redraw(); if (name === 'reject') $('[data-why]').focus(); } }
 function save() { const item = items[index]; const before = { defVi: item.defVi, exVi: item.exVi }; Object.assign(item, { defVi: $('#defVi').value.trim(), exVi: $('#exVi').value.trim() }); finish('ok', '', before); }
 function finish(state, reason, before = {}) {
-  const item = items[index]; history.push({ index, state: item.state, before }); item.state = state; mode = 'view';
+  const item = items[index]; history.push([{ index, state: item.state, before }]); item.state = state; mode = 'view';
   const label = { ok: t('Đã duyệt', 'Approved'), no: t('Đã từ chối', 'Rejected'), skip: t('Đã bỏ qua', 'Skipped') }[state];
   const next = [...items.keys()].map((step) => (index + 1 + step) % items.length).find((position) => !items[position].state);
   if (next !== undefined) index = next; redraw(); toast(`${label} "${item.term}"${reason ? `: ${reason.toLowerCase()}` : ''}`, undo);
 }
-function undo() { const last = history.pop(); if (!last) return; index = last.index; items[index].state = last.state; Object.assign(items[index], last.before); mode = 'view'; redraw(); toast(`${t('Đã hoàn tác', 'Undone')}: ${items[index].term}`); }
+function undo() { const last = history.pop(); if (!last) return; last.forEach((step) => { items[step.index].state = step.state; Object.assign(items[step.index], step.before); }); index = last[0].index; mode = 'view'; redraw(); toast(`${t('Đã hoàn tác', 'Undone')}: ${last.length === 1 ? items[index].term : last.length}`); }
 document.addEventListener('keydown', (event) => {
   if (document.querySelector('dialog[open]')) return;
   if (event.key === 'Escape' && mode !== 'view') { mode = 'view'; redraw(); return; }
   if (mode === 'edit') { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); save(); } return; }
-  if (!shortcuts || event.ctrlKey || event.metaKey || event.altKey || event.repeat || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || !$('.review')) return;
+  if (!shortcuts || event.ctrlKey || event.metaKey || event.altKey || event.repeat || (/TEXTAREA|SELECT/.test(event.target.tagName) || (event.target.tagName === 'INPUT' && event.target.type !== 'checkbox')) || !$('.review')) return;
   const key = event.key.toLowerCase();
   if (mode === 'reject') { if (/^[1-4]$/.test(key)) finish('no', reasons()[key - 1]); return; }
   const move = { j: 1, k: -1 }[key], action = { a: 'approve', e: 'edit', r: 'reject', s: 'skip' }[key];
