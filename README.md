@@ -129,7 +129,7 @@ cd backend
 cp .env.example .env      # fill DATABASE_URL, JWT_*, GOOGLE_CLIENT_ID, UPSTASH_REDIS_URL, RESEND_API_KEY, R2_*, etc.
 pnpm install
 pnpm run db:up             # local Postgres/Redis via Docker (if used)
-pnpm run seed              # seed vocabulary words, folders, and users
+pnpm run seed              # load the vocabulary, its folders and the badges
 pnpm run start:dev         # http://localhost:3000 (Swagger at /docs or /api)
 ```
 
