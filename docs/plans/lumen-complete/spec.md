@@ -223,6 +223,26 @@ BUG-16 (reviews at the same moment, repeated submissions): see `spec-memory.md`.
 - AC-509 (BUG-19): When data is already on screen and a reload fails, then the data stays.
 - AC-510 (BUG-20): When searching the web app, then nothing registers a service worker, and `/sw.js` answers 404. The web manifest still works.
 
+### BUG-21: the email with the sign-in code
+
+The template `verify-email.html` was made for a link, but it is given the 6-digit code.
+
+- AC-562 (BE): When asking for a sign-in code, then the email has the texts below, with the code as large plain text that can be selected in one go. The code is in no link, button, subject or log. The email has a plain text version with the same content.
+- AC-563 (BE): When looking at the email, then no link is broken: the empty "Help Center" link and the fixed support address are gone, and nobody is greeted with the first part of their address.
+- AC-564 (BE, FE): When asking from the Vietnamese or the English sign-in page, then the email is in that language. Without `language` in the request it is Vietnamese.
+- AC-565 (BE): When a new address and one with an account each ask for a code, then the two emails differ only in the code.
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Subject | Mã đăng nhập Lumen | Your Lumen sign-in code |
+| Heading | Mã đăng nhập của bạn | Your sign-in code |
+| Above the code | Nhập mã này ở trang đăng nhập Lumen: | Enter this code on the Lumen sign-in page: |
+| Under the code | Mã dùng được trong {minutes} phút và chỉ dùng một lần. | The code works for {minutes} minutes and only once. |
+| Safety | Đừng đưa mã này cho ai. Lumen không bao giờ hỏi mã của bạn. | Do not share this code. Lumen will never ask you for it. |
+| Not requested | Nếu bạn không yêu cầu mã, hãy bỏ qua email này. | If you did not ask for a code, ignore this email. |
+
+The account deletion email (EXP-03) reuses this layout with its own texts.
+
 ### Editing a word that has sources (SEED-02)
 
 - AC-83: When an `ADMIN` changes the CEFR level, IPA or audio, then the old source of that field is dropped and the sources of other fields stay; the new level has `cefrLevelEstimated` `false`. Sending the old value again changes neither the source nor the estimate label.

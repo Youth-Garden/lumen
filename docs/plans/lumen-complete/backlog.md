@@ -219,7 +219,7 @@ Full AC in `spec.md`; contract in `api-contract.md`.
 | ENG-BE-01 | SRS follows `documents/srs-specification.md` | BE | FIX-BE-03 | `CTX/vocabulary` | waiting for QA (`2bdd07e`) |
 | ENG-BE-02 | No lost XP; activity heatmap; maximum | BE | BASE-02 | `CTX/progress`, `batch-review-flashcards.handler.ts` | done (`3c0a0cd`) |
 | ENG-FE-01 | No lost study results when the network drops | FE | FIX-FE-02 | `WEB/features/study` | replaced by MEM-05 |
-| ENG-BE-03 | Close the remaining holes | BE | FIX-BE-03 | `CTX/iam`, `CTX/notification`, `CTX/vocabulary` | a: ready · BE 2; b: waiting for QA (`a2b05b1`) |
+| ENG-BE-03 | Close the remaining holes | BE | FIX-BE-03 | `CTX/iam`, `CTX/notification`, `CTX/vocabulary` | done (QA, `60f266d`); one ESLint error left in `email-otp-login.spec.ts` · BE 2 |
 
 **ENG-BE-01**
 - When a new word was correct 1–5 times and the learner left, then the next "Learn new words" still has that word, with the steps already reached.
@@ -266,7 +266,7 @@ Specs: `spec-memory.md` (BA), `spec-rbac.md` (BA-2). Done before any new feature
 | MEM-05 | Study session with ratings, sending again after a lost connection, undo, daily limit settings; remove level calculation from FE | UI, FE | MEM-02 | `WEB/features/study`, `WEB/services/study`, `WEB/features/vocabulary`, `WEB/features/settings` | waiting · FE 2 |
 | MEM-06 | Independent check of the algorithm, conversion, midnight and time zones | QA | MEM-02, MEM-03 | QA report | waiting |
 | RBAC-01 | Spec for permissions, roles and the audit log | BA-2 | None | `spec-rbac.md` | done (`0217859`) |
-| RBAC-BE-01 | Check that Google tokens were issued to Lumen, and the token type | BE | None | `google-auth.service.ts`, `google-login.handler.ts`, `jwt.strategy.ts` | ready · BE 2 |
+| RBAC-BE-01 | Check that Google tokens were issued to Lumen, and the token type | BE | None | `google-auth.service.ts`, `google-login.handler.ts`, `jwt.strategy.ts` | done (QA, `60f266d`; Google was simulated, a real Google sign-in is not checked) |
 | RBAC-BE-02 | Role and permission tables, permission check on every endpoint, `GET /iam/me/access`, command to grant the first admin | BE | RBAC-BE-01 | `backend/migrations`, `CTX/iam`, `BE/shared`, `app.module.ts`, every controller, `BE/scripts`, `BE/seed` | waiting · BE 2 |
 | RBAC-BE-03 | Audit log, connected to the three word APIs | BE | RBAC-BE-02 | `CTX/iam`, `BE/shared`, `CTX/vocabulary` | waiting · BE 2 |
 | RBAC-BE-04 | APIs for roles and role assignments | BE | RBAC-BE-03 | `CTX/iam` | waiting · BE 2 |
@@ -370,7 +370,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 
 | Id | Work | Source | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FEAT-01 | Edit a folder, remove a word from a folder | `vocabulary-and-folder-management.md`, `delete-custom-folder-and-empty-state.md` | BE, FE | FIX-FE-03, FIX-BE-03 | `CTX/vocabulary`, `WEB/features/vocabulary`, `WEB/services/vocabulary` | ready · BE 1; FE part: FE 2 |
+| FEAT-01 | Edit a folder, remove a word from a folder | `vocabulary-and-folder-management.md`, `delete-custom-folder-and-empty-state.md` | BE, FE | FIX-FE-03, FIX-BE-03 | `CTX/vocabulary`, `WEB/features/vocabulary`, `WEB/services/vocabulary` | BE part done (QA, `60f266d`); FE part ready · FE 2 |
 | FEAT-02 | Dictation: API | README section 3 | BE | FEAT-04 (both change `CTX/progress`) | `CTX/material`, `CTX/progress`, `BE/shared/domain/events`, `backend/migrations` | ready · BE 2 |
 | FEAT-03 | Dictation: list and exercise | README section 3 | UI, FE | FEAT-02, UI-08 to start; SEED-07 to check fully | `WEB/features/dictation`, `WEB/services/material`, `WEB/app`, `sidebar-nav.tsx` | waiting · FE 2 |
 | FEAT-04 | API for ranking by period, badges with progress, activity grouped by day | README section 4 | BE | ENG-BE-02 | `CTX/progress`, `backend/migrations` | done (`41218bf`) |
@@ -378,7 +378,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | FEAT-06 | Buy streak freezes | `gamification-and-progress-tracking.md` | FE | ENG-BE-02 | `WEB/features/settings`, `WEB/services/progress` | ready · FE 2 |
 | FEAT-07 | Remaining forms use `useZodForm` | `form-management-and-zod-integration.md` | FE | FIX-FE-01 | `WEB/features/*/components` | waiting · FE 2 |
 | FEAT-08 | Correct focus when dialogs open and close | `modal-auto-focus-management.md` | FE | FEAT-01 | `frontend/packages/uikit`, `WEB/features` | waiting |
-| FEAT-09 | One source of topics for words and cards | `vocabulary-topic-deduplication-and-enrichment.md` | BE | None; before SEED-05 and MEM-02 | `CTX/vocabulary`, `backend/migrations` | ready · BE 1 |
+| FEAT-09 | One source of topics for words and cards | `vocabulary-topic-deduplication-and-enrichment.md` | BE | None; before SEED-05 and MEM-02 | `CTX/vocabulary`, `backend/migrations` | done (QA, `60f266d`); `D-97` |
 | FEAT-10 | Check and settle the status of the feature documents | `documents/features/` | BA | The items above | `documents/features` | waiting |
 
 FEAT-02 and FEAT-03 are specified in `spec-dictation.md`; FEAT-04 and FEAT-05 in `spec-progress.md`.
@@ -634,21 +634,22 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-03 (QA-H06) | Adding or editing a word loses its definitions and examples | Major | BE | AC-82 in `spec.md` | FIX-BE-02 | closed (`9aa892f`, QA passed AC-82) |
 | BUG-04 | Learning from a topic page says "Session finished" at once, with no word learned | Major | BE first, then FE | BE: AC-117; FE: AC-118 to AC-120; both: AC-121, in `spec.md` | FIX-FE-03, ENG-BE-02 | BE passed AC-117 (`44a2451`); FE (`ed15d75`): all three buttons on two topics and AC-119 passed in English, light, 1440 px; the quick search part of AC-118 waits for BUG-17; AC-120 not checked |
 | BUG-05 (QA-L04) | "Often missed" lists words never missed; the error rate is guessed from the mastery score | Medium | BE 1 first, then FE | AC-122 to AC-124 | Done in MEM-02 and MEM-05, not separately | waits for MEM-02 |
-| BUG-06 (QA-L06) | Sending the sign-in code fails but is reported as sent | Medium | BE 2 | AC-125 to AC-127 | With ENG-BE-03a | new |
+| BUG-06 (QA-L06) | Sending the sign-in code fails but is reported as sent | Medium | BE 2 | AC-125 to AC-127 | With ENG-BE-03a | to be checked: the API passed (`60f266d`), the sign-in page part of AC-125 is not checked yet |
 | BUG-07 (QA-L08) | An account that has not studied still shows "Today's practice is complete" | Minor | FE | AC-128 | With UI-11 | new |
 | BUG-08 (QA-L09) | A topic that does not exist shows an empty page | Medium | FE | AC-129 | With BUG-04, shared `topic-detail-page.tsx` | to be checked (`29d65d8`) |
 | BUG-09 (QA-L10) | The tab title is always English | Minor | FE 2 | AC-130 | Before BRAND-04, shared metadata | new |
 | BUG-10 (QA-L11) | The bell button has no name; word set and topic cards cannot be used with a keyboard | Medium | FE | AC-131, AC-132 | With UI-09 | new |
 | BUG-11 (QA-L12) | The console logs what is sent to the API, including emails and sign-in codes | Medium | FE 2 | AC-133 | With BUG-12 | new |
 | BUG-12 (QA-L14) | After sign-in, the page goes to any address in `callbackUrl` | Medium | FE 2 | AC-134, AC-135 | First work of FE 2; with only one FE, right after BUG-04 | new |
-| BUG-13 (QA-N02) | A word of only spaces, a 300-character word and a duplicate that differs only by spaces can be added | Medium | BE 1 | AC-136 to AC-138 | With ENG-BE-03b | new |
-| BUG-14 (QA-N03) | A NUL character in a full name, folder name or word search answers 500 | Minor | BE 1 | AC-139 | With ENG-BE-03b; changes `BE/shared/presentation/pipes`, separate commit | new |
-| BUG-15 (QA-N04) | Deleting a folder while a card is being added makes the add request answer 500 | Minor | BE 1 | AC-140 | With the BE part of FEAT-01 | new |
+| BUG-13 (QA-N02) | A word of only spaces, a 300-character word and a duplicate that differs only by spaces can be added | Medium | BE 1 | AC-136 to AC-138 | With ENG-BE-03b | closed (QA, `60f266d`) |
+| BUG-14 (QA-N03) | A NUL character in a full name, folder name or word search answers 500 | Minor | BE 1 | AC-139 | With ENG-BE-03b; changes `BE/shared/presentation/pipes`, separate commit | reopened (`60f266d`): `POST /iam/refresh` and `/iam/logout` still answer 500 for a NUL in `refreshToken`, because `refresh-token.decorator.ts` reads the body directly. 16 other APIs pass. BE 2 is fixing it |
+| BUG-15 (QA-N04) | Deleting a folder while a card is being added makes the add request answer 500 | Minor | BE 1 | AC-140 | With the BE part of FEAT-01 | closed (QA, `60f266d`) |
 | BUG-16 (QA-N05) | 5 reviews of one card at the same moment count only 2 steps | Medium | BE 1 | Check again on `2bdd07e`; repeated sending: AC in `spec-memory.md` | MEM-02 | QA passed simultaneous reviews (`3c0a0cd`: 2, 5 and 10 parallel requests and 4 batches in reverse order); repeated sending (AC-162, AC-163) waits for MEM-02 |
 | BUG-17 (QA-N06) | Quick search finds nothing once the box has been open for about half a second; the word list search too | Major | FE 1, next | AC-500 to AC-503, AC-542 | QA confirmed three more faults, all given to FE 1: automatic audio plays only on the first card, the replacement voice is called twice, `useContinuousRetry` stops after 2 calls | being fixed |
 | BUG-18 (QA-N07) | Using a second tab after the token was refreshed signs out both tabs | Major | FE 2, next; FE 1 after BUG-17 if there is no FE 2 | AC-504 to AC-506 | Taken out of EXP-04-FE. Frontend only, no wait for EXP-04-BE. Before ADM-FE-01, which moves the same file | new |
 | BUG-19 (QA-N08) | A server or network failure looks like "Page Not Found" or an empty list | Medium | FE 1, right after BUG-17 | AC-507 to AC-509 | Same files as BUG-17. The folder page part is already in `29d65d8` and only needs checking | new |
 | BUG-20 (QA-N09) | The unused service worker would break `/` and `/login` if turned on | Minor | FE 1 | AC-510 | With BRAND-02, which changes the manifest (`D-91`) | new |
+| BUG-21 (QA-N10) | The email with the sign-in code puts the code in a "Verify Email" button and a "copy this link" line. Both are broken links, and nothing says it is a code to type | Medium | BE 2; the page language: FE 2 | AC-562 to AC-565 | BE: with the rest of BUG-14, same area. FE: with BUG-18, same sign-in files | new |
 
 The AC of every BUG are in `spec.md`.
 
@@ -677,16 +678,16 @@ Status is `new`, `being fixed`, `to be checked`, `closed` or `reopened`.
 | QA-H08 XP lost when submitting many cards | Blocker | BE | ENG-BE-02 | Closed |
 | QA-H09 half-learned words do not come back | Major | BE | ENG-BE-01 | To be checked |
 | QA-H10 heatmap on the wrong day | Major | BE | ENG-BE-02 | Closed |
-| QA-H11 bad data answers 500 | Medium | BE | Malformed ids: AC-30. Duplicate cards in a batch: batch review contract. Adding cards at the same time: AC-37. `sortBy`: ENG-BE-03b. Malformed notification id: ENG-BE-03a. Dictation: AC-47 | Malformed ids, duplicate cards in a batch, adding cards at the same time: closed. `sortBy`: to be checked. The other two are not fixed |
+| QA-H11 bad data answers 500 | Medium | BE | Malformed ids: AC-30. Duplicate cards in a batch: batch review contract. Adding cards at the same time: AC-37. `sortBy`: ENG-BE-03b. Malformed notification id: ENG-BE-03a. Dictation: AC-47 | Malformed ids, duplicate cards in a batch, adding cards at the same time: closed. `sortBy` and the notification id: closed (`60f266d`). Dictation: not fixed |
 | QA-H12 web calls APIs that do not exist | Medium | FE | FIX-FE-04, AC-29 | To be checked |
 | QA-H13 missing `isCorrect` is accepted | Major | BE | FIX-BE-03, AC-31 | Closed |
 | QA-L01 missing creator, phone number, empty avatar | Medium | BE | FIX-BE-04, AC-26; FIX-BE-01, AC-02, AC-03, AC-05 | Closed |
-| QA-L02 missing length limits | Medium | BE | Full name: AC-06. `limit`: FIX-BE-03. Word set name: FEAT-01 | Word set name not fixed; the rest closed |
+| QA-L02 missing length limits | Medium | BE | Full name: AC-06. `limit`: FIX-BE-03. Word set name: FEAT-01 | Closed |
 | QA-L03 deleting someone else's set answers 403 | Minor | BE | FIX-BE-02, `D-10` | Closed |
 | QA-L04 "Often missed" has wrong numbers | Medium | BE, FE | BUG-05 | New |
-| QA-L05 ordinary users can call the debug API | Blocker | BE | ENG-BE-03a | Not fixed; it only creates a notification for the caller, so no other work has to stop |
-| QA-L06 a failed email is reported as sent | Medium | BE | BUG-06 | New |
-| QA-L07 weak sign-in code, unlimited attempts | Major | BE | ENG-BE-03a | Not fixed |
+| QA-L05 ordinary users can call the debug API | Blocker | BE | ENG-BE-03a | Closed |
+| QA-L06 a failed email is reported as sent | Medium | BE | BUG-06 | API closed; sign-in page to be checked |
+| QA-L07 weak sign-in code, unlimited attempts | Major | BE | ENG-BE-03a | Closed |
 | QA-L08 reports practice without study | Minor | FE | BUG-07 | New |
 | QA-L09 topic does not exist | Medium | FE | BUG-08 | To be checked |
 | QA-L10 text always in English | Minor | FE | Tab title: BUG-09. Word set name error: FEAT-01 | New |

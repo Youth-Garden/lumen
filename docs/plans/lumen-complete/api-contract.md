@@ -76,7 +76,7 @@ The `user` object in sign-in responses has the same fields.
 
 **Access:** public.
 
-**Request:** `{ email }`, unchanged.
+**Request:** `{ email, language? }`. `language` is `vi` or `en`, the language of the sign-in page; without it the email is Vietnamese. Another value is 400 (BUG-21).
 
 **Response 201:** no data. Returned only after the email service has accepted the message (BUG-06).
 
@@ -197,7 +197,7 @@ From BUG-05, `frequentlyMissedWords` contains only words answered wrong at least
 
 **Request (query):** `topic` (string, optional, topic id or name), `page`, `limit`.
 
-**Response 200:** `data` is a page in the existing pagination shape. In each item, `id` is the **card id** and `wordId` is the word id.
+**Response 200:** `data` is a page in the existing pagination shape. In each item, `id` is the **card id** and `wordId` is the word id. `topic` is the topic of this folder, or `null` when the card has none (`D-97`); the same holds wherever a card is returned.
 
 **Errors:** 404 `VOCAB_FOLDER_NOT_FOUND`, as above.
 
@@ -893,3 +893,4 @@ The full contract is in `spec-experience.md`, "API contract", and is binding: st
 | 2026-12-24 | Learner experience contract added by reference to `spec-experience.md`; daily goal limited to 5 to 180 minutes; session id in access tokens | `EXP-*` | BE, FE, QA |
 | 2026-12-24 | Activity `date` is the learner's day and `count` is different words; the leaderboard week stays on the server's day | Specs disagreed (`D-62`, `D-79`, AC-171) | BE (MEM-02, MEM-04), FE, QA |
 | 2026-12-24 | Order of reviews with equal times; undo counts 24 hours from first receipt; reviews older than 72 hours update the schedule but give no XP, streak or heatmap | QA questions in `test-plan-memory.md`, `D-93` | BE (MEM-02, MEM-04), FE, QA |
+| 2026-12-24 | Sending a sign-in code accepts `language`; `topic` of a card in a private folder may be `null` | BUG-21, FEAT-09 | BE, FE, QA |

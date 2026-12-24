@@ -655,6 +655,13 @@ Corrections to the mockup:
 - **Why:** Delete exists only on the folder page, and the dialog stays open until the answer, so nobody could see the folder leave earlier. For something that cannot be undone, waiting is also more honest. The code stays as it is.
 - **To reverse:** add Delete to the folder list; the early removal is already in `useDeleteFolder`.
 
+### D-97. Which topic does a word have in a learner's own folder? (FEAT-09)
+
+- **Choice:** none, unless that folder has its own topic for the card. The API returns `null`, no longer the topic of the shared word, and a study session puts these words in the default group.
+- **Why:** a topic now belongs to a folder. The folder page never listed the shared word's topic for private folders, so showing one during study named a topic the learner could not open.
+- **Empty topics after migration `0008`:** left as they are. One can appear when one card has only a Vietnamese topic name and another has the same name in both languages. No link is lost, old seed data has both names, and an admin can delete an empty topic. `0008` has already run, so it is not edited.
+- **To reverse:** return the shared topic again from the system folder that holds the word.
+
 ### D-91. What happens to the unused service worker? (BUG-20)
 
 - **Choice:** delete `use-pwa.ts`, `app/sw.js/route.ts` and `offline.html`. Keep the manifest.
