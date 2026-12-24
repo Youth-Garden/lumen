@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review | Lumen</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="review">
+<div id="app"></div>
+<script src="admin.js"></script>
+<script>
+const items = [
+  ['agreement', 'noun', '/əˈɡriː.mənt/', 'B1', 'A decision that two or more people make together.', 'Quyết định mà hai hoặc nhiều người cùng đưa ra.', 'We signed an agreement last week.', 'Chúng tôi đã ký một thỏa thuận vào tuần trước.'],
+  ['budget', 'noun', '/ˈbʌdʒ.ɪt/', 'B1', 'A plan for how much money you will spend.', 'Kế hoạch cho biết bạn sẽ tiêu bao nhiêu tiền.', 'Our budget is small this year.', 'Ngân sách của chúng tôi năm nay nhỏ.'],
+  ['calculate', 'verb', '', 'B1', 'To find an amount by using numbers.', 'Tìm ra một số lượng bằng cách dùng các con số.', 'Can you calculate the total?', 'Bạn có thể tính tổng số không?'],
+  ['market', 'noun', '/ˈmɑː.kɪt/', 'A2', 'A place where people buy and sell things.', 'Nơi mọi người mua và bán đồ.', 'She buys fruit at the market.', 'Cô ấy mua trái cây ở chợ.'],
+  ['schedule', 'noun', '/ˈʃed.juːl/', 'B1', 'A list of planned activities and times.', 'Danh sách các hoạt động và thời gian đã lên kế hoạch.', 'The schedule changed this morning.', 'Lịch trình đã thay đổi sáng nay.'],
+  ['strategy', 'noun', '', 'B2', 'A plan for reaching a goal.', 'Kế hoạch để đạt được một mục tiêu.', 'They need a new strategy.', 'Họ cần một chiến lược mới.'],
+].map(([term, pos, ipa, level, defEn, defVi, exEn, exVi]) => ({ term, pos, ipa, level, defEn, defVi, exEn, exVi, state: '' }));
+let index = 0, mode = query.get('mode') || 'view', history = [], shortcuts = true;
+const reasons = () => [t('Sai nghĩa', 'Wrong meaning'), t('Không tự nhiên', 'Unnatural'), t('Ví dụ không khớp', 'Example does not match'), t('Lỗi chính tả', 'Spelling')];
+const pageTitle = () => t('Duyệt nội dung', 'Review');
+const waiting = () => 128 - items.filter((item) => item.state === 'ok' || item.state === 'no').length;
+const stateBadge = (state) => ({ ok: badge('ok', 'check', t('Đã duyệt', 'Approved')), no: badge('err', 'x', t('Từ chối', 'Rejected')), skip: badge('', '', t('Bỏ qua', 'Skipped')) })[state] || '';
+function mount(main) {
+  if (waiting() <= 128 - items.length) { main.innerHTML = `<div class="card state" style="margin-top:32px">${icon('check')}<h1>${t('Đã duyệt hết phần mẫu', 'Sample queue finished')}</h1><p>${t('Trong sản phẩm, màn này hiện khi không còn mục chờ duyệt.', 'In the product, this appears when nothing is waiting.')}</p><button class="btn" id="again">${t('Xem lại từ đầu', 'Start over')}</button></div>`; $('#again').onclick = () => { items.forEach((item) => { item.state = ''; }); history = []; index = 0; mount(main); }; return; }
+  const item = items[index], editing = mode === 'edit';
+  const viet = (key, value, label) => editing ? `<textarea id="${key}" aria-label="${label}" lang="vi">${value}</textarea>` : `<p lang="vi">${value}</p>`;
+  main.style.overflow = 'hidden';
+  main.innerHTML = `<div class="review"><aside class="card queue" aria-label="${t('Danh sách chờ', 'Queue')}">${items.map((row, position) => `<button data-go="${position}" ${position === index ? 'aria-current="true"' : ''}><span class="l"><b>${row.term}</b>${stateBadge(row.state) || `<span class="small sub">${row.level}</span>`}</span><span class="small sub">${row.defVi}</span></button>`).join('')}</aside>
+  <section class="card item" aria-label="${item.term}"><div class="in"><div class="head" style="margin:0"><div><h1 class="sr">${pageTitle()}</h1><h2 lang="en">${item.term}</h2><p class="sub"><span>${item.pos}</span>${item.ipa ? ` · <span class="ipa">${item.ipa}</span>` : ''} · ${t('cấp', 'level')}&nbsp;${item.level}</p></div>
+    <span class="sub num">${waiting()} ${t('mục chờ duyệt', 'waiting')}</span><button class="icon hide-m" id="help" aria-label="${t('Phím tắt', 'Keyboard shortcuts')}">${icon('keyboard')}</button></div>
+    <div class="pair"><h3 class="hide-m">${t('Tiếng Anh, có nguồn', 'English, sourced')}</h3><h3 class="hide-m">${t('Tiếng Việt, AI dịch', 'Vietnamese, AI translated')}</h3>
+      <h3 class="only-m">${t('Nghĩa', 'Definition')}</h3><p lang="en">${item.defEn}</p>${viet('defVi', item.defVi, t('Nghĩa tiếng Việt', 'Vietnamese definition'))}</div>
+    <div class="pair"><h3 class="hide-m">${t('Câu ví dụ', 'Example')}</h3><h3 class="hide-m">${t('Bản dịch ví dụ', 'Example translation')}</h3><h3 class="only-m">${t('Ví dụ', 'Example')}</h3><p lang="en">${item.exEn}</p>${viet('exVi', item.exVi, t('Bản dịch ví dụ', 'Example translation'))}</div>
+    <p class="small sub" style="margin-top:28px">${t('Nguồn nghĩa và ví dụ hiện ở đây, kèm liên kết và giấy phép.', 'Definition and example sources appear here, with link and license.')}</p></div>
+    ${mode === 'reject' ? `<div class="why" role="group" aria-label="${t('Lý do từ chối', 'Reason')}"><b>${t('Lý do', 'Reason')}</b>${reasons().map((reason, position) => `<button class="btn bad" data-why="${position}"><kbd>${position + 1}</kbd>${reason}</button>`).join('')}<button class="btn ghost" id="cancel">${t('Quay lại', 'Back')} <kbd>Esc</kbd></button></div>` : ''}
+    <div class="acts">${editing ? `<span class="sp"></span><button class="btn" id="cancel">${t('Bỏ thay đổi', 'Discard')} <kbd>Esc</kbd></button><button class="btn pri" id="save">${icon('check')}${t('Lưu và duyệt', 'Save and approve')} <kbd>Ctrl ↵</kbd></button>`
+      : `<button class="btn ghost" data-act="skip">${t('Bỏ qua', 'Skip')} <kbd>S</kbd></button><span class="sp"></span><button class="btn bad" data-act="reject">${icon('x')}${t('Từ chối', 'Reject')} <kbd>R</kbd></button><button class="btn" data-act="edit">${icon('edit')}${t('Sửa', 'Edit')} <kbd>E</kbd></button><button class="btn pri" data-act="approve">${icon('check')}${t('Duyệt', 'Approve')} <kbd>A</kbd></button>`}</div></section></div>
+  <dialog id="keys" aria-labelledby="kt"><h2 id="kt">${t('Phím tắt', 'Keyboard shortcuts')}<button class="icon" data-do="close" aria-label="${t('Đóng', 'Close')}">${icon('x')}</button></h2><dl class="keys">${[['J / K', t('Mục sau, mục trước', 'Next, previous')], ['A', t('Duyệt', 'Approve')], ['E', t('Sửa bản dịch', 'Edit translation')], ['R', t('Từ chối, rồi chọn lý do 1 đến 4', 'Reject, then pick reason 1 to 4')], ['S', t('Bỏ qua', 'Skip')], ['Z', t('Hoàn tác thao tác vừa làm', 'Undo last action')], ['?', t('Mở bảng này', 'Open this list')]].map(([key, label]) => `<dt><kbd>${key}</kbd></dt><dd>${label}</dd>`).join('')}</dl><label style="display:flex;gap:10px;margin-top:20px"><input type="checkbox" id="on" ${shortcuts ? 'checked' : ''}>${t('Bật phím tắt một chữ cái', 'Enable single-letter shortcuts')}</label></dialog>`;
+  main.querySelectorAll('[data-go]').forEach((button) => { button.onclick = () => { index = +button.dataset.go; mode = 'view'; mount(main); }; });
+  main.querySelectorAll('[data-act]').forEach((button) => { button.onclick = () => act(button.dataset.act); });
+  main.querySelectorAll('[data-why]').forEach((button) => { button.onclick = () => finish('no', reasons()[button.dataset.why]); });
+  $('#help').onclick = () => $('#keys').showModal();
+  $('#on').onchange = (event) => { shortcuts = event.target.checked; };
+  if ($('#cancel')) $('#cancel').onclick = () => { mode = 'view'; mount(main); };
+  if ($('#save')) { $('#save').onclick = save; $('#defVi').focus(); }
+  $('[data-go][aria-current]')?.scrollIntoView({ block: 'nearest' });
+}
+const redraw = () => mount($('#main'));
+function act(name) { if (name === 'approve') finish('ok'); else if (name === 'skip') finish('skip'); else { mode = name; redraw(); if (name === 'reject') $('[data-why]').focus(); } }
+function save() { const item = items[index]; const before = { defVi: item.defVi, exVi: item.exVi }; Object.assign(item, { defVi: $('#defVi').value.trim(), exVi: $('#exVi').value.trim() }); finish('ok', '', before); }
+function finish(state, reason, before = {}) {
+  const item = items[index]; history.push({ index, state: item.state, before }); item.state = state; mode = 'view';
+  const label = { ok: t('Đã duyệt', 'Approved'), no: t('Đã từ chối', 'Rejected'), skip: t('Đã bỏ qua', 'Skipped') }[state];
+  const next = [...items.keys()].map((step) => (index + 1 + step) % items.length).find((position) => !items[position].state);
+  if (next !== undefined) index = next; redraw(); toast(`${label} "${item.term}"${reason ? `: ${reason.toLowerCase()}` : ''}`, undo);
+}
+function undo() { const last = history.pop(); if (!last) return; index = last.index; items[index].state = last.state; Object.assign(items[index], last.before); mode = 'view'; redraw(); toast(`${t('Đã hoàn tác', 'Undone')}: ${items[index].term}`); }
+document.addEventListener('keydown', (event) => {
+  if (document.querySelector('dialog[open]')) return;
+  if (event.key === 'Escape' && mode !== 'view') { mode = 'view'; redraw(); return; }
+  if (mode === 'edit') { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); save(); } return; }
+  if (!shortcuts || event.ctrlKey || event.metaKey || event.altKey || event.repeat || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || !$('.review')) return;
+  const key = event.key.toLowerCase();
+  if (mode === 'reject') { if (/^[1-4]$/.test(key)) finish('no', reasons()[key - 1]); return; }
+  const move = { j: 1, k: -1 }[key], action = { a: 'approve', e: 'edit', r: 'reject', s: 'skip' }[key];
+  if (move) { index = Math.min(items.length - 1, Math.max(0, index + move)); redraw(); }
+  if (action) { event.preventDefault(); act(action); }
+  if (key === 'z') undo();
+  if (key === '?') $('#keys').showModal();
+});
+shell();
+</script>
+</body>
+</html>
