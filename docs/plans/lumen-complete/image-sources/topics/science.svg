@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Science &amp; Research">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="rotate(14 366 230)"><path d="M340 134h52v150a26 26 0 0 1-52 0Z" fill="#9cc9ff"/><path d="M340 204h52v80a26 26 0 0 1-52 0Z" fill="#e8504f"/><path d="M374 204h18v80a26 26 0 0 1-34 24c12-4 16-14 16-28Z" fill="#c93c42"/><rect x="330" y="122" width="72" height="20" rx="10" fill="#2054a8"/></g>
+<path d="M178 104h84v96l74 148c14 28-2 56-34 56H138c-32 0-48-28-34-56l74-148Z" fill="#9cc9ff"/><path d="M144 268h152l40 80c14 28-2 56-34 56H138c-32 0-48-28-34-56Z" fill="#2a9d8f"/><path d="M262 268h34l40 80c14 28-2 56-34 56h-44c34-30 30-86 4-136Z" fill="#1f7d72"/><rect x="164" y="92" width="112" height="24" rx="12" fill="#2054a8"/><g fill="#5bbfb2"><circle cx="190" cy="330" r="19"/><circle cx="240" cy="364" r="13"/><circle cx="226" cy="300" r="9"/></g><circle cx="222" cy="226" r="11" fill="#2a9d8f"/><circle cx="208" cy="188" r="8" fill="#2a9d8f"/><path d="M194 134v72l-18 36" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

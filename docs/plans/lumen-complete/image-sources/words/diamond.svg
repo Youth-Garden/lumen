@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="diamond">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M150 120h212l86 104l-192 200L64 224Z" fill="#66abff"/><path d="M150 120L64 224h100ZM256 120l-92 104h184Z" fill="#9cc9ff"/><path d="M150 120h106l-92 104Z" fill="#ffffff"/><path d="M362 120l86 104H348Z" fill="#2054a8"/><path d="M256 120h106l-14 104Z" fill="#4389e0"/><path d="M164 224h184l-92 200Z" fill="#4389e0"/><path d="M348 224h100L256 424Z" fill="#2054a8"/><path d="M96 94v36M78 112h36M426 82v28M412 96h28" stroke="#ffb422" stroke-width="10" stroke-linecap="round"/>
+</svg>

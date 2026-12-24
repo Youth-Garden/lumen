@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="key">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<clipPath id="i1k"><path d="M-220 0H220V120H-220Z"/></clipPath>
+<g transform="translate(262 254) rotate(-42)">
+<path fill="#ffb422" fill-rule="evenodd" d="M-112-80a80 80 0 0 1 77 58H172a22 22 0 0 1 0 44h-4v36a9 9 0 0 1-9 9h-22a9 9 0 0 1-9-9v-16h-16v28a9 9 0 0 1-9 9H79a9 9 0 0 1-9-9V22H-35a80 80 0 1 1-77-102Zm-8 46a34 34 0 1 0 0 68a34 34 0 0 0 0-68Z"/>
+<path fill="#e8960c" clip-path="url(#i1k)" fill-rule="evenodd" d="M-112-80a80 80 0 0 1 77 58H172a22 22 0 0 1 0 44h-4v36a9 9 0 0 1-9 9h-22a9 9 0 0 1-9-9v-16h-16v28a9 9 0 0 1-9 9H79a9 9 0 0 1-9-9V22H-35a80 80 0 1 1-77-102Zm-8 46a34 34 0 1 0 0 68a34 34 0 0 0 0-68Z"/>
+<rect x="-40" y="-35" width="26" height="70" rx="10" fill="#2054a8"/>
+<path d="M-168-26a62 62 0 0 1 36-34" fill="none" stroke="#ffe9c4" stroke-width="12" stroke-linecap="round"/>
+</g>
+</svg>

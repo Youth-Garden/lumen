@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="chess">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M46 366h420v48H46z" fill="#ffffff"/><path d="M46 366h60v48H46zM166 366h60v48h-60zM286 366h60v48h-60zM406 366h60v48h-60z" fill="#2054a8"/><path d="M110 366v-20a12 12 0 0 1 12-12h160a12 12 0 0 1 12 12v20Z" fill="#a66633"/><path d="M136 334c0-60 50-80 54-124l-44 24c-24 10-44-16-30-36l46-66c10-18 26-30 46-36l10-30l22 30c50 20 60 90 36 148c-14 34-14 56-10 90Z" fill="#c9854a"/><path d="M240 96c50 20 60 90 36 148c-14 34-14 56-10 90h-46c-4-70 60-130 20-238Z" fill="#a66633"/><circle cx="196" cy="156" r="10" fill="#002757"/><path d="M334 366v-16a10 10 0 0 1 10-10h84a10 10 0 0 1 10 10v16Z" fill="#002757"/><path d="M352 340c14-30 20-50 18-72h32c-2 22 4 42 18 72Z" fill="#002757"/><rect x="352" y="256" width="68" height="16" rx="8" fill="#002757"/><circle cx="386" cy="226" r="34" fill="#002757"/>
+</svg>

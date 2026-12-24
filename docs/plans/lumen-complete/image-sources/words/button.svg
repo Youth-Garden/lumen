@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="button">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<circle cx="256" cy="256" r="166" fill="#e8504f"/><path d="M330 107a166 166 0 0 1-60 314c110-80 120-220 60-314Z" fill="#c93c42"/><circle cx="256" cy="256" r="118" fill="none" stroke="#c93c42" stroke-width="15"/><g fill="#002757"><circle cx="212" cy="212" r="21"/><circle cx="300" cy="212" r="21"/><circle cx="212" cy="300" r="21"/><circle cx="300" cy="300" r="21"/></g><path d="M212 212l88 88M300 212l-88 88" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>
+</svg>

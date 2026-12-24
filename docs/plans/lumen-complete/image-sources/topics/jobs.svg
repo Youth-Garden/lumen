@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Jobs &amp; People at Work">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="translate(116 66) scale(.82)"><path d="M156 420c0-70 34-104 100-104s100 34 100 104Z" fill="#c3d6f0"/><path d="M300 324c36 14 56 46 56 96h-50c0-42 0-72-6-96Z" fill="#9aa9bd"/>
+<path d="M230 270h52v44c0 16-10 28-26 28s-26-12-26-28Z" fill="#a66633"/>
+<path d="M196 146h120l2 80c0 42-26 72-62 72s-62-30-62-72Z" fill="#e3ab70"/><path d="M290 146h26l2 80c0 42-26 72-62 72c-6 0-10-1-14-2c30-8 48-34 48-70Z" fill="#c9854a"/>
+<circle cx="194" cy="222" r="14" fill="#e3ab70"/><circle cx="318" cy="222" r="14" fill="#c9854a"/></g><g transform="translate(116 66) scale(.82)"><path d="M194 140C150 140 146 84 188 78C198 44 240 38 256 56C274 38 314 44 324 78C366 84 362 140 318 140V200H194Z" fill="#ffffff"/><path d="M324 78C366 84 362 140 318 140V200H286C302 160 306 120 290 50C308 48 320 62 324 78Z" fill="#c3d6f0"/><path d="M194 168h124v36H194z" fill="#9aa9bd"/><path d="M228 116v34M262 110v40" stroke="#c3d6f0" stroke-width="8" stroke-linecap="round"/></g><path d="M300 326l26 20l26-20v26l-26-8l-26 8Z" fill="#e8504f"/>
+<g transform="translate(-24 66) scale(.82)"><path d="M156 420c0-70 34-104 100-104s100 34 100 104Z" fill="#2054a8"/><path d="M300 324c36 14 56 46 56 96h-50c0-42 0-72-6-96Z" fill="#183f80"/>
+<path d="M230 270h52v44c0 16-10 28-26 28s-26-12-26-28Z" fill="#ab6f45"/>
+<path d="M196 146h120l2 80c0 42-26 72-62 72s-62-30-62-72Z" fill="#d99a6c"/><path d="M290 146h26l2 80c0 42-26 72-62 72c-6 0-10-1-14-2c30-8 48-34 48-70Z" fill="#c28254"/>
+<circle cx="194" cy="222" r="14" fill="#d99a6c"/><circle cx="318" cy="222" r="14" fill="#c28254"/></g><g transform="translate(-24 66) scale(.82)"><path d="M178 190C174 126 206 92 256 92S338 126 334 190Z" fill="#ffb422"/><path d="M292 100c28 14 44 46 42 90h-34c6-34 4-64-8-90Z" fill="#e8960c"/><path d="M238 90h36v100h-36z" fill="#ffcb63"/><rect x="162" y="180" width="188" height="22" rx="11" fill="#e8960c"/></g><path d="M144 330l-4 80M230 330l4 80" stroke="#f58634" stroke-width="20"/>
+</svg>

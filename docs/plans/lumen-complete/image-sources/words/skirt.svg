@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="skirt">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M170 148h172l78 214c-100 36-228 36-328 0Z" fill="#8a6fd1"/><path d="M342 148l78 214c-26 10-54 16-82 20L296 148Z" fill="#6a4fb3"/><path d="M196 160l-46 216M236 160l-18 226M276 160l18 226M316 160l46 216" stroke="#6a4fb3" stroke-width="10"/><path d="M164 118h184a8 8 0 0 1 8 8v32H156v-32a8 8 0 0 1 8-8Z" fill="#002757"/><circle cx="256" cy="138" r="10" fill="#ffb422"/>
+</svg>

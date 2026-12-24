@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="clock">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<circle cx="256" cy="256" r="168" fill="#2054a8"/><path d="M256 88a168 168 0 0 1 0 336c60-40 92-100 92-168s-32-128-92-168Z" fill="#183f80"/><circle cx="256" cy="256" r="136" fill="#ffffff"/><path d="M322 137a136 136 0 0 1-66 255c-26 0-50-7-70-20c96 0 156-56 156-130c0-40-6-76-20-105Z" fill="#c3d6f0"/>
+<path d="M256 142v22M256 348v22M142 256h22M348 256h22" stroke="#002757" stroke-width="14" stroke-linecap="round"/><path d="M199 157l5 9M313 157l-5 9M157 199l9 5M157 313l9-5M199 355l5-9M313 355l-5-9M355 313l-9-5M355 199l-9 5" stroke="#66abff" stroke-width="9" stroke-linecap="round"/>
+<path d="M256 256V182" stroke="#002757" stroke-width="16" stroke-linecap="round"/><path d="M256 256l62 36" stroke="#ffb422" stroke-width="16" stroke-linecap="round"/><circle cx="256" cy="256" r="16" fill="#002757"/>
+</svg>

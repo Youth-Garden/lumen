@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Weather &amp; Environment">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<clipPath id="i1c"><path d="M150 292a46 46 0 0 1-4-92a62 62 0 0 1 116-18a50 50 0 0 1 66 40a36 36 0 0 1-4 70Z"/></clipPath>
+<g transform="translate(0 -12)">
+<g stroke="#ffb422" stroke-width="15" stroke-linecap="round"><path d="M310 92V76M382 122l12-12M412 194h17M238 122l-12-12M382 266l10 10"/></g>
+<circle cx="310" cy="194" r="78" fill="#ffb422"/><path d="M340 122a78 78 0 0 1-60 144a78 78 0 0 0 60-144Z" fill="#e8960c" fill-opacity=".45"/>
+<path d="M150 292a46 46 0 0 1-4-92a62 62 0 0 1 116-18a50 50 0 0 1 66 40a36 36 0 0 1-4 70Z" fill="#66abff"/>
+<path d="M90 246c10 14 30 22 52 18c20 16 52 18 82 2c18 14 46 16 70 2c22 6 42 2 72-14v50H90Z" fill="#4389e0" clip-path="url(#i1c)"/>
+<path d="M166 200a44 44 0 0 1 38-30" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="12" stroke-linecap="round"/>
+</g>
+<path d="M210 400c30-76 72-116 118-116c48 0 84 40 100 94c4 14-4 22-16 22Z" fill="#1f7d72"/>
+<path d="M96 400c-14 0-20-10-14-22c22-46 54-74 92-74c56 0 104 42 140 96Z" fill="#2a9d8f"/>
+<path d="M174 304c-20 26 34 34 8 58c-16 14-46 18-52 38h66c4-20 40-22 44-44c4-20-40-26-30-46c-12-4-24-6-36-6Z" fill="#5bbfb2"/>
+<path d="M346 366v-14" stroke="#7a4a28" stroke-width="9"/><path d="M346 296l25 58h-50Z" fill="#5bbfb2" stroke="#5bbfb2" stroke-width="8" stroke-linejoin="round"/>
+</svg>

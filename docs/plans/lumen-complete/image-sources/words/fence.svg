@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="fence">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M48 210h416v26H48zM48 306h416v26H48z" fill="#c9854a"/><g fill="#e3ab70"><path d="M76 150l28-34l28 34v240H76ZM156 150l28-34l28 34v240h-56ZM236 150l28-34l28 34v240h-56ZM316 150l28-34l28 34v240h-56ZM396 150l28-34l28 34v240h-56Z"/></g><g fill="#c9854a"><path d="M104 116l28 34v240h-16V130ZM184 116l28 34v240h-16V130ZM264 116l28 34v240h-16V130ZM344 116l28 34v240h-16V130ZM424 116l28 34v240h-16V130Z"/></g><g fill="#7a4a28"><circle cx="96" cy="223" r="6"/><circle cx="176" cy="223" r="6"/><circle cx="256" cy="223" r="6"/><circle cx="336" cy="223" r="6"/><circle cx="416" cy="223" r="6"/><circle cx="96" cy="319" r="6"/><circle cx="176" cy="319" r="6"/><circle cx="256" cy="319" r="6"/><circle cx="336" cy="319" r="6"/><circle cx="416" cy="319" r="6"/></g><rect x="40" y="380" width="432" height="22" rx="11" fill="#63b25a"/>
+</svg>

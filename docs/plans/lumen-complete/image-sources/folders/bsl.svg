@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Business English">
+<rect width="1200" height="675" fill="#2054a8"/>
+<circle cx="860" cy="290" r="330" fill="#2a62bd"/>
+<g transform="translate(-34 0)">
+<g><rect x="650" y="400" width="76" height="106" rx="12" fill="#2a9d8f"/><rect x="746" y="334" width="76" height="172" rx="12" fill="#5bbfb2"/><rect x="842" y="258" width="76" height="248" rx="12" fill="#66abff"/><rect x="938" y="180" width="76" height="326" rx="12" fill="#9cc9ff"/></g>
+<g fill="#002757" fill-opacity=".16"><path d="M700 400h14a12 12 0 0 1 12 12v94h-26zM796 334h14a12 12 0 0 1 12 12v160h-26zM892 258h14a12 12 0 0 1 12 12v236h-26zM988 180h14a12 12 0 0 1 12 12v314h-26z"/></g>
+<path d="M664 326L770 262L846 192L986 98" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M948 74l76-8l-34 70Z" fill="#ffffff" stroke="#ffffff" stroke-width="12" stroke-linejoin="round"/>
+<g><path d="M1000 330h140v156c0 16-31 28-70 28s-70-12-70-28Z" fill="#e8960c"/><path d="M1000 330h96v183c-8 1-17 1-26 1c-39 0-70-12-70-28Z" fill="#ffb422"/>
+<clipPath id="p"><path d="M1000 330h140v156c0 16-31 28-70 28s-70-12-70-28Z"/></clipPath><path clip-path="url(#p)" d="M1000 366c0 16 31 28 70 28s70-12 70-28M1000 406c0 16 31 28 70 28s70-12 70-28M1000 446c0 16 31 28 70 28s70-12 70-28" fill="none" stroke="#7a4a28" stroke-opacity=".55" stroke-width="7"/><ellipse cx="1070" cy="330" rx="70" ry="28" fill="#ffcb63"/><ellipse cx="1070" cy="330" rx="46" ry="16" fill="#ffb422"/></g>
+<rect x="630" y="504" width="520" height="16" rx="8" fill="#ffffff"/>
+</g>
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="snake">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M330 100c36-6 60 0 84-10M382 98l28 14" fill="none" stroke="#e8504f" stroke-width="8" stroke-linecap="round"/><g fill="none" stroke-linecap="round"><path d="M126 396H346c44 0 60-20 60-44s-20-42-60-42H176c-40 0-58-18-58-42s22-42 58-42h100c36 0 52-16 52-44v-30" stroke="#63b25a" stroke-width="50"/><path d="M160 396h180M210 310h120M190 226h84" stroke="#468f45" stroke-width="16" stroke-dasharray="2 40"/></g><path d="M126 371c-30 0-62 8-72 25c10 17 42 25 72 25Z" fill="#468f45"/><path d="M256 122c0-36 30-54 64-50c34 4 52 18 52 38c0 24-26 36-54 38c-34 4-62-4-62-26Z" fill="#63b25a"/><path d="M372 110c0 24-26 36-54 38c-34 4-62-4-62-26c30 10 80 8 116-12Z" fill="#468f45"/><circle cx="318" cy="96" r="10" fill="#002757"/>
+</svg>

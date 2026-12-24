@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="forest">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M176 340h16v60h-16zM322 340h16v60h-16z" fill="#7a4a28"/><path d="M184 118l66 104h-28l46 70h-32l42 66H90l42-66h-32l46-70h-28ZM330 118l66 104h-28l46 70h-32l42 66H236l42-66h-32l46-70h-28Z" fill="#1f7d72"/><path d="M104 366h14v40h-14zM394 366h14v40h-14zM246 372h22v40h-22z" fill="#7a4a28"/><path d="M112 224l42 70h-18l32 48h-20l26 36H50l26-36H56l32-48H70ZM402 224l42 70h-18l32 48h-20l26 36H340l26-36h-20l32-48h-18Z" fill="#5bbfb2"/><path d="M256 158l66 104h-28l48 70h-32l42 62H160l42-62h-32l48-70h-28Z" fill="#2a9d8f"/><path d="M256 158l66 104h-28l48 70h-32l42 62H290c10-80-6-160-34-236Z" fill="#1f7d72"/><rect x="60" y="396" width="392" height="18" rx="9" fill="#468f45"/>
+</svg>

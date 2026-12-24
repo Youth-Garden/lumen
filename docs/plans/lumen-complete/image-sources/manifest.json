@@ -1,0 +1,3347 @@
+{
+  "method": "SVG drawn by AI for Lumen, exported with sharp 0.34.5",
+  "license": "Original content",
+  "reviewer": "QA, 2026-12-24",
+  "format": "webp",
+  "width": 512,
+  "height": 512,
+  "background": "#e6f0fd",
+  "topics": [
+    {
+      "slug": "family",
+      "file": "topics/family.webp",
+      "source": "topics/family.svg",
+      "bytes": 6282,
+      "sha256": "195bc153fb6be1fba4db48c404b27f4d4287e7b94d34d17091f62d4dd147d4ae",
+      "alt": "Two adults and a child standing close together under a heart"
+    },
+    {
+      "slug": "jobs",
+      "file": "topics/jobs.webp",
+      "source": "topics/jobs.svg",
+      "bytes": 5126,
+      "sha256": "520d49ed31e0aa397456337f2b16140f335610623c8eeacd725437cd2c56bffd",
+      "alt": "A builder in a hard hat and a chef in a white hat"
+    },
+    {
+      "slug": "people",
+      "file": "topics/people.webp",
+      "source": "topics/people.svg",
+      "bytes": 5540,
+      "sha256": "a88c3c4eda6a2cfc8b414ec72758ca2900b20a5941164d654b040e9e805124af",
+      "alt": "Three different people standing side by side"
+    },
+    {
+      "slug": "health",
+      "file": "topics/health.webp",
+      "source": "topics/health.svg",
+      "bytes": 7434,
+      "sha256": "2c0817d457025c2e1dff0d004a58e3f300f60809360404b63a6ade5ac46a6c11",
+      "alt": "A red heart with a stethoscope around it"
+    },
+    {
+      "slug": "body",
+      "file": "topics/body.webp",
+      "source": "topics/body.svg",
+      "bytes": 5202,
+      "sha256": "c3b36f6ac5c37a500f212972316473fa18082c3e4ef50bbbcd0a195737206480",
+      "alt": "A person exercising with arms raised and legs apart"
+    },
+    {
+      "slug": "food",
+      "file": "topics/food.webp",
+      "source": "topics/food.svg",
+      "bytes": 5448,
+      "sha256": "87967f2dffef4cb287a7ce9e12774dda43ad646d3f6aa6f6715bb0336e17ddb4",
+      "alt": "A hamburger and a glass of juice"
+    },
+    {
+      "slug": "nature",
+      "file": "topics/nature.webp",
+      "source": "topics/nature.svg",
+      "bytes": 5896,
+      "sha256": "4bb35e5a7552ec1c31588942efa649b80e35a067b83789128c3e3a0e6569018c",
+      "alt": "A green tree, a small bird and a flower"
+    },
+    {
+      "slug": "weather",
+      "file": "topics/weather.webp",
+      "source": "topics/weather.svg",
+      "bytes": 5596,
+      "sha256": "3700b6cd051cce1ed68751a9b5c92caabf39100d3507b606d33a772e3454857c",
+      "alt": "The sun behind a cloud above two hills"
+    },
+    {
+      "slug": "time",
+      "file": "topics/time.webp",
+      "source": "topics/time.svg",
+      "bytes": 7338,
+      "sha256": "c39ef4796338b85a9895529e5f836054538a96ec2ec705d50ccc7defe9e6f19c",
+      "alt": "A calendar page and a round clock"
+    },
+    {
+      "slug": "numbers",
+      "file": "topics/numbers.webp",
+      "source": "topics/numbers.svg",
+      "bytes": 7002,
+      "sha256": "86ada9dec614e1a6fd1acbc3734420aa3ec333fa6d08d7a9e30b8cd11d737d5d",
+      "alt": "A wooden abacus and a ruler"
+    },
+    {
+      "slug": "education",
+      "file": "topics/education.webp",
+      "source": "topics/education.svg",
+      "bytes": 6160,
+      "sha256": "c9e9bcb8beb44e51a6911600a221fdf4342800bc3564ddffe7c7ee3633128024",
+      "alt": "An open book and a pencil"
+    },
+    {
+      "slug": "technology",
+      "file": "topics/technology.webp",
+      "source": "topics/technology.svg",
+      "bytes": 5144,
+      "sha256": "318922e020a6b2a475d9ec24c1617203c17799b6c69d51c0f4edaeb4e2eecd5b",
+      "alt": "A laptop and a smartphone"
+    },
+    {
+      "slug": "science",
+      "file": "topics/science.webp",
+      "source": "topics/science.svg",
+      "bytes": 4242,
+      "sha256": "006182b523b4437645b758bfd1e48f52405bfd2db8829cf8f44f4a8285c67eab",
+      "alt": "A flask of green liquid and a test tube"
+    },
+    {
+      "slug": "law",
+      "file": "topics/law.webp",
+      "source": "topics/law.svg",
+      "bytes": 5278,
+      "sha256": "299d563d9a55d78b50eefbe38e60437812fb4abed27f9e1b6c46a7cb26570cb5",
+      "alt": "A courthouse with columns and a judge's gavel"
+    },
+    {
+      "slug": "money",
+      "file": "topics/money.webp",
+      "source": "topics/money.svg",
+      "bytes": 4622,
+      "sha256": "f91459b8a49d0b014c158b4e80e7c5d8052e45875be034f35376197d23fe3d69",
+      "alt": "A piggy bank and a gold coin"
+    },
+    {
+      "slug": "business",
+      "file": "topics/business.webp",
+      "source": "topics/business.svg",
+      "bytes": 2656,
+      "sha256": "9d96bb5854744c1b9da6b9d77ae9d09aec29e24a626a537c7e96a7fa8726ebb9",
+      "alt": "A briefcase in front of a rising bar chart"
+    },
+    {
+      "slug": "travel",
+      "file": "topics/travel.webp",
+      "source": "topics/travel.svg",
+      "bytes": 6302,
+      "sha256": "347fbca4d6b43415cb7bf4c4ddaa2472515437b87a1b5c0ad71b222f120cf286",
+      "alt": "A blue suitcase, a plane taking off and a map pin"
+    },
+    {
+      "slug": "clothes",
+      "file": "topics/clothes.webp",
+      "source": "topics/clothes.svg",
+      "bytes": 5524,
+      "sha256": "f6fe9b5ee0e0f217140d124477d1bd7311ca131cd03986c044fc7e4206cf5ad4",
+      "alt": "A blue shirt and a wide-brimmed hat"
+    },
+    {
+      "slug": "home",
+      "file": "topics/home.webp",
+      "source": "topics/home.svg",
+      "bytes": 4242,
+      "sha256": "de027c9204209e0cf5385608ae0ea115b5fd7260d839d218c7668fb85c3dae7f",
+      "alt": "A sofa beside a lamp on a small table"
+    },
+    {
+      "slug": "places",
+      "file": "topics/places.webp",
+      "source": "topics/places.svg",
+      "bytes": 6028,
+      "sha256": "4fcb48c68e9a52c90312ed51e3f080c845c2b77c6517491c756982cceaadfd02",
+      "alt": "A folded map with a red location pin"
+    },
+    {
+      "slug": "arts",
+      "file": "topics/arts.webp",
+      "source": "topics/arts.svg",
+      "bytes": 9284,
+      "sha256": "03554a7f8734c1da8c0f49b7179f50492c971dd163e875f567b32f47b52490b0",
+      "alt": "A guitar and a soccer ball"
+    },
+    {
+      "slug": "objects",
+      "file": "topics/objects.webp",
+      "source": "topics/objects.svg",
+      "bytes": 5738,
+      "sha256": "270b438aa32631fb74961dcdd33e68efdaa0abe6103a7f4e8cb87a9c87809f45",
+      "alt": "An open box holding a ball and a book"
+    },
+    {
+      "slug": "feelings",
+      "file": "topics/feelings.webp",
+      "source": "topics/feelings.svg",
+      "bytes": 6400,
+      "sha256": "0680bc3a61073000294469e488aa0608a96aec5fc408e7b9ec4a997533d88c31",
+      "alt": "A happy yellow face and a sad blue face"
+    },
+    {
+      "slug": "communication",
+      "file": "topics/communication.webp",
+      "source": "topics/communication.svg",
+      "bytes": 5334,
+      "sha256": "c5870783ec3a3df1ce20b43fa3e210c08c97a2312df3adb963aced7324f0b39c",
+      "alt": "A speech bubble and a megaphone"
+    },
+    {
+      "slug": "thinking",
+      "file": "topics/thinking.webp",
+      "source": "topics/thinking.svg",
+      "bytes": 6632,
+      "sha256": "f30857872d5fa059de88c5d303bda689f0490e26cd3f37c25c465a64426e32ca",
+      "alt": "A head in profile with a light bulb inside"
+    },
+    {
+      "slug": "movement",
+      "file": "topics/movement.webp",
+      "source": "topics/movement.svg",
+      "bytes": 4794,
+      "sha256": "1d249b11aa6b4d630d419116a2928beb31a3e91b444b9789f62ae828ebd3367a",
+      "alt": "A person pushing a large box"
+    },
+    {
+      "slug": "change",
+      "file": "topics/change.webp",
+      "source": "topics/change.svg",
+      "bytes": 5266,
+      "sha256": "24f8421556c5d8509b78eb58de358b9efe9b6e6fdc7940fb276d10ab4dcc10f3",
+      "alt": "A plant growing from a sprout to a flower"
+    },
+    {
+      "slug": "social-actions",
+      "file": "topics/social-actions.webp",
+      "source": "topics/social-actions.svg",
+      "bytes": 7478,
+      "sha256": "b1fe659e2549beec7d2c532d1983de5db82221185c7b07989d614974d6a639d4",
+      "alt": "Two people giving each other a high five"
+    },
+    {
+      "slug": "actions",
+      "file": "topics/actions.webp",
+      "source": "topics/actions.svg",
+      "bytes": 5662,
+      "sha256": "aa7e1fba385d147b9f4a7b89bf2b6f603027aa462560ff965cafe69d1cb25d28",
+      "alt": "A person running"
+    },
+    {
+      "slug": "qualities",
+      "file": "topics/qualities.webp",
+      "source": "topics/qualities.svg",
+      "bytes": 7498,
+      "sha256": "bda4b19a00655c0f90fa89081b9b20b532a730f1a93f081a2217ef73267a7471",
+      "alt": "A gold star badge with blue ribbons"
+    },
+    {
+      "slug": "states",
+      "file": "topics/states.webp",
+      "source": "topics/states.svg",
+      "bytes": 5654,
+      "sha256": "be453ec2736b0dfd4559c2fcbf89979982eaf0d43e56a38bf20fff3c7b9701a6",
+      "alt": "Two chain links joined together"
+    },
+    {
+      "slug": "describing",
+      "file": "topics/describing.webp",
+      "source": "topics/describing.svg",
+      "bytes": 4442,
+      "sha256": "31ad3afe1cf2ef08fe1c4808ab37b4d2e808214d7385ac63844e474e6c101244",
+      "alt": "A big elephant and a small mouse"
+    },
+    {
+      "slug": "adverbs",
+      "file": "topics/adverbs.webp",
+      "source": "topics/adverbs.svg",
+      "bytes": 6008,
+      "sha256": "f916d8c34cdce0bf66ae2b98fb558195e47ee521f65baa8c748a8ab5d24eb74c",
+      "alt": "A gauge with a needle showing the level"
+    },
+    {
+      "slug": "common",
+      "file": "topics/common.webp",
+      "source": "topics/common.svg",
+      "bytes": 5224,
+      "sha256": "0c191046f075960fec9ff6c7aa273b7eaa8af4436e3b1ad7048d031803acc5cd",
+      "alt": "A stack of cards with a gold star on top"
+    },
+    {
+      "slug": "grammar",
+      "file": "topics/grammar.webp",
+      "source": "topics/grammar.svg",
+      "bytes": 4242,
+      "sha256": "6adae3a3b96361505fc4b0113765a11db8fd872e4a352ad2bf9c0ecd7900a35b",
+      "alt": "Three puzzle pieces joined in a row"
+    }
+  ],
+  "words": [
+    {
+      "slug": "apple",
+      "term": "apple",
+      "senseRef": "oewn-apple__1.13.00..",
+      "file": "words/apple.webp",
+      "source": "words/apple.svg",
+      "bytes": 4896,
+      "sha256": "c16e2061e2f91b020b8a68873352808614233b525fc10c7cc10506a47cad62f0",
+      "alt": "A red apple with a green leaf"
+    },
+    {
+      "slug": "banana",
+      "term": "banana",
+      "senseRef": "oewn-banana__1.13.00..",
+      "file": "words/banana.webp",
+      "source": "words/banana.svg",
+      "bytes": 5018,
+      "sha256": "8899f06a118b46b5e421f3d5c2fe434468dc48fe71598c857adc5180adbfad88",
+      "alt": "A yellow banana"
+    },
+    {
+      "slug": "orange",
+      "term": "orange",
+      "senseRef": "oewn-orange__1.13.00..",
+      "file": "words/orange.webp",
+      "source": "words/orange.svg",
+      "bytes": 8536,
+      "sha256": "2ac383c3db7d83c2bec8e19437bf8e8227460713728987f91875cc53de695cac",
+      "alt": "A whole orange and a cut half"
+    },
+    {
+      "slug": "potato",
+      "term": "potato",
+      "senseRef": "oewn-potato__1.13.00..",
+      "file": "words/potato.webp",
+      "source": "words/potato.svg",
+      "bytes": 4842,
+      "sha256": "1fa0d9d891f7670615a27046dd7dfacce1789b300cca2bf4fed3b9892a85baf7",
+      "alt": "A whole potato and a cut half"
+    },
+    {
+      "slug": "tomato",
+      "term": "tomato",
+      "senseRef": "oewn-tomato__1.13.00..",
+      "file": "words/tomato.webp",
+      "source": "words/tomato.svg",
+      "bytes": 5100,
+      "sha256": "ebf17ad4320cbcf0c4e50ff81af8b69984555a25fad9a014c22d1d559de82ab2",
+      "alt": "A red tomato with a green stem"
+    },
+    {
+      "slug": "vegetable",
+      "term": "vegetable",
+      "senseRef": "oewn-vegetable__1.13.00..",
+      "file": "words/vegetable.webp",
+      "source": "words/vegetable.svg",
+      "bytes": 6176,
+      "sha256": "ef22e49e83e43faabb5f23286146bdc3747ecbe6493abaeb7cc202e246406ce8",
+      "alt": "A carrot, broccoli and an eggplant"
+    },
+    {
+      "slug": "bread",
+      "term": "bread",
+      "senseRef": "oewn-bread__1.13.00..",
+      "file": "words/bread.webp",
+      "source": "words/bread.svg",
+      "bytes": 4510,
+      "sha256": "0acdd19583446021d2640cdc94d69df2d7f944567a7828ecc2e1de5c3ef9f7fc",
+      "alt": "A sliced loaf of bread"
+    },
+    {
+      "slug": "cheese",
+      "term": "cheese",
+      "senseRef": "oewn-cheese__1.13.00..",
+      "file": "words/cheese.webp",
+      "source": "words/cheese.svg",
+      "bytes": 2716,
+      "sha256": "8c6a766d21b302e0c0ae4548a9fdc6385e9aa38fcc95490b8756e48768b5f655",
+      "alt": "A wedge of yellow cheese with holes"
+    },
+    {
+      "slug": "cake",
+      "term": "cake",
+      "senseRef": "oewn-cake__1.13.00..",
+      "file": "words/cake.webp",
+      "source": "words/cake.svg",
+      "bytes": 3518,
+      "sha256": "537375541391a4361d49044cee1443423dd820ae02d0e93287f7ed7139aa77dd",
+      "alt": "A slice of cake with a strawberry on top"
+    },
+    {
+      "slug": "egg",
+      "term": "egg",
+      "senseRef": "oewn-egg__1.13.00..",
+      "file": "words/egg.webp",
+      "source": "words/egg.svg",
+      "bytes": 4486,
+      "sha256": "ab168f543b26525475d093e07a4141abd16661d016c0119ebaa1309be9395560",
+      "alt": "A whole egg and a fried egg"
+    },
+    {
+      "slug": "milk",
+      "term": "milk",
+      "senseRef": "oewn-milk__1.08.00..",
+      "file": "words/milk.webp",
+      "source": "words/milk.svg",
+      "bytes": 2592,
+      "sha256": "babb181a7551e3893aab4f0839bf6cdee9bad34d51507e671d78fd269dc3f86d",
+      "alt": "A bottle and a glass of milk"
+    },
+    {
+      "slug": "coffee",
+      "term": "coffee",
+      "senseRef": "oewn-coffee__1.13.00..",
+      "file": "words/coffee.webp",
+      "source": "words/coffee.svg",
+      "bytes": 5966,
+      "sha256": "e5428abc69e5347a2f06baa10547bae78d6e560c6b2925fb06a12ab7db6e5ad8",
+      "alt": "A steaming cup of coffee and a coffee bean"
+    },
+    {
+      "slug": "tea",
+      "term": "tea",
+      "senseRef": "oewn-tea__1.13.00..",
+      "file": "words/tea.webp",
+      "source": "words/tea.svg",
+      "bytes": 5414,
+      "sha256": "d7e166a907ac8d94e8d7e12a0cddfdd6cf19d19b505f4162ec529c2d993a895c",
+      "alt": "A glass cup of tea with a tea bag"
+    },
+    {
+      "slug": "juice",
+      "term": "juice",
+      "senseRef": "oewn-juice__1.13.00..",
+      "file": "words/juice.webp",
+      "source": "words/juice.svg",
+      "bytes": 5088,
+      "sha256": "76156829403d95bb6e90de95f675649c57e6de2cafa9e10793832f4a362bce2e",
+      "alt": "A glass of orange juice with a straw"
+    },
+    {
+      "slug": "sandwich",
+      "term": "sandwich",
+      "senseRef": "oewn-sandwich__1.13.00..",
+      "file": "words/sandwich.webp",
+      "source": "words/sandwich.svg",
+      "bytes": 4112,
+      "sha256": "b127bd9ee47d2c6d9ef2616abec4c69014c785bb03bf86c7c11a739143862824",
+      "alt": "A triangular sandwich"
+    },
+    {
+      "slug": "pizza",
+      "term": "pizza",
+      "senseRef": "oewn-pizza__1.13.00..",
+      "file": "words/pizza.webp",
+      "source": "words/pizza.svg",
+      "bytes": 6282,
+      "sha256": "b61c79849ee77ac4fd35adfdc4022a53c814d0812a8cf7cf08c84ecd09b39575",
+      "alt": "A slice of pizza with melted cheese"
+    },
+    {
+      "slug": "hamburger",
+      "term": "hamburger",
+      "senseRef": "oewn-hamburger__1.13.01..",
+      "file": "words/hamburger.webp",
+      "source": "words/hamburger.svg",
+      "bytes": 4406,
+      "sha256": "6cb511781d10964ccda60d8cd7798e9ad2b8cb86d00f2225944efef445bfd7f4",
+      "alt": "A hamburger with lettuce, tomato and cheese"
+    },
+    {
+      "slug": "ice-cream",
+      "term": "ice cream",
+      "senseRef": "oewn-ice_cream__1.13.00..",
+      "file": "words/ice-cream.webp",
+      "source": "words/ice-cream.svg",
+      "bytes": 4382,
+      "sha256": "8ed65d3e9ceac1a25910592201dd5c2d74b89f34732d4e9b9093d47ff623c66c",
+      "alt": "An ice cream cone with two scoops"
+    },
+    {
+      "slug": "soup",
+      "term": "soup",
+      "senseRef": "oewn-soup__1.13.00..",
+      "file": "words/soup.webp",
+      "source": "words/soup.svg",
+      "bytes": 5394,
+      "sha256": "5457b6f5a29f66406bac1e514d36485c77695387e0f465abf3af7019c4129961",
+      "alt": "A bowl of hot soup with a spoon"
+    },
+    {
+      "slug": "salad",
+      "term": "salad",
+      "senseRef": "oewn-salad__1.13.00..",
+      "file": "words/salad.webp",
+      "source": "words/salad.svg",
+      "bytes": 4086,
+      "sha256": "2ac191845c6ab5859d9c39c5f8361ca21b28bc0495696fcd57d2acf0fc33c052",
+      "alt": "A bowl of green salad with tomatoes"
+    },
+    {
+      "slug": "rice",
+      "term": "rice",
+      "senseRef": "oewn-rice__1.13.00..",
+      "file": "words/rice.webp",
+      "source": "words/rice.svg",
+      "bytes": 3420,
+      "sha256": "29a5f634016ffcea5ab1edf1122e410657e1f236d31262cf91dafd01e04adb20",
+      "alt": "A blue bowl full of white rice"
+    },
+    {
+      "slug": "corn",
+      "term": "corn",
+      "senseRef": "oewn-corn__1.20.00..",
+      "file": "words/corn.webp",
+      "source": "words/corn.svg",
+      "bytes": 5434,
+      "sha256": "31f349732a9b554ff6cee037ef5997c5ac34529bc13ffec5fd130624ac0e11f5",
+      "alt": "An ear of yellow corn with green leaves"
+    },
+    {
+      "slug": "wheat",
+      "term": "wheat",
+      "senseRef": "oewn-wheat__1.20.00..",
+      "file": "words/wheat.webp",
+      "source": "words/wheat.svg",
+      "bytes": 7962,
+      "sha256": "70c84a9eb00a02ac1a213b2393aa65e2130f9b624d98e2356ccc471b0996499d",
+      "alt": "A bunch of golden wheat"
+    },
+    {
+      "slug": "cookie",
+      "term": "cookie",
+      "senseRef": "oewn-cookie__1.13.00..",
+      "file": "words/cookie.webp",
+      "source": "words/cookie.svg",
+      "bytes": 4896,
+      "sha256": "14aa93b36c3988495368231ceeca8126babc0d3c90f069c8091b699776ab547d",
+      "alt": "A chocolate chip cookie with a bite taken out"
+    },
+    {
+      "slug": "chocolate",
+      "term": "chocolate",
+      "senseRef": "oewn-chocolate__1.13.00..",
+      "file": "words/chocolate.webp",
+      "source": "words/chocolate.svg",
+      "bytes": 6554,
+      "sha256": "bdd2cc5bf425d86843eb92d43964f5ec0f8a919d4281d01cd824547c7bb753dc",
+      "alt": "A chocolate bar in a red wrapper"
+    },
+    {
+      "slug": "candy",
+      "term": "candy",
+      "senseRef": "oewn-candy__1.13.00..",
+      "file": "words/candy.webp",
+      "source": "words/candy.svg",
+      "bytes": 5604,
+      "sha256": "b4dee57f4b0d6571c1d7b55995e332188728c1b29c893af60f75444f4cb389e4",
+      "alt": "A striped candy in a twisted wrapper"
+    },
+    {
+      "slug": "pie",
+      "term": "pie",
+      "senseRef": "oewn-pie__1.13.00..",
+      "file": "words/pie.webp",
+      "source": "words/pie.svg",
+      "bytes": 7580,
+      "sha256": "47aa55095f97619681adabd6b003a4e3a03f71d8e4b3689250be0053bb7d1554",
+      "alt": "A baked pie with a lattice crust and red filling"
+    },
+    {
+      "slug": "butter",
+      "term": "butter",
+      "senseRef": "oewn-butter__1.13.00..",
+      "file": "words/butter.webp",
+      "source": "words/butter.svg",
+      "bytes": 4374,
+      "sha256": "4001917f34c67309299141f7c9209f5e329dd871777660cb7e72a88683508169",
+      "alt": "A block of butter on a plate"
+    },
+    {
+      "slug": "popcorn",
+      "term": "popcorn",
+      "senseRef": "oewn-popcorn__1.13.00..",
+      "file": "words/popcorn.webp",
+      "source": "words/popcorn.svg",
+      "bytes": 4606,
+      "sha256": "5ea868cb12fe7b48f0dfb2cb934136f9c0ceab2c4e1adac72974d6605e47b17c",
+      "alt": "A red and white box of popcorn"
+    },
+    {
+      "slug": "donut",
+      "term": "donut",
+      "senseRef": "oewn-donut__1.13.00..",
+      "file": "words/donut.webp",
+      "source": "words/donut.svg",
+      "bytes": 6312,
+      "sha256": "98f5f13ac298b5b06271568b4ba1f528f7855e4251db8188685f9806f25450bc",
+      "alt": "A donut with pink icing and sprinkles"
+    },
+    {
+      "slug": "pasta",
+      "term": "pasta",
+      "senseRef": "oewn-pasta__1.13.00..",
+      "file": "words/pasta.webp",
+      "source": "words/pasta.svg",
+      "bytes": 6006,
+      "sha256": "7586651bde23a5a0c06a557585ad7ff7daacc1dce152f769a25f97c103d272bc",
+      "alt": "A plate of spaghetti with a fork twirling the noodles"
+    },
+    {
+      "slug": "pepper",
+      "term": "pepper",
+      "senseRef": "oewn-pepper__1.13.01..",
+      "file": "words/pepper.webp",
+      "source": "words/pepper.svg",
+      "bytes": 4280,
+      "sha256": "04435f887d755ce2abcc20a0441fced578360ac41a61c7abc0045b2014de5a20",
+      "alt": "A pepper mill and black peppercorns"
+    },
+    {
+      "slug": "salt",
+      "term": "salt",
+      "senseRef": "oewn-salt__1.13.00..",
+      "file": "words/salt.webp",
+      "source": "words/salt.svg",
+      "bytes": 3594,
+      "sha256": "3ba8c2b77d085ff540a964511c56cda7ca9a807f424fdbf6c0cf04cd6864ef35",
+      "alt": "A salt shaker pouring white salt"
+    },
+    {
+      "slug": "sugar",
+      "term": "sugar",
+      "senseRef": "oewn-sugar__1.13.00..",
+      "file": "words/sugar.webp",
+      "source": "words/sugar.svg",
+      "bytes": 2880,
+      "sha256": "8136e5730dfc646f540a122f778c7ea102e25b7371cd0f0681b936672f453e43",
+      "alt": "A bowl of white sugar cubes"
+    },
+    {
+      "slug": "bottle",
+      "term": "bottle",
+      "senseRef": "oewn-bottle__1.06.00..",
+      "file": "words/bottle.webp",
+      "source": "words/bottle.svg",
+      "bytes": 2642,
+      "sha256": "23b4fcd9cda70f3c447e9a3541e4a9307510e35c60abc4087069f6dfe603e05c",
+      "alt": "A green glass bottle with a cap"
+    },
+    {
+      "slug": "cup",
+      "term": "cup",
+      "senseRef": "oewn-cup__1.06.00..",
+      "file": "words/cup.webp",
+      "source": "words/cup.svg",
+      "bytes": 5754,
+      "sha256": "fe16b50f2f1676d61cc3f0d0b1d636055c6945fb2eb336bb010ae6ab75c6f570",
+      "alt": "A yellow cup on a saucer"
+    },
+    {
+      "slug": "bowl",
+      "term": "bowl",
+      "senseRef": "oewn-bowl__1.06.01..",
+      "file": "words/bowl.webp",
+      "source": "words/bowl.svg",
+      "bytes": 4578,
+      "sha256": "8d40d9e8a60b2ab2c7e441b62e7e5a831a5118e4cca542b1af94617f267417df",
+      "alt": "An empty blue bowl"
+    },
+    {
+      "slug": "plate",
+      "term": "plate",
+      "senseRef": "lumen:plate:1",
+      "file": "words/plate.webp",
+      "source": "words/plate.svg",
+      "bytes": 7430,
+      "sha256": "0e4dcd16dd331734be5e6c91bb77d56ca0fc5b604f6194a7afba4426f2446baa",
+      "alt": "A round white plate with a blue rim"
+    },
+    {
+      "slug": "knife",
+      "term": "knife",
+      "senseRef": "oewn-knife__1.06.00..",
+      "file": "words/knife.webp",
+      "source": "words/knife.svg",
+      "bytes": 3568,
+      "sha256": "641d4a66c62669dea0c51ed71d32cf45498bebd82ba015b8633a4faf9545a92b",
+      "alt": "A kitchen knife with a brown handle"
+    },
+    {
+      "slug": "fork",
+      "term": "fork",
+      "senseRef": "oewn-fork__1.06.00..",
+      "file": "words/fork.webp",
+      "source": "words/fork.svg",
+      "bytes": 3428,
+      "sha256": "fb38917ec2a4c461bddb23f6b5f9d7cedcfc32ab5eea2484c158abb41cbe35fb",
+      "alt": "A metal fork"
+    },
+    {
+      "slug": "tray",
+      "term": "tray",
+      "senseRef": "oewn-tray__1.06.00..",
+      "file": "words/tray.webp",
+      "source": "words/tray.svg",
+      "bytes": 3982,
+      "sha256": "4fb196b2e38fc533cc8a7b8f5ed6fcb9ac0e67d5a667e0651d489afca0d84a56",
+      "alt": "A wooden serving tray with two handles"
+    },
+    {
+      "slug": "pan",
+      "term": "pan",
+      "senseRef": "oewn-pan__1.06.01..",
+      "file": "words/pan.webp",
+      "source": "words/pan.svg",
+      "bytes": 5694,
+      "sha256": "5c91922b7c838557fec784f61515cc24cbd5a956297ff087e5747721a956dbba",
+      "alt": "A black frying pan with a long handle"
+    },
+    {
+      "slug": "pot",
+      "term": "pot",
+      "senseRef": "oewn-pot__1.06.00..",
+      "file": "words/pot.webp",
+      "source": "words/pot.svg",
+      "bytes": 4206,
+      "sha256": "a86d10a20033eb246c7ade60ed30716211de08a2315f42223b0dc7f467caa68d",
+      "alt": "A red cooking pot with a lid"
+    },
+    {
+      "slug": "cat",
+      "term": "cat",
+      "senseRef": "oewn-cat__1.05.00..",
+      "file": "words/cat.webp",
+      "source": "words/cat.svg",
+      "bytes": 6866,
+      "sha256": "838f4a906608d62c8025a718ee9edbbfc9b24a6cac080ee3c17ba708dedc691b",
+      "alt": "An orange cat sitting"
+    },
+    {
+      "slug": "dog",
+      "term": "dog",
+      "senseRef": "oewn-dog__1.05.00..",
+      "file": "words/dog.webp",
+      "source": "words/dog.svg",
+      "bytes": 5284,
+      "sha256": "ee8ba97a51efc274046038089486b17124ece085933d4170c2577c9187b6f846",
+      "alt": "A brown dog sitting"
+    },
+    {
+      "slug": "bird",
+      "term": "bird",
+      "senseRef": "oewn-bird__1.05.00..",
+      "file": "words/bird.webp",
+      "source": "words/bird.svg",
+      "bytes": 5028,
+      "sha256": "d3c9e4efde59e484379efd429b207e5dd02a37916309468aa32eb56db8051d85",
+      "alt": "A small blue bird"
+    },
+    {
+      "slug": "fish",
+      "term": "fish",
+      "senseRef": "oewn-fish__1.05.00..",
+      "file": "words/fish.webp",
+      "source": "words/fish.svg",
+      "bytes": 6528,
+      "sha256": "f5e9ae21066d8b69c2636ac900a23dd5c100efdd89b00e996bb248ca3b422003",
+      "alt": "An orange fish with white stripes"
+    },
+    {
+      "slug": "horse",
+      "term": "horse",
+      "senseRef": "oewn-horse__1.05.00..",
+      "file": "words/horse.webp",
+      "source": "words/horse.svg",
+      "bytes": 4148,
+      "sha256": "a4a0793c546fe11b96633c939575f459a83a0bcd4c5a11b5f983580147633728",
+      "alt": "A brown horse"
+    },
+    {
+      "slug": "cow",
+      "term": "cow",
+      "senseRef": "oewn-cow__1.05.01..",
+      "file": "words/cow.webp",
+      "source": "words/cow.svg",
+      "bytes": 4812,
+      "sha256": "b7890cac6aa148618f9e8badb4bf9c6aa921cbaac859479a654f9f39fdb585b9",
+      "alt": "A white cow with brown spots"
+    },
+    {
+      "slug": "pig",
+      "term": "pig",
+      "senseRef": "oewn-pig__1.05.00..",
+      "file": "words/pig.webp",
+      "source": "words/pig.svg",
+      "bytes": 3198,
+      "sha256": "19615bb9ff5a33b0ccc03a32d42c65a5efb480f54c3ffa18a4f7f5d114b09fd4",
+      "alt": "A pink pig with a curly tail"
+    },
+    {
+      "slug": "sheep",
+      "term": "sheep",
+      "senseRef": "oewn-sheep__1.05.00..",
+      "file": "words/sheep.webp",
+      "source": "words/sheep.svg",
+      "bytes": 4320,
+      "sha256": "266330d60c9fa6957984ce4fc51a703fd378f17e03513cbd2767a24609df05eb",
+      "alt": "A woolly white sheep with a dark face"
+    },
+    {
+      "slug": "goat",
+      "term": "goat",
+      "senseRef": "oewn-goat__1.05.00..",
+      "file": "words/goat.webp",
+      "source": "words/goat.svg",
+      "bytes": 2978,
+      "sha256": "d247ab079c82bcabd4533de3641442ffa2a8ad6131ef61f6a83a61426103e416",
+      "alt": "A gray goat with curved horns"
+    },
+    {
+      "slug": "chicken",
+      "term": "chicken",
+      "senseRef": "oewn-chicken__1.05.01..",
+      "file": "words/chicken.webp",
+      "source": "words/chicken.svg",
+      "bytes": 5292,
+      "sha256": "938990bcf5e52d886e5e859d2bc76983dbc2b9e83298f51dac5afcb002d592b6",
+      "alt": "A brown hen with a red comb"
+    },
+    {
+      "slug": "duck",
+      "term": "duck",
+      "senseRef": "oewn-duck__1.05.00..",
+      "file": "words/duck.webp",
+      "source": "words/duck.svg",
+      "bytes": 5356,
+      "sha256": "283c6870a83905237ee40287766f4513b6ec39fd377265aa8d4cd0aea866897e",
+      "alt": "A yellow duck on the water"
+    },
+    {
+      "slug": "lion",
+      "term": "lion",
+      "senseRef": "oewn-lion__1.05.00..",
+      "file": "words/lion.webp",
+      "source": "words/lion.svg",
+      "bytes": 7034,
+      "sha256": "e41db47e6fb9cf902324f3ccb1712be0f87ba157212371dae41d9c02222009ce",
+      "alt": "A lion with a brown mane, sitting"
+    },
+    {
+      "slug": "monkey",
+      "term": "monkey",
+      "senseRef": "oewn-monkey__1.05.00..",
+      "file": "words/monkey.webp",
+      "source": "words/monkey.svg",
+      "bytes": 7634,
+      "sha256": "c99b60d7276aa9d5d8c3634756dc096b4aca31b7f3ce132de3603537e87692c6",
+      "alt": "A brown monkey holding a banana"
+    },
+    {
+      "slug": "elephant",
+      "term": "elephant",
+      "senseRef": "oewn-elephant__1.05.00..",
+      "file": "words/elephant.webp",
+      "source": "words/elephant.svg",
+      "bytes": 3244,
+      "sha256": "fe166412a19690adf463edeb955447771a0789c74e2df0e42144d4f892730dc3",
+      "alt": "A gray elephant with a long trunk"
+    },
+    {
+      "slug": "bear",
+      "term": "bear",
+      "senseRef": "oewn-bear__1.05.00..",
+      "file": "words/bear.webp",
+      "source": "words/bear.svg",
+      "bytes": 4284,
+      "sha256": "84d961d89a4eea63dd93628a1182467757d2f7f857fcff498d3f8dcdaab00c44",
+      "alt": "A brown bear standing on four legs"
+    },
+    {
+      "slug": "snake",
+      "term": "snake",
+      "senseRef": "oewn-snake__1.05.00..",
+      "file": "words/snake.webp",
+      "source": "words/snake.svg",
+      "bytes": 4620,
+      "sha256": "f802a51248a81c06bffd625cc4cadf09fa0f6fea2af6c0dc206479ca0301c8e2",
+      "alt": "A green snake with a red tongue"
+    },
+    {
+      "slug": "frog",
+      "term": "frog",
+      "senseRef": "oewn-frog__1.05.00..",
+      "file": "words/frog.webp",
+      "source": "words/frog.svg",
+      "bytes": 6734,
+      "sha256": "9d5fbc4c99f012f80c3f49f628ea81ad6307d932bb7f269137edf918f91b6008",
+      "alt": "A green frog on a lily pad"
+    },
+    {
+      "slug": "mouse",
+      "term": "mouse",
+      "senseRef": "oewn-mouse__1.05.00..",
+      "file": "words/mouse.webp",
+      "source": "words/mouse.svg",
+      "bytes": 3572,
+      "sha256": "44c49ad5c425d70d11c34e889189c752da6474711e6801c91d4317f6655e36d9",
+      "alt": "A gray mouse with a long tail"
+    },
+    {
+      "slug": "bat",
+      "term": "bat",
+      "senseRef": "oewn-bat__1.05.00..",
+      "file": "words/bat.webp",
+      "source": "words/bat.svg",
+      "bytes": 5740,
+      "sha256": "7e7c6cbea74caea8888e8d4cf897867f287da4a1fcc3a8d09dd23b1a43c8d576",
+      "alt": "A purple bat with its wings spread"
+    },
+    {
+      "slug": "bee",
+      "term": "bee",
+      "senseRef": "oewn-bee__1.05.00..",
+      "file": "words/bee.webp",
+      "source": "words/bee.svg",
+      "bytes": 7874,
+      "sha256": "fb1c14a6a7063a0d42515e31917370afb5e10129c739795696f591449a75dcea",
+      "alt": "A yellow and black striped bee"
+    },
+    {
+      "slug": "ant",
+      "term": "ant",
+      "senseRef": "oewn-ant__1.05.00..",
+      "file": "words/ant.webp",
+      "source": "words/ant.svg",
+      "bytes": 8626,
+      "sha256": "0ef2a37695836175b2434c34191c29094db971be5ebb24336d4b35a6db7743c2",
+      "alt": "A reddish-brown ant"
+    },
+    {
+      "slug": "butterfly",
+      "term": "butterfly",
+      "senseRef": "oewn-butterfly__1.05.00..",
+      "file": "words/butterfly.webp",
+      "source": "words/butterfly.svg",
+      "bytes": 8850,
+      "sha256": "a4bd7390e7d7f0126d1913f84fd8bcaeb52821b5ec15da586d1bcc598f09c1e1",
+      "alt": "An orange and blue butterfly"
+    },
+    {
+      "slug": "shark",
+      "term": "shark",
+      "senseRef": "oewn-shark__1.05.00..",
+      "file": "words/shark.webp",
+      "source": "words/shark.svg",
+      "bytes": 4374,
+      "sha256": "3432bda558301f30e571538ec2392568d9d324868f923fe6e76abe301657805f",
+      "alt": "A gray shark with sharp teeth"
+    },
+    {
+      "slug": "whale",
+      "term": "whale",
+      "senseRef": "oewn-whale__1.05.00..",
+      "file": "words/whale.webp",
+      "source": "words/whale.svg",
+      "bytes": 7154,
+      "sha256": "b829dd36260beb7ccea09366b11b0d2d07709d3e3a4dc4502b61a0e49dd6767c",
+      "alt": "A blue whale spouting water"
+    },
+    {
+      "slug": "penguin",
+      "term": "penguin",
+      "senseRef": "oewn-penguin__1.05.00..",
+      "file": "words/penguin.webp",
+      "source": "words/penguin.svg",
+      "bytes": 6478,
+      "sha256": "a51844904607782fa5dd625350631069eba191b59c120eaec0de1ae0909f3d09",
+      "alt": "A penguin standing"
+    },
+    {
+      "slug": "dinosaur",
+      "term": "dinosaur",
+      "senseRef": "oewn-dinosaur__1.05.00..",
+      "file": "words/dinosaur.webp",
+      "source": "words/dinosaur.svg",
+      "bytes": 4412,
+      "sha256": "f1d9fa0205c4f4c58bc8e926d2669b75f403e2c196da5ead38ee0142ff2f1f2d",
+      "alt": "A green dinosaur with a long neck"
+    },
+    {
+      "slug": "mosquito",
+      "term": "mosquito",
+      "senseRef": "oewn-mosquito__1.05.00..",
+      "file": "words/mosquito.webp",
+      "source": "words/mosquito.svg",
+      "bytes": 8742,
+      "sha256": "5ba35026a5a0e9895f7aaf4eaaf2ece790e3a36e0a24af577200b4b182cc3dc2",
+      "alt": "A mosquito with thin legs and a long mouthpart"
+    },
+    {
+      "slug": "insect",
+      "term": "insect",
+      "senseRef": "oewn-insect__1.05.00..",
+      "file": "words/insect.webp",
+      "source": "words/insect.svg",
+      "bytes": 8694,
+      "sha256": "e700a8f4ae5e4c72b04be2507bbc2fdeafc89827e6446704c7b79afc453533b8",
+      "alt": "A red ladybug with black spots"
+    },
+    {
+      "slug": "tree",
+      "term": "tree",
+      "senseRef": "oewn-tree__1.20.00..",
+      "file": "words/tree.webp",
+      "source": "words/tree.svg",
+      "bytes": 3600,
+      "sha256": "b7d57b88701224ce88bdb73dd1cbca8f4053d1081563493cd003e98ee361c8f0",
+      "alt": "A tree with a round green crown"
+    },
+    {
+      "slug": "flower",
+      "term": "flower",
+      "senseRef": "oewn-flower__1.20.00..",
+      "file": "words/flower.webp",
+      "source": "words/flower.svg",
+      "bytes": 5024,
+      "sha256": "a19c1139660ce77bfa0f3223311505afc17e3cc009aca5f2cb83d130e26a2712",
+      "alt": "A red flower with a yellow center"
+    },
+    {
+      "slug": "leaf",
+      "term": "leaf",
+      "senseRef": "oewn-leaf__1.20.00..",
+      "file": "words/leaf.webp",
+      "source": "words/leaf.svg",
+      "bytes": 4498,
+      "sha256": "2009c610586a9b9703002a5796e9f8347119ef73b24659ae950b0684e459449a",
+      "alt": "A single green leaf"
+    },
+    {
+      "slug": "grass",
+      "term": "grass",
+      "senseRef": "oewn-grass__1.20.00..",
+      "file": "words/grass.webp",
+      "source": "words/grass.svg",
+      "bytes": 5422,
+      "sha256": "f4590a03fba1d68044e8f7580ec0a68304897ff67b0bb52c6d470e0266659771",
+      "alt": "A clump of green grass"
+    },
+    {
+      "slug": "rose",
+      "term": "rose",
+      "senseRef": "oewn-rose__1.20.00..",
+      "file": "words/rose.webp",
+      "source": "words/rose.svg",
+      "bytes": 5212,
+      "sha256": "5691371b616027e8fe95cca1a9478219962503818293b25251a817353ad4495e",
+      "alt": "A red rose with a thorny stem"
+    },
+    {
+      "slug": "branch",
+      "term": "branch",
+      "senseRef": "oewn-branch__1.20.00..",
+      "file": "words/branch.webp",
+      "source": "words/branch.svg",
+      "bytes": 7126,
+      "sha256": "e144fd1c0ef112bf0ec2e988d2079ba3326d73f7f53ef5024fb78bccea1278b4",
+      "alt": "A tree branch with a few leaves"
+    },
+    {
+      "slug": "fruit",
+      "term": "fruit",
+      "senseRef": "oewn-fruit__1.20.00..",
+      "file": "words/fruit.webp",
+      "source": "words/fruit.svg",
+      "bytes": 7178,
+      "sha256": "b170a655898c62d981f3f17768050ecfd12e3a9eed10cd7c509d5e173cebf0b1",
+      "alt": "An apple, a banana and a bunch of grapes"
+    },
+    {
+      "slug": "seed",
+      "term": "seed",
+      "senseRef": "oewn-seed__1.20.02..",
+      "file": "words/seed.webp",
+      "source": "words/seed.svg",
+      "bytes": 8170,
+      "sha256": "5208675977a34c3cad3c5fb951df8043518b9af000334f97f087772054559f36",
+      "alt": "Three large seeds next to a seed packet"
+    },
+    {
+      "slug": "forest",
+      "term": "forest",
+      "senseRef": "oewn-forest__1.14.00..",
+      "file": "words/forest.webp",
+      "source": "words/forest.svg",
+      "bytes": 4722,
+      "sha256": "525254f098580b7b6e81fbe7a9b9a8bd1e427d594445d9d9e5157c4844c187d2",
+      "alt": "A group of green pine trees"
+    },
+    {
+      "slug": "mountain",
+      "term": "mountain",
+      "senseRef": "oewn-mountain__1.17.00..",
+      "file": "words/mountain.webp",
+      "source": "words/mountain.svg",
+      "bytes": 3608,
+      "sha256": "549b19fe33a1d26938cb75900d96299cc6c5a18fa57c5fefa264517cfc00997d",
+      "alt": "Snow-capped mountains"
+    },
+    {
+      "slug": "island",
+      "term": "island",
+      "senseRef": "oewn-island__1.17.00..",
+      "file": "words/island.webp",
+      "source": "words/island.svg",
+      "bytes": 6210,
+      "sha256": "c181abeeb8c0a347b38d17c04d690e39362358ad41a8f8188e3ab2136f2559af",
+      "alt": "A sandy island with a palm tree in the sea"
+    },
+    {
+      "slug": "beach",
+      "term": "beach",
+      "senseRef": "oewn-beach__1.17.00..",
+      "file": "words/beach.webp",
+      "source": "words/beach.svg",
+      "bytes": 7588,
+      "sha256": "0634780d7e1d45a7b3a4f1ee77ea507efe4ba7ae2a6eedb7a3aed4f7ea02ecb1",
+      "alt": "A sandy beach with an umbrella, a chair and waves"
+    },
+    {
+      "slug": "river",
+      "term": "river",
+      "senseRef": "oewn-river__1.17.00..",
+      "file": "words/river.webp",
+      "source": "words/river.svg",
+      "bytes": 4478,
+      "sha256": "98eddfd3867355f139f23fbec4cfeb3048a6508a6d432dff2bbccb6f965dad98",
+      "alt": "A river winding between green banks"
+    },
+    {
+      "slug": "lake",
+      "term": "lake",
+      "senseRef": "oewn-lake__1.17.00..",
+      "file": "words/lake.webp",
+      "source": "words/lake.svg",
+      "bytes": 6678,
+      "sha256": "8ef9de732d509414b2f068337045cf84f1eebc3601b42d2d023c92950f911182",
+      "alt": "A lake surrounded by trees and mountains"
+    },
+    {
+      "slug": "ocean",
+      "term": "ocean",
+      "senseRef": "oewn-ocean__1.17.00..",
+      "file": "words/ocean.webp",
+      "source": "words/ocean.svg",
+      "bytes": 10348,
+      "sha256": "1ce6ad385355d75a8f426c4e7dfc992532db8406a8bf33f22bfc173f652b68ce",
+      "alt": "A wide ocean with waves between two continents"
+    },
+    {
+      "slug": "sea",
+      "term": "sea",
+      "senseRef": "oewn-sea__1.17.00..",
+      "file": "words/sea.webp",
+      "source": "words/sea.svg",
+      "bytes": 4490,
+      "sha256": "038d324cae76b7c67cec63e5a99e78baa17e80f131bc77ee7048774a95f07194",
+      "alt": "Rows of sea waves reaching a sandy shore"
+    },
+    {
+      "slug": "cave",
+      "term": "cave",
+      "senseRef": "oewn-cave__1.17.00..",
+      "file": "words/cave.webp",
+      "source": "words/cave.svg",
+      "bytes": 4282,
+      "sha256": "a09b952692d03dfe7780219a0578137c6eb53fdf2af77973ac032b5a1b54ba72",
+      "alt": "The dark entrance of a cave"
+    },
+    {
+      "slug": "desert",
+      "term": "desert",
+      "senseRef": "oewn-desert__1.15.00..",
+      "file": "words/desert.webp",
+      "source": "words/desert.svg",
+      "bytes": 4154,
+      "sha256": "58347ffc84d39f66f6b4333637517e5f2910004c098c5c884cea1542ca0654a3",
+      "alt": "A sandy desert with a cactus and the sun"
+    },
+    {
+      "slug": "valley",
+      "term": "valley",
+      "senseRef": "oewn-valley__1.17.00..",
+      "file": "words/valley.webp",
+      "source": "words/valley.svg",
+      "bytes": 4834,
+      "sha256": "87983fc445f8c625af4762cd4c86e52eb347c6ee10b9255fa03f5b59e6fd3d1d",
+      "alt": "A green valley with a river between mountains"
+    },
+    {
+      "slug": "sun",
+      "term": "sun",
+      "senseRef": "lumen:sun:1",
+      "file": "words/sun.webp",
+      "source": "words/sun.svg",
+      "bytes": 5622,
+      "sha256": "4816c2fb55be38f78cd8ca4bc85688ae7bb53c25a4750db6720664fb27f33eaf",
+      "alt": "A bright yellow sun with rays"
+    },
+    {
+      "slug": "moon",
+      "term": "moon",
+      "senseRef": "lumen:moon:1",
+      "file": "words/moon.webp",
+      "source": "words/moon.svg",
+      "bytes": 8212,
+      "sha256": "59f2928515cd9d6c7ed74cbd5f1670e880024b0e750912b94b6bc71b7d9464b7",
+      "alt": "A crescent moon with stars in the night sky"
+    },
+    {
+      "slug": "star",
+      "term": "star",
+      "senseRef": "oewn-star__1.17.00..",
+      "file": "words/star.webp",
+      "source": "words/star.svg",
+      "bytes": 4240,
+      "sha256": "76a8c4a753b082b5665de51b31191d6b7f0457521ec9eee83665de4a977e6462",
+      "alt": "A yellow five-pointed star"
+    },
+    {
+      "slug": "cloud",
+      "term": "cloud",
+      "senseRef": "oewn-cloud__1.17.00..",
+      "file": "words/cloud.webp",
+      "source": "words/cloud.svg",
+      "bytes": 3558,
+      "sha256": "e0688d21a962b3889e89ac5964cf2de59864c1f44cb1a536c25c6f965ab117d1",
+      "alt": "A light blue cloud"
+    },
+    {
+      "slug": "rain",
+      "term": "rain",
+      "senseRef": "oewn-rain__1.19.00..",
+      "file": "words/rain.webp",
+      "source": "words/rain.svg",
+      "bytes": 3908,
+      "sha256": "35798857bf4435dc945737d09cf7bf8de2748ee3d5940fc35b1640c643aa05cd",
+      "alt": "Rain falling from a gray cloud"
+    },
+    {
+      "slug": "snow",
+      "term": "snow",
+      "senseRef": "oewn-snow__1.19.00..",
+      "file": "words/snow.webp",
+      "source": "words/snow.svg",
+      "bytes": 4940,
+      "sha256": "acf51d970d425f1a5c04b9afac8aa4fa451c68423afd81d05b7c09d462c11377",
+      "alt": "Snowflakes falling from a cloud onto snowy ground"
+    },
+    {
+      "slug": "wind",
+      "term": "wind",
+      "senseRef": "oewn-wind__1.19.00..",
+      "file": "words/wind.webp",
+      "source": "words/wind.svg",
+      "bytes": 5434,
+      "sha256": "d13f1609d758a0357e24f3c45a5ddf90d0f1f82f6e8784a8aff9ac9a12f4bd51",
+      "alt": "Gusts of wind blowing leaves"
+    },
+    {
+      "slug": "ice",
+      "term": "ice",
+      "senseRef": "oewn-ice__1.27.00..",
+      "file": "words/ice.webp",
+      "source": "words/ice.svg",
+      "bytes": 4208,
+      "sha256": "895f8c1cd76db6da80b101ed803348aec042b91c40a1a69293c5cae6e75aa5a3",
+      "alt": "Three ice cubes in a small puddle"
+    },
+    {
+      "slug": "fire",
+      "term": "fire",
+      "senseRef": "oewn-fire__1.22.00..",
+      "file": "words/fire.webp",
+      "source": "words/fire.svg",
+      "bytes": 6140,
+      "sha256": "bce4118129932bc7b63ff82babbec8b8ff414cf4fb40eb500b6bf4a90e0109b9",
+      "alt": "A fire burning on two logs"
+    },
+    {
+      "slug": "planet",
+      "term": "planet",
+      "senseRef": "oewn-planet__1.17.01..",
+      "file": "words/planet.webp",
+      "source": "words/planet.svg",
+      "bytes": 6408,
+      "sha256": "029dea7a4012377640b07234ce9459b15f27f824a3e9361a3e6e8f863251308a",
+      "alt": "A blue planet with a ring"
+    },
+    {
+      "slug": "car",
+      "term": "car",
+      "senseRef": "oewn-car__1.06.00..",
+      "file": "words/car.webp",
+      "source": "words/car.svg",
+      "bytes": 5320,
+      "sha256": "ef471990dcea4723525af8f7229fab58d07d30618f35f130ba8194061965ed56",
+      "alt": "A red car"
+    },
+    {
+      "slug": "bus",
+      "term": "bus",
+      "senseRef": "oewn-bus__1.06.00..",
+      "file": "words/bus.webp",
+      "source": "words/bus.svg",
+      "bytes": 6484,
+      "sha256": "47149652a4e1a5db9b0473437afb27d231d58f3a94311f22fd379f95a9ac6316",
+      "alt": "A yellow bus"
+    },
+    {
+      "slug": "train",
+      "term": "train",
+      "senseRef": "oewn-train__1.06.00..",
+      "file": "words/train.webp",
+      "source": "words/train.svg",
+      "bytes": 3954,
+      "sha256": "2a0dce12c99bb111cc175591c94de0f7f829e5787d26ccb73ec9f8b6a163fd4d",
+      "alt": "A blue and white train on a track"
+    },
+    {
+      "slug": "truck",
+      "term": "truck",
+      "senseRef": "oewn-truck__1.06.00..",
+      "file": "words/truck.webp",
+      "source": "words/truck.svg",
+      "bytes": 4908,
+      "sha256": "b88e8c6331e65b69cd56288ece3162b647a71b4e07da64daadeb38861f0d62d1",
+      "alt": "A truck with a large green cargo box"
+    },
+    {
+      "slug": "taxi",
+      "term": "taxi",
+      "senseRef": "oewn-taxi__1.06.00..",
+      "file": "words/taxi.webp",
+      "source": "words/taxi.svg",
+      "bytes": 6680,
+      "sha256": "1c2ecf915b3d71839b20f70f5b8abcfeb747447ce8ca75d1c83f2ffbb50af2e5",
+      "alt": "A yellow taxi with a roof light"
+    },
+    {
+      "slug": "bicycle",
+      "term": "bicycle",
+      "senseRef": "oewn-bicycle__1.06.00..",
+      "file": "words/bicycle.webp",
+      "source": "words/bicycle.svg",
+      "bytes": 10640,
+      "sha256": "a86592e851154cb47867565a2bb74ef7163d5fdfd6cfe48384c75073bab7763b",
+      "alt": "A blue bicycle"
+    },
+    {
+      "slug": "motorcycle",
+      "term": "motorcycle",
+      "senseRef": "oewn-motorcycle__1.06.00..",
+      "file": "words/motorcycle.webp",
+      "source": "words/motorcycle.svg",
+      "bytes": 7592,
+      "sha256": "c1fe37cc2de57c7a0c640c50313d9b47a3bf797231fa943fa81ef6694fe329e4",
+      "alt": "A red motorcycle"
+    },
+    {
+      "slug": "ship",
+      "term": "ship",
+      "senseRef": "oewn-ship__1.06.00..",
+      "file": "words/ship.webp",
+      "source": "words/ship.svg",
+      "bytes": 4244,
+      "sha256": "ef03178ff4db5fa4d8adf9bb2e8b1050ac9764a1fd5ce81e8e6a88aa05ef821d",
+      "alt": "A large cargo ship carrying containers"
+    },
+    {
+      "slug": "boat",
+      "term": "boat",
+      "senseRef": "oewn-boat__1.06.00..",
+      "file": "words/boat.webp",
+      "source": "words/boat.svg",
+      "bytes": 5476,
+      "sha256": "4da44e68121e1b6c74510c506a0366f939b4a7407d8ab064380e8b17d080557f",
+      "alt": "A small wooden boat with two oars"
+    },
+    {
+      "slug": "airplane",
+      "term": "airplane",
+      "senseRef": "oewn-airplane__1.06.00..",
+      "file": "words/airplane.webp",
+      "source": "words/airplane.svg",
+      "bytes": 6694,
+      "sha256": "8d02fca87c399df7311f063538c5efc5e9ad6a76096901c2630c29a48b3e0741",
+      "alt": "A passenger plane taking off"
+    },
+    {
+      "slug": "helicopter",
+      "term": "helicopter",
+      "senseRef": "oewn-helicopter__1.06.00..",
+      "file": "words/helicopter.webp",
+      "source": "words/helicopter.svg",
+      "bytes": 5528,
+      "sha256": "9f2d00346a21dd122a903cf0839ed5c795c5c88c3c95bd4eb8df4b23b8902332",
+      "alt": "A yellow helicopter"
+    },
+    {
+      "slug": "rocket",
+      "term": "rocket",
+      "senseRef": "oewn-rocket__1.06.01..",
+      "file": "words/rocket.webp",
+      "source": "words/rocket.svg",
+      "bytes": 6090,
+      "sha256": "df70585c748554fd4b2f0558dcb3b152fdf0d115bf257d2668789fb112d3fe41",
+      "alt": "A rocket flying upward"
+    },
+    {
+      "slug": "ferry",
+      "term": "ferry",
+      "senseRef": "oewn-ferry__1.06.00..",
+      "file": "words/ferry.webp",
+      "source": "words/ferry.svg",
+      "bytes": 6136,
+      "sha256": "903458164dd0ae9b9010389d239d88adcacbc62410084f3df1fad796ef5e285d",
+      "alt": "A ferry carrying cars"
+    },
+    {
+      "slug": "bridge",
+      "term": "bridge",
+      "senseRef": "oewn-bridge__1.06.00..",
+      "file": "words/bridge.webp",
+      "source": "words/bridge.svg",
+      "bytes": 7364,
+      "sha256": "2a58e571e486a044ddea001bf36067fd44c695ebe3caa4e0e492561ed2ff2ed2",
+      "alt": "An arched stone bridge over a river"
+    },
+    {
+      "slug": "tunnel",
+      "term": "tunnel",
+      "senseRef": "oewn-tunnel__1.06.00..",
+      "file": "words/tunnel.webp",
+      "source": "words/tunnel.svg",
+      "bytes": 6048,
+      "sha256": "3fe377a2b5d24cc25b9e648bcd583ec4909c7cf4087d18a36b2427ef13fd5b20",
+      "alt": "A road going into a tunnel through a mountain"
+    },
+    {
+      "slug": "airport",
+      "term": "airport",
+      "senseRef": "oewn-airport__1.06.00..",
+      "file": "words/airport.webp",
+      "source": "words/airport.svg",
+      "bytes": 5712,
+      "sha256": "764fdc1b7be57866c7ee24267085eaa9e139fd21460de8bdad275852ab162a8a",
+      "alt": "An airport terminal with a control tower and a plane"
+    },
+    {
+      "slug": "wheel",
+      "term": "wheel",
+      "senseRef": "oewn-wheel__1.06.00..",
+      "file": "words/wheel.webp",
+      "source": "words/wheel.svg",
+      "bytes": 8042,
+      "sha256": "b280a404c7befce59226073ed518c234d720d64c8d8c6d0f6464466e5e23cd34",
+      "alt": "A wooden wheel with spokes"
+    },
+    {
+      "slug": "tire",
+      "term": "tire",
+      "senseRef": "oewn-tire__1.06.00..",
+      "file": "words/tire.webp",
+      "source": "words/tire.svg",
+      "bytes": 8330,
+      "sha256": "5d57799e1803b709e895560349835f9237bfdba74a1e3d5a51c3a479c311e862",
+      "alt": "A black rubber tire"
+    },
+    {
+      "slug": "house",
+      "term": "house",
+      "senseRef": "oewn-house__1.06.00..",
+      "file": "words/house.webp",
+      "source": "words/house.svg",
+      "bytes": 4730,
+      "sha256": "a510d60de513e5e4d23626c3997a51a83877e28a804888de642758e486f2ac48",
+      "alt": "A house with a red roof and a chimney"
+    },
+    {
+      "slug": "apartment",
+      "term": "apartment",
+      "senseRef": "oewn-apartment__1.06.00..",
+      "file": "words/apartment.webp",
+      "source": "words/apartment.svg",
+      "bytes": 3344,
+      "sha256": "205ab5eb18c93362cfcdd03d1cd2de5e13352f9d54a46cbf8cf885c69dcaac83",
+      "alt": "An apartment building with one lit apartment"
+    },
+    {
+      "slug": "castle",
+      "term": "castle",
+      "senseRef": "oewn-castle__1.06.00..",
+      "file": "words/castle.webp",
+      "source": "words/castle.svg",
+      "bytes": 4080,
+      "sha256": "38247aec47ad93ba1c63aeab19c9593e2b70a295718ed914aa808885647ab82d",
+      "alt": "A stone castle with pointed towers"
+    },
+    {
+      "slug": "church",
+      "term": "church",
+      "senseRef": "oewn-church__1.06.00..",
+      "file": "words/church.webp",
+      "source": "words/church.svg",
+      "bytes": 4200,
+      "sha256": "0160ab70235ea22e732202370713c7b358e5883458f1439b56365b2faa011ff5",
+      "alt": "A white church with a steeple and a cross"
+    },
+    {
+      "slug": "hospital",
+      "term": "hospital",
+      "senseRef": "oewn-hospital__1.06.00..",
+      "file": "words/hospital.webp",
+      "source": "words/hospital.svg",
+      "bytes": 4138,
+      "sha256": "06720bfd1981c4bc09ee25a5f3836acf877b0b50ea863b623105bd08a4507e59",
+      "alt": "A hospital building with a white cross on a green sign"
+    },
+    {
+      "slug": "school",
+      "term": "school",
+      "senseRef": "oewn-school__1.06.00..",
+      "file": "words/school.webp",
+      "source": "words/school.svg",
+      "bytes": 5090,
+      "sha256": "6702b07aa3f129d46bcd445e02344193229cf1f81d0117e57704d50ded9fa67f",
+      "alt": "A yellow school building with a clock"
+    },
+    {
+      "slug": "hotel",
+      "term": "hotel",
+      "senseRef": "oewn-hotel__1.06.00..",
+      "file": "words/hotel.webp",
+      "source": "words/hotel.svg",
+      "bytes": 4998,
+      "sha256": "d4f6bbef691d31b681460fdae3dae1b37988b3878baf09d0092af676126d9a53",
+      "alt": "A tall hotel with a bed sign above the entrance"
+    },
+    {
+      "slug": "tower",
+      "term": "tower",
+      "senseRef": "oewn-tower__1.06.00..",
+      "file": "words/tower.webp",
+      "source": "words/tower.svg",
+      "bytes": 3964,
+      "sha256": "0d441dbbd95d4b3c01ab3913ebe09d40be80523c2025b08ecc372437e22ba6a3",
+      "alt": "A tall round stone tower"
+    },
+    {
+      "slug": "farm",
+      "term": "farm",
+      "senseRef": "oewn-farm__1.06.00..",
+      "file": "words/farm.webp",
+      "source": "words/farm.svg",
+      "bytes": 5066,
+      "sha256": "cb3de940a0189fe0ec5f90a8aa1a690f1466d1137917d52c6ccd2d4b8bc46407",
+      "alt": "A farm with a red barn, a silo and a field"
+    },
+    {
+      "slug": "tent",
+      "term": "tent",
+      "senseRef": "oewn-tent__1.06.00..",
+      "file": "words/tent.webp",
+      "source": "words/tent.svg",
+      "bytes": 5754,
+      "sha256": "f527eb04b1b6e8a552365222c2cb57b47a326484f78c66ed69a57be769842c27",
+      "alt": "An orange camping tent"
+    },
+    {
+      "slug": "garden",
+      "term": "garden",
+      "senseRef": "oewn-garden__1.06.01..",
+      "file": "words/garden.webp",
+      "source": "words/garden.svg",
+      "bytes": 5470,
+      "sha256": "71c62703473d894b8de33c3bffc58a23b2242c4dc634d501a4568373b53359d4",
+      "alt": "A garden with flowers and a white fence"
+    },
+    {
+      "slug": "fence",
+      "term": "fence",
+      "senseRef": "oewn-fence__1.06.00..",
+      "file": "words/fence.webp",
+      "source": "words/fence.svg",
+      "bytes": 4392,
+      "sha256": "c08de8b12b1cd5c37d8648b107dec4260d07d6fe9997a9e925e98ef17165d813",
+      "alt": "A wooden picket fence"
+    },
+    {
+      "slug": "gate",
+      "term": "gate",
+      "senseRef": "oewn-gate__1.06.00..",
+      "file": "words/gate.webp",
+      "source": "words/gate.svg",
+      "bytes": 5620,
+      "sha256": "559304e1649f3d60c2e65eb2723f81c478ffde5ff8b672e61bd287e5c6360654",
+      "alt": "A metal gate between two stone pillars"
+    },
+    {
+      "slug": "door",
+      "term": "door",
+      "senseRef": "oewn-door__1.06.00..",
+      "file": "words/door.webp",
+      "source": "words/door.svg",
+      "bytes": 2410,
+      "sha256": "806b63ec5e6e8bab2f1cd5b4b77e35df519ca8a7e8952efdf548921c54a34475",
+      "alt": "A brown wooden door, partly open"
+    },
+    {
+      "slug": "window",
+      "term": "window",
+      "senseRef": "oewn-window__1.06.00..",
+      "file": "words/window.webp",
+      "source": "words/window.svg",
+      "bytes": 3680,
+      "sha256": "3ad9c881603c2101c5c1091401da933c6100ad77bb2e779be3b27a6a758a96af",
+      "alt": "A window with four panes and a potted flower"
+    },
+    {
+      "slug": "roof",
+      "term": "roof",
+      "senseRef": "oewn-roof__1.06.00..",
+      "file": "words/roof.webp",
+      "source": "words/roof.svg",
+      "bytes": 4240,
+      "sha256": "0c085fb49a46e9ef35a13f17d0039859799719437a842b4155ddaa9b3c2b5fe8",
+      "alt": "A red tiled roof on a house"
+    },
+    {
+      "slug": "elevator",
+      "term": "elevator",
+      "senseRef": "oewn-elevator__1.06.00..",
+      "file": "words/elevator.webp",
+      "source": "words/elevator.svg",
+      "bytes": 3888,
+      "sha256": "bfca51d61b2dd5af822c502f45f9061d0d6940cc3df1002de89bbd19fbcda739",
+      "alt": "A person standing in an open elevator"
+    },
+    {
+      "slug": "escalator",
+      "term": "escalator",
+      "senseRef": "oewn-escalator__1.06.00..",
+      "file": "words/escalator.webp",
+      "source": "words/escalator.svg",
+      "bytes": 6074,
+      "sha256": "1a022a12da3af5dbcbfca8ce26c920c8810f2963241cc465a97665224973a43d",
+      "alt": "A person riding up an escalator"
+    },
+    {
+      "slug": "balcony",
+      "term": "balcony",
+      "senseRef": "oewn-balcony__1.06.01..",
+      "file": "words/balcony.webp",
+      "source": "words/balcony.svg",
+      "bytes": 3918,
+      "sha256": "8357bbf757fd7b8daaeab823942bfaac8b82a1bd904222c89537d4051fd1a8c1",
+      "alt": "A balcony with a railing and a potted plant"
+    },
+    {
+      "slug": "bakery",
+      "term": "bakery",
+      "senseRef": "oewn-bakery__1.06.00..",
+      "file": "words/bakery.webp",
+      "source": "words/bakery.svg",
+      "bytes": 5968,
+      "sha256": "1fa3d76f3f77d066dc40c0ae508e9654f514268ab35fc11f462d33121d4092ed",
+      "alt": "A bakery with a loaf of bread above its striped awning"
+    },
+    {
+      "slug": "restaurant",
+      "term": "restaurant",
+      "senseRef": "oewn-restaurant__1.06.00..",
+      "file": "words/restaurant.webp",
+      "source": "words/restaurant.svg",
+      "bytes": 5306,
+      "sha256": "06ffbc60f6501efa49d2e887de851e1c4d048c73c9509d990acab4a1f2bf0ecb",
+      "alt": "A restaurant with a fork and knife sign"
+    },
+    {
+      "slug": "stadium",
+      "term": "stadium",
+      "senseRef": "oewn-stadium__1.06.00..",
+      "file": "words/stadium.webp",
+      "source": "words/stadium.svg",
+      "bytes": 9282,
+      "sha256": "39470ece2cd88784d492dfa908571c75efb76138368640057f434a7733f9f7a3",
+      "alt": "A stadium with a green field and floodlights"
+    },
+    {
+      "slug": "chair",
+      "term": "chair",
+      "senseRef": "oewn-chair__1.06.00..",
+      "file": "words/chair.webp",
+      "source": "words/chair.svg",
+      "bytes": 2726,
+      "sha256": "2f258d6bd1e947a542f4b55494f678e7af30b1eca270cfc70cd5ebb13544d806",
+      "alt": "A wooden chair with a red seat"
+    },
+    {
+      "slug": "table",
+      "term": "table",
+      "senseRef": "oewn-table__1.06.01..",
+      "file": "words/table.webp",
+      "source": "words/table.svg",
+      "bytes": 2164,
+      "sha256": "5a0060e485199424ef3486c7421a62eb3759fa4a5ece50e395fb10cb18296eb6",
+      "alt": "An empty wooden table"
+    },
+    {
+      "slug": "desk",
+      "term": "desk",
+      "senseRef": "oewn-desk__1.06.00..",
+      "file": "words/desk.webp",
+      "source": "words/desk.svg",
+      "bytes": 3610,
+      "sha256": "5e5c98f2a5de7411beec437e47fe16df76b93e6bc48c2c911772eaac5731e78a",
+      "alt": "A desk with drawers, a lamp and two books"
+    },
+    {
+      "slug": "bed",
+      "term": "bed",
+      "senseRef": "oewn-bed__1.06.00..",
+      "file": "words/bed.webp",
+      "source": "words/bed.svg",
+      "bytes": 2090,
+      "sha256": "7f7e6c18525dc147d4586cc5808fe4c677d98ece4d3435ab03f5335b6653db65",
+      "alt": "A bed with a pillow and a blue blanket"
+    },
+    {
+      "slug": "sofa",
+      "term": "sofa",
+      "senseRef": "oewn-sofa__1.06.00..",
+      "file": "words/sofa.webp",
+      "source": "words/sofa.svg",
+      "bytes": 2932,
+      "sha256": "4617cae2a804d0d697b402f7fff291e210df97db6d0dff98802ad9ed48dc1a30",
+      "alt": "A green sofa with a yellow cushion"
+    },
+    {
+      "slug": "lamp",
+      "term": "lamp",
+      "senseRef": "oewn-lamp__1.06.00..",
+      "file": "words/lamp.webp",
+      "source": "words/lamp.svg",
+      "bytes": 3654,
+      "sha256": "67f312631cbb1e2804f138223e9739cf23e2c3899f318439ee5d3840d40a5330",
+      "alt": "A table lamp with a yellow shade"
+    },
+    {
+      "slug": "shelf",
+      "term": "shelf",
+      "senseRef": "oewn-shelf__1.06.00..",
+      "file": "words/shelf.webp",
+      "source": "words/shelf.svg",
+      "bytes": 4414,
+      "sha256": "cc5f4344ff99b1528af5117f80030b3778c4d1fe56545aff1b7df95b6b0ac7a5",
+      "alt": "Shelves with books, a box and a plant"
+    },
+    {
+      "slug": "mirror",
+      "term": "mirror",
+      "senseRef": "oewn-mirror__1.06.00..",
+      "file": "words/mirror.webp",
+      "source": "words/mirror.svg",
+      "bytes": 6542,
+      "sha256": "86c640ee99272fe74f36d9cf7d359940cb51c1b32f8ddf31db5b824499de43b9",
+      "alt": "A round mirror with a gold frame"
+    },
+    {
+      "slug": "clock",
+      "term": "clock",
+      "senseRef": "oewn-clock__1.06.00..",
+      "file": "words/clock.webp",
+      "source": "words/clock.svg",
+      "bytes": 7956,
+      "sha256": "9e1de16f07b2424328dd6a40578b15f811db4fdb5698041a9a2d7af60671fc1d",
+      "alt": "A round wall clock"
+    },
+    {
+      "slug": "pillow",
+      "term": "pillow",
+      "senseRef": "oewn-pillow__1.06.00..",
+      "file": "words/pillow.webp",
+      "source": "words/pillow.svg",
+      "bytes": 5898,
+      "sha256": "8ba0d600c7aeca12986cc2ab7cedb6f189e0cb4d704351588e9e2cc557e5b2ad",
+      "alt": "A white pillow with a blue edge"
+    },
+    {
+      "slug": "blanket",
+      "term": "blanket",
+      "senseRef": "oewn-blanket__1.06.00..",
+      "file": "words/blanket.webp",
+      "source": "words/blanket.svg",
+      "bytes": 4270,
+      "sha256": "2bb73682bc1621e93383bb4585de06f1d958c8ef2a70270a050f6c06c6e60576",
+      "alt": "A purple blanket spread over a bed"
+    },
+    {
+      "slug": "carpet",
+      "term": "carpet",
+      "senseRef": "oewn-carpet__1.06.00..",
+      "file": "words/carpet.webp",
+      "source": "words/carpet.svg",
+      "bytes": 7870,
+      "sha256": "2ccab799aa62a89f96cae5b145537fe951a527bfdc0764f307c7e35b564611e7",
+      "alt": "A red patterned carpet with fringes"
+    },
+    {
+      "slug": "curtain",
+      "term": "curtain",
+      "senseRef": "oewn-curtain__1.06.00..",
+      "file": "words/curtain.webp",
+      "source": "words/curtain.svg",
+      "bytes": 4044,
+      "sha256": "48ac28c5b1605a06668e1b91db17498a3b174698d9040716609cae1fd4dfcd9e",
+      "alt": "Purple curtains on both sides of a window"
+    },
+    {
+      "slug": "oven",
+      "term": "oven",
+      "senseRef": "oewn-oven__1.06.00..",
+      "file": "words/oven.webp",
+      "source": "words/oven.svg",
+      "bytes": 3970,
+      "sha256": "61f2c2de6e7319492cf4d7ce4b36176209b728258fb9d33c512a9ecdf657e837",
+      "alt": "An oven with bread baking inside"
+    },
+    {
+      "slug": "refrigerator",
+      "term": "refrigerator",
+      "senseRef": "oewn-refrigerator__1.06.00..",
+      "file": "words/refrigerator.webp",
+      "source": "words/refrigerator.svg",
+      "bytes": 4100,
+      "sha256": "d97cd9ea6a4f39ae71caf3f8f72994434f44c83b80c0745fa305859149d824d8",
+      "alt": "A blue refrigerator with an open door and food inside"
+    },
+    {
+      "slug": "sink",
+      "term": "sink",
+      "senseRef": "oewn-sink__1.06.00..",
+      "file": "words/sink.webp",
+      "source": "words/sink.svg",
+      "bytes": 2460,
+      "sha256": "2afb23de77d65c3e670ff06328b1fa879f23e11f08c678de66b1406cff5c3fb9",
+      "alt": "A white sink with running water"
+    },
+    {
+      "slug": "bathroom",
+      "term": "bathroom",
+      "senseRef": "oewn-bathroom__1.06.00..",
+      "file": "words/bathroom.webp",
+      "source": "words/bathroom.svg",
+      "bytes": 4088,
+      "sha256": "de14995f9deab2c6deda13e91f314423479039d8101b4d8e4caf5547e4c49757",
+      "alt": "A bathroom with a bathtub, a shower and a towel"
+    },
+    {
+      "slug": "kitchen",
+      "term": "kitchen",
+      "senseRef": "oewn-kitchen__1.06.00..",
+      "file": "words/kitchen.webp",
+      "source": "words/kitchen.svg",
+      "bytes": 4904,
+      "sha256": "1339de5417bb2f683366403774f37182dac4e94b3e62221e83643ba981e93353",
+      "alt": "A kitchen with a stove, a sink and cupboards"
+    },
+    {
+      "slug": "bedroom",
+      "term": "bedroom",
+      "senseRef": "oewn-bedroom__1.06.00..",
+      "file": "words/bedroom.webp",
+      "source": "words/bedroom.svg",
+      "bytes": 3552,
+      "sha256": "a32ce8deda03b5ddb7269d71d99ec192fe7cffc7da6c7797b793ad9a564d553c",
+      "alt": "A bedroom with a bed, a lamp and the moon in the window"
+    },
+    {
+      "slug": "vase",
+      "term": "vase",
+      "senseRef": "oewn-vase__1.06.00..",
+      "file": "words/vase.webp",
+      "source": "words/vase.svg",
+      "bytes": 5932,
+      "sha256": "0c6c33470ce6474c057828705d7f9f8eacdb4de8c57e1950408037e6126b6ad2",
+      "alt": "A blue vase holding three flowers"
+    },
+    {
+      "slug": "basket",
+      "term": "basket",
+      "senseRef": "oewn-basket__1.06.00..",
+      "file": "words/basket.webp",
+      "source": "words/basket.svg",
+      "bytes": 6362,
+      "sha256": "5bb6dbe86ed6ee98173660f55f18cb8c4dd6b2383ff3c9930a46be58ddf7c412",
+      "alt": "A woven basket full of fruit"
+    },
+    {
+      "slug": "bucket",
+      "term": "bucket",
+      "senseRef": "oewn-bucket__1.06.00..",
+      "file": "words/bucket.webp",
+      "source": "words/bucket.svg",
+      "bytes": 4402,
+      "sha256": "b1cb3cf054fd6a067f3b5b1bbf4943dd141d3bd744ac7f34e8fda1a87a5b8fb1",
+      "alt": "A green bucket full of water"
+    },
+    {
+      "slug": "box",
+      "term": "box",
+      "senseRef": "oewn-box__1.06.00..",
+      "file": "words/box.webp",
+      "source": "words/box.svg",
+      "bytes": 6584,
+      "sha256": "670f393c8397d6c08599310380edb36e236f38ee2b5b74ed03dda9e23fc1089d",
+      "alt": "An open cardboard box"
+    },
+    {
+      "slug": "bag",
+      "term": "bag",
+      "senseRef": "oewn-bag__1.06.00..",
+      "file": "words/bag.webp",
+      "source": "words/bag.svg",
+      "bytes": 3918,
+      "sha256": "88073ce6e47ba20d0d2e7c50874946982f89eed953162fcc71831b004b9cf233",
+      "alt": "An orange handbag"
+    },
+    {
+      "slug": "suitcase",
+      "term": "suitcase",
+      "senseRef": "oewn-suitcase__1.06.00..",
+      "file": "words/suitcase.webp",
+      "source": "words/suitcase.svg",
+      "bytes": 2780,
+      "sha256": "c904e14a76adcfcff6224614f54f963da528729453448c8310a8cf6033c373b6",
+      "alt": "A blue suitcase with wheels"
+    },
+    {
+      "slug": "backpack",
+      "term": "backpack",
+      "senseRef": "oewn-backpack__1.06.00..",
+      "file": "words/backpack.webp",
+      "source": "words/backpack.svg",
+      "bytes": 4572,
+      "sha256": "3985d8b5a79f477336dbcadf52d600e115b1d0dd4cb8bf3d7dc5b2c13ae9a11b",
+      "alt": "A blue backpack"
+    },
+    {
+      "slug": "umbrella",
+      "term": "umbrella",
+      "senseRef": "oewn-umbrella__1.06.00..",
+      "file": "words/umbrella.webp",
+      "source": "words/umbrella.svg",
+      "bytes": 8148,
+      "sha256": "e316d79ac184e55ea5156479660481b5e84a3f7ca076c936421c46788da029fe",
+      "alt": "An open umbrella in the rain"
+    },
+    {
+      "slug": "key",
+      "term": "key",
+      "senseRef": "oewn-key__1.06.00..",
+      "file": "words/key.webp",
+      "source": "words/key.svg",
+      "bytes": 5034,
+      "sha256": "6ee38d6cb39ae4a5a8dd8fce5a77bcce577722a862fa1b4d3e1d8adca3b73366",
+      "alt": "A gold key"
+    },
+    {
+      "slug": "lock",
+      "term": "lock",
+      "senseRef": "oewn-lock__1.06.00..",
+      "file": "words/lock.webp",
+      "source": "words/lock.svg",
+      "bytes": 2950,
+      "sha256": "6868af39cec3e5e2fc01e4bf45e1139a4e600c85a2714defdc8ac056098716ff",
+      "alt": "A closed gold padlock"
+    },
+    {
+      "slug": "broom",
+      "term": "broom",
+      "senseRef": "oewn-broom__1.06.00..",
+      "file": "words/broom.webp",
+      "source": "words/broom.svg",
+      "bytes": 5584,
+      "sha256": "195d6fc1a04302dfd4af77d65685d9e19cb653c54f57ca28b2d4946086720e76",
+      "alt": "A broom sweeping up dust"
+    },
+    {
+      "slug": "towel",
+      "term": "towel",
+      "senseRef": "oewn-towel__1.06.00..",
+      "file": "words/towel.webp",
+      "source": "words/towel.svg",
+      "bytes": 2114,
+      "sha256": "91ef5beda19c0e1efcd464489ccb1ade9b8143846a2bc804a33235b4cea737be",
+      "alt": "A green towel hanging on a rail"
+    },
+    {
+      "slug": "soap",
+      "term": "soap",
+      "senseRef": "oewn-soap__1.06.00..",
+      "file": "words/soap.webp",
+      "source": "words/soap.svg",
+      "bytes": 4238,
+      "sha256": "ee11f17002cd646ac01b6e725007cce21a7cdf522cadd871f22d14a1658c1b37",
+      "alt": "A pink bar of soap with bubbles"
+    },
+    {
+      "slug": "brush",
+      "term": "brush",
+      "senseRef": "oewn-brush__1.06.00..",
+      "file": "words/brush.webp",
+      "source": "words/brush.svg",
+      "bytes": 5784,
+      "sha256": "4e6e39f6b3160cd1e68a219e2b7bda55de10cbd6c3fa01002af6bd12d49ae6b1",
+      "alt": "A blue hairbrush"
+    },
+    {
+      "slug": "comb",
+      "term": "comb",
+      "senseRef": "oewn-comb__1.06.00..",
+      "file": "words/comb.webp",
+      "source": "words/comb.svg",
+      "bytes": 10038,
+      "sha256": "6a7bb725be90cdfb256dfec515aec6a7e6a6299b8633452376a276d5c8349ff5",
+      "alt": "A purple comb"
+    },
+    {
+      "slug": "scissors",
+      "term": "scissors",
+      "senseRef": "oewn-scissors__1.06.00..",
+      "file": "words/scissors.webp",
+      "source": "words/scissors.svg",
+      "bytes": 6236,
+      "sha256": "016af04f72540a5f6cd272c17a2ee154127cee2751821a755b36b317c61f92a8",
+      "alt": "A pair of scissors with red handles"
+    },
+    {
+      "slug": "ladder",
+      "term": "ladder",
+      "senseRef": "oewn-ladder__1.06.00..",
+      "file": "words/ladder.webp",
+      "source": "words/ladder.svg",
+      "bytes": 5378,
+      "sha256": "d61430c82e7f2cda06aac3250de8f07e22362d6f27a3764dcbe16279c6184d27",
+      "alt": "A wooden ladder leaning against a wall"
+    },
+    {
+      "slug": "rope",
+      "term": "rope",
+      "senseRef": "oewn-rope__1.06.00..",
+      "file": "words/rope.webp",
+      "source": "words/rope.svg",
+      "bytes": 10806,
+      "sha256": "5dccf4bbb8ac934652f1a03441b95b882f1765ee18b469d60e0f7dc9c6487ad8",
+      "alt": "A coil of rope"
+    },
+    {
+      "slug": "shirt",
+      "term": "shirt",
+      "senseRef": "oewn-shirt__1.06.00..",
+      "file": "words/shirt.webp",
+      "source": "words/shirt.svg",
+      "bytes": 4544,
+      "sha256": "b01f9e6f434577c0e56f659a8f448d142da9d4c4d89ff4074636d17e8abf6f97",
+      "alt": "A blue shirt with a collar and buttons"
+    },
+    {
+      "slug": "coat",
+      "term": "coat",
+      "senseRef": "oewn-coat__1.06.00..",
+      "file": "words/coat.webp",
+      "source": "words/coat.svg",
+      "bytes": 4846,
+      "sha256": "5fe2b1589faea7ebe6e6120d2c9aa5e891ab19e777f7c99fe06970be6376079d",
+      "alt": "A long brown coat with a belt"
+    },
+    {
+      "slug": "jacket",
+      "term": "jacket",
+      "senseRef": "oewn-jacket__1.06.00..",
+      "file": "words/jacket.webp",
+      "source": "words/jacket.svg",
+      "bytes": 4464,
+      "sha256": "d5d10c0cb4a36733d2e93939731039ec42a41f40520fb802fd2a64a5f03e67f3",
+      "alt": "A short blue jacket with a zipper"
+    },
+    {
+      "slug": "dress",
+      "term": "dress",
+      "senseRef": "oewn-dress__1.06.00..",
+      "file": "words/dress.webp",
+      "source": "words/dress.svg",
+      "bytes": 4302,
+      "sha256": "fae93724aea00e0354784c417eb66ad539c828d0ca3f4a69b14a32b207f3b7fb",
+      "alt": "A red dress with a yellow bow"
+    },
+    {
+      "slug": "skirt",
+      "term": "skirt",
+      "senseRef": "oewn-skirt__1.06.00..",
+      "file": "words/skirt.webp",
+      "source": "words/skirt.svg",
+      "bytes": 3596,
+      "sha256": "dd89eb4259ad0b102d113acc3235785b17b8021bbd00401112f45c9da2e714d5",
+      "alt": "A purple pleated skirt"
+    },
+    {
+      "slug": "suit",
+      "term": "suit",
+      "senseRef": "oewn-suit__1.06.00..",
+      "file": "words/suit.webp",
+      "source": "words/suit.svg",
+      "bytes": 5514,
+      "sha256": "04722b3fc5da62b399ca0da42df12f82b9892eaa238ed987a5c444b8a8d77ddc",
+      "alt": "A dark blue suit with a white shirt and a red tie"
+    },
+    {
+      "slug": "shoe",
+      "term": "shoe",
+      "senseRef": "oewn-shoe__1.06.00..",
+      "file": "words/shoe.webp",
+      "source": "words/shoe.svg",
+      "bytes": 3926,
+      "sha256": "1806c814fcc380e9841d503a0a63869f72d88c886f7915d42da6061c6e901a03",
+      "alt": "A blue sneaker with white laces"
+    },
+    {
+      "slug": "sock",
+      "term": "sock",
+      "senseRef": "oewn-sock__1.06.00..",
+      "file": "words/sock.webp",
+      "source": "words/sock.svg",
+      "bytes": 4052,
+      "sha256": "89437006099c3b0dbbf8213fd7422f660c0d19e8d12dc50e55b9b1c96ef6cf5c",
+      "alt": "A pair of green socks"
+    },
+    {
+      "slug": "hat",
+      "term": "hat",
+      "senseRef": "oewn-hat__1.06.00..",
+      "file": "words/hat.webp",
+      "source": "words/hat.svg",
+      "bytes": 4362,
+      "sha256": "e0fb8ee09022fbc8997145fbe8165406f7ce2355d169fa8c1d7b8d80ef0dc3ee",
+      "alt": "A wide-brimmed hat with a blue band"
+    },
+    {
+      "slug": "cap",
+      "term": "cap",
+      "senseRef": "oewn-cap__1.06.00..",
+      "file": "words/cap.webp",
+      "source": "words/cap.svg",
+      "bytes": 4194,
+      "sha256": "58f248f9f7311485eaa6b8c415395dad6e23783eb32f84b3dae31a6b29a96c41",
+      "alt": "A red cap with a blue visor"
+    },
+    {
+      "slug": "glove",
+      "term": "glove",
+      "senseRef": "oewn-glove__1.06.00..",
+      "file": "words/glove.webp",
+      "source": "words/glove.svg",
+      "bytes": 3536,
+      "sha256": "296015ebd1d43d80a0667791ccfb6aa05a054f7df7262c8c3f0d9ee16b12385e",
+      "alt": "A blue knitted glove"
+    },
+    {
+      "slug": "scarf",
+      "term": "scarf",
+      "senseRef": "oewn-scarf__1.06.00..",
+      "file": "words/scarf.webp",
+      "source": "words/scarf.svg",
+      "bytes": 6476,
+      "sha256": "ed638d02bcb73c7c24ed39a50d3d5ff2da2eb359d24ae977f10129f52a24d64f",
+      "alt": "A red scarf with white stripes"
+    },
+    {
+      "slug": "belt",
+      "term": "belt",
+      "senseRef": "oewn-belt__1.06.00..",
+      "file": "words/belt.webp",
+      "source": "words/belt.svg",
+      "bytes": 6026,
+      "sha256": "88531e796b371881a700ae28f8ab76d366f79dfbed2e77ac212f34577cc58b12",
+      "alt": "A brown leather belt with a gold buckle"
+    },
+    {
+      "slug": "necklace",
+      "term": "necklace",
+      "senseRef": "oewn-necklace__1.06.00..",
+      "file": "words/necklace.webp",
+      "source": "words/necklace.svg",
+      "bytes": 4772,
+      "sha256": "42233699402b136d8bb4f89f20e7357dbe741800b512792a2bb74f689aa2f09e",
+      "alt": "A pearl necklace with a blue pendant"
+    },
+    {
+      "slug": "ring",
+      "term": "ring",
+      "senseRef": "lumen:ring:1",
+      "file": "words/ring.webp",
+      "source": "words/ring.svg",
+      "bytes": 5770,
+      "sha256": "bb3f297df9dd0b7d92cedfa73c71836a9489c2a90f67e3d2e8f68572da81565d",
+      "alt": "A gold ring with a diamond"
+    },
+    {
+      "slug": "helmet",
+      "term": "helmet",
+      "senseRef": "oewn-helmet__1.06.00..",
+      "file": "words/helmet.webp",
+      "source": "words/helmet.svg",
+      "bytes": 5384,
+      "sha256": "e5338e01d3ceb6b8ec59660c3524c7b46b7cf1bfbff83e7abb02fa88cfae015d",
+      "alt": "A red motorcycle helmet"
+    },
+    {
+      "slug": "sweater",
+      "term": "sweater",
+      "senseRef": "oewn-sweater__1.06.00..",
+      "file": "words/sweater.webp",
+      "source": "words/sweater.svg",
+      "bytes": 6206,
+      "sha256": "cb0071c6c81c52280ac4e9f55149b7a91b3c8811da7de62cfff4d64c14127e0e",
+      "alt": "A green sweater with a zigzag pattern"
+    },
+    {
+      "slug": "jeans",
+      "term": "jeans",
+      "senseRef": "oewn-jeans__1.06.00..",
+      "file": "words/jeans.webp",
+      "source": "words/jeans.svg",
+      "bytes": 4796,
+      "sha256": "6c522a0fa3b18edfb9d193d80e034c00a4a25907645682f2641b2f81f7e57387",
+      "alt": "A pair of blue jeans"
+    },
+    {
+      "slug": "raincoat",
+      "term": "raincoat",
+      "senseRef": "oewn-raincoat__1.06.00..",
+      "file": "words/raincoat.webp",
+      "source": "words/raincoat.svg",
+      "bytes": 5168,
+      "sha256": "e18980a7e33f280a4cef284a44b07f9190ef64f72c9db644eb49acc412abadc9",
+      "alt": "A yellow raincoat with a hood"
+    },
+    {
+      "slug": "mask",
+      "term": "mask",
+      "senseRef": "oewn-mask__1.06.00..",
+      "file": "words/mask.webp",
+      "source": "words/mask.svg",
+      "bytes": 6760,
+      "sha256": "9a843f9e86eb1bd3f9e3090d16e8b0affabaab0e1dbb279ed45e26b5b9ed9d85",
+      "alt": "A purple costume mask with feathers"
+    },
+    {
+      "slug": "watch",
+      "term": "watch",
+      "senseRef": "oewn-watch__1.06.00..",
+      "file": "words/watch.webp",
+      "source": "words/watch.svg",
+      "bytes": 6444,
+      "sha256": "4492c6eee7f1503e506bb05c2101058d61134c4f75830f56b20b5ba6769f693a",
+      "alt": "A wristwatch with a brown strap"
+    },
+    {
+      "slug": "button",
+      "term": "button",
+      "senseRef": "oewn-button__1.06.00..",
+      "file": "words/button.webp",
+      "source": "words/button.svg",
+      "bytes": 7432,
+      "sha256": "e8f94e5c5e42629ecc37c0622ef0f3adb74c0b2662f775420b03666dad304706",
+      "alt": "A red button with four holes"
+    },
+    {
+      "slug": "wallet",
+      "term": "wallet",
+      "senseRef": "oewn-wallet__1.06.00..",
+      "file": "words/wallet.webp",
+      "source": "words/wallet.svg",
+      "bytes": 3030,
+      "sha256": "b9622c7b314e45ebc92cc9f0641c683c269c9944071d547d987fa7a5a8392c19",
+      "alt": "A brown wallet with money and a card"
+    },
+    {
+      "slug": "hand",
+      "term": "hand",
+      "senseRef": "oewn-hand__1.08.00..",
+      "file": "words/hand.webp",
+      "source": "words/hand.svg",
+      "bytes": 3020,
+      "sha256": "a5f7668d3297a9fe9aa383f2185bbf2223c438d8c470ecb1fa8273629d50aee2",
+      "alt": "An open hand with five fingers"
+    },
+    {
+      "slug": "foot",
+      "term": "foot",
+      "senseRef": "oewn-foot__1.08.01..",
+      "file": "words/foot.webp",
+      "source": "words/foot.svg",
+      "bytes": 2674,
+      "sha256": "31728c22c0e1d343a6a555725bca86cb3c73dab2bc6ba57927728b2242fd558d",
+      "alt": "A bare foot seen from the side"
+    },
+    {
+      "slug": "eye",
+      "term": "eye",
+      "senseRef": "oewn-eye__1.08.00..",
+      "file": "words/eye.webp",
+      "source": "words/eye.svg",
+      "bytes": 8568,
+      "sha256": "1abfb3cda0bd7a0688dbcf0ce197c5b565cc64726669ccc56feb12c064b5457b",
+      "alt": "An open blue eye with lashes"
+    },
+    {
+      "slug": "ear",
+      "term": "ear",
+      "senseRef": "oewn-ear__1.08.01..",
+      "file": "words/ear.webp",
+      "source": "words/ear.svg",
+      "bytes": 4044,
+      "sha256": "39b05b3f5cd772890e022a3af414b498a58521bc29603d41b38f67079b349600",
+      "alt": "A human ear"
+    },
+    {
+      "slug": "nose",
+      "term": "nose",
+      "senseRef": "oewn-nose__1.08.00..",
+      "file": "words/nose.webp",
+      "source": "words/nose.svg",
+      "bytes": 2844,
+      "sha256": "4c92f738912334f92dcbf927a089e50a78acfb2fa471e5ef69b8b71f049c4631",
+      "alt": "A nose in profile, smelling something"
+    },
+    {
+      "slug": "mouth",
+      "term": "mouth",
+      "senseRef": "oewn-mouth__1.08.00..",
+      "file": "words/mouth.webp",
+      "source": "words/mouth.svg",
+      "bytes": 6018,
+      "sha256": "44e561b17859226dbdd4ab0a631d3b6522da5109acf6b3408bd4974428a71228",
+      "alt": "A smiling mouth with white teeth"
+    },
+    {
+      "slug": "tooth",
+      "term": "tooth",
+      "senseRef": "oewn-tooth__1.08.00..",
+      "file": "words/tooth.webp",
+      "source": "words/tooth.svg",
+      "bytes": 2972,
+      "sha256": "7877b556977e449ca646bec1311b00b0ac980533595c996b3d15e492bad979ca",
+      "alt": "A clean white tooth"
+    },
+    {
+      "slug": "tongue",
+      "term": "tongue",
+      "senseRef": "oewn-tongue__1.08.00..",
+      "file": "words/tongue.webp",
+      "source": "words/tongue.svg",
+      "bytes": 5728,
+      "sha256": "957132d2233e28beea0c0716dab200b255e98df150f2e1958ffa1f292eaa82e5",
+      "alt": "A tongue sticking out of a mouth"
+    },
+    {
+      "slug": "finger",
+      "term": "finger",
+      "senseRef": "oewn-finger__1.08.00..",
+      "file": "words/finger.webp",
+      "source": "words/finger.svg",
+      "bytes": 3306,
+      "sha256": "c2757a8486fb0a7633964168f6267df79c8d7e3b8e0d57429378059bb1e7b3a0",
+      "alt": "A hand with the index finger pointing up"
+    },
+    {
+      "slug": "thumb",
+      "term": "thumb",
+      "senseRef": "oewn-thumb__1.08.00..",
+      "file": "words/thumb.webp",
+      "source": "words/thumb.svg",
+      "bytes": 3064,
+      "sha256": "0e8aaf585a886da0f14d0176777471b7e5b84914ac23e818abf8d1c31e86bed9",
+      "alt": "A hand with the thumb up"
+    },
+    {
+      "slug": "toe",
+      "term": "toe",
+      "senseRef": "oewn-toe__1.08.01..",
+      "file": "words/toe.webp",
+      "source": "words/toe.svg",
+      "bytes": 4078,
+      "sha256": "7de9422973896d10cb01cd29e0c67043fe6b2ba4cd0a8a7087f06acebb88869b",
+      "alt": "The toes of a foot, with the big toe marked"
+    },
+    {
+      "slug": "arm",
+      "term": "arm",
+      "senseRef": "oewn-arm__1.08.00..",
+      "file": "words/arm.webp",
+      "source": "words/arm.svg",
+      "bytes": 5016,
+      "sha256": "28ccf51ccecc66f99b2cfa8bde51df406ee93a1c7d4cdc07800bbf3837b3d1f5",
+      "alt": "A bent arm from the sleeve to the hand"
+    },
+    {
+      "slug": "leg",
+      "term": "leg",
+      "senseRef": "oewn-leg__1.08.01..",
+      "file": "words/leg.webp",
+      "source": "words/leg.svg",
+      "bytes": 3000,
+      "sha256": "080e4261df78b17b042bb1c62414dff96783335be277979badb99cce2ff30f67",
+      "alt": "A leg from the thigh to the foot"
+    },
+    {
+      "slug": "knee",
+      "term": "knee",
+      "senseRef": "oewn-knee__1.08.00..",
+      "file": "words/knee.webp",
+      "source": "words/knee.svg",
+      "bytes": 3090,
+      "sha256": "1e86045f9a9968e565e57f24ccaf805fea33bcdfae5d6cd7c1db6e3ae2d67fd0",
+      "alt": "A bent knee with a bandage on it"
+    },
+    {
+      "slug": "shoulder",
+      "term": "shoulder",
+      "senseRef": "oewn-shoulder__1.08.00..",
+      "file": "words/shoulder.webp",
+      "source": "words/shoulder.svg",
+      "bytes": 4458,
+      "sha256": "301fe8c29dd92f0946f64ffd006bbb9581e707b83cfaf815916f90acdbe3ebcf",
+      "alt": "A person's shoulder marked with a yellow circle"
+    },
+    {
+      "slug": "hair",
+      "term": "hair",
+      "senseRef": "oewn-hair__1.08.00..",
+      "file": "words/hair.webp",
+      "source": "words/hair.svg",
+      "bytes": 5438,
+      "sha256": "fcfeb458193ce93a0bdd82a77547ae02740badbfa901d97626da0b5cee3769a4",
+      "alt": "Long brown hair seen from behind"
+    },
+    {
+      "slug": "heart",
+      "term": "heart",
+      "senseRef": "oewn-heart__1.08.00..",
+      "file": "words/heart.webp",
+      "source": "words/heart.svg",
+      "bytes": 6148,
+      "sha256": "9cc2aea05cf9ed3475f6801b4e10e82d98ca98370b845ac830e07923aaaf4a88",
+      "alt": "A human heart with its blood vessels"
+    },
+    {
+      "slug": "brain",
+      "term": "brain",
+      "senseRef": "oewn-brain__1.08.00..",
+      "file": "words/brain.webp",
+      "source": "words/brain.svg",
+      "bytes": 4848,
+      "sha256": "0594f4717d3447f28a947a529f299679fc802ace40ea7333e844c7abdeeda91a",
+      "alt": "A pink human brain"
+    },
+    {
+      "slug": "bone",
+      "term": "bone",
+      "senseRef": "oewn-bone__1.08.00..",
+      "file": "words/bone.webp",
+      "source": "words/bone.svg",
+      "bytes": 3398,
+      "sha256": "d47c4dc00913f61cc625acfa151556ec491958169c7c768d3900c53ec29e7fcd",
+      "alt": "A cream-colored bone"
+    },
+    {
+      "slug": "computer",
+      "term": "computer",
+      "senseRef": "oewn-computer__1.06.00..",
+      "file": "words/computer.webp",
+      "source": "words/computer.svg",
+      "bytes": 3064,
+      "sha256": "15acebaca6b8080856c1678d2a80d237629fc58a9b794982b231bc2611ef0d57",
+      "alt": "A desktop computer with a keyboard and a mouse"
+    },
+    {
+      "slug": "laptop",
+      "term": "laptop",
+      "senseRef": "oewn-laptop__1.06.00..",
+      "file": "words/laptop.webp",
+      "source": "words/laptop.svg",
+      "bytes": 1936,
+      "sha256": "5129c4684ae555d077fa80b3a963d245de90af0736ba71847b4f9e4d8321b48f",
+      "alt": "An open laptop"
+    },
+    {
+      "slug": "keyboard",
+      "term": "keyboard",
+      "senseRef": "oewn-keyboard__1.06.01..",
+      "file": "words/keyboard.webp",
+      "source": "words/keyboard.svg",
+      "bytes": 4550,
+      "sha256": "3edcbb1e61bd71af05499e54fcc2820538d942a62544a700279ddeb81956d301",
+      "alt": "A computer keyboard with blank keys"
+    },
+    {
+      "slug": "smartphone",
+      "term": "smartphone",
+      "senseRef": "oewn-smartphone__1.06.01..",
+      "file": "words/smartphone.webp",
+      "source": "words/smartphone.svg",
+      "bytes": 7372,
+      "sha256": "c1cae8d76986ebb47e22e050c3ac2b979178dfbe194767a8089dda6d6c0f65d2",
+      "alt": "A smartphone showing app icons"
+    },
+    {
+      "slug": "camera",
+      "term": "camera",
+      "senseRef": "oewn-camera__1.06.00..",
+      "file": "words/camera.webp",
+      "source": "words/camera.svg",
+      "bytes": 6164,
+      "sha256": "179958ef2d8dd0e61644df594ac67a65e44c5d02d5933a46ffba8bfb14ce4ad5",
+      "alt": "A blue camera with a large lens"
+    },
+    {
+      "slug": "radio",
+      "term": "radio",
+      "senseRef": "oewn-radio__1.06.01..",
+      "file": "words/radio.webp",
+      "source": "words/radio.svg",
+      "bytes": 6974,
+      "sha256": "34e5c49d9c8d1fb9ea2e5aa674b13e56e714de55ca2e76c3d629c0b36d841114",
+      "alt": "A red radio with a handle and an antenna"
+    },
+    {
+      "slug": "printer",
+      "term": "printer",
+      "senseRef": "oewn-printer__1.06.01..",
+      "file": "words/printer.webp",
+      "source": "words/printer.svg",
+      "bytes": 2734,
+      "sha256": "42df2e8b10ca100e0fedbad9b64cc2f2b7d945041e48792a7a5c5b5465015693",
+      "alt": "A printer printing a page"
+    },
+    {
+      "slug": "calculator",
+      "term": "calculator",
+      "senseRef": "oewn-calculator__1.06.00..",
+      "file": "words/calculator.webp",
+      "source": "words/calculator.svg",
+      "bytes": 5774,
+      "sha256": "2bfc245d35bf8a3c6600df26ccf1ab98b55605466ca4305efff39e3f66a9049e",
+      "alt": "A blue calculator"
+    },
+    {
+      "slug": "robot",
+      "term": "robot",
+      "senseRef": "oewn-robot__1.06.00..",
+      "file": "words/robot.webp",
+      "source": "words/robot.svg",
+      "bytes": 5874,
+      "sha256": "d4d8d6c190e86a4fd19091db55c60afeeebacad5287048d803be98294097b8e0",
+      "alt": "A blue robot with an antenna"
+    },
+    {
+      "slug": "battery",
+      "term": "battery",
+      "senseRef": "oewn-battery__1.06.00..",
+      "file": "words/battery.webp",
+      "source": "words/battery.svg",
+      "bytes": 5734,
+      "sha256": "12da70658961e7ef9d411a65f461dcc645fc9bb35b453488dee9efa657c80a1a",
+      "alt": "A green battery with a lightning bolt"
+    },
+    {
+      "slug": "microphone",
+      "term": "microphone",
+      "senseRef": "oewn-microphone__1.06.00..",
+      "file": "words/microphone.webp",
+      "source": "words/microphone.svg",
+      "bytes": 5026,
+      "sha256": "cab3fd25585837eaf0d0f6c3bd86b3da813bed205bf38cc3faf8369bb0f111e6",
+      "alt": "A handheld microphone"
+    },
+    {
+      "slug": "microscope",
+      "term": "microscope",
+      "senseRef": "oewn-microscope__1.06.00..",
+      "file": "words/microscope.webp",
+      "source": "words/microscope.svg",
+      "bytes": 4788,
+      "sha256": "0a94694c5e45110b96c67b94b9705ed767b5b21156293619c019a8782649ac43",
+      "alt": "A blue microscope"
+    },
+    {
+      "slug": "telephone",
+      "term": "telephone",
+      "senseRef": "oewn-telephone__1.06.00..",
+      "file": "words/telephone.webp",
+      "source": "words/telephone.svg",
+      "bytes": 6982,
+      "sha256": "8fec57b70bef36c0a252c19c1a0cf32daf028e6b6db9c80860e8971efafda69f",
+      "alt": "A red desk telephone with a handset"
+    },
+    {
+      "slug": "screen",
+      "term": "screen",
+      "senseRef": "oewn-screen__1.06.05..",
+      "file": "words/screen.webp",
+      "source": "words/screen.svg",
+      "bytes": 2754,
+      "sha256": "9558d23ea2c0200638b2af96eecb09912bef1c3859dedac0077719ed8b93a86c",
+      "alt": "A lit electronic screen on a stand"
+    },
+    {
+      "slug": "book",
+      "term": "book",
+      "senseRef": "oewn-book__1.10.00..",
+      "file": "words/book.webp",
+      "source": "words/book.svg",
+      "bytes": 7360,
+      "sha256": "01032705bbfbdae157262632b933125e5f8b20df76824119172aeffb6fae3904",
+      "alt": "A closed blue book"
+    },
+    {
+      "slug": "newspaper",
+      "term": "newspaper",
+      "senseRef": "oewn-newspaper__1.10.00..",
+      "file": "words/newspaper.webp",
+      "source": "words/newspaper.svg",
+      "bytes": 2800,
+      "sha256": "89c0fa8dd5fe525ec9f98a6ee381550eeeb0fccb9b38af21fcbd23192c2f31e4",
+      "alt": "A folded newspaper with a picture"
+    },
+    {
+      "slug": "magazine",
+      "term": "magazine",
+      "senseRef": "oewn-magazine__1.10.00..",
+      "file": "words/magazine.webp",
+      "source": "words/magazine.svg",
+      "bytes": 8858,
+      "sha256": "29ab87f305be60f6e3e354a1c09cecec0647e0fd6c48db259026767936af25c7",
+      "alt": "A thin magazine with a large cover photo and a curled corner"
+    },
+    {
+      "slug": "letter",
+      "term": "letter",
+      "senseRef": "oewn-letter__1.10.00..",
+      "file": "words/letter.webp",
+      "source": "words/letter.svg",
+      "bytes": 4006,
+      "sha256": "cf2da15268fd95ac76e48cdcfd49256021e239cfaf20e32bd1f5163b50654ab9",
+      "alt": "A letter with a heart, coming out of an envelope"
+    },
+    {
+      "slug": "envelope",
+      "term": "envelope",
+      "senseRef": "oewn-envelope__1.06.01..",
+      "file": "words/envelope.webp",
+      "source": "words/envelope.svg",
+      "bytes": 3048,
+      "sha256": "205ed4c42b18e4c68484811a5ed8cbb5324fe002948258c5a58868477c079bf1",
+      "alt": "A yellow envelope sealed with a red seal"
+    },
+    {
+      "slug": "stamp",
+      "term": "stamp",
+      "senseRef": "lumen:stamp:1",
+      "file": "words/stamp.webp",
+      "source": "words/stamp.svg",
+      "bytes": 3786,
+      "sha256": "5e14f0232a81990ecee5d18def89bbe33c2a1b81ecfc620681aa55930f322213",
+      "alt": "A postage stamp with a mountain picture"
+    },
+    {
+      "slug": "pen",
+      "term": "pen",
+      "senseRef": "oewn-pen__1.06.00..",
+      "file": "words/pen.webp",
+      "source": "words/pen.svg",
+      "bytes": 5636,
+      "sha256": "fe6963c99c825b890537c0fb06b9e5ae5182f2ef8a89caf59abe10d660250486",
+      "alt": "A fountain pen drawing a blue line"
+    },
+    {
+      "slug": "pencil",
+      "term": "pencil",
+      "senseRef": "oewn-pencil__1.06.00..",
+      "file": "words/pencil.webp",
+      "source": "words/pencil.svg",
+      "bytes": 3512,
+      "sha256": "336abe3d9f4bf50ca5226ab3e77b858b83fa9ec8ecd313aadd9e1b826fad0aa0",
+      "alt": "A yellow pencil with an eraser"
+    },
+    {
+      "slug": "crayon",
+      "term": "crayon",
+      "senseRef": "oewn-crayon__1.06.00..",
+      "file": "words/crayon.webp",
+      "source": "words/crayon.svg",
+      "bytes": 5418,
+      "sha256": "8f9cac1634d59e56bdfc084e853a96b33b0ae7944a3ef7b0705cbba106f66375",
+      "alt": "Blue, red and green crayons"
+    },
+    {
+      "slug": "map",
+      "term": "map",
+      "senseRef": "oewn-map__1.06.00..",
+      "file": "words/map.webp",
+      "source": "words/map.svg",
+      "bytes": 5618,
+      "sha256": "c0191f77c8697dc7fd777f9f16bc2a9f26a6ddc66a05bbea055211263ec545f3",
+      "alt": "A folded map with a route and a red pin"
+    },
+    {
+      "slug": "calendar",
+      "term": "calendar",
+      "senseRef": "oewn-calendar__1.14.00..",
+      "file": "words/calendar.webp",
+      "source": "words/calendar.svg",
+      "bytes": 4234,
+      "sha256": "d2746cb9cfd97aaa0e972a7729f93acd1c79e668be9e433bdd52dae0dd95c8a0",
+      "alt": "A calendar page with one day marked in yellow"
+    },
+    {
+      "slug": "ticket",
+      "term": "ticket",
+      "senseRef": "oewn-ticket__1.10.01..",
+      "file": "words/ticket.webp",
+      "source": "words/ticket.svg",
+      "bytes": 6266,
+      "sha256": "1cde6a22ed7e9242517d69237104be6778338d529d3dbafc415beca865089014",
+      "alt": "A yellow ticket with a red star"
+    },
+    {
+      "slug": "passport",
+      "term": "passport",
+      "senseRef": "oewn-passport__1.10.00..",
+      "file": "words/passport.webp",
+      "source": "words/passport.svg",
+      "bytes": 6586,
+      "sha256": "e633774b2148e227e78d08c45cf6ed049234c8682e6d97fedb751763688d5233",
+      "alt": "A blue passport with a globe on the cover"
+    },
+    {
+      "slug": "coin",
+      "term": "coin",
+      "senseRef": "oewn-coin__1.21.02..",
+      "file": "words/coin.webp",
+      "source": "words/coin.svg",
+      "bytes": 6404,
+      "sha256": "6416bcbea57a5a9814326f1f794747ff8e58fa44652575d1b4ccd21748bdd924",
+      "alt": "A gold coin with a star"
+    },
+    {
+      "slug": "postcard",
+      "term": "postcard",
+      "senseRef": "oewn-postcard__1.10.00..",
+      "file": "words/postcard.webp",
+      "source": "words/postcard.svg",
+      "bytes": 6226,
+      "sha256": "352e08a4254b11958ac37501da50370ca34cf2f10cf02a042b1051ad74b557db",
+      "alt": "A postcard with a beach picture"
+    },
+    {
+      "slug": "poster",
+      "term": "poster",
+      "senseRef": "oewn-poster__1.10.00..",
+      "file": "words/poster.webp",
+      "source": "words/poster.svg",
+      "bytes": 5250,
+      "sha256": "15d5e12b0217528ff9a872546b0d1fde48bb2e675fd7f697189e8a0aee71ab7d",
+      "alt": "A rocket poster taped to a wall"
+    },
+    {
+      "slug": "folder",
+      "term": "folder",
+      "senseRef": "oewn-folder__1.06.00..",
+      "file": "words/folder.webp",
+      "source": "words/folder.svg",
+      "bytes": 2000,
+      "sha256": "9153e828e9b6bb335313ebf0218cc6ad8b6afea267b70d16ad62bb046a528999",
+      "alt": "A yellow folder with papers inside"
+    },
+    {
+      "slug": "stapler",
+      "term": "stapler",
+      "senseRef": "oewn-stapler__1.06.00..",
+      "file": "words/stapler.webp",
+      "source": "words/stapler.svg",
+      "bytes": 4678,
+      "sha256": "717485a6545a0d18c90315d1f943bf39b0cc88fc58f9d97858ffffe3e99d1f1e",
+      "alt": "A red stapler"
+    },
+    {
+      "slug": "ball",
+      "term": "ball",
+      "senseRef": "oewn-ball__1.06.01..",
+      "file": "words/ball.webp",
+      "source": "words/ball.svg",
+      "bytes": 5584,
+      "sha256": "c0f8d680eae17e01500fbfcb2cb1722af02b87eb7b471785748f10ac647574fe",
+      "alt": "A colorful beach ball"
+    },
+    {
+      "slug": "kite",
+      "term": "kite",
+      "senseRef": "oewn-kite__1.06.00..",
+      "file": "words/kite.webp",
+      "source": "words/kite.svg",
+      "bytes": 6222,
+      "sha256": "b3c5645d2098040f9aa089a89903b872add1c5f504314f01b8f2734025748802",
+      "alt": "A colorful kite with a tail"
+    },
+    {
+      "slug": "doll",
+      "term": "doll",
+      "senseRef": "oewn-doll__1.06.00..",
+      "file": "words/doll.webp",
+      "source": "words/doll.svg",
+      "bytes": 6672,
+      "sha256": "1d6a37cca6ba76863e37ef86dbf5821637ca600d18a3a1e095c815a2413cc4df",
+      "alt": "A doll with braided hair and a pink dress"
+    },
+    {
+      "slug": "guitar",
+      "term": "guitar",
+      "senseRef": "oewn-guitar__1.06.00..",
+      "file": "words/guitar.webp",
+      "source": "words/guitar.svg",
+      "bytes": 8072,
+      "sha256": "04dfaff1f905447d9c35714d064c6dd6195b6174df913981d0ad10742b7581d1",
+      "alt": "An acoustic guitar"
+    },
+    {
+      "slug": "piano",
+      "term": "piano",
+      "senseRef": "oewn-piano__1.06.00..",
+      "file": "words/piano.webp",
+      "source": "words/piano.svg",
+      "bytes": 4674,
+      "sha256": "6339cb07c19b3e8554557864858fc00d3b027e727e22f04f6b5c99bb032a563e",
+      "alt": "A grand piano"
+    },
+    {
+      "slug": "violin",
+      "term": "violin",
+      "senseRef": "oewn-violin__1.06.00..",
+      "file": "words/violin.webp",
+      "source": "words/violin.svg",
+      "bytes": 9780,
+      "sha256": "c202555e34fe62d2a80bfce4fd850dffbb27e144bf6b22ab0a645d72aa8053db",
+      "alt": "A violin and its bow"
+    },
+    {
+      "slug": "drum",
+      "term": "drum",
+      "senseRef": "oewn-drum__1.06.00..",
+      "file": "words/drum.webp",
+      "source": "words/drum.svg",
+      "bytes": 11652,
+      "sha256": "9a4cd871f5ca0c3d4336f90a128b4f814900a9760efa6ccdc89c6976186b297f",
+      "alt": "A red drum with two drumsticks"
+    },
+    {
+      "slug": "chess",
+      "term": "chess",
+      "senseRef": "oewn-chess__1.04.00..",
+      "file": "words/chess.webp",
+      "source": "words/chess.svg",
+      "bytes": 4924,
+      "sha256": "b93a939355764a323e7af963e513afb8b0aa763a98e283c7d8d970c16ff2f8bc",
+      "alt": "A brown knight and a dark blue pawn on a chessboard"
+    },
+    {
+      "slug": "balloon",
+      "term": "balloon",
+      "senseRef": "oewn-balloon__1.06.01..",
+      "file": "words/balloon.webp",
+      "source": "words/balloon.svg",
+      "bytes": 5674,
+      "sha256": "1fa3627910a840ec95f8e01c3f028133cc879ecdc9781aad63195800407edb13",
+      "alt": "Three colorful balloons on strings"
+    },
+    {
+      "slug": "statue",
+      "term": "statue",
+      "senseRef": "oewn-statue__1.06.00..",
+      "file": "words/statue.webp",
+      "source": "words/statue.svg",
+      "bytes": 2730,
+      "sha256": "fe21d5fdc5b5d38291ff6d76ed228d203308266e6a59a30b892b689a14415675",
+      "alt": "A stone statue of a head and shoulders"
+    },
+    {
+      "slug": "skateboard",
+      "term": "skateboard",
+      "senseRef": "oewn-skateboard__1.06.00..",
+      "file": "words/skateboard.webp",
+      "source": "words/skateboard.svg",
+      "bytes": 5056,
+      "sha256": "e89404660eea8cbf88e7f26821cb00173b171fc518bb09ecb51f65ad9e122acb",
+      "alt": "A green skateboard with yellow wheels"
+    },
+    {
+      "slug": "swing",
+      "term": "swing",
+      "senseRef": "oewn-swing__1.06.00..",
+      "file": "words/swing.webp",
+      "source": "words/swing.svg",
+      "bytes": 6324,
+      "sha256": "717bf70530ca7b1e9601302ca8149ff5ae57285918da774a6e7c8200516d340c",
+      "alt": "A swing hanging from a wooden frame"
+    },
+    {
+      "slug": "football",
+      "term": "football",
+      "senseRef": "oewn-football__1.04.00..",
+      "file": "words/football.webp",
+      "source": "words/football.svg",
+      "bytes": 6502,
+      "sha256": "9296111bf0d72186e6c923a0ef58d43f0243985680d96368f057c3a9d488e9d7",
+      "alt": "A soccer ball on the grass in front of a goal"
+    },
+    {
+      "slug": "basketball",
+      "term": "basketball",
+      "senseRef": "oewn-basketball__1.04.00..",
+      "file": "words/basketball.webp",
+      "source": "words/basketball.svg",
+      "bytes": 7244,
+      "sha256": "1a76747fee59fbf447a5600aae674055cfabee6a8a0af9fafdcff4b008a09f86",
+      "alt": "A basketball in front of a hoop and backboard"
+    },
+    {
+      "slug": "baseball",
+      "term": "baseball",
+      "senseRef": "oewn-baseball__1.04.00..",
+      "file": "words/baseball.webp",
+      "source": "words/baseball.svg",
+      "bytes": 6752,
+      "sha256": "a3f50b441a4b0c754d2c28f5b36b6ab9ad5b42a4cac10b508b30bd6b4fb184aa",
+      "alt": "A baseball and a wooden bat"
+    },
+    {
+      "slug": "doctor",
+      "term": "doctor",
+      "senseRef": "oewn-doctor__1.18.00..",
+      "file": "words/doctor.webp",
+      "source": "words/doctor.svg",
+      "bytes": 6662,
+      "sha256": "737d50bc0d8f5deb6d9f688e4aed000d7270f8d0c131602828b7fe7fb011847c",
+      "alt": "A doctor in a white coat with a stethoscope"
+    },
+    {
+      "slug": "nurse",
+      "term": "nurse",
+      "senseRef": "oewn-nurse__1.18.00..",
+      "file": "words/nurse.webp",
+      "source": "words/nurse.svg",
+      "bytes": 6950,
+      "sha256": "787d47a8c1d7ba5e9d7ccd883db895d3c7362d6f769176bc9f73322d65e235a9",
+      "alt": "A nurse in green scrubs holding a clipboard"
+    },
+    {
+      "slug": "teacher",
+      "term": "teacher",
+      "senseRef": "oewn-teacher__1.18.00..",
+      "file": "words/teacher.webp",
+      "source": "words/teacher.svg",
+      "bytes": 6072,
+      "sha256": "af7a0236ff39b9e5cac7cc44bc6ff8588e6182b7dc05d65f9ba6e003dbe8acbc",
+      "alt": "A teacher with gray hair pointing at a board"
+    },
+    {
+      "slug": "student",
+      "term": "student",
+      "senseRef": "oewn-student__1.18.00..",
+      "file": "words/student.webp",
+      "source": "words/student.svg",
+      "bytes": 6480,
+      "sha256": "922be24eaa68695a64f224b052e858b8407c7cfc4a5567594f9c50d6f5fbf3b0",
+      "alt": "A student with a backpack holding a book"
+    },
+    {
+      "slug": "farmer",
+      "term": "farmer",
+      "senseRef": "oewn-farmer__1.18.00..",
+      "file": "words/farmer.webp",
+      "source": "words/farmer.svg",
+      "bytes": 5752,
+      "sha256": "4abd6b67fc8b001ebe3e25fc0fd3d2dd4d9b85ec54611d9db1665bc6bdcf5c5e",
+      "alt": "A farmer in a straw hat holding a pitchfork"
+    },
+    {
+      "slug": "chef",
+      "term": "chef",
+      "senseRef": "oewn-chef__1.18.01..",
+      "file": "words/chef.webp",
+      "source": "words/chef.svg",
+      "bytes": 4710,
+      "sha256": "d30d81e6b36b05ab9abdee9cb6ade0a1b480d44e463ec74561674d2ab60e0137",
+      "alt": "A chef in a tall white hat holding a ladle"
+    },
+    {
+      "slug": "waiter",
+      "term": "waiter",
+      "senseRef": "oewn-waiter__1.18.00..",
+      "file": "words/waiter.webp",
+      "source": "words/waiter.svg",
+      "bytes": 5424,
+      "sha256": "b2aab7b88498ac6e74c0e0fc2527372e39c80e08eed1fbd575fe9ca88ed87766",
+      "alt": "A waiter in a bow tie carrying a covered dish"
+    },
+    {
+      "slug": "firefighter",
+      "term": "firefighter",
+      "senseRef": "oewn-firefighter__1.18.00..",
+      "file": "words/firefighter.webp",
+      "source": "words/firefighter.svg",
+      "bytes": 6736,
+      "sha256": "23273db9fde20277c003efd4eab299c4b7398071d6a519babebc3d40149b8f79",
+      "alt": "A firefighter in a red helmet holding an ax"
+    },
+    {
+      "slug": "pilot",
+      "term": "pilot",
+      "senseRef": "oewn-pilot__1.18.00..",
+      "file": "words/pilot.webp",
+      "source": "words/pilot.svg",
+      "bytes": 6676,
+      "sha256": "e304015172b808d32735177b9bd62b01a87e5125edfb9ff8f0ee1f95e7482e0e",
+      "alt": "A pilot in uniform with a small plane nearby"
+    },
+    {
+      "slug": "soldier",
+      "term": "soldier",
+      "senseRef": "oewn-soldier__1.18.00..",
+      "file": "words/soldier.webp",
+      "source": "words/soldier.svg",
+      "bytes": 6122,
+      "sha256": "14f1121ab347576dcaf5c059cf482d61670bade30a2cddda0b8ff1c16add2b7f",
+      "alt": "A soldier in green camouflage saluting"
+    },
+    {
+      "slug": "dentist",
+      "term": "dentist",
+      "senseRef": "oewn-dentist__1.18.00..",
+      "file": "words/dentist.webp",
+      "source": "words/dentist.svg",
+      "bytes": 5076,
+      "sha256": "ae54dff0c206608f65be794efc1cfccfd439002948402a334848b708e5fb4400",
+      "alt": "A dentist in a face mask holding a dental mirror"
+    },
+    {
+      "slug": "singer",
+      "term": "singer",
+      "senseRef": "oewn-singer__1.18.00..",
+      "file": "words/singer.webp",
+      "source": "words/singer.svg",
+      "bytes": 6396,
+      "sha256": "11f1a233391d8954cbe673b87b9dd47d2f9917675aa7d93e2948f7bef451cb79",
+      "alt": "A singer holding a microphone, with music notes"
+    },
+    {
+      "slug": "photographer",
+      "term": "photographer",
+      "senseRef": "oewn-photographer__1.18.00..",
+      "file": "words/photographer.webp",
+      "source": "words/photographer.svg",
+      "bytes": 6152,
+      "sha256": "50ab0aa9899015d98eac0a9c7760bf0b3063537e0cc1bec27b76e117906ee0e8",
+      "alt": "A photographer taking a picture with a camera"
+    },
+    {
+      "slug": "carpenter",
+      "term": "carpenter",
+      "senseRef": "oewn-carpenter__1.18.00..",
+      "file": "words/carpenter.webp",
+      "source": "words/carpenter.svg",
+      "bytes": 5442,
+      "sha256": "eb9867c37b39e29a628972b4aad1102adf40cd332a9fe4f39840eddd6a5f8f78",
+      "alt": "A carpenter sawing a wooden board"
+    },
+    {
+      "slug": "plumber",
+      "term": "plumber",
+      "senseRef": "oewn-plumber__1.18.00..",
+      "file": "words/plumber.webp",
+      "source": "words/plumber.svg",
+      "bytes": 5630,
+      "sha256": "bc62b45c56ca0f2cbc8db8b9fbdce7937cd9674108c4a287752626fe65a00b34",
+      "alt": "A plumber holding a wrench near a dripping tap"
+    },
+    {
+      "slug": "baker",
+      "term": "baker",
+      "senseRef": "oewn-baker__1.18.01..",
+      "file": "words/baker.webp",
+      "source": "words/baker.svg",
+      "bytes": 4932,
+      "sha256": "c24a94d69c8b136f3d75dc0ce7a8c7231a0c94dd74b5de8da9428f66da032c2d",
+      "alt": "A baker carrying a tray of fresh bread"
+    },
+    {
+      "slug": "baby",
+      "term": "baby",
+      "senseRef": "oewn-baby__1.18.00..",
+      "file": "words/baby.webp",
+      "source": "words/baby.svg",
+      "bytes": 6912,
+      "sha256": "00b0c52b15bf6b8bd9ac381cfba314781a3469d86a13e07c52e3d06885ab9c46",
+      "alt": "A baby with a pacifier and a rattle"
+    },
+    {
+      "slug": "bench",
+      "term": "bench",
+      "senseRef": "oewn-bench__1.06.00..",
+      "file": "words/bench.webp",
+      "source": "words/bench.svg",
+      "bytes": 3056,
+      "sha256": "9e92a62b6ea3262411d7ae2d19dab0431b0f597a9ff7be253df69830d42a955f",
+      "alt": "A wooden park bench"
+    },
+    {
+      "slug": "fountain",
+      "term": "fountain",
+      "senseRef": "oewn-fountain__1.06.02..",
+      "file": "words/fountain.webp",
+      "source": "words/fountain.svg",
+      "bytes": 5140,
+      "sha256": "1b13c0b4c7cd13646a131928973ba35e443e625b56251237958368ebd6ba9cc9",
+      "alt": "A stone fountain with flowing water"
+    },
+    {
+      "slug": "wheelchair",
+      "term": "wheelchair",
+      "senseRef": "oewn-wheelchair__1.06.00..",
+      "file": "words/wheelchair.webp",
+      "source": "words/wheelchair.svg",
+      "bytes": 8444,
+      "sha256": "4408815edbf1763e371432ac534cc7157dea0010efe99275dfca09536800ce50",
+      "alt": "A wheelchair with a red seat"
+    },
+    {
+      "slug": "barrel",
+      "term": "barrel",
+      "senseRef": "oewn-barrel__1.06.00..",
+      "file": "words/barrel.webp",
+      "source": "words/barrel.svg",
+      "bytes": 5156,
+      "sha256": "01fa59d4c87964ea0251a403144ec44089522dac3dc17bb9b50742c0c5222587",
+      "alt": "A wooden barrel with metal bands"
+    },
+    {
+      "slug": "cage",
+      "term": "cage",
+      "senseRef": "oewn-cage__1.06.00..",
+      "file": "words/cage.webp",
+      "source": "words/cage.svg",
+      "bytes": 7716,
+      "sha256": "74cb749f36608063602bb14df52d6add7da9503253618854c78d8f911b8e0f5b",
+      "alt": "A blue bird in a gold cage"
+    },
+    {
+      "slug": "bell",
+      "term": "bell",
+      "senseRef": "oewn-bell__1.06.00..",
+      "file": "words/bell.webp",
+      "source": "words/bell.svg",
+      "bytes": 3710,
+      "sha256": "0cb4087ebb430a3533ac5c1296b0bf179d4cd58a8537aefd180fa8774da80727",
+      "alt": "A gold bell"
+    },
+    {
+      "slug": "crane",
+      "term": "crane",
+      "senseRef": "oewn-crane__1.06.00..",
+      "file": "words/crane.webp",
+      "source": "words/crane.svg",
+      "bytes": 7528,
+      "sha256": "e829a4cc13df8459ed5bd4c1f406c964895819ea06415026a37805fda0de1371",
+      "alt": "A construction crane lifting a load"
+    },
+    {
+      "slug": "sword",
+      "term": "sword",
+      "senseRef": "oewn-sword__1.06.00..",
+      "file": "words/sword.webp",
+      "source": "words/sword.svg",
+      "bytes": 3780,
+      "sha256": "4305e48addc46802d84d00119adc3d45532aa319c15d163213565dc261257d28",
+      "alt": "A sword with a gold handle"
+    },
+    {
+      "slug": "arrow",
+      "term": "arrow",
+      "senseRef": "oewn-arrow__1.06.00..",
+      "file": "words/arrow.webp",
+      "source": "words/arrow.svg",
+      "bytes": 4268,
+      "sha256": "cf51bb80f4bd34905dab9d743b097fd21db11d1a096ffe40049114eac567e43f",
+      "alt": "A wooden arrow with red feathers"
+    },
+    {
+      "slug": "shield",
+      "term": "shield",
+      "senseRef": "oewn-shield__1.06.01..",
+      "file": "words/shield.webp",
+      "source": "words/shield.svg",
+      "bytes": 7140,
+      "sha256": "bff8b1951626c048baad81b42f20ea917e87b174708b3a43f08fb311102129a1",
+      "alt": "A blue and gold shield with a star"
+    },
+    {
+      "slug": "net",
+      "term": "net",
+      "senseRef": "oewn-net__1.06.02..",
+      "file": "words/net.webp",
+      "source": "words/net.svg",
+      "bytes": 11418,
+      "sha256": "37ac17fd59d2cc4cc270f2a2392332e85066a384bdca69bfb87a610d95e0f0cb",
+      "alt": "A net with a long bag on a wooden handle"
+    },
+    {
+      "slug": "bulb",
+      "term": "bulb",
+      "senseRef": "oewn-bulb__1.06.00..",
+      "file": "words/bulb.webp",
+      "source": "words/bulb.svg",
+      "bytes": 5336,
+      "sha256": "7601bebc22646ce4a1d47a336a5dcd386c3df7395aac83e34a20b7d8a240c7f3",
+      "alt": "A glowing light bulb"
+    },
+    {
+      "slug": "plug",
+      "term": "plug",
+      "senseRef": "lumen:plug:1",
+      "file": "words/plug.webp",
+      "source": "words/plug.svg",
+      "bytes": 4974,
+      "sha256": "9913122620881f01d9053f48c2954493c3fd8f55540ec3adb824b91310974bfa",
+      "alt": "An electric plug with a cord"
+    },
+    {
+      "slug": "brick",
+      "term": "brick",
+      "senseRef": "oewn-brick__1.06.00..",
+      "file": "words/brick.webp",
+      "source": "words/brick.svg",
+      "bytes": 3372,
+      "sha256": "ebda8646060edaa5240d4b323ae166ffe5944c185f9015c5b2db7874e28dff2a",
+      "alt": "A red brick with three holes"
+    },
+    {
+      "slug": "stone",
+      "term": "stone",
+      "senseRef": "oewn-stone__1.17.00..",
+      "file": "words/stone.webp",
+      "source": "words/stone.svg",
+      "bytes": 2270,
+      "sha256": "6aa3650d9042b2787f6d2c9952284143f3d1f6e4e47c159ee977302e015706d1",
+      "alt": "A large gray stone with two smaller ones"
+    },
+    {
+      "slug": "diamond",
+      "term": "diamond",
+      "senseRef": "oewn-diamond__1.27.00..",
+      "file": "words/diamond.webp",
+      "source": "words/diamond.svg",
+      "bytes": 4664,
+      "sha256": "d8a5b81664253dec232100aa4be8280b9f914b478b3560ac704038fad9cdf70c",
+      "alt": "A sparkling blue diamond"
+    },
+    {
+      "slug": "firework",
+      "term": "firework",
+      "senseRef": "oewn-firework__1.06.00..",
+      "file": "words/firework.webp",
+      "source": "words/firework.svg",
+      "bytes": 9392,
+      "sha256": "e0938fc66c7f2d72408acbee91cf04a1aa5996a6aa347f31870058653a693483",
+      "alt": "Fireworks bursting in the night sky"
+    },
+    {
+      "slug": "cart",
+      "term": "cart",
+      "senseRef": "oewn-cart__1.06.01..",
+      "file": "words/cart.webp",
+      "source": "words/cart.svg",
+      "bytes": 5928,
+      "sha256": "3a24f2de25dbed1e7173098810694b91b26ebaf7e74c878afcc71d6218b236aa",
+      "alt": "A shopping cart full of goods"
+    }
+  ],
+  "folders": [
+    {
+      "slug": "ngsl",
+      "file": "folders/ngsl.webp",
+      "source": "folders/ngsl.svg",
+      "bytes": 12342,
+      "sha256": "ec98c0aa72ea4389ed547a690c337449995a802a449939cdae5972cd3807828b"
+    },
+    {
+      "slug": "ngsl-spoken",
+      "file": "folders/ngsl-spoken.webp",
+      "source": "folders/ngsl-spoken.svg",
+      "bytes": 8130,
+      "sha256": "927e3b05b2b60350aaf367fbbf9c3884a18dcf2dda8a8c164d019e8c9713f0ca"
+    },
+    {
+      "slug": "ndl",
+      "file": "folders/ndl.webp",
+      "source": "folders/ndl.svg",
+      "bytes": 9784,
+      "sha256": "39935857db1845f690daf48fa2153bed0588a712552bcd5ed3ee07150a6d0c19"
+    },
+    {
+      "slug": "nawl",
+      "file": "folders/nawl.webp",
+      "source": "folders/nawl.svg",
+      "bytes": 8890,
+      "sha256": "fcd2a3186400b0ad83e05222d59f78f7f0c2a535ebfd37168eb105607548c85a"
+    },
+    {
+      "slug": "bsl",
+      "file": "folders/bsl.webp",
+      "source": "folders/bsl.svg",
+      "bytes": 9700,
+      "sha256": "55f7e7592c11c2b54e97bf35e308996f7d29b0c708fed02902c3c293a0a96d3d"
+    },
+    {
+      "slug": "tsl",
+      "file": "folders/tsl.webp",
+      "source": "folders/tsl.svg",
+      "bytes": 7706,
+      "sha256": "e10e105a2587af84fd86b9cb8c89c4d9df503337a3a0988c6a27997d82116783"
+    }
+  ]
+}

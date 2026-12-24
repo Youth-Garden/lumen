@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="planet">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M64 256a192 50 0 0 1 384 0" transform="rotate(-28 256 256)" fill="none" stroke="#e8960c" stroke-width="22"/><circle cx="256" cy="256" r="126" fill="#66abff"/><clipPath id="i0a"><circle cx="256" cy="256" r="126"/></clipPath><g clip-path="url(#i0a)"><path d="M110 216c90 20 190-10 260-70v-40H110ZM120 306c100 20 200-20 270-90v50c-70 60-170 90-260 80Z" fill="#9cc9ff"/><path d="M312 116c60 90 40 210-90 266h180V116Z" fill="#2054a8" fill-opacity=".45"/></g><path d="M64 256a192 50 0 0 0 384 0" transform="rotate(-28 256 256)" fill="none" stroke="#ffb422" stroke-width="22"/><g fill="#ffb422"><circle cx="110" cy="130" r="9"/><circle cx="398" cy="392" r="10"/><circle cx="154" cy="92" r="6"/></g>
+</svg>

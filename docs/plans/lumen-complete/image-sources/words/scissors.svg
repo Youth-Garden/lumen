@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="scissors">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M170 66c-16 30-10 60 6 90l78 134l34-20Z" fill="#9aa9bd"/><path d="M342 66c16 30 10 60-6 90l-78 134l-34-20Z" fill="#73849b"/><g fill="none" stroke="#e8504f" stroke-width="30"><ellipse cx="172" cy="370" rx="46" ry="56" transform="rotate(28 172 370)"/></g><g fill="none" stroke="#c93c42" stroke-width="30"><ellipse cx="340" cy="370" rx="46" ry="56" transform="rotate(-28 340 370)"/></g><path d="M242 250l-46 74" stroke="#e8504f" stroke-width="32" stroke-linecap="round"/><path d="M270 250l46 74" stroke="#c93c42" stroke-width="32" stroke-linecap="round"/><circle cx="256" cy="262" r="15" fill="#002757"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="sugar">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g><path d="M168 172l50-22 50 22-50 22Z" fill="#ffffff"/><path d="M168 172l50 22v58l-50-22Z" fill="#d3dce8"/><path d="M268 172l-50 22v58l50-22Z" fill="#c3d6f0"/><path d="M256 186l52-20 50 24-52 20Z" fill="#ffffff"/><path d="M256 186l50 24v56l-50-22Z" fill="#d3dce8"/><path d="M358 190l-52 20v56l52-22Z" fill="#c3d6f0"/><path d="M212 118l50-22 50 22-50 22Z" fill="#ffffff"/><path d="M212 118l50 22v52l-50-22Z" fill="#d3dce8"/><path d="M312 118l-50 22v52l50-22Z" fill="#c3d6f0"/></g>
+<path d="M112 238h288c0 78-40 130-100 146h-88c-60-16-100-68-100-146Z" fill="#2a9d8f"/><path d="M350 238h50c0 78-40 130-100 146h-46c62-20 94-74 96-146Z" fill="#1f7d72"/><rect x="104" y="228" width="304" height="24" rx="12" fill="#5bbfb2"/><rect x="204" y="378" width="104" height="22" rx="11" fill="#1f7d72"/><path d="M378 366l34-16 34 16-34 16Z" fill="#ffffff"/><path d="M378 366l34 16v38l-34-16Z" fill="#d3dce8"/><path d="M446 366l-34 16v38l34-16Z" fill="#c3d6f0"/>
+</svg>

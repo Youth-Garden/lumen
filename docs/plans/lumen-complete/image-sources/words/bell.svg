@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="bell">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M256 74v30" stroke="#e8960c" stroke-width="26" stroke-linecap="round"/><circle cx="256" cy="386" r="34" fill="#7a4a28"/><path d="M256 92c74 0 112 56 114 124c2 70 14 102 46 128H96c32-26 44-58 46-128c2-68 40-124 114-124Z" fill="#ffb422"/><path d="M292 98c52 14 76 62 78 118c2 70 14 102 46 128h-92c20-80 20-170-32-246Z" fill="#e8960c"/><rect x="80" y="336" width="352" height="36" rx="18" fill="#e8960c"/><path d="M180 218c2-34 14-60 36-74" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+</svg>

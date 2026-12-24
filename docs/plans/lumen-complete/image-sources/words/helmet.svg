@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="helmet">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M76 268C66 154 146 82 256 82s184 76 182 182v68a60 60 0 0 1-60 60H164a60 60 0 0 1-56-38Z" fill="#e8504f"/><path d="M256 82c110 0 184 76 182 182v68a60 60 0 0 1-60 60h-60c60-100 40-230-62-310Z" fill="#c93c42"/><path d="M232 186h188c18 20 18 72 16 92H262a42 42 0 0 1-42-42v-34a14 14 0 0 1 12-16Z" fill="#002757"/><path d="M256 206h110l-24 50h-74a26 26 0 0 1-26-26v-10a14 14 0 0 1 14-14Z" fill="#66abff"/><path d="M116 160c30-40 70-54 118-54" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/><circle cx="178" cy="252" r="22" fill="#ffffff"/><path d="M280 334h110" stroke="#002757" stroke-width="15" stroke-linecap="round"/>
+</svg>

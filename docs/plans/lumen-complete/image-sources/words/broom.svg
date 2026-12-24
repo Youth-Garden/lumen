@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="broom">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M392 74L256 252" stroke="#a66633" stroke-width="22" stroke-linecap="round"/><path d="M226 226l70 54l-26 34l-70-54Z" fill="#e8504f"/><path d="M200 258l72 56c-10 50-46 90-88 106l-22-20l-6 6l-24-20l-8 6l-34-30c50-20 88-60 110-104Z" fill="#ffb422"/><path d="M272 314c-10 50-46 90-88 106l-22-20c40-24 66-60 80-109Z" fill="#e8960c"/><path d="M206 288c-18 34-44 60-74 84M232 306c-14 36-36 64-64 88" stroke="#7a4a28" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M300 412c-6-22 18-34 32-20c10-18 40-14 42 6c16 0 20 10 16 14Z" fill="#9aa9bd"/><circle cx="410" cy="376" r="9" fill="#9aa9bd"/><circle cx="330" cy="356" r="7" fill="#9aa9bd"/>
+</svg>

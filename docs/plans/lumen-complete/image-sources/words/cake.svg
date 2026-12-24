@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="cake">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M92 226L344 132c48 14 76 48 78 94Z" fill="#f7a8b8"/><path d="M92 226h330v166a14 14 0 0 1-14 14H106a14 14 0 0 1-14-14Z" fill="#ffcb63"/><path d="M378 226h44v166a14 14 0 0 1-14 14h-30Z" fill="#ffb422"/><rect x="92" y="306" width="330" height="26" fill="#ffffff"/><path d="M92 226h330v30c0 18-28 18-32 0c-6 22-38 22-44 0c-6 26-44 26-50 0c-6 20-38 20-44 0c-8 28-46 28-52 0c-6 20-36 20-42 0c-10 24-66 24-66-4Z" fill="#f7a8b8"/><path d="M92 332h330v14H92z" fill="#e8504f"/>
+<path d="M276 92c32-16 72 2 72 34c0 34-26 58-48 66c-26-10-52-38-52-66c0-16 12-28 28-34Z" fill="#e8504f"/><path d="M326 90c14 6 22 20 22 36c0 34-26 58-48 66c-4-2-8-4-12-6c30-20 46-58 38-96Z" fill="#c93c42"/><path d="M298 100l-32-10l22-10l8-18l12 18l26 2l-20 16Z" fill="#63b25a" stroke="#63b25a" stroke-width="6" stroke-linejoin="round"/><g fill="#ffcb63"><circle cx="282" cy="124" r="4"/><circle cx="306" cy="134" r="4"/><circle cx="292" cy="152" r="4"/></g>
+</svg>

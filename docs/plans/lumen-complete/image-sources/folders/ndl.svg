@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Foundation English">
+<rect width="1200" height="675" fill="#2054a8"/>
+<circle cx="860" cy="290" r="330" fill="#2a62bd"/>
+<g transform="translate(-32 0)">
+<g transform="rotate(14 1080 330)"><path d="M1052 170h56v250l-28 66l-28-66Z" fill="#ffe9c4"/><path d="M1052 160h56v262c-10-12-18-12-28 0c-10-12-18-12-28 0Z" fill="#ffb422"/><path d="M1089 160h19v262c-7-8-13-11-19-8Z" fill="#e8960c"/><path d="M1070 463h20l-10 24Z" fill="#002757"/><rect x="1052" y="138" width="56" height="26" fill="#c3d6f0"/><path d="M1052 140v-14a22 22 0 0 1 22-22h12a22 22 0 0 1 22 22v14Z" fill="#f4827b"/></g>
+<g><rect x="650" y="342" width="172" height="172" rx="22" fill="#66abff"/><path d="M786 342h14a22 22 0 0 1 22 22v128a22 22 0 0 1-22 22h-14Z" fill="#4389e0"/><circle cx="720" cy="428" r="44" fill="#ffffff"/></g>
+<g><rect x="830" y="342" width="172" height="172" rx="22" fill="#2a9d8f"/><path d="M966 342h14a22 22 0 0 1 22 22v128a22 22 0 0 1-22 22h-14Z" fill="#1f7d72"/><path d="M900 392l42 70h-84Z" fill="#ffffff" stroke="#ffffff" stroke-width="12" stroke-linejoin="round"/></g>
+<g transform="translate(0 7) rotate(-6 826 252)"><rect x="740" y="158" width="172" height="172" rx="22" fill="#e8504f"/><path d="M876 158h14a22 22 0 0 1 22 22v128a22 22 0 0 1-22 22h-14Z" fill="#c93c42"/><path d="M808 196l15 31 34 5-25 24 6 34-30-16-30 16 6-34-25-24 34-5Z" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/></g>
+</g>
+</svg>

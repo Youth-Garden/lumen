@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="apple">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M256 172c-34-26-78-28-108-4c-44 34-46 106-20 166c22 50 56 84 90 84c16 0 26-7 38-7s22 7 38 7c34 0 68-34 90-84c26-60 24-132-20-166c-30-24-74-22-108 4Z" fill="#e8504f"/>
+<path d="M364 168c44 34 46 106 20 166c-22 50-56 84-90 84c-16 0-26-7-38-7s-22 7-38 7c-8 0-16-2-24-6c80 6 134-38 150-108c12-54 4-104-24-150c16 0 31 4 44 14Z" fill="#c93c42"/>
+<path d="M216 180c12 18 68 18 80 0c-14-2-28-8-40-16c-12 8-26 14-40 16Z" fill="#c93c42"/>
+<path d="M258 180c-2-32-10-56-26-78" fill="none" stroke="#7a4a28" stroke-width="16" stroke-linecap="round"/>
+<path d="M264 146c4-48 44-74 100-68c-2 50-44 80-100 68Z" fill="#2a9d8f"/><path d="M264 146c36-10 66-32 100-68c-2 50-44 80-100 68Z" fill="#1f7d72"/>
+<path d="M146 262c-4-28 4-50 24-62" fill="none" stroke="#f4827b" stroke-width="17" stroke-linecap="round"/>
+</svg>

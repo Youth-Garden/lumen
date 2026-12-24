@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="sweater">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M176 120l-60 30a36 36 0 0 0-20 28L70 350h66l24-120Z" fill="#63b25a"/><path d="M336 120l60 30a36 36 0 0 1 20 28l26 172h-66l-24-120Z" fill="#468f45"/><path d="M178 116h156l30 40v216H148V156Z" fill="#63b25a"/><path d="M334 116l30 40v216h-52c14-90 14-170-4-256Z" fill="#468f45"/><path d="M148 364h216v26a14 14 0 0 1-14 14H162a14 14 0 0 1-14-14ZM68 340h70l-6 34H64ZM444 340h-70l6 34h68Z" fill="#ffffff"/><path d="M196 112c10 60 110 60 120 0" fill="none" stroke="#ffffff" stroke-width="24"/><path d="M148 236l36-32l36 32l36-32l36 32l36-32l36 32" fill="none" stroke="#ffb422" stroke-width="17" stroke-linejoin="round"/><path d="M148 286l36-32l36 32l36-32l36 32l36-32l36 32" fill="none" stroke="#ffffff" stroke-width="17" stroke-linejoin="round"/>
+</svg>

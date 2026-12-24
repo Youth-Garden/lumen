@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Places &amp; Locations">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M92 210l108-34v196l-108 34ZM312 210l108-34v196l-108 34Z" fill="#5bbfb2"/><path d="M200 176l112 34v196l-112-34Z" fill="#2a9d8f"/><path d="M92 330c50-40 70-10 108-46s70 60 112 30s70-70 108-60" fill="none" stroke="#ffb422" stroke-width="16"/><path d="M92 236c40 10 80-20 108-20v40c-36 10-60 34-108 24ZM312 350c40-20 70-10 108-40v62l-108 34Z" fill="#66abff"/>
+<path d="M176 178a84 84 0 0 1 168 0c0 58-54 92-84 150c-30-58-84-92-84-150Z" fill="#e8504f"/><path d="M288 99a84 84 0 0 1 56 79c0 58-54 92-84 150c-6-12-13-22-21-32c40-40 73-68 73-116c0-34-8-62-24-81Z" fill="#c93c42"/><circle cx="260" cy="178" r="34" fill="#ffffff"/>
+</svg>

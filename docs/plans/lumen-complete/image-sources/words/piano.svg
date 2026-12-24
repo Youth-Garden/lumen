@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="piano">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M150 190C160 110 260 60 408 70l-20 130Z" fill="#2054a8"/><path d="M340 200l40-120" stroke="#ffb422" stroke-width="8"/><path d="M74 200h330a34 34 0 0 1 34 34v40a20 20 0 0 1-20 20H74Z" fill="#002757"/><path d="M62 236h110v30H62z" fill="#ffffff"/><path d="M80 236v18M98 236v18M116 236v18M134 236v18M152 236v18" stroke="#002757" stroke-width="8"/><path d="M62 264h122v30H70a8 8 0 0 1-8-8Z" fill="#2054a8"/><path d="M104 294v104M388 294v104" stroke="#002757" stroke-width="22"/><path d="M246 294v80M228 378h36" stroke="#ffb422" stroke-width="12" stroke-linecap="round"/><circle cx="104" cy="406" r="12" fill="#ffb422"/><circle cx="388" cy="406" r="12" fill="#ffb422"/>
+</svg>

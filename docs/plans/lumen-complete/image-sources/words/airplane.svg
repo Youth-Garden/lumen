@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="airplane">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="rotate(-16 256 256)"><path d="M96 252L58 160h44c8 0 14 4 18 10l50 66Z" fill="#2054a8"/><path d="M250 226l-50-94h34c8 0 14 3 20 10l84 88Z" fill="#4389e0"/>
+<path d="M76 246c-4-14 6-24 22-24h262c52 0 92 24 98 50c-6 24-44 40-98 40H170c-54 0-86-28-94-66Z" fill="#ffffff"/><path d="M86 268c70 10 200 12 372 4c-6 24-44 40-98 40H170c-40 0-68-16-84-44Z" fill="#66abff"/><path d="M394 226c36 8 60 26 64 46l-46 2c-14 0-24-10-24-24Z" fill="#002757"/>
+<g fill="#2054a8"><circle cx="190" cy="248" r="9"/><circle cx="222" cy="248" r="9"/><circle cx="254" cy="248" r="9"/><circle cx="286" cy="248" r="9"/><circle cx="318" cy="248" r="9"/><circle cx="350" cy="248" r="9"/></g><path d="M208 284h118l-122 112c-6 6-12 8-20 8h-28Z" fill="#2054a8"/><path d="M80 236h70l-30 34H92c-8-8-12-20-12-34Z" fill="#2054a8"/></g>
+</svg>

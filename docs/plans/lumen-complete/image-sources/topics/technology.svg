@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Technology &amp; Devices">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="translate(0 0) scale(.88)"><rect x="112" y="128" width="288" height="204" rx="22" fill="#002757"/><rect x="130" y="146" width="252" height="168" rx="8" fill="#66abff"/><path d="M130 154a8 8 0 0 1 8-8h130L168 314h-30a8 8 0 0 1-8-8Z" fill="#9cc9ff"/>
+<path d="M92 332h328l28 40c6 10 0 20-12 20H76c-12 0-18-10-12-20Z" fill="#c3d6f0"/><path d="M62 378h388c0 9-6 14-14 14H76c-8 0-14-5-14-14Z" fill="#9aa9bd"/><path d="M212 332h88l-8 18h-72Z" fill="#9aa9bd"/></g>
+<g transform="translate(198 156) scale(.54)"><g transform="rotate(8 256 256)"><rect x="162" y="80" width="188" height="352" rx="34" fill="#002757"/><rect x="178" y="98" width="156" height="316" rx="20" fill="#66abff"/><path d="M198 98h76l-96 180V118a20 20 0 0 1 20-20Z" fill="#9cc9ff"/><rect x="230" y="98" width="52" height="16" rx="8" fill="#002757"/>
+<rect x="198" y="146" width="50" height="50" rx="14" fill="#ffb422"/><rect x="264" y="146" width="50" height="50" rx="14" fill="#ffffff"/><rect x="198" y="212" width="50" height="50" rx="14" fill="#e8504f"/><rect x="264" y="212" width="50" height="50" rx="14" fill="#2a9d8f"/><rect x="198" y="278" width="50" height="50" rx="14" fill="#ffffff"/><rect x="264" y="278" width="50" height="50" rx="14" fill="#ffb422"/><rect x="194" y="350" width="124" height="46" rx="16" fill="#2054a8"/></g></g>
+</svg>

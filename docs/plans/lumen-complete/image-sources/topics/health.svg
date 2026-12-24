@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Health &amp; Medicine">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M262 404C150 332 112 276 112 218c0-50 36-86 82-86c30 0 54 14 68 40c14-26 38-40 68-40c46 0 82 36 82 86c0 58-38 114-150 186Z" fill="#e8504f"/>
+<path d="M330 132c46 0 82 36 82 86c0 58-38 114-150 186c-10-6-19-13-28-19c96-64 132-120 132-174c0-34-14-62-40-79Z" fill="#c93c42"/>
+<path d="M142 214c0-28 16-48 42-52" fill="none" stroke="#f4827b" stroke-width="14" stroke-linecap="round"/>
+<path d="M172 100c-14 60 10 122 52 130c42-8 66-70 52-130" fill="none" stroke="#c3d6f0" stroke-width="13" stroke-linecap="round"/>
+<path d="M224 236v52c0 88 124 88 124 6v-30" fill="none" stroke="#2054a8" stroke-width="17" stroke-linecap="round"/>
+<path d="M196 214c8 9 17 14 28 16c11-2 20-7 28-16" fill="none" stroke="#2054a8" stroke-width="17" stroke-linecap="round"/><rect x="212" y="222" width="24" height="34" rx="10" fill="#2054a8"/>
+<rect x="160" y="84" width="24" height="30" rx="12" transform="rotate(14 172 99)" fill="#002757"/><rect x="264" y="84" width="24" height="30" rx="12" transform="rotate(-14 276 99)" fill="#002757"/>
+<circle cx="348" cy="236" r="38" fill="#2054a8"/><circle cx="348" cy="236" r="27" fill="#ffffff"/><circle cx="348" cy="236" r="15" fill="#66abff"/>
+</svg>

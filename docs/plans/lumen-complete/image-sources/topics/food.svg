@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Food &amp; Drink">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="translate(190 138) scale(.6)"><path d="M274 170l36-96h48" fill="none" stroke="#e8504f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M158 136h196l-20 262c-2 16-10 24-26 24H204c-16 0-24-8-26-24Z" fill="#9cc9ff"/><path d="M162 190h188l-16 206c-2 16-10 24-26 24H204c-16 0-24-8-26-24Z" fill="#f58634"/><path d="M310 190h40l-16 206c-2 16-10 24-26 24h-34c14-6 20-18 22-36Z" fill="#dc6a1c"/><path d="M162 190h188l-2 14H164Z" fill="#ffb422"/>
+<path d="M188 226l10 140" stroke="#ffffff" stroke-opacity=".5" stroke-width="13" stroke-linecap="round"/>
+<circle cx="170" cy="138" r="54" fill="#f58634"/><circle cx="170" cy="138" r="44" fill="#ffe9c4"/><g fill="#ffb422"><path id="i1s" d="M170 132l-14-30a34 34 0 0 1 28 0Z"/><path d="M170 132l-14-30a34 34 0 0 1 28 0Z" transform="rotate(60 170 138)"/><path d="M170 132l-14-30a34 34 0 0 1 28 0Z" transform="rotate(120 170 138)"/><path d="M170 132l-14-30a34 34 0 0 1 28 0Z" transform="rotate(180 170 138)"/><path d="M170 132l-14-30a34 34 0 0 1 28 0Z" transform="rotate(240 170 138)"/><path d="M170 132l-14-30a34 34 0 0 1 28 0Z" transform="rotate(300 170 138)"/></g></g>
+<g transform="translate(26 128) scale(.66)"><path d="M104 236C104 150 172 108 256 108S408 150 408 236c0 8-4 12-12 12H116c-8 0-12-4-12-12Z" fill="#c9854a"/><path d="M316 116C372 132 408 172 408 236c0 8-4 12-12 12h-48c14-50 4-98-32-132Z" fill="#a66633"/>
+<g fill="#ffe9c4"><ellipse cx="190" cy="168" rx="12" ry="7" transform="rotate(-24 190 168)"/><ellipse cx="248" cy="144" rx="12" ry="7"/><ellipse cx="240" cy="196" rx="12" ry="7"/><ellipse cx="304" cy="172" rx="12" ry="7" transform="rotate(20 304 172)"/></g>
+<rect x="110" y="262" width="292" height="26" rx="13" fill="#e8504f"/><path d="M98 256c0-10 8-16 18-16h280c10 0 18 6 18 16c0 18-22 24-36 12c-14 16-36 16-50 0c-14 16-36 16-50 0c-14 16-36 16-50 0c-14 16-36 16-50 0c-14 16-30 14-44 0c-14 12-36 6-36-12Z" fill="#63b25a"/>
+<rect x="104" y="296" width="304" height="46" rx="23" fill="#7a4a28"/><path d="M112 288h288l-46 14l-34 28l-36-28H128Z" fill="#ffb422"/>
+<path d="M112 338h288v24c0 28-20 44-48 44H160c-28 0-48-16-48-44Z" fill="#c9854a"/><path d="M340 338h60v24c0 28-20 44-48 44h-36c18-12 24-32 24-58Z" fill="#a66633"/></g>
+</svg>

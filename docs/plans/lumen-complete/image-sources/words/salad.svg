@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="salad">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g><path d="M96 250c-16-46 18-84 58-76c8-48 66-66 98-32c36-34 92-14 96 32c42-8 82 28 66 76Z" fill="#63b25a"/><path d="M348 174c42-8 82 28 66 76H290c36-10 58-40 58-76Z" fill="#468f45"/><path d="M154 236c0-30 10-46 28-60M244 226c-4-30 2-50 12-68" fill="none" stroke="#94d082" stroke-width="11" stroke-linecap="round"/><circle cx="216" cy="222" r="38" fill="#e8504f"/><circle cx="206" cy="208" r="9" fill="#f4827b"/><circle cx="322" cy="216" r="40" fill="#468f45"/><circle cx="322" cy="216" r="31" fill="#94d082"/><g fill="#ffffff"><circle cx="322" cy="202" r="5"/><circle cx="308" cy="218" r="5"/><circle cx="336" cy="218" r="5"/></g></g>
+<path d="M80 244h352c0 90-52 152-124 160H204C132 396 80 334 80 244Z" fill="#e3ab70"/><path d="M376 244h56c0 90-52 152-124 160h-54c76-20 118-76 122-160Z" fill="#c9854a"/><rect x="80" y="236" width="352" height="22" rx="11" fill="#a66633"/>
+</svg>

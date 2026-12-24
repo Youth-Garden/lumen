@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="basketball">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M88 70h336a14 14 0 0 1 14 14v178a14 14 0 0 1-14 14H88a14 14 0 0 1-14-14V84a14 14 0 0 1 14-14Z" fill="#2054a8"/><path d="M92 88h328v170H92z" fill="#ffffff"/><path d="M200 136h112v84H200z" fill="none" stroke="#e8504f" stroke-width="13"/><path d="M184 246l24 122M220 246l14 122M256 246v122M292 246l-14 122M328 246l-24 122M194 290h124M202 330h108" stroke="#73849b" stroke-width="8" stroke-linecap="round"/><rect x="164" y="234" width="184" height="20" rx="10" fill="#e8504f"/><circle cx="372" cy="346" r="76" fill="#f58634"/><path d="M408 279a76 76 0 0 1-28 143c44-36 52-98 28-143Z" fill="#dc6a1c"/><g fill="none" stroke="#002757" stroke-width="9"><circle cx="372" cy="346" r="72"/><path d="M372 274v144M300 346h144M322 294c26 28 26 76 0 104M422 294c-26 28-26 76 0 104"/></g>
+</svg>

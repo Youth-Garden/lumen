@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="rope">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g fill="none" stroke-linecap="round"><path d="M376 260c50 20 60 90 20 134" stroke="#a66633" stroke-width="32"/><circle cx="240" cy="250" r="142" stroke="#c9854a" stroke-width="34"/><circle cx="240" cy="250" r="104" stroke="#a66633" stroke-width="34"/><circle cx="240" cy="250" r="68" stroke="#c9854a" stroke-width="32"/><g stroke="#7a4a28" stroke-width="7"><path d="M92 236l24 20M104 178l28 14M140 132l22 24M196 102l8 32M256 94l-6 32M314 118l-18 26M362 170l-26 16M388 230l-30 6M382 292l-28-8M350 346l-22-22M296 382l-10-30M234 396l4-32M172 380l14-28M122 338l26-18M96 290l30-8"/></g></g><path d="M206 90h68v104h-68z" fill="#7a4a28"/><path d="M206 116h68M206 142h68M206 168h68" stroke="#e3ab70" stroke-width="8"/>
+</svg>

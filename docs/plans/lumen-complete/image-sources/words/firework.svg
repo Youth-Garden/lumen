@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="firework">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<circle cx="256" cy="256" r="182" fill="#002757"/><g stroke-linecap="round" stroke-width="14"><path d="M236 172v-50M236 264v50M190 218h-50M282 218h50M204 186l-34-34M268 186l34-34M204 250l-34 34M268 250l34 34" stroke="#ffb422"/><path d="M344 306v-26M344 360v26M317 333h-26M371 333h26M325 314l-16-16M363 314l16-16M325 352l-16 16M363 352l16 16" stroke="#e8504f" stroke-width="11"/><path d="M182 352v-18M182 392v14M162 372h-16M202 372h16" stroke="#5bbfb2" stroke-width="10"/></g><circle cx="236" cy="218" r="13" fill="#ffffff"/><circle cx="344" cy="333" r="9" fill="#ffffff"/><g fill="#ffcb63"><circle cx="236" cy="98" r="7"/><circle cx="116" cy="218" r="7"/><circle cx="356" cy="218" r="7"/><circle cx="152" cy="134" r="7"/><circle cx="320" cy="134" r="7"/></g>
+</svg>

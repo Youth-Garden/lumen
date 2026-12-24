@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="baseball">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="rotate(42 256 256)"><path d="M232 34h48c14 0 20 10 20 24c0 80-26 160-28 260v100h-32V318c-2-100-28-180-28-260c0-14 6-24 20-24Z" fill="#c9854a"/><path d="M268 34h12c14 0 20 10 20 24c0 80-26 160-28 260v100h-14c0-130 26-260 10-384Z" fill="#a66633"/><rect x="228" y="410" width="56" height="26" rx="13" fill="#7a4a28"/><path d="M240 340h32M240 364h32M240 388h32" stroke="#e8504f" stroke-width="10"/></g><circle cx="166" cy="172" r="92" fill="#ffffff"/><path d="M208 90a92 92 0 0 1-30 173c56-44 62-120 30-173Z" fill="#c3d6f0"/><path d="M104 104c40 38 40 98 0 136M228 104c-40 38-40 98 0 136" fill="none" stroke="#e8504f" stroke-width="7"/><path d="M116 134l18-10M122 158l20-4M122 186l20 4M116 210l18 10M216 134l-18-10M210 158l-20-4M210 186l-20 4M216 210l-18 10" stroke="#e8504f" stroke-width="7" stroke-linecap="round"/>
+</svg>

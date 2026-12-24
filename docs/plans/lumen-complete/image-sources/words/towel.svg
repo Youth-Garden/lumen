@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="towel">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M68 120h376" stroke="#9aa9bd" stroke-width="20" stroke-linecap="round"/><path d="M82 82v76M430 82v76" stroke="#73849b" stroke-width="20" stroke-linecap="round"/><path d="M200 110h152a18 18 0 0 1 18 18v202H200Z" fill="#1f7d72"/><path d="M160 108h162a18 18 0 0 0-18 18v274H142V126a18 18 0 0 1 18-18Z" fill="#2a9d8f"/><path d="M142 316h162v18H142zM142 346h162v18H142z" fill="#ffffff"/><path d="M156 400v16M180 400v16M204 400v16M228 400v16M252 400v16M276 400v16M294 400v16" stroke="#5bbfb2" stroke-width="9" stroke-linecap="round"/><path d="M170 140v130" stroke="#5bbfb2" stroke-width="12" stroke-linecap="round"/>
+</svg>

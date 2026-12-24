@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Travel &amp; Transport">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="translate(18 98) scale(.7)"><path d="M206 150V84a14 14 0 0 1 14-14h72a14 14 0 0 1 14 14v66" fill="none" stroke="#002757" stroke-width="16"/><rect x="164" y="410" width="34" height="32" rx="14" fill="#002757"/><rect x="314" y="410" width="34" height="32" rx="14" fill="#002757"/>
+<rect x="132" y="138" width="248" height="282" rx="38" fill="#66abff"/><path d="M322 138h20a38 38 0 0 1 38 38v206a38 38 0 0 1-38 38h-20Z" fill="#4389e0"/><path d="M194 168v222M256 168v222M318 168v222" stroke="#2054a8" stroke-width="13" stroke-linecap="round"/><rect x="212" y="126" width="88" height="24" rx="12" fill="#ffb422"/></g>
+<g transform="translate(196 14) scale(.52)"><g transform="rotate(-16 256 256)"><path d="M96 252L58 160h44c8 0 14 4 18 10l50 66Z" fill="#2054a8"/><path d="M250 226l-50-94h34c8 0 14 3 20 10l84 88Z" fill="#4389e0"/>
+<path d="M76 246c-4-14 6-24 22-24h262c52 0 92 24 98 50c-6 24-44 40-98 40H170c-54 0-86-28-94-66Z" fill="#ffffff"/><path d="M86 268c70 10 200 12 372 4c-6 24-44 40-98 40H170c-40 0-68-16-84-44Z" fill="#66abff"/><path d="M394 226c36 8 60 26 64 46l-46 2c-14 0-24-10-24-24Z" fill="#002757"/>
+<g fill="#2054a8"><circle cx="190" cy="248" r="9"/><circle cx="222" cy="248" r="9"/><circle cx="254" cy="248" r="9"/><circle cx="286" cy="248" r="9"/><circle cx="318" cy="248" r="9"/><circle cx="350" cy="248" r="9"/></g><path d="M208 284h118l-122 112c-6 6-12 8-20 8h-28Z" fill="#2054a8"/><path d="M80 236h70l-30 34H92c-8-8-12-20-12-34Z" fill="#2054a8"/></g></g>
+<path d="M300 330a40 40 0 1 1 80 0c0 28-26 44-40 72c-14-28-40-44-40-72Z" fill="#e8504f"/><circle cx="340" cy="330" r="15" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="dinosaur">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M212 332h38v72h-38zM318 332h38v72h-38z" fill="#1f7d72"/><path d="M96 92c40-20 82 2 86 46c4 44 4 80 18 96c40-34 116-34 156 2c30 26 40 74 100 62c8-2 12 8 6 14c-28 28-66 32-94 20l-2 72h-46v-54c-32 8-70 8-100 0v54h-46l-8-96c-32-40-28-110-28-150H92c-32 0-42-44 4-66Z" fill="#2a9d8f"/><path d="M356 236c30 26 40 74 100 62c8-2 12 8 6 14c-28 28-66 32-94 20l-2 72h-46v-54c40-22 52-70 36-114Z" fill="#1f7d72"/><path d="M182 128l28 14l-24 22ZM188 178l28 12l-24 24ZM232 212l16-26l20 20ZM286 206l22-22l12 30ZM340 224l28-12l2 32Z" fill="#ffb422"/><circle cx="126" cy="116" r="9" fill="#002757"/><path d="M84 146h26" stroke="#1f7d72" stroke-width="7" stroke-linecap="round"/><g fill="#5bbfb2"><circle cx="256" cy="264" r="13"/><circle cx="300" cy="284" r="16"/><circle cx="240" cy="306" r="10"/></g>
+</svg>

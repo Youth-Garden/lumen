@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="flower">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M256 250V432" stroke="#63b25a" stroke-width="18" stroke-linecap="round"/><path d="M252 396c-10-50-50-70-104-66c4 50 44 74 104 66ZM260 366c10-46 48-64 96-60c-4 46-40 70-96 60Z" fill="#63b25a"/><path d="M260 366c30-10 60-30 96-60c-4 46-40 70-96 60Z" fill="#468f45"/><g fill="#e8504f"><circle cx="256" cy="112" r="50"/><circle cx="324" cy="150" r="50"/><circle cx="324" cy="228" r="50" fill="#c93c42"/><circle cx="256" cy="266" r="50" fill="#c93c42"/><circle cx="188" cy="228" r="50"/><circle cx="188" cy="150" r="50"/></g><circle cx="256" cy="189" r="46" fill="#ffb422"/><path d="M276 148a46 46 0 0 1-30 86c28-14 44-52 30-86Z" fill="#e8960c"/>
+</svg>

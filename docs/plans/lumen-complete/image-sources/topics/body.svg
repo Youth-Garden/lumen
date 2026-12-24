@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Body &amp; Physical Actions">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"><path d="M216 206L152 170L128 104M296 206L360 170L384 104" stroke="#d99a6c"/><path d="M234 300L194 396M278 300L318 396" stroke="#d99a6c"/></g><path d="M196 390l-6 16M316 390l6 16" stroke="#002757" stroke-width="36" stroke-linecap="round"/>
+<path d="M240 158h32v40h-32z" fill="#ab6f45"/><path d="M222 188h68a24 24 0 0 1 24 24l-14 86h-88l-14-86a24 24 0 0 1 24-24Z" fill="#2a9d8f"/><path d="M276 188h14a24 24 0 0 1 24 24l-14 86h-28c8-40 10-76 4-110Z" fill="#1f7d72"/><path d="M210 284h92l14 60h-44l-16-22l-16 22h-44Z" fill="#2054a8"/>
+<circle cx="256" cy="126" r="42" fill="#d99a6c"/><path d="M212 124C208 90 228 74 256 74S304 90 300 124C288 108 270 104 250 104C234 104 222 112 212 124Z" fill="#002757"/>
+</svg>

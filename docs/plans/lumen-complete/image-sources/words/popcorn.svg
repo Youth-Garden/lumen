@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="popcorn">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g fill="#ffe9c4"><circle cx="176" cy="184" r="38"/><circle cx="226" cy="146" r="40"/><circle cx="288" cy="142" r="40"/><circle cx="338" cy="182" r="38"/><circle cx="256" cy="194" r="42"/><circle cx="212" cy="204" r="32"/><circle cx="304" cy="204" r="32"/></g><g fill="#ffcb63"><circle cx="190" cy="192" r="16"/><circle cx="240" cy="148" r="17"/><circle cx="302" cy="152" r="17"/><circle cx="268" cy="200" r="16"/><circle cx="346" cy="192" r="15"/></g><circle cx="402" cy="124" r="20" fill="#ffe9c4"/><circle cx="410" cy="130" r="9" fill="#ffcb63"/><circle cx="120" cy="116" r="17" fill="#ffe9c4"/><circle cx="126" cy="122" r="8" fill="#ffcb63"/>
+<path d="M130 212h252l-30 200a16 16 0 0 1-16 14H176a16 16 0 0 1-16-14Z" fill="#ffffff"/><path d="M130 212h52l14 214h-20a16 16 0 0 1-16-14ZM232 212h48l-4 214h-40ZM330 212h52l-30 200a16 16 0 0 1-16 14h-20Z" fill="#e8504f"/><path d="M122 206h268v26c-14 14-30 14-44 0c-14 14-32 14-46 0c-14 14-30 14-44 0c-14 14-30 14-44 0c-14 14-32 14-46 0c-14 14-30 14-44 0Z" fill="#c93c42"/>
+</svg>

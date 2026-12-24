@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="dress">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M198 78h24c4 30 64 30 68 0h24l14 60c-6 30-12 50-12 80l66 178c-80 26-172 26-252 0l66-178c0-30-6-50-12-80Z" fill="#e8504f"/><path d="M314 78l14 60c-6 30-12 50-12 80l66 178c-24 8-48 13-72 16c-4-70-14-130-30-194c12-46 22-90 20-140Z" fill="#c93c42"/><path d="M194 206h124v28H194z" fill="#ffb422"/><path d="M256 220l-34-24v48ZM256 220l34-24v48Z" fill="#e8960c"/><circle cx="256" cy="220" r="11" fill="#ffb422"/><path d="M212 270l-34 120M256 270v136" stroke="#c93c42" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="suit">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="translate(38 16) scale(.85)"><path d="M174 284h164l12 196h-72l-22-130l-22 130h-72Z" fill="#183f80"/><path d="M190 86l-66 30a30 30 0 0 0-18 24L88 292h50l22-110Z" fill="#2054a8"/><path d="M322 86l66 30a30 30 0 0 1 18 24l18 152h-50l-22-110Z" fill="#183f80"/><path d="M208 76h96v150h-96z" fill="#ffffff"/><path d="M242 96h28l-6 20l14 74l-22 26l-22-26l14-74Z" fill="#e8504f"/><path d="M190 84l66 144v96H158V152Z" fill="#2054a8"/><path d="M322 84l-66 144v96h98V152Z" fill="#2054a8"/><path d="M322 84l32 68v172h-40c12-60 12-120-6-210Z" fill="#183f80"/><path d="M196 78l60 150l-68-58l12-20l-24-12ZM316 78l-60 150l68-58l-12-20l24-12Z" fill="#002757"/><path d="M256 228v96" stroke="#002757" stroke-width="6"/><circle cx="242" cy="258" r="7" fill="#ffb422"/><circle cx="242" cy="290" r="7" fill="#ffb422"/><path d="M302 224l26-6" stroke="#ffffff" stroke-width="10"/>
+</g>
+</svg>

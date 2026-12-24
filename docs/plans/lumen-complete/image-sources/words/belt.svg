@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="belt">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M256 118c120 0 194 40 194 96v64c0 60-74 100-194 100S62 338 62 278v-64c0-56 74-96 194-96Z" fill="#a66633"/><path d="M256 146c96 0 156 28 156 66s-60 68-156 68s-156-30-156-68s60-66 156-66Z" fill="#e6f0fd"/><path d="M100 212c0-38 60-66 156-66s156 28 156 66c-10 12-22 20-36 28c-30-20-70-30-120-30s-90 10-120 30c-14-8-26-16-36-28Z" fill="#7a4a28"/><path d="M450 214v64c0 44-40 78-108 92v-70c66-14 108-44 108-86Z" fill="#7a4a28"/><g fill="#002757"><circle cx="352" cy="328" r="8"/><circle cx="390" cy="312" r="8"/></g><rect x="196" y="278" width="112" height="114" rx="16" fill="none" stroke="#ffb422" stroke-width="20"/><path d="M200 336h84" stroke="#e8960c" stroke-width="15" stroke-linecap="round"/>
+</svg>

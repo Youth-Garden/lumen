@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="umbrella">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="translate(258 270) rotate(14)">
+<path d="M-176 10C-140 6-114 18-100 38C-66 28-28 34 0 52C28 34 66 28 100 38C114 18 140 6 176 10L165-30L118-62H-118L-165-30Z" fill="#2054a8"/>
+<path d="M-100 38C-66 28-28 34 0 52V-60H-90ZM100 38C114 18 140 6 176 10L165-30L118-60H80Z" fill="#e8960c"/>
+<path d="M0-40V132a34 34 0 0 1-68 0v-6" fill="none" stroke="#002757" stroke-width="15" stroke-linecap="round"/>
+<path d="M0 118v14a34 34 0 0 1-68 0v-6" fill="none" stroke="#ffb422" stroke-width="21" stroke-linecap="round"/>
+<path d="M0-168v24" stroke="#002757" stroke-width="14" stroke-linecap="round"/>
+<path d="M-176 10C-176-84-100-152 0-152S176-84 176 10C160-10 140-20 118-18C98-34 66-40 42-30C20-42-20-42-42-30C-66-40-98-34-118-18C-140-20-160-10-176 10Z" fill="#66abff"/>
+<path d="M-118-18C-112-92-66-146 0-152C-26-128-42-86-42-30C-66-40-98-34-118-18Z" fill="#ffb422"/><path d="M118-18C112-92 66-146 0-152C26-128 42-86 42-30C66-40 98-34 118-18Z" fill="#ffb422"/>
+<path d="M0-152C100-152 176-84 176 10C160-10 140-20 118-18C112-92 66-146 0-152Z" fill="#4389e0"/>
+</g>
+<g fill="#2a9d8f"><path d="M88 112c13 20 20 31 20 44a20 20 0 0 1-40 0c0-13 7-24 20-44Z"/><path d="M178 40c13 20 20 31 20 44a20 20 0 0 1-40 0c0-13 7-24 20-44Z"/><path d="M416 84c13 20 20 31 20 44a20 20 0 0 1-40 0c0-13 7-24 20-44Z"/></g>
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="bone">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="rotate(-40 256 256)"><path d="M148 224h216c-6-44 26-66 54-52c26 14 26 46 8 58v52c18 12 18 44-8 58c-28 14-60-8-54-52H148c6 44-26 66-54 52c-26-14-26-46-8-58v-52c-18-12-18-44 8-58c28-14 60 8 54 52Z" fill="#ffe9c4"/><path d="M426 282c18 12 18 44-8 58c-28 14-60-8-54-52H148c6 44-26 66-54 52c-14-8-20-20-20-32c40 0 60-20 100-40h210c20 0 36 4 42 14Z" fill="#e3ab70"/><path d="M170 244h110" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/></g>
+</svg>

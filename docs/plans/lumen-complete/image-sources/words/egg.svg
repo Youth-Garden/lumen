@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="egg">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M318 92c56 0 104 82 104 146c0 58-46 98-104 98s-104-40-104-98c0-64 48-146 104-146Z" fill="#e3ab70"/><path d="M344 100c46 22 78 88 78 138c0 58-46 98-104 98c-12 0-24-2-34-5c80-24 104-140 60-231Z" fill="#c9854a"/><path d="M252 206c4-24 14-46 28-62" fill="none" stroke="#ffe9c4" stroke-width="14" stroke-linecap="round"/>
+<path d="M112 292c6-46 62-50 96-34c30-26 92-12 98 34c44 12 48 68 10 88c-20 42-92 48-124 22c-46 18-104-2-100-46c-20-20-10-56 20-64Z" fill="#c3d6f0"/><path d="M112 284c6-46 62-50 96-34c30-26 92-12 98 34c44 12 48 68 10 84c-20 42-92 48-124 22c-46 18-104-2-100-42c-20-20-10-56 20-64Z" fill="#ffffff"/><circle cx="204" cy="318" r="48" fill="#ffb422"/><path d="M178 310c2-12 10-20 20-22" fill="none" stroke="#ffe9c4" stroke-width="11" stroke-linecap="round"/>
+</svg>

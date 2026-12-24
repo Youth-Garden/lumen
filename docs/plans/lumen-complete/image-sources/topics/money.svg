@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Money &amp; Finance">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="translate(212 76) scale(.24)"><circle cx="268" cy="256" r="164" fill="#e8960c"/><circle cx="244" cy="256" r="164" fill="#ffb422"/><circle cx="244" cy="256" r="126" fill="#e8960c"/><circle cx="244" cy="256" r="114" fill="#ffcb63"/>
+<path d="M244 180l23 47 52 8-38 36 9 52-46-25-46 25 9-52-38-36 52-8Z" fill="#e8960c" stroke="#e8960c" stroke-width="12" stroke-linejoin="round"/><path d="M112 226a136 136 0 0 1 58-84" fill="none" stroke="#ffe9c4" stroke-width="14" stroke-linecap="round"/></g>
+<rect x="168" y="360" width="46" height="54" rx="12" fill="#e5849a"/><rect x="300" y="360" width="46" height="54" rx="12" fill="#e5849a"/><path d="M398 262c26 2 32-26 14-30" fill="none" stroke="#e5849a" stroke-width="12" stroke-linecap="round"/>
+<path d="M150 218l-6-52c26 0 46 12 56 32Z" fill="#e5849a"/><path d="M260 196c84 0 144 42 144 102s-60 100-144 100c-52 0-94-18-118-46l-36-10c-8-2-12-8-12-16v-42c0-8 4-14 12-16l24-6c22-42 70-66 130-66Z" fill="#f7a8b8"/><path d="M344 212c38 18 60 48 60 86c0 60-60 100-144 100c-18 0-36-2-52-7c110 0 172-80 136-179Z" fill="#e5849a"/><rect x="224" y="206" width="78" height="15" rx="7" fill="#002757"/><circle cx="168" cy="272" r="11" fill="#002757"/><path d="M112 300v18" stroke="#e5849a" stroke-width="10" stroke-linecap="round"/>
+</svg>

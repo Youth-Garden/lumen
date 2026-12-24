@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="bicycle">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g fill="none" stroke="#002757" stroke-width="15"><circle cx="150" cy="318" r="76"/><circle cx="368" cy="318" r="76"/></g>
+<g stroke="#9cc9ff" stroke-width="4"><path d="M150 250v136M82 318h136M102 270l96 96M198 270l-96 96M368 250v136M300 318h136M320 270l96 96M416 270l-96 96"/></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="15"><path d="M150 318L212 216M150 318h94" stroke="#4389e0"/><path d="M200 182L244 318L336 200L212 216" stroke="#66abff"/><path d="M328 158L340 214C346 258 354 288 368 318" stroke="#66abff"/></g>
+<path d="M328 160c-4-20 12-26 36-24c16 2 22 14 14 26" fill="none" stroke="#002757" stroke-width="13" stroke-linecap="round"/>
+<path d="M160 172c14-8 50-10 72-4c10 3 8 14-2 14c-22 2-34 12-54 8c-14-2-22-12-16-18Z" fill="#002757"/>
+<path d="M244 318l22 44" stroke="#002757" stroke-width="11" stroke-linecap="round"/><rect x="250" y="358" width="40" height="13" rx="6" fill="#002757"/>
+<circle cx="244" cy="318" r="25" fill="#ffb422"/><circle cx="244" cy="318" r="10" fill="#002757"/><circle cx="150" cy="318" r="13" fill="#ffb422"/><circle cx="368" cy="318" r="13" fill="#ffb422"/>
+</svg>

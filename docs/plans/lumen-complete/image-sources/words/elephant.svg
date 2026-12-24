@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="elephant">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M404 226c22 14 28 44 22 72" fill="none" stroke="#73849b" stroke-width="13" stroke-linecap="round"/><path d="M328 320h62v90h-62zM206 320h58v90h-58z" fill="#73849b"/>
+<path d="M196 164C250 130 340 136 384 180c30 32 34 80 30 128v90a14 14 0 0 1-14 14h-44a14 14 0 0 1-14-14v-56c-30 10-60 10-90 2v54a14 14 0 0 1-14 14h-44a14 14 0 0 1-14-14V290Z" fill="#9aa9bd"/>
+<path d="M98 214c0-54 40-94 92-94s88 40 88 92c0 56-34 96-84 96c-20 0-34-6-44-16c-8 20-8 44 0 60c6 14 22 14 26 2c4-14 24-12 24 4c0 26-22 42-46 40c-46-6-62-64-56-120Z" fill="#9aa9bd"/>
+<path d="M196 150c44-26 104-2 108 56c2 50-32 84-66 76c-36-10-62-84-42-132Z" fill="#73849b"/><path d="M212 172c30-14 66 2 70 42c0 30-20 52-40 48c-26-10-42-58-30-90Z" fill="#f7a8b8"/>
+<path d="M160 262c2 30-18 50-48 46c16-8 22-24 20-46Z" fill="#ffffff"/><circle cx="152" cy="204" r="10" fill="#002757"/><path d="M200 396h30M356 396h44" stroke="#d3dce8" stroke-width="10" stroke-linecap="round"/>
+</svg>

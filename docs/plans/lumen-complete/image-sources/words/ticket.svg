@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ticket">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="rotate(-14 256 256)"><path d="M70 160h372a14 14 0 0 1 14 14v46a36 36 0 0 0 0 72v46a14 14 0 0 1-14 14H70a14 14 0 0 1-14-14v-46a36 36 0 0 0 0-72v-46a14 14 0 0 1 14-14Z" fill="#ffb422"/><path d="M340 160h102a14 14 0 0 1 14 14v46a36 36 0 0 0 0 72v46a14 14 0 0 1-14 14H340Z" fill="#e8960c"/><path d="M340 172v170" stroke="#ffffff" stroke-width="9" stroke-dasharray="16 14"/><path d="M206 188l20 42l46 6l-33 32l8 46l-41-22l-41 22l8-46l-33-32l46-6Z" fill="#e8504f"/><path d="M372 230v52M392 230v52M412 230v52" stroke="#7a4a28" stroke-width="8" stroke-linecap="round"/></g>
+</svg>

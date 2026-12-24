@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="sock">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="translate(66 -14)"><path d="M190 90h96v164c0 20 8 30 24 42l38 28c40 32 0 88-50 70l-78-34c-24-12-34-32-32-60Z" fill="#1f7d72"/><path d="M182 78h112v34H182z" fill="#ffffff"/></g><path d="M130 104h108v170c0 20 8 32 26 46l44 32c44 36 0 98-56 78l-88-38c-26-12-36-34-34-64Z" fill="#2a9d8f"/><path d="M130 158h108v26H130zM130 208h108v26H130z" fill="#ffb422"/><path d="M308 352c44 36 0 98-56 78l-24-10c10-34 36-62 70-76Z" fill="#ffb422"/><path d="M130 330c0-30 30-44 56-34c10 44-8 74-44 78c-10-12-13-26-12-44Z" fill="#ffb422"/><rect x="120" y="82" width="128" height="40" rx="10" fill="#ffffff"/><path d="M146 88v28M172 88v28M198 88v28M224 88v28" stroke="#c3d6f0" stroke-width="7"/>
+</svg>

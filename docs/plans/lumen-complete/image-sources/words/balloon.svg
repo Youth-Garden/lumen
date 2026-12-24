@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="balloon">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M176 262c10 60 60 90 76 156M340 262c-10 60-70 90-84 156M256 226c4 70-2 130 0 192" fill="none" stroke="#9aa9bd" stroke-width="7" stroke-linecap="round"/><path d="M170 98c50 0 80 38 80 84c0 48-38 82-80 82s-80-34-80-82c0-46 30-84 80-84ZM158 278l12-18l14 18Z" fill="#66abff"/><path d="M346 98c50 0 80 38 80 84c0 48-38 82-80 82s-80-34-80-82c0-46 30-84 80-84ZM332 278l12-18l14 18Z" fill="#ffb422"/><path d="M378 104c30 12 48 42 48 78c0 48-38 82-80 82c50-40 60-100 32-160Z" fill="#e8960c"/><path d="M256 56c54 0 88 42 88 92c0 54-42 92-88 92s-88-38-88-92c0-50 34-92 88-92ZM242 256l14-20l14 20Z" fill="#e8504f"/><path d="M292 64c32 12 52 46 52 84c0 54-42 92-88 92c56-46 66-110 36-176Z" fill="#c93c42"/><path d="M198 140c2-22 14-38 32-46" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round"/>
+</svg>

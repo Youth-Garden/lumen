@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="coin">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<circle cx="268" cy="256" r="164" fill="#e8960c"/><circle cx="244" cy="256" r="164" fill="#ffb422"/><circle cx="244" cy="256" r="126" fill="#e8960c"/><circle cx="244" cy="256" r="114" fill="#ffcb63"/>
+<path d="M244 180l23 47 52 8-38 36 9 52-46-25-46 25 9-52-38-36 52-8Z" fill="#e8960c" stroke="#e8960c" stroke-width="12" stroke-linejoin="round"/><path d="M112 226a136 136 0 0 1 58-84" fill="none" stroke="#ffe9c4" stroke-width="14" stroke-linecap="round"/>
+</svg>

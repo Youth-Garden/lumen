@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="gate">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<path d="M70 160h60v244H70zM382 160h60v244h-60z" fill="#9aa9bd"/><path d="M112 160h18v244h-18zM424 160h18v244h-18z" fill="#73849b"/><path d="M58 138h84v28H58zM370 138h84v28h-84z" fill="#73849b"/><circle cx="100" cy="116" r="24" fill="#ffb422"/><circle cx="412" cy="116" r="24" fill="#ffb422"/><g fill="none" stroke="#002757" stroke-width="13"><path d="M136 220c40-10 90-44 112-80v252H136ZM376 220c-40-10-90-44-112-80v252h112Z" stroke-linejoin="round"/><path d="M164 214v178M192 200v192M220 180v212M292 180v212M320 200v192M348 214v178" stroke-width="10"/><path d="M136 300h112M264 300h112"/></g><circle cx="240" cy="300" r="13" fill="#ffb422"/><circle cx="272" cy="300" r="13" fill="#ffb422"/><rect x="46" y="396" width="420" height="16" rx="8" fill="#63b25a"/>
+</svg>

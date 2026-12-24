@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Clothes &amp; Appearance">
+<rect width="512" height="512" fill="#e6f0fd"/>
+<g transform="translate(44 48) scale(.78)"><path d="M188 108L100 150c-10 6-14 12-16 22L60 268l70 24l18-52v158a16 16 0 0 0 16 16h184a16 16 0 0 0 16-16V240l18 52l70-24l-24-96c-2-10-6-16-16-22l-88-42Z" fill="#66abff"/><path d="M324 108l88 42c10 6 14 12 16 22l24 96l-70 24l-18-52v158a16 16 0 0 1-16 16h-32c24-90 26-200 8-306Z" fill="#4389e0"/>
+<path d="M188 108h136l-68 66Z" fill="#183f80"/><path d="M188 106l68 72l-46 38l-44-94ZM324 106l-68 72l46 38l44-94Z" fill="#ffffff"/><path d="M256 178v236" stroke="#2054a8" stroke-width="7"/><g fill="#2054a8"><circle cx="272" cy="240" r="8"/><circle cx="272" cy="294" r="8"/><circle cx="272" cy="348" r="8"/></g></g>
+<g transform="translate(212 236) scale(.48)"><ellipse cx="256" cy="330" rx="188" ry="54" fill="#c9854a"/><ellipse cx="256" cy="318" rx="188" ry="50" fill="#e3ab70"/><path d="M148 312C148 210 172 134 220 134c16 0 24 10 36 10s20-10 36-10c48 0 72 76 72 178c-40 26-176 26-216 0Z" fill="#ffcb63"/><path d="M300 134c44 6 64 80 64 178c-18 12-54 18-92 20c40-50 48-130 28-198Z" fill="#ffb422"/><path d="M149 274c40 24 174 24 214 0c1 12 1 26 1 38c-40 26-176 26-216 0c0-12 0-26 1-38Z" fill="#2054a8"/></g>
+</svg>
