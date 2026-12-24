@@ -421,3 +421,31 @@ Lưu ý khi chụp ảnh sau:
 - `font-mono` khai báo Cousine nhưng web không tải phông này, nên phiên âm IPA dùng phông mono của máy. Mới xem trên Windows; chưa xem trên macOS và điện thoại.
 - `prefers-reduced-motion` và thứ tự Tab chỉ đọc từ code.
 - 375 px là khung trình duyệt thu nhỏ trên máy tính, chưa thử trên điện thoại thật.
+
+## 9. Nhận diện
+
+Ba hướng logo và khuyến nghị: `brand/README.md`. Ảnh minh họa: `image-style.md`. Phần dưới dùng chung cho cả ba hướng.
+
+**Tính cách:** sáng sủa, điềm tĩnh, khích lệ. Lumen giống người bạn học kiên nhẫn: nói ngắn, chỉ rõ việc tiếp theo, không thúc ép và không trách khi người học quên hay bỏ lỡ một ngày.
+
+**Màu**
+
+| Vai trò | Nền sáng | Nền tối |
+| --- | --- | --- |
+| Hình chính của logo | `#2054a8` | `#66abff` |
+| Ánh sáng, điểm nhấn | `#ffb422` | `#ffc95c` |
+| Chữ "Lumen" | `#002757` | `#f8fafc` |
+| Bản một màu | Đen hoặc `#002757` | Trắng |
+
+Vàng chỉ là điểm nhấn: không dùng làm màu chữ, và không dùng thay `--warning`.
+
+**Kiểu hình:** khối phẳng, góc bo mềm, đầu nét tròn, ít chi tiết. Một hình chỉ nói một ý. Logo, banner, ảnh từ và trạng thái rỗng dùng chung bảng màu này.
+
+**Khoảng trống:** quanh logo chừa ít nhất 1/4 chiều cao biểu tượng. Từ 24 px trở xuống chỉ dùng biểu tượng, không kèm tên.
+
+**Nên tránh**
+- Chuyển sắc, bóng, viền sáng hoặc hình 3D trong logo và ảnh minh họa.
+- Đặt logo trên ảnh chụp, nghiêng, kéo giãn hoặc đổi màu ngoài bảng trên.
+- Vẽ lại bằng công cụ tạo ảnh AI. Chỉ sửa từ file SVG.
+- Hình giống linh vật hoặc logo của ứng dụng học ngôn ngữ khác.
+- Lời hứa, số liệu hoặc lời khen không có thật trên banner và ảnh chia sẻ.
