@@ -1,5 +1,7 @@
 # Feature Specification: Study Session Engine & Interactive Player
 
+> **Newer spec:** the learning phases, word limits, ratings and scheduling are replaced by [spec-memory.md](../../docs/plans/lumen-complete/spec-memory.md), and the study screens by [study-ui.md](../../docs/plans/lumen-complete/study-ui.md). Where the two differ, the new documents win.
+
 > **Module**: `frontend/apps/web/src/features/study` + `backend/src/contexts/vocabulary`
 > **Status**: Verified & Implemented
 > **Author**: Antigravity Pair Programming

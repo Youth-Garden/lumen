@@ -1,5 +1,7 @@
 # Feature Plan: NGSL Vocabulary Topic Architecture — Refined
 
+> **Newer spec:** the data set and its loading follow SEED-03 to SEED-05 in [backlog.md](../../docs/plans/lumen-complete/backlog.md); images are made by the team and kept in the repo (`D-34` in [decisions.md](../../docs/plans/lumen-complete/decisions.md)), not taken from Unsplash. Where the two differ, the new documents win.
+
 > **Status**: Completed
 > **Author**: Antigravity Pair Programmer / BA
 > **Date**: 2026-09-24

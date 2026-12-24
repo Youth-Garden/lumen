@@ -1,5 +1,7 @@
 # Feature Plan: Database-Driven Folder Images & Unsplash Seeding Architecture
 
+> **Newer spec:** images are made by the team and kept in the repo (`D-34` in [decisions.md](../../docs/plans/lumen-complete/decisions.md)), not taken from Unsplash. The `imageUrl` field stays. Where the two differ, the new document wins.
+
 > **Status**: In Review
 > **Author**: Antigravity Pair Programmer / BA
 > **Date**: 2026-09-24

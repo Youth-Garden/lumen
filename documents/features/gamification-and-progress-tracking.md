@@ -1,5 +1,7 @@
 # Feature Specification: Gamification & Progress Tracking
 
+> **Newer spec:** XP for words and the learner's day are defined in [spec-memory.md](../../docs/plans/lumen-complete/spec-memory.md); the leaderboard, badges and recent activity in [spec-progress.md](../../docs/plans/lumen-complete/spec-progress.md). Where the two differ, the new documents win.
+
 > **Module**: `frontend/apps/web/src/features/dashboard` + `backend/src/contexts/progress`
 > **Status**: Verified & Implemented
 > **Author**: Antigravity Pair Programming

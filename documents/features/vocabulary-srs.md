@@ -1,5 +1,7 @@
 # Feature Plan: Vocabulary Management & Spaced Repetition System (SRS)
 
+> **Newer spec:** the review schedule, levels, fast-track buttons and review endpoints are replaced by [spec-memory.md](../../docs/plans/lumen-complete/spec-memory.md). Where the two differ, the new document wins.
+
 > **Status**: Completed  
 > **Author**: Antigravity Pair Programmer  
 > **Date**: 2026-09-16  

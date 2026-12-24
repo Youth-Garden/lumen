@@ -1,5 +1,7 @@
 # Feature Specification: Native Language Onboarding & Multi-Language Support
 
+> **Newer spec:** what happens after the first sign-in, and returning to the requested page, are defined in [spec-experience.md](../../docs/plans/lumen-complete/spec-experience.md) (EXP-01, EXP-11). Where the two differ, the new document wins.
+
 ## 1. Context & Objectives
 
 For a language learning platform like Lumen, first-time visitors arrive without prior personal data or user accounts. To deliver an optimal personalized onboarding experience:

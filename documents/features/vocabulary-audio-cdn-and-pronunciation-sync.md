@@ -1,5 +1,7 @@
 # Feature Plan: Vocabulary Audio CDN & Pronunciation Architecture
 
+> **Newer spec:** audio is generated with Kokoro and kept locally, with the browser voice as fallback (`D-33` in [decisions.md](../../docs/plans/lumen-complete/decisions.md)), not taken from Cloudinary. Where the two differ, the new document wins.
+
 > **Status**: Completed
 > **Author**: Antigravity Pair Programmer / BA
 > **Date**: 2026-09-22

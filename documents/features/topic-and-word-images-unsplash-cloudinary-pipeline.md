@@ -1,5 +1,7 @@
 # Feature Plan: Unsplash-to-Cloudinary Pipeline for Topic & Word Images
 
+> **Newer spec:** images are made by the team and kept in the repo, with no Unsplash or Cloudinary (`D-34` in [decisions.md](../../docs/plans/lumen-complete/decisions.md)). Where the two differ, the new document wins.
+
 > **Status**: Approved
 > **Author**: Antigravity Pair Programmer / BA
 > **Date**: 2026-09-24

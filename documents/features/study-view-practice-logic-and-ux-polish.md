@@ -1,5 +1,7 @@
 # Feature Plan: Study View Practice Logic, Progress & UX Polish
 
+> **Newer spec:** `learningStep`, `masteryScore` and the choice of words to review are replaced by [spec-memory.md](../../docs/plans/lumen-complete/spec-memory.md), and the study screens by [study-ui.md](../../docs/plans/lumen-complete/study-ui.md). Where the two differ, the new documents win.
+
 > **Status**: Completed  
 > **Author**: Antigravity Pair Programmer / BA  
 > **Date**: 2026-09-22  

@@ -1,5 +1,7 @@
 # Feature Plan: Learn New Architecture, Scope Resolution & Multi-Layer Exit Protection
 
+> **Newer spec:** the introduction buttons, "Tạm nhớ", word limits and scheduling are replaced by [spec-memory.md](../../docs/plans/lumen-complete/spec-memory.md), and the study screens by [study-ui.md](../../docs/plans/lumen-complete/study-ui.md). Exit protection still applies. Where the two differ, the new documents win.
+
 > **Status**: Completed
 > **Author**: Antigravity Pair Programmer / BA
 > **Date**: 2026-09-21

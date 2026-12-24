@@ -1,5 +1,7 @@
 # Feature Plan: Optimistic UI Updates & Instant Cache Mutations
 
+> **Newer spec:** the levels and the way reviews are sent, kept offline and undone are replaced by [spec-memory.md](../../docs/plans/lumen-complete/spec-memory.md). Where the two differ, the new document wins.
+
 > **Status**: Completed
 > **Author**: Antigravity Pair Programmer / BA
 > **Date**: 2026-09-20

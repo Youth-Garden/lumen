@@ -1,5 +1,7 @@
 # Feature Plan: Leaderboard & Achievements
 
+> **Newer spec:** the current rules are in [spec-progress.md](../../docs/plans/lumen-complete/spec-progress.md). Where the two differ, the new document wins.
+
 > **Status**: Approved
 > **Author**: BA
 > **Date**: 2026-12-24

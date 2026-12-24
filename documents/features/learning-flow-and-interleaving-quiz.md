@@ -1,5 +1,7 @@
 # Feature Plan: Adaptive Learning Flow, Interleaving Quiz Engine & Smooth Progress Tracking
 
+> **Newer spec:** self-assessment, "Nhớ tạm", ratings and scheduling are replaced by [spec-memory.md](../../docs/plans/lumen-complete/spec-memory.md), and the study screens by [study-ui.md](../../docs/plans/lumen-complete/study-ui.md). Where the two differ, the new documents win.
+
 > **Status**: In Review  
 > **Author**: Antigravity Pair Programmer / BA  
 > **Date**: 2026-09-20  

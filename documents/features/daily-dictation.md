@@ -1,5 +1,7 @@
 # Feature Plan: Daily Dictation
 
+> **Newer spec:** the current rules are in [spec-dictation.md](../../docs/plans/lumen-complete/spec-dictation.md). Where the two differ, the new document wins.
+
 > **Status**: Approved
 > **Author**: BA
 > **Date**: 2026-12-24

@@ -1,5 +1,7 @@
 # Feature Plan: Interactive Study Session Player & Distractor Fallback Hierarchy
 
+> **Newer spec:** ratings, scheduling and word limits are replaced by [spec-memory.md](../../docs/plans/lumen-complete/spec-memory.md), and the study screens and shortcuts by [study-ui.md](../../docs/plans/lumen-complete/study-ui.md). Where the two differ, the new documents win.
+
 > **Status**: Completed  
 > **Author**: Antigravity Pair Programmer  
 > **Date**: 2026-09-16  

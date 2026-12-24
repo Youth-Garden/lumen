@@ -1,5 +1,7 @@
 # Feature Plan: Study Session Progress Synchronization & Accurate Target Points
 
+> **Newer spec:** `learningStep` and the "temporary memory" step used in the points below are removed by [spec-memory.md](../../docs/plans/lumen-complete/spec-memory.md). Where the two differ, the new document wins.
+
 > **Status**: Completed  
 > **Author**: Antigravity Pair Programmer / BA  
 > **Date**: 2026-09-22  

@@ -1,5 +1,7 @@
 # Feature Plan: Vocabulary Seeding & Data Enrichment Pipeline
 
+> **Newer spec:** sources follow `D-19`, `D-29` and `D-32` in [decisions.md](../../docs/plans/lumen-complete/decisions.md), and the work follows SEED-01 to SEED-06 in [backlog.md](../../docs/plans/lumen-complete/backlog.md). The enrichment scripts and outside services are no longer used. Where the two differ, the new documents win.
+
 > **Status**: Approved
 > **Author**: Antigravity Pair Programmer / BA
 > **Date**: 2026-09-27

@@ -1,5 +1,7 @@
 # Feature Plan: Vocabulary WebP Image Optimization & Migration
 
+> **Newer spec:** seed images are kept in the repo, not on Cloudinary (`D-34` in [decisions.md](../../docs/plans/lumen-complete/decisions.md)). Where the two differ, the new document wins.
+
 > **Status**: Completed  
 > **Author**: Antigravity Pair Programmer / BA  
 > **Date**: 2026-09-23  

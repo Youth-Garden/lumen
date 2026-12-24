@@ -1,5 +1,7 @@
 # Master Architectural Refactoring Plan: Relational Topic Entity (`vocab_topics`), Semantic Keyword Seeder & Complete Elimination of JSONB Workaround
 
+> **Newer spec:** the topic table is built as FEAT-09 in [backlog.md](../../docs/plans/lumen-complete/backlog.md); learned and due counts follow [spec-memory.md](../../docs/plans/lumen-complete/spec-memory.md); topic images follow `D-34` in [decisions.md](../../docs/plans/lumen-complete/decisions.md). Where the two differ, the new documents win.
+
 > **Status**: In Review (Awaiting User Explicit Approval)
 > **Author**: Antigravity Technical Architect / BA
 > **Date**: 2026-09-28

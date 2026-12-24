@@ -1,5 +1,7 @@
 # Feature Plan: Vocabulary Seeding Pipeline, Seed Versioning & Asset Migration
 
+> **Newer spec:** loading the data follows SEED-05 in [backlog.md](../../docs/plans/lumen-complete/backlog.md), and seed images are kept in the repo, not on Cloudinary (`D-34` in [decisions.md](../../docs/plans/lumen-complete/decisions.md)). Where the two differ, the new documents win.
+
 > **Status**: Approved
 > **Author**: Antigravity Pair Programmer / BA
 > **Date**: 2026-09-25
