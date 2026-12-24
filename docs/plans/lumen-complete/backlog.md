@@ -762,3 +762,9 @@ When sharing work:
 ## Left for later
 
 Not part of this phase; reasons in `D-01`: placement test, grammar, reading, mock exams, separate quizzes, speaking and writing with AI, payment, mobile app.
+
+**Questions that use word images.** Today images appear only on the word card and in the answer feedback, and multiple-choice questions use text only, so no question has two right answers because of an image. The wrong options come at random from the same topic (`quiz-generator.ts`), which is not safe once a question or its options are images. Before building such a question:
+
+- Words whose images are easily confused never appear in the same question, neither as the answer nor as wrong options. Examples: `hand`/`finger`/`thumb`/`arm`, `coffee`/`tea`/`cup`, `clock`/`watch`, `boat`/`ship`/`ferry`, `sea`/`ocean`, `coat`/`jacket`/`raincoat`, `ball`/`football`, `castle`/`tower`.
+- The groups are kept as data, not in the question code. QA's full list from the image check belongs in `qa-report.md`; new images are checked against it.
+- When too few safe wrong options remain in the topic, the question uses text instead.
