@@ -411,6 +411,7 @@ Conventions are in `api-contract.md`; common 401 and 403 errors are in `spec-rba
 | `definitions[].id` | uuid | No | Must belong to this word. Missing means new. A stored definition not in the list is deleted |
 | `definitions[].partOfSpeech` | enum | Yes | |
 | `definitions[].definition.en`, `.vi` | string | Yes; `vi` may be empty only if it already was | 1–1,000 |
+| `definitions[].pronunciation` | object or null | No | Only when it sounds different from the word; see "Own pronunciation of a definition" in `api-contract.md` |
 | `definitions[].synonyms`, `.antonyms` | string[] | No | At most 20 each; must be existing words other than this one, otherwise 400 |
 | `definitions[].examples` | array | No | At most 10; `id` works as above; `sentence.en`, `.vi` 1–500 |
 

@@ -367,11 +367,34 @@ Applies to `GET /api/vocabulary/words`, `GET /api/vocabulary/words/:id`, `GET /a
 | `vocab_definitions` | `sourceRef` | varchar, nullable, indexed, not unique | WordNet sense id; with the word id it is the reload key |
 | `vocab_definitions` | `translationSource` | varchar, nullable | Source of the Vietnamese meaning |
 | `vocab_definitions` | `translationStatus` | varchar, nullable | Values as above |
+| `vocab_definitions` | `pronunciation` | jsonb, nullable | Migration `0019` (SEED-12), see below |
 | `vocab_examples` | `orderIndex` | integer, default 0 | |
 | `vocab_examples` | `source` | varchar, nullable | |
 | `vocab_examples` | `sourceRef` | varchar, nullable, indexed, not unique | English sentence id; with the definition id it is the reload key |
 | `vocab_examples` | `attribution` | jsonb, nullable | `{ author, license, translationRef?, translationAuthor? }` |
 | `vocab_examples` | `translationStatus` | varchar, nullable | Values as above |
+
+## Own pronunciation of a definition (SEED-12)
+
+`definitions[].pronunciation` is added wherever `definitions[]` is returned: the four APIs of SEED-02, the study queue and the admin word detail. Decision: `D-95`.
+
+| Value | Meaning | FE shows |
+| --- | --- | --- |
+| `null` | Sounds like the word | Nothing extra |
+| Object | Sounds different from the word | Its IPA and speaker buttons beside the meaning |
+
+| Field of the object | Type | Notes |
+| --- | --- | --- |
+| `phoneticUs`, `phoneticUk` | string or null | At most 100 characters |
+| `audioUsUrl`, `audioUkUrl` | string or null | |
+
+- All four fields are always present. `null` inside the object means unknown: FE hides that part and does **not** use the word's value or the browser voice instead. When only one accent differs, the other still gets its value.
+- The first definition always has `null`, because the word's own fields belong to it.
+- `sources`, stored in the same column with the keys and values of `vocab_words.sources`, is not returned to learners.
+
+**Writing.** `POST` and `PUT /api/vocabulary/words`, and the admin word body, accept `definitions[].pronunciation` with these four fields, `null`, or nothing. In the admin word body, a definition sent with its `id` but without the field keeps its pronunciation; elsewhere, leaving it out means `null`. A changed value loses its source key, as in `D-59`. Audio URLs in the admin body follow the `MEDIA_NOT_ALLOWED` rule. An object on the first definition, also after reordering, is 400 `VALIDATION_ERROR` on `definitions[0].pronunciation`. CSV import has no column for it.
+
+**Loading the seed.** A new definition gets the value from the data set. On an existing one, only fields that still have a source key are updated. If the column is `null` it stays `null`, because an `ADMIN` may have removed it; `--dry-run` lists these definitions.
 
 ---
 

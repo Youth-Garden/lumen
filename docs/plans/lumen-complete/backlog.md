@@ -25,7 +25,7 @@ Lumen is complete when all of the following are true, measured on a clean checko
 1. Following the README from start to end installs, migrates, builds and opens both FE and BE, with no step outside the documentation.
 2. Lint, format, typecheck and all FE and BE tests pass; no test is skipped or loosened. Starting point in the project records: FE 168 tests, BE 67 tests.
 3. Every item from P0 to P3, including `MEM-*`, `RBAC-*`, `ADMIN-*` and `EXP-*`, except `SEED-11` and the images beyond 300 words in `IMG-03`, is `done`, and QA has confirmed each AC, including error and no-permission cases.
-4. The seed data meets every AC from `SEED-03` to `SEED-08`, and the sample check in `SEED-10` finds at most 3% errors; running the seed again creates no duplicates and does not change user data. `SEED-11` does not block this gate.
+4. The seed data meets every AC from `SEED-03` to `SEED-08`, and the sample check in `SEED-10` passes (`D-96`); running the seed again creates no duplicates and does not change user data. `SEED-11` does not block this gate.
 5. The main flows run from start to end in the browser at 375 px and 1440 px, in Vietnamese and English, with no new console or server errors:
    - Learner: sign up, get started, choose a goal, learn new words, review on time, see progress, get reminded, dictation, manage folders, profile, export and delete personal data.
    - Admin: each of the roles Admin, CS, Content and Marketing completes its own work and is blocked from what it has no permission for, also when calling the API directly.
@@ -105,13 +105,16 @@ Sources, measurements and validation rules: Research's report `lumen-seed-and-st
 | SEED-02 | New columns for definitions, examples and sources | BE | BASE-02, FIX-BE-03 | `backend/migrations`, `CTX/vocabulary` | done (`ac7116b`) |
 | SEED-03 | Data set of 5,693 words, without Vietnamese | DATA | SEED-01 | `BE/seed/`, `BE/scripts/` | in progress |
 | SEED-04 | Vietnamese meanings and translated example sentences | DATA | SEED-03 | `BE/seed/` | waiting |
-| SEED-05 | Load the data set into the DB, safe to run again | DATA | SEED-02, SEED-03, FEAT-09 | `BE/seed.ts`, `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | waiting |
+| SEED-05 | Load the data set into the DB, safe to run again | DATA | SEED-02, SEED-03, FEAT-09, SEED-12-BE | `BE/seed.ts`, `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | waiting |
 | SEED-06 | US and UK audio | DATA | SEED-03 | `BE/seed/`, `BE/scripts/` | waiting |
 | SEED-07 | 30 dictation lessons | DATA | SEED-01 and SEED-06 (voice trial) to write them; FEAT-02 to load them | `BE/seed/`, `frontend/apps/web/public/audio/dictation` | waiting |
 | SEED-08 | Valid badges and demo data | DATA | SEED-05, FEAT-04 | `BE/seed/` | waiting |
 | SEED-09 | "Data sources" page and credit on each word | FE | SEED-02, SEED-03 | `WEB/app`, `WEB/features/settings`, `WEB/features/vocabulary`, `WEB/services`, `WEB/shared` | waiting · FE 2 |
 | SEED-10 | Independent sample check | QA | SEED-04, SEED-06 | QA report | waiting |
 | SEED-11 | Extend to about 10,000 words | DATA | SEED-10 passes | `BE/seed/` | waiting |
+| SEED-12-DATA | Own pronunciation for meanings that sound different, about 50 words (`D-95`) | DATA | SEED-03 | `BE/seed/` | ready |
+| SEED-12-BE | Migration `0019`, word and study APIs | BE | SEED-02 | `backend/migrations`, `CTX/vocabulary` | ready · BE 1, right after the current item |
+| SEED-12-FE | Pronunciation beside the meaning | FE | SEED-12-BE | `WEB/features/vocabulary`, `WEB/features/study`, `WEB/services`, `WEB/shared/hooks` | waiting · FE 2, with SEED-09 |
 
 **SEED-01**
 - When `NODE_ENV=production`, then every seed command stops before connecting to the DB.
@@ -162,6 +165,7 @@ Sources, measurements and validation rules: Research's report `lumen-seed-and-st
 - When the first 100 words have been listened to, then there is a size estimate for the whole set and an opinion on the British voice before generating more.
 - When a word has an audio URL, then the file exists, is not empty and plays. When there is no file yet, then the URL is empty and the interface uses the browser's voice as today.
 - When building from a clean checkout, then the documentation gives every command needed to recreate the audio. No file is uploaded to an outside service.
+- AC-552: When making audio for a word of SEED-12, then each pronunciation and accent has its own file, made from the stored IPA and not from the spelling. Definitions that sound the same share a file. Without IPA for an accent there is no file. Words outside SEED-12 need not wait.
 
 **SEED-07:** AC-70 to AC-74 in `spec-dictation.md`; file structure in the "Dictation" part of `api-contract.md`. Remove the 12 Unsplash image URLs in `material-data.ts`; dictation lessons need no images.
 
@@ -177,11 +181,21 @@ Sources, measurements and validation rules: Research's report `lumen-seed-and-st
 
 **SEED-10**
 - When checking a sample, then the checker is not the author, takes 200 random words per batch, and looks at meaning, part of speech, topic, IPA, examples and audio.
-- When more than 3% of the words have errors, then the whole batch goes back, is fixed, and a new sample is taken.
+- AC-553: When a sample of 200 words has more than 2 words with a severe error, or more than 20 words with only minor errors, then the whole batch goes back, is fixed, and a new sample is taken with another seed. Severe and minor are defined in `D-96`. The 400 words of `content-review.md` are left out of every sample.
+- AC-554: When an error is a repeated one as defined in `D-96`, then it is fixed in the whole set, even if the batch is within both limits. The search is run again and finds only words on a list of checked exceptions.
+- AC-555: When checking SEED-12, then every word in it is checked, outside the sample, for IPA and audio of each definition. One wrong word sends the list back.
+- When reporting, then the report gives the seed, the words read, both counts and each error with its fix.
 - This result does not change the "not reviewed by a person" label.
 
 **SEED-11**
 - When the extension is done, then there are about 10,000 words and every AC of SEED-03 to SEED-06 is met again.
+
+**SEED-12.** Fields in "Own pronunciation of a definition" of `api-contract.md`. The six words whose first meaning is wrong today (`use`, `close`, `lead`, `read`, `live`, `abuse`) are corrected in SEED-03 and do not wait for this item.
+- AC-556 (DATA): When building the set, then every word listed under "Right for the first sense, wrong for a later one" in `content-review.md` either has its own pronunciation on each definition that sounds different, or is on a list with the reason why not. Each IPA names its source; none is written from memory. A definition that sounds like the word has none.
+- AC-557 (BE): When running the migration on existing data, then no word, definition or learning state changes. The word list, word detail, folder words, `/due` and study queue all return `definitions[].pronunciation`, as an object or `null`.
+- AC-558 (BE, DATA): When an `ADMIN` has changed or removed the pronunciation of a definition, then loading the seed again does not bring the old one back. When the first definition is given its own pronunciation, then the answer is 400 on that field and nothing is saved.
+- AC-559 (FE): When viewing `object`, then the word shows the noun's IPA and audio, and the verb meaning shows its own beside it, in word detail and on the study card. Meanings without their own show nothing extra.
+- AC-560 (FE): When a word has any definition with its own pronunciation, then the browser voice never reads it. An accent without a file has no speaker button; if a file fails to load, the button says so and nothing is read. This is the exception to AC-542.
 
 ### FE/BE fixes
 
@@ -526,11 +540,11 @@ Today the same fact appears several times: the streak is passed to four cards, t
 
 Changes stay behind the wrapper: `frontend/packages/uikit/src/icons`. The web app and the admin app share it.
 
-- AC-522: When looking at the UI-12a commit, then no file outside `frontend/packages/uikit` changes, and every `<Icons name>` in the web app still draws an icon with the same meaning.
+- AC-522: When looking at the UI-12a commit, then no file outside `frontend/packages/uikit` changes, except the type of `iconName` in `daily-goal-dialog.tsx` (type only, same icons), and every `<Icons name>` in the web app still draws an icon with the same meaning.
 - AC-523: When placing all icons side by side at 16, 20 and 24 px, then they share one 24×24 frame, one stroke width, one style of line ends and corners, and one rule for when a shape is filled. Exceptions: flags, company logos and the illustrated plants.
-- AC-524: When choosing what to draw, then common icons stay from Lucide, and Lumen's own icons cover learning, reviewing, streak and memory level, on the same frame and stroke.
+- AC-524: When choosing what to draw, then common icons stay from Lucide, and Lumen's own icons are exactly four, on the same frame and stroke: `study` (learning), `review`, `flame` (streak) and `memory` (memory level). `review` and `memory` are new names.
 - AC-525: When reading `icon-audit.md`, then every name used in the web app is listed with its meaning, where it is used and the verdict keep, redraw or replace with a reason. Icons whose meaning is unclear, or that share a meaning, are named.
-- AC-526: When a name does not exist, then the type check fails. Names used today but found only through the Lucide fallback (`x`, `sliders`, `lightbulb`) are registered, and the fallback that imports the whole library is removed. The size of the web bundle is recorded before and after.
+- AC-526: When a name does not exist, then the type check fails. Names used today but found only through the Lucide fallback (`x`, `sliders`, `lightbulb`, `coffee`, `rotate-cw`, `alert-triangle`) are registered, and the fallback that imports the whole library is removed. The size of the web bundle is recorded before and after.
 - AC-527: When QA shows the new icons at 16 px without text to someone who has not seen them, or judges them alone, then learning, reviewing, streak and memory level can be told apart. Icons with meaning reach 3:1 in every theme.
 - AC-528: When checking licences, then every icon is Lucide (ISC), drawn by the team, or from a source whose licence allows this use, and the licence text is kept.
 - AC-529: When delivered, then there are before and after images of the icon sheet and of five main screens; reverting the commit brings the old icons back.
@@ -698,11 +712,11 @@ The owner allows more people when the machine has room. BE 2 works in a separate
 | 6 | EXP-04-BE → ADM-BE-05 → ADM-BE-06 → ADM-BE-07 → EXP-02-BE → EXP-03-BE → ADM-BE-08 → ADM-BE-09 | `CTX/iam`, `CTX/media`, `CTX/material`, `CTX/notification`, `CTX/marketing`, `CTX/setting`, migrations `0012`, `0013`, `0015` to `0017` | EXP-04-BE: after RBAC-BE-02. ADM-BE-05: after migration `0011`, which itself needs FEAT-02. If an item waits, take the next one that is ready |
 | 7 | GATE-01a | `backend/test/*.e2e-spec.ts`, `jest-e2e.json` | Reuse `test/integration/support` without changing it |
 
-**BE 1 keeps:** `CTX/vocabulary`, `test/integration`, and the work ENG-BE-03b with BUG-13, BUG-14 → the BE part of FEAT-01 with BUG-15 → FEAT-09 → MEM-01 → MEM-02 → MEM-03 → ADM-BE-01 → ADM-BE-02 → EXP-05-BE → ADM-BE-03 → GATE-01b → EXP-01-BE → EXP-07-BE → ADM-BE-04. MEM-01 may move up to right after the current item.
+**BE 1 keeps:** `CTX/vocabulary`, `test/integration`, and the work ENG-BE-03b with BUG-13, BUG-14 → the BE part of FEAT-01 with BUG-15 → FEAT-09 → MEM-01 → MEM-02 → MEM-03 → SEED-12-BE → ADM-BE-01 → ADM-BE-02 → EXP-05-BE → ADM-BE-03 → GATE-01b → EXP-01-BE → EXP-07-BE → ADM-BE-04. MEM-01 may move up to right after the current item.
 
 Rules for both BE developers:
 
-- Reserved migration numbers: `0005` MEM-04 (time zone; once held for BUG-05 but never used), `0006` FEAT-04 (exists), `0007` FEAT-02, `0008` FEAT-09, `0009` RBAC and audit log, `0010` MEM-01, `0011` to `0013` for the admin app (`spec-admin.md`), `0014` to `0018` for the learner experience (`spec-experience.md`). `notifications.path` is in both `0012` and `0017`; whichever is written second leaves it out. Never rename a file that has run anywhere, because the migrate command recognises files by name. No file may rely on a lower-numbered file that is not merged yet.
+- Reserved migration numbers: `0005` MEM-04 (time zone; once held for BUG-05 but never used), `0006` FEAT-04 (exists), `0007` FEAT-02, `0008` FEAT-09, `0009` RBAC and audit log, `0010` MEM-01, `0011` to `0013` for the admin app (`spec-admin.md`), `0014` to `0018` for the learner experience (`spec-experience.md`), `0019` SEED-12. The next free number is `0020`. `notifications.path` is in both `0012` and `0017`; whichever is written second leaves it out. Never rename a file that has run anywhere, because the migrate command recognises files by name. No file may rely on a lower-numbered file that is not merged yet.
 - `backend/package.json`, `pnpm-lock.yaml`, `app.module.ts` and `BE/shared/utils`: whoever needs a change makes a small separate commit and tells Lead first.
 - Each worktree has its own DB, its own Redis DB number and its own API port.
 - BE 2 works on a separate local branch of the submodule, taken from `lumen-complete`. Merge each item when it is done, without piling up; Lead decides when. No push.
@@ -722,7 +736,7 @@ FE 2 works in a separate worktree on logic and new pages. FE 1 keeps the shared 
 | 7 | The FE part of FEAT-01, then FEAT-07 | Dialogs and hooks in `WEB/features/vocabulary` | The BE part of FEAT-01 done; FEAT-07 follows |
 | 8 | Content screens: ADM-FE-05, then 04, 06, 07, 10 | `frontend/apps/admin` | Their APIs exist |
 | 9 | FEAT-05, FEAT-03 | `WEB/features/achievements`, `WEB/features/dictation` and their services | UI-08 merged and APIs exist |
-| 10 | SEED-09 | Data sources page, word detail | SEED-03 done |
+| 10 | SEED-09, SEED-12-FE | Data sources page, word detail, study card | SEED-03 done; SEED-12-FE: SEED-12-BE done |
 | 11 | EXP-01-FE, EXP-02-FE, EXP-03-FE, EXP-06, EXP-04-FE, EXP-07-FE, EXP-08 | `WEB/features/onboarding`, `WEB/features/settings`, `WEB/features/legal`, `WEB/features/help` | Their APIs exist. The remaining admin screens fill the gaps |
 
 **FE 1 keeps:** UI-10 → BUG-17 → BUG-19 → UI-01b → UI-02 → UI-12a → UI-11 with BUG-07 → UI-03 → UI-09 and BUG-10 → UI-12b → EXP-05-FE, the FE part of BUG-05 → UI-05a → UI-05b → UI-06 → UI-07, with BRAND-02 to BRAND-04, IMG-04 and FEAT-08. Own area: `frontend/packages/uikit`, `sidebar.tsx`, `sidebar-nav.tsx`, `header.tsx`, `layout.tsx`, the overview page.

@@ -326,6 +326,35 @@ QA simulated 180 days with `ts-fsrs` 6.0.1, 10 new words and 100 reviews a day:
 - **Why:** this caused most of the wrong content today.
 - **To reverse:** should not be reversed.
 
+### D-95. What about words that sound different in another meaning? (SEED-12)
+
+About 50 words, such as `record`, `object`, `tear` and `separate`, have one pronunciation stored but two in use. The first meaning is right and a later one is wrong.
+
+- **Choice:** a definition may have its own pronunciation: IPA and audio, American and British. It is empty when the definition sounds like the word. The word's own values always belong to the first definition.
+- **Not chosen:** two entries for one spelling. The word is the unit of memory and is unique by spelling, so `record` would be learned and counted twice. Hiding the later meanings was not chosen either, because "to record" is as common as "a record".
+- **Browser voice:** not used for these words. It reads a single word with one pronunciation of its own choosing, which may be the wrong one. Without a file there is no speaker button.
+- **Unknown pronunciation:** when a meaning is known to sound different but no source gives the IPA, nothing is shown beside it. This follows `D-32`.
+- **Why:** a wrong sound is learned as easily as a right one. The cost is one nullable column and a small change in word detail and the study card.
+- **To reverse:** drop the column of migration `0019`; the word's own values are not touched.
+
+### D-96. When does a batch of words pass the sample check? (SEED-10, replaces the single 3%)
+
+An early read of 300 random words found severe errors in 1.7% and any error in 17.7%. One limit for both would either let wrong meanings through or send back a batch because of a topic.
+
+| Kind | What counts | Limit in a sample of 200 words |
+| --- | --- | --- |
+| Severe: the learner learns something false | Wrong meaning or translation; IPA or audio of another word or form, wrong main stress, or a lost or wrong sound; wrong part of speech; an example that uses another meaning | At most 2 words (1%) |
+| Minor: right, but could be better | Unnatural or slightly loose Vietnamese; a poor English definition; IPA notation; a rare meaning too early or an everyday one missing; an unexpected topic | At most 20 words (10%) |
+| Not an error | A level that matches its source; empty data that is in the missing list (`D-32`); an AI label | Not counted |
+
+- **A word counts once,** by its worst error.
+- **Repeated errors are fixed everywhere, whatever the rate.** An error is repeated when a rule, script or source causes it, or when the same mistake is in 3 words or more of the sample. The whole set is then searched for it, and the batch does not pass while the search still finds words that are not on a list of checked exceptions.
+- **Every single error found is fixed too,** also when the batch passes.
+- **Words with two pronunciations are all checked,** outside the sample, and all must be right. They are few and were wrong most often.
+- **What a pass means:** a sample cannot prove 1% for the whole set. A set with 3% severe errors would still pass about 6 times in 100, and one with exactly 1% about 68 times in 100. The limit is therefore a filter, not a promise, and the "not reviewed by a person" label stays.
+- **Why 10%:** it is a BA choice. Most minor errors found so far come from rules that must be fixed anyway, so a corrected set should be well below 17.7%.
+- **To reverse:** change the numbers in the table.
+
 ### D-33. Where does the audio come from?
 
 - **Choice:** generated with Kokoro for both voices, kept locally. A word without a file uses the browser's voice, which the app already has. Nothing is uploaded to R2 yet.
