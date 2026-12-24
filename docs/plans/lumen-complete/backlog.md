@@ -113,8 +113,8 @@ Sources, measurements and validation rules: Research's report `lumen-seed-and-st
 | SEED-10 | Independent sample check | QA | SEED-04, SEED-06 | QA report | waiting |
 | SEED-11 | Extend to about 10,000 words | DATA | SEED-10 passes | `BE/seed/` | waiting |
 | SEED-12-DATA | Own pronunciation for meanings that sound different, about 50 words (`D-95`) | DATA | SEED-03 | `BE/seed/` | ready |
-| SEED-12-BE | Migration `0019`, word and study APIs | BE | SEED-02 | `backend/migrations`, `CTX/vocabulary` | ready · BE 1, right after the current item |
-| SEED-12-FE | Pronunciation beside the meaning | FE | SEED-12-BE | `WEB/features/vocabulary`, `WEB/features/study`, `WEB/services`, `WEB/shared/hooks` | waiting · FE 2, with SEED-09 |
+| SEED-12-BE | Migration `0019`, word and study APIs | BE | SEED-02 | `backend/migrations`, `CTX/vocabulary` | done (QA, `b1fdb89`); AC-558 is checked with SEED-05 |
+| SEED-12-FE | Pronunciation beside the meaning | FE | SEED-12-BE | `WEB/features/vocabulary`, `WEB/features/study`, `WEB/services`, `WEB/shared/hooks` | ready · FE 2, with SEED-09 |
 
 **SEED-01**
 - When `NODE_ENV=production`, then every seed command stops before connecting to the DB.
@@ -260,9 +260,9 @@ Specs: `spec-memory.md` (BA), `spec-rbac.md` (BA-2). Done before any new feature
 
 | Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
-| MEM-01 | Add `ts-fsrs`, state and log tables, the scheduler class, and the comparison with the original library | BE | None | `CTX/vocabulary/domain`, `CTX/vocabulary/infrastructure/entities`, `backend/migrations`, `backend/package.json` | ready · BE 1 |
+| MEM-01 | Add `ts-fsrs`, state and log tables, the scheduler class, and the comparison with the original library | BE | None | `CTX/vocabulary/domain`, `CTX/vocabulary/infrastructure/entities`, `backend/migrations`, `backend/package.json` | done (QA, `b1fdb89`); AC-147 is checked with BASE-03 |
 | MEM-02 | APIs for the study queue, recording reviews, undo, reset and daily limits; replace every query on the old levels | BE | MEM-01, MEM-04, FEAT-09 | `CTX/vocabulary` | waiting · BE 1 |
-| MEM-03 | Command to convert old progress and command to go back | BE | MEM-01 | `CTX/vocabulary`, `BE/scripts` | waiting · BE 1 |
+| MEM-03 | Command to convert old progress and command to go back | BE | MEM-01 | `CTX/vocabulary`, `BE/scripts` | built (`b1fdb89`), AC-179 to AC-184 pass; done when BUG-25 is fixed |
 | MEM-04 | User time zone; study day, streak and heatmap follow it | BE | FEAT-04, RBAC-BE-02 (both change `iam_users`) | `CTX/iam`, `CTX/progress`, `BE/shared/utils`, `backend/migrations` | waiting · BE 2 |
 | MEM-05 | Study session with ratings, sending again after a lost connection, undo, daily limit settings; remove level calculation from FE | UI, FE | MEM-02 | `WEB/features/study`, `WEB/services/study`, `WEB/features/vocabulary`, `WEB/features/settings` | waiting · FE 2 |
 | MEM-06 | Independent check of the algorithm, conversion, midnight and time zones | QA | MEM-02, MEM-03 | QA report | waiting |
@@ -278,8 +278,8 @@ AC per item:
 | Item | AC |
 | --- | --- |
 | MEM-01 | AC-141 to AC-147 |
-| MEM-02 | AC-148 to AC-172, AC-194, AC-512, AC-534 to AC-538, AC-122, AC-123; the backend part of AC-195, AC-197 and AC-198 |
-| MEM-03 | AC-179 to AC-185 |
+| MEM-02 | AC-148 to AC-172, AC-185 (`D-180`), AC-194, AC-512, AC-534 to AC-538, AC-122, AC-123; the backend part of AC-195, AC-197 and AC-198 |
+| MEM-03 | AC-179 to AC-184, AC-577 to AC-579 (BUG-25) |
 | MEM-04 | AC-173 to AC-178, AC-511, AC-539 to AC-541 |
 | MEM-05 | AC-186 to AC-191, AC-195 to AC-198, AC-543, AC-544, AC-124; screens in `study-ui.md` |
 | MEM-06 | All of the above, following "How QA checks the algorithm" |
@@ -654,6 +654,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-22 (BA-2) | Google's sign-in script loads on every page, also for people who sign in by email | Medium | FE 2 | AC-569 | With BUG-21, same page | new |
 | BUG-23 (BA-2) | Unexpected errors are written whole to the server log, with values that can be personal data | Medium | BE 2 | AC-570 | Right after BUG-21, separate commit | new |
 | BUG-24 (BA-2) | The stored copy of a Google picture has the person's Google id in its public address, and nothing records whose file it is | Medium | BE 2 | AC-571, AC-572 | After BUG-23. Migration `0020`. Deleting the file is in EXP-03-BE | new |
+| BUG-25 (QA-N11) | `memory:convert` stops for a learner with more than about 4,300 words, and nobody after that learner is converted. No data is lost, but running it again stops at the same place. All words of a learner go into one `INSERT`, which passes the Postgres limit of 65,535 parameters | Medium | BE 1 | AC-577 to AC-579 | Now, own commit. Before MEM-02 is done, because the app will then depend on the conversion | new |
 
 The AC of every BUG are in `spec.md`.
 

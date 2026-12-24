@@ -284,8 +284,9 @@ There is no review history, so the exact FSRS state cannot be known. The library
 - The due time and interval stay exactly as they were. `lastReviewedAt` becomes the due time minus the interval, because the old rules also changed that column on early reviews.
 - When a learner has the word in several folders, the row with the highest level wins, then the latest due time.
 - `origin` is `LEGACY`. No log rows are created, because no such reviews were recorded.
-- One transaction per learner. Running again skips words that already have a state.
-- The app refuses to start when `vocab_user_progress` has rows and no conversion is recorded, and says which command to run.
+- One transaction per learner, written in batches, so the number of words has no limit from Postgres parameters (BUG-25). Running again skips words that already have a state.
+- From MEM-02 on, the app refuses to start when `vocab_user_progress` has rows and no conversion is recorded, and says which command to run (`D-180`).
+- Run one conversion at a time. If two run together, one may stop with a duplicate key error; the data stays correct, and running it again is safe. This is accepted (`D-181`).
 
 **Going back:** stop the app, run `pnpm memory:restore-legacy` (also with `--dry-run`), then start the old version. For each word reviewed or reset since the conversion, it writes the new result into every matching `vocab_user_progress` row: level, score = level × 20, interval up to 180 days, due time. Words not touched since keep their old row. The new tables are not deleted.
 
@@ -363,7 +364,10 @@ There is no review history, so the exact FSRS state cannot be known. The library
 - AC-182: When running the conversion twice, or again after an interruption, then no state is duplicated or overwritten.
 - AC-183: When running with `--dry-run`, then nothing is written and the counts by level and merged words are printed.
 - AC-184: When going back after some reviews, then the old version starts, untouched words are identical to before the conversion, and reviewed words have the new level and due time.
-- AC-185: When starting the app on a database with unconverted progress, then it stops with a message naming the command.
+- AC-185 (built in MEM-02): When starting the app on a database where `vocab_user_progress` has rows and no conversion is recorded, then it stops with a message naming `pnpm memory:convert`. With an empty `vocab_user_progress`, or after a finished conversion, it starts, even if some words have no state because they were never started.
+- AC-577: When a learner has 10,000 words with progress, then the conversion creates all 10,000 states, and the learners after that one are converted too.
+- AC-578: When the conversion fails in a later batch of a learner, then that learner has no new state and no conversion is recorded; running it again finishes.
+- AC-579: When going back with 10,000 reviewed words for one learner, then the command finishes and AC-184 still holds.
 
 ### Web app (MEM-05)
 

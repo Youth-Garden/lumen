@@ -662,6 +662,19 @@ Corrections to the mockup:
 - **Empty topics after migration `0008`:** left as they are. One can appear when one card has only a Vietnamese topic name and another has the same name in both languages. No link is lost, old seed data has both names, and an admin can delete an empty topic. `0008` has already run, so it is not edited.
 - **To reverse:** return the shared topic again from the system folder that holds the word.
 
+### D-180. Which item makes the app refuse to start with unconverted progress? (AC-185)
+
+- **Choice:** MEM-02, in the same commit that moves the app to the new states. It is not a fault of MEM-03.
+- **Why:** until MEM-02 the app still reads and writes `vocab_user_progress`. Refusing earlier would stop an app that works. After MEM-02, starting without the conversion would show learners as if they had learned nothing.
+- **The test is "rows exist and no conversion is recorded"**, not "a word has no state": words that were never started get no state on purpose.
+- **To reverse:** remove the check at startup; the command stays.
+
+### D-181. Must two conversions at the same time be prevented?
+
+- **Choice:** no. It is written down as a known limit.
+- **Why:** one person runs the command by hand with the app stopped. QA saw one run stop with a duplicate key error while the data stayed correct, and running again is safe.
+- **To reverse:** take a Postgres advisory lock at the start of the command, as the migration command does.
+
 ### D-99. How are the gaps found while writing the privacy page closed?
 
 BA-2 compared the page with the code and found seven gaps (`content/privacy-evidence.md`).
