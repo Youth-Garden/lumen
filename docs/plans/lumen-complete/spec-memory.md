@@ -1,7 +1,7 @@
 # Spec: memory algorithm (FSRS)
 
 Author: BA, 2026-12-24. Code read at backend `41218bf`, frontend `ed15d75`.
-Numbers: AC-141 to AC-191, AC-194 to AC-198, AC-511 and AC-512, D-74 to D-84. Migrations: `0005` (time zone) and `0010` (memory).
+Numbers: AC-141 to AC-191, AC-194 to AC-198, AC-511, AC-512 and AC-534 to AC-541, D-74 to D-84, D-93. Migrations: `0005` (time zone) and `0010` (memory).
 API contract: "Study and memory" in `api-contract.md`. Work items: `MEM-01` to `MEM-06` in `backlog.md`.
 
 Paths: `BE/` = `backend/src/`, `CTX/` = `backend/src/contexts/`, `WEB/` = `frontend/apps/web/src/`.
@@ -181,17 +181,19 @@ These are the intervals of the old levels, so converted words keep their level. 
 - The same review id counts once, however many times it arrives, even at the same moment. The answer says `DUPLICATE` and returns the current state.
 - A review that no longer applies (the word was deleted or is no longer visible) returns `SKIPPED`. It does not block the other reviews in the request.
 - Each request carries the device clock (`sentAt`). The server corrects `reviewedAt` by the difference, so a wrong device clock does not break the schedule. Times after the server clock are set to the server clock.
+- For the schedule there is no age limit: a review that waited a month on a device still updates the memory state. Only a time before the account was created is set to the account's creation time, because it can only come from a wrong clock.
+- For streak, daily goal, heatmap, minutes, XP and the leaderboard there is a limit, see "XP and activity".
 - Reviews of one learner are applied one request at a time, with the existing advisory lock.
 
 ### Two devices
 
-Reviews are applied in the order they **happened**. When a review arrives late, the backend takes the state saved before the first later review, applies the late one, then replays the later ones with the library. The final state is the same as if everything had arrived in order.
+Reviews are applied in the order they **happened**: by corrected `reviewedAt`, to the millisecond, then by review id in lower case, compared as text. The same order decides which review is "the latest". Arrival time never decides, so any order of arrival gives the same state. When a review arrives late, the backend takes the state saved before the first later review, applies the late one, then replays the later ones with the library. The final state is the same as if everything had arrived in order.
 
-A late review from before a reset is logged but does not change the state.
+A late review from the time of a reset or before (`reviewedAt` ≤ `resetAt`) is logged but does not change the state. The same holds for a review at or before the last review time of a state converted from the old progress, because no earlier state exists to replay from.
 
 ### Undo and reset
 
-- The learner can undo the latest review of a word within 24 hours. The state returns to what it was before. The log row stays and is marked `UNDONE`.
+- The learner can undo the latest review of a word within 24 hours after the server first received it (`receivedAt`). Sending it again does not start the 24 hours again. The state returns to what it was before. The log row stays and is marked `UNDONE`.
 - In a session, undo returns the learner to the step just answered: a flashcard or an introduction with the answer already shown, or the last exercise, empty. Earlier correct exercises of the word are kept. Hints already used still count, because the learner has seen them.
 - The next answer after an undo is a new review with a new id.
 - A review the app has never tried to send can be undone by dropping it from the waiting list. Once a send was tried, even if it seemed to fail, the server may have it. The app then keeps the review, and sends the review, the undo, and any later review of that word in that order.
@@ -201,6 +203,16 @@ A late review from before a reset is logged but does not change the state.
 ### XP and activity
 
 A word gives 1 XP and 1 minute, at most once per learner's day. Undoing keeps the XP, and grading the word again that day gives no more. Reset gives none.
+
+**Late reviews (`D-93`).** A review counts as activity only if the server receives it at most 72 hours after its corrected `reviewedAt`. It then belongs to the learner's day and the leaderboard week in which it happened, not to the day it arrived. An older one updates the schedule, the log and "often missed", but creates no activity: no XP, minutes, streak or heatmap.
+
+**Streak with a late day.** The streak is the number of active days in the unbroken run of active or frozen days that ends with the last active day. When a counted review adds an active day before the last one:
+
+- The run is calculated again from the days. The new streak is never lower than the one stored.
+- If that day had used a streak freeze, the freeze is returned, up to the maximum of 5, and the day is no longer frozen. A late day earns no other freeze.
+- The last active day never moves back.
+
+`LearningProfile.recordActivity` cannot do this today: it takes the distance between days without its sign, so yesterday's activity after today's would add 1 to the streak and move the last active day back, again and again.
 
 ### Often missed (BUG-05)
 
@@ -314,11 +326,16 @@ There is no review history, so the exact FSRS state cannot be known. The library
 - AC-162: When the same review is sent 5 times, one after another or at the same moment, then there is one log row, one state change and at most 1 XP. This closes BUG-16.
 - AC-194: When one request holds the same review id twice, once in upper case and once in lower case, then the answer is 400 and nothing is written. When an id is sent again in another case, then it is a `DUPLICATE`.
 - AC-163: When 5 different reviews of one word arrive at the same moment, then there are 5 log rows and the state equals applying them in `reviewedAt` order.
+- AC-534: When two different reviews of one word have the same `reviewedAt` to the millisecond, then the one with the smaller id is applied first, whichever arrives first. Undo accepts only the other one.
 - AC-164: When reviews from two devices arrive in any order, then the final state equals the state when they arrive in order. Test with at least 100 random orders.
 - AC-165: When one of 20 reviews is for a deleted word, then that one is `SKIPPED` and the other 19 are recorded.
 - AC-166: When the device clock is 3 hours fast or slow, then `reviewedAt` differs from the real time by less than 5 seconds plus network time.
 - AC-167: When the latest review is undone, then state, level, daily counts and "often missed" equal those before it. Undoing it again changes nothing and still answers 200.
-- AC-168: When undoing a review that is not the latest for that word, or is older than 24 hours, then the answer is 409 and nothing changes.
+- AC-168: When undoing a review that is not the latest for that word, or was first received more than 24 hours ago, then the answer is 409 and nothing changes.
+- AC-535: When a review waited offline for 3 days and is undone 1 hour after it arrived, then the undo works. When it was first received 25 hours ago and is sent again, then undoing it answers 409.
+- AC-536: When a review arrives with a `reviewedAt` of 40 days ago, then the state equals the library's result for that time, the log has it, and there is no activity, XP, minute, streak or heatmap change.
+- AC-537: When a review is received exactly 72 hours after `reviewedAt`, then it counts as activity on the day it happened; 1 millisecond later it does not. A wrong device clock does not change this, because the corrected time is used.
+- AC-538: When `reviewedAt` is before the account was created, then the time of creation is used. When it is at or before a reset, or at or before the last review of a converted state, then it is logged and the state does not change.
 - AC-169: When undoing or sending with another person's review id, then nothing of theirs changes or is revealed.
 - AC-170: When a word is reset, then it is new again, its log rows remain, and it can be learned like a new word.
 - AC-171: When a word is reviewed three times in one day, then it gives 1 XP and 1 minute.
@@ -328,6 +345,9 @@ There is no review history, so the exact FSRS state cannot be known. The library
 ### Time zone (MEM-04)
 
 - AC-173: When a learner in `Asia/Ho_Chi_Minh` studies at 23:59 and 00:01, then the two belong to different days in streak, goal, heatmap and daily limits, whatever the server's time zone is. Run the test with the server in UTC and in another zone.
+- AC-539: When a learner with a streak of 10 has no freeze, misses yesterday, studies today, and yesterday's reviews then arrive from another device, then the streak is 12, today stays the last active day, and more reviews today do not raise it.
+- AC-540: When the missed day had used a freeze and its reviews arrive late, then the day is active, the freeze is returned (at most 5) and the streak rises by 1. Sending more reviews of that day changes nothing.
+- AC-541: When late activity arrives for a day that is already active, then streak and freezes do not change.
 - AC-511: When a learner in another time zone studies at a moment that is Monday for them and Sunday on the server, then their activity and heatmap show Monday, and the XP counts in the server's last week on the leaderboard.
 - AC-174: When the time zone changes, then past activity stays on its day, due times do not change, and today's count of new words is kept if the local date is the same.
 - AC-175: When the day has 23 or 25 hours (`America/New_York`, 2026-03-08 and 2026-11-01) or starts at 01:00 (`Africa/Cairo`, 2026-04-24), then the day's limits are right, with no missing or double day.
@@ -361,7 +381,7 @@ There is no review history, so the exact FSRS state cannot be known. The library
 ## How QA checks the algorithm (MEM-06)
 
 1. Write a separate script that calls `ts-fsrs` directly with the configuration above. Do not import Lumen's scheduler class.
-2. Send the same histories through the API and compare every step (AC-141). `reviewedAt` lets a test simulate months without waiting.
+2. Send the same histories through the API and compare every step (AC-141). For state and schedule, an old `reviewedAt` lets a test simulate months without waiting; first set the test account's creation date far enough back in the test database. Streak, XP and heatmap over many days or on past dates (AC-173, AC-175) need a fake clock inside the backend's own tests. The real API has no switch for this.
 3. Simulate 180 days for three learners: always correct, 85% correct, and one who stops for 60 days. Report reviews per day, the largest day, and the share of words remembered.
 4. Run AC-173 to AC-175 with the server in at least two time zones.
 5. Convert a copy of a database with every row of the conversion table, go back, and compare.

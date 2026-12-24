@@ -738,7 +738,7 @@ An empty list is 200 with `items: []`; the UI explains it from `summary`.
 | --- | --- | --- | --- |
 | `id` | uuid | Yes | Created by the client. Sending it again is safe |
 | `wordId` | uuid | Yes | |
-| `reviewedAt` | ISO datetime | Yes | Device clock when graded |
+| `reviewedAt` | ISO datetime | Yes | Device clock when graded. Any age is accepted for the schedule; only reviews received within 72 hours count for XP, streak and heatmap, on the day they happened. No error is returned for older ones |
 | `kind` | `INTRO`, `EXERCISE`, `SELF_RATING` | Yes | |
 | `answer` | `KNOWN`, `LEARN` | With `INTRO` | |
 | `result` | `PASSED`, `FAILED` | With `EXERCISE` | |
@@ -759,7 +759,7 @@ A field that does not belong to the `kind` answers 400. The client never sends a
 
 `memory` is the state after the request, or `null` when the word is not available. `nextIntervals` has the same shape as in the queue and is calculated for that state at the server's current time; it is `null` when `memory` is `null`. The interval recorded later can differ a little, because time has passed; show `memory.intervalDays` for what was recorded.
 
-Review ids are compared without regard to case.
+Review ids are compared without regard to case. Reviews of a word are applied by corrected `reviewedAt`, then by id, whatever order they arrive in.
 
 **Errors**
 
@@ -776,7 +776,7 @@ On a network error, 401 or 5xx, the client keeps the results and sends them agai
 | HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
 | 404 | `VOCAB_REVIEW_NOT_FOUND` | No such review for the caller | Message |
-| 409 | `VOCAB_REVIEW_NOT_UNDOABLE` | Not the latest review of the word, or older than 24 hours | Message, hide the button |
+| 409 | `VOCAB_REVIEW_NOT_UNDOABLE` | Not the latest review of the word, or first received more than 24 hours ago | Message, hide the button |
 
 ## POST /api/vocabulary/study/words/:wordId/reset
 
@@ -869,3 +869,4 @@ The full contract is in `spec-experience.md`, "API contract", and is binding: st
 | 2026-12-24 | Admin contract added by reference to `spec-admin.md`; the three word write APIs are removed; rejected text is hidden from learners | ADM-BE-01, ADM-BE-02 | BE, FE, DATA, QA |
 | 2026-12-24 | Learner experience contract added by reference to `spec-experience.md`; daily goal limited to 5 to 180 minutes; session id in access tokens | `EXP-*` | BE, FE, QA |
 | 2026-12-24 | Activity `date` is the learner's day and `count` is different words; the leaderboard week stays on the server's day | Specs disagreed (`D-62`, `D-79`, AC-171) | BE (MEM-02, MEM-04), FE, QA |
+| 2026-12-24 | Order of reviews with equal times; undo counts 24 hours from first receipt; reviews older than 72 hours update the schedule but give no XP, streak or heatmap | QA questions in `test-plan-memory.md`, `D-93` | BE (MEM-02, MEM-04), FE, QA |

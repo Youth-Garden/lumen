@@ -216,6 +216,13 @@ Full rules: `spec-memory.md`.
 - **Why:** each word now makes several reviews in one session. Counting them all would reward answering wrong and undoing.
 - **To reverse:** change the check in the review command.
 
+### D-93. How old may a review be?
+
+- **Choice:** any age for the schedule. For XP, minutes, streak, heatmap and leaderboard, at most 72 hours between the review and its arrival. Reviews with equal times are ordered by id, and undo counts 24 hours from arrival.
+- **Why:** a review done offline is real and must update the memory state. Without a limit, sending old dates could fill last week's missing days. The app cannot be opened offline (`D-91`), so waiting longer than three days is rare. 72 hours is a BA choice, not measured.
+- **Limits:** someone who calls the API directly can still fill the last three days, or send false reviews dated today. The limit makes cheating smaller, not impossible.
+- **To reverse:** change one constant. Activity already refused is not added later, but the log still has the reviews.
+
 ### D-84. How long is the review log kept?
 
 - **Choice:** until the account is deleted. Undone and reset rows are marked, not removed.
