@@ -405,7 +405,7 @@ Full rules: `spec-memory.md`.
 ### D-50. Which "home page" gets the banner?
 
 - **Choice:** the sign-in page and the language page. No public landing page is made. The overview has no banner.
-- **Why:** the app has no landing page; a visitor who opens `/` is sent to the language page or sign-in, so that is where they first see Lumen. In the overview, a banner would push today's reviews down, against UI-04.
+- **Why:** the app has no landing page; a visitor who opens `/` is sent to the language page or sign-in, so that is where they first see Lumen. In the overview, a banner would push today's reviews down, against UI-11.
 - **To reverse:** if the owner wants a landing page, add a new item on a public route and reuse this banner.
 
 ### D-73. The banner text and the moving Silk background?
@@ -515,7 +515,7 @@ Full rules: `spec-memory.md`.
 ### D-65. Where do these three parts go?
 
 - **Choice:** a separate "Achievements" page at `/achievements`, with three tabs.
-- **Why:** UI-04 is reducing the overview to one main task; adding three blocks there would go against it. A separate page also does not wait for UI-04.
+- **Why:** UI-11 is reducing the overview to one main task; adding three blocks there would go against it. A separate page also does not wait for UI-11.
 - **To reverse:** move each tab into the overview; the hooks and APIs can be reused.
 
 ### D-66. Which badges are shown?

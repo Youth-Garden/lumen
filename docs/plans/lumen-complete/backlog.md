@@ -333,7 +333,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | EXP-10 | End of session: what was done, when words return, what to do next | UI, FE | MEM-05, EXP-05-BE | 404–410 | waiting · FE 2 |
 | EXP-01-BE | Migration `0014`; level, set in use, suggestions, onboarding, order of new words, account language | BE | MEM-02, SEED-05 | 411–420, 422 | waiting · BE 1; `CTX/iam` and `CTX/progress`: BE 2 |
 | EXP-01-FE | Getting started page `/start` | UI, FE | EXP-01-BE, MEM-05, UI-08 | 411–422 | waiting · FE 2 |
-| EXP-05-FE | Upcoming reviews and the main review card in the overview | FE | EXP-05-BE, UI-04 | 423, 426, 427 | waiting · FE 1 |
+| EXP-05-FE | Upcoming reviews and the main review card in the overview | FE | EXP-05-BE, UI-11 | 423, 426, 427 | waiting · FE 1 |
 | EXP-02-BE | Migration `0017`; reminder settings, job, email, unsubscribe (`D-86`) | BE | MEM-02, MEM-04, BUG-06, migration `0014` | 429–439 | waiting · BE 2 |
 | EXP-02-FE | Reminder settings, invitation, unsubscribe page | FE | EXP-02-BE, EXP-10, EXP-11 | 435, 439, 440 | waiting · FE 2 |
 | EXP-03-BE | Migration `0015`; export and account deletion (`D-87`) | BE | MEM-02, RBAC-BE-04, BUG-06 | 441–451, 453, 454 | waiting · BE 2 |
@@ -458,7 +458,9 @@ The owner allows the team to make its own images. Decision: `D-34`.
 
 UI proposes, FE builds. **How to do it, the file list and the detailed AC of each item are in section 4 of `ui-direction.md`.** Decisions: `D-37`, `D-47`, `D-48`.
 
-The table is in working order. One FE developer does them in turn, one commit per item.
+The owner asked for a cleaner dashboard and better icons on 2026-12-24, so UI-11 and UI-12 come right after the status tokens. Their AC are below, not in `ui-direction.md`.
+
+The table is in working order, except that UI-12a and UI-11 come right after UI-02. One FE developer does them in turn, one commit per item.
 
 | Id | Work | Package | Role | Depends on | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -469,9 +471,12 @@ The table is in working order. One FE developer does them in turn, one commit pe
 | UI-02 | Status tokens, separate commit | 3 | FE | UI-01b, before images | waiting |
 | UI-03 | Right/wrong feedback frame | 4 | FE | UI-02 | waiting |
 | UI-09 | Focus, inputs and faint text | 5 | FE | UI-02, UI-08 | waiting |
-| UI-04 | Overview with one main task | 7 | FE | UI-08, UI-09 | waiting |
+| UI-12a | One icon set, drawn behind the wrapper, separate commit | — | UI, FE | UI-10 | waiting |
+| UI-11 | New dashboard, separate commit | — | UI, BA, FE | Direction chosen by BA; UI-02, UI-08, UI-12a | waiting (UI is preparing the directions) |
+| UI-12b | Icon labels and wrong icons across the app | — | FE | UI-12a, UI-11 | waiting |
+| UI-04 | Overview with one main task | 7 | FE | — | replaced by UI-11 |
 | UI-05a | Reduced motion | 8 | FE | UI-02 | waiting |
-| UI-05b | Type scale | 9 | FE | UI-04 | waiting |
+| UI-05b | Type scale | 9 | FE | UI-11 | waiting |
 | UI-06 | Flashcard and topic path | 10 | FE | UI-05b, SEED-05, MEM-05 | waiting |
 | UI-07 | Remaining raw colours | 11 | FE | UI-06 | waiting |
 
@@ -492,6 +497,42 @@ The table is in working order. One FE developer does them in turn, one commit pe
 - When moving with Tab through sign-in, sidebar, overview, folders and a study session, then every stop has a visible focus ring in both modes, at least 3:1.
 - When viewing inputs, checkboxes and switches that are off, then the border or background reaches at least 3:1; placeholder text reaches 4.5:1.
 - When an input has an error, is disabled or has focus, then the three states can be told apart in both modes.
+
+**UI-11. Dashboard**
+
+Everything may change: layout, order of blocks and component structure. The old layout does not have to be kept, as long as the style stays modern. It replaces UI-04 completely (package 7 of `ui-direction.md`). Still valid from the older work: tokens and variants from UI-01 and UI-02, and the menu from UI-08. EXP-05-FE later adds upcoming reviews and "offered today" to it; until then the main task uses the due count of today's API. The achievements stay on their own page (`D-65`).
+
+Today the same fact appears several times: the streak is passed to four cards, today's minutes to four and the due count to two.
+
+- AC-513: When opening the dashboard, then one task, learning or reviewing today, comes first and has the only primary button. At 1440×900 and 375×812 it is fully visible without scrolling. With words due, the button opens the due words; with none, it leads to learning new words.
+- AC-514: When looking at the whole page, then streak, today's minutes, daily goal, due words and learned words each appear as a number once. Chart axes, tooltips and the history of other days do not count.
+- AC-515: When comparing with the block list in the decision, then every block answers one named question of the learner, and the page has no other block. The daily goal can still be changed, and the number of streak freezes and the study history can still be reached.
+- AC-516: When the account is new, then the page invites the learner to the first session and shows no chart or number that is only zero. When nothing is due, or the goal is reached, then the page says so and still offers one next step.
+- AC-517: When loading, then the placeholders have the shape of the final layout and nothing jumps. When one API fails, then only its block shows an error with retry; when all fail, there is one message, not one per block. No error looks like zero.
+- AC-518: When reading the code, then there is no card inside a card, no decorative border or glow, no CSS class overriding a uikit component and no raw colour. Gaps between blocks use one value; text uses at most four sizes.
+- AC-519: When viewing in every theme, both languages, at 375, 768 and 1440 px, then nothing overflows or is cut, also with a streak of 1,000 days and a goal of 180 minutes. Normal text reaches 4.5:1.
+- AC-520: When using only the keyboard or a screen reader, then the order follows what is seen, and each chart has its meaning as text.
+- AC-521: When delivered, then there are before and after images of every state above, in one commit of its own; reverting it brings the old dashboard back. Components no longer used are deleted.
+
+**UI-12a. Icon set**
+
+Changes stay behind the wrapper: `frontend/packages/uikit/src/icons`. The web app and the admin app share it.
+
+- AC-522: When looking at the UI-12a commit, then no file outside `frontend/packages/uikit` changes, and every `<Icons name>` in the web app still draws an icon with the same meaning.
+- AC-523: When placing all icons side by side at 16, 20 and 24 px, then they share one 24×24 frame, one stroke width, one style of line ends and corners, and one rule for when a shape is filled. Exceptions: flags, company logos and the illustrated plants.
+- AC-524: When choosing what to draw, then common icons stay from Lucide, and Lumen's own icons cover learning, reviewing, streak and memory level, on the same frame and stroke.
+- AC-525: When reading `icon-audit.md`, then every name used in the web app is listed with its meaning, where it is used and the verdict keep, redraw or replace with a reason. Icons whose meaning is unclear, or that share a meaning, are named.
+- AC-526: When a name does not exist, then the type check fails. Names used today but found only through the Lucide fallback (`x`, `sliders`, `lightbulb`) are registered, and the fallback that imports the whole library is removed. The size of the web bundle is recorded before and after.
+- AC-527: When QA shows the new icons at 16 px without text to someone who has not seen them, or judges them alone, then learning, reviewing, streak and memory level can be told apart. Icons with meaning reach 3:1 in every theme.
+- AC-528: When checking licences, then every icon is Lucide (ISC), drawn by the team, or from a source whose licence allows this use, and the licence text is kept.
+- AC-529: When delivered, then there are before and after images of the icon sheet and of five main screens; reverting the commit brings the old icons back.
+
+**UI-12b. Labels and wrong icons**
+
+- AC-530: When an icon stands alone in a button or link, then a screen reader reads its name in the chosen language. An icon beside text is hidden from the screen reader. This covers what BUG-10 does not.
+- AC-531: When comparing with `icon-audit.md`, then one meaning uses one icon across the app and one icon has one meaning. A call is changed only when it used the wrong icon.
+- AC-532: When searching the interface code and both dictionaries, then no emoji is used as an icon and no raw SVG icon is outside uikit. Charts and backgrounds may use SVG.
+- AC-533: When searching the registry, then no second name for the same icon and no unused name remains; the names used by the admin app count as used.
 
 **UI-10**
 - When deleting, then the commit has only the 9 files listed in `D-48` and the translation keys that only those files use.
@@ -572,7 +613,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-04 | Learning from a topic page says "Session finished" at once, with no word learned | Major | BE first, then FE | BE: AC-117; FE: AC-118 to AC-120; both: AC-121, in `spec.md` | FIX-FE-03, ENG-BE-02 | BE passed AC-117 (`44a2451`); FE (`ed15d75`): all three buttons on two topics and AC-119 passed in English, light, 1440 px; the quick search part of AC-118 waits for BUG-17; AC-120 not checked |
 | BUG-05 (QA-L04) | "Often missed" lists words never missed; the error rate is guessed from the mastery score | Medium | BE 1 first, then FE | AC-122 to AC-124 | Done in MEM-02 and MEM-05, not separately | waits for MEM-02 |
 | BUG-06 (QA-L06) | Sending the sign-in code fails but is reported as sent | Medium | BE 2 | AC-125 to AC-127 | With ENG-BE-03a | new |
-| BUG-07 (QA-L08) | An account that has not studied still shows "Today's practice is complete" | Minor | FE | AC-128 | With the FE part of BUG-05 | new |
+| BUG-07 (QA-L08) | An account that has not studied still shows "Today's practice is complete" | Minor | FE | AC-128 | With UI-11 | new |
 | BUG-08 (QA-L09) | A topic that does not exist shows an empty page | Medium | FE | AC-129 | With BUG-04, shared `topic-detail-page.tsx` | to be checked (`29d65d8`) |
 | BUG-09 (QA-L10) | The tab title is always English | Minor | FE 2 | AC-130 | Before BRAND-04, shared metadata | new |
 | BUG-10 (QA-L11) | The bell button has no name; word set and topic cards cannot be used with a keyboard | Medium | FE | AC-131, AC-132 | With UI-09 | new |
@@ -676,7 +717,7 @@ FE 2 works in a separate worktree on logic and new pages. FE 1 keeps the shared 
 | 10 | SEED-09 | Data sources page, word detail | SEED-03 done |
 | 11 | EXP-01-FE, EXP-02-FE, EXP-03-FE, EXP-06, EXP-04-FE, EXP-07-FE, EXP-08 | `WEB/features/onboarding`, `WEB/features/settings`, `WEB/features/legal`, `WEB/features/help` | Their APIs exist. The remaining admin screens fill the gaps |
 
-**FE 1 keeps:** UI-10 → BUG-17 → BUG-19 → UI-01b → UI-02 → UI-03 → UI-09 and BUG-10 → UI-04, EXP-05-FE, the FE part of BUG-05 and BUG-07 → UI-05a → UI-05b → UI-06 → UI-07, with BRAND-02 to BRAND-04, IMG-04 and FEAT-08. Own area: `frontend/packages/uikit`, `sidebar.tsx`, `sidebar-nav.tsx`, `header.tsx`, `layout.tsx`, the overview page.
+**FE 1 keeps:** UI-10 → BUG-17 → BUG-19 → UI-01b → UI-02 → UI-12a → UI-11 with BUG-07 → UI-03 → UI-09 and BUG-10 → UI-12b → EXP-05-FE, the FE part of BUG-05 → UI-05a → UI-05b → UI-06 → UI-07, with BRAND-02 to BRAND-04, IMG-04 and FEAT-08. Own area: `frontend/packages/uikit`, `sidebar.tsx`, `sidebar-nav.tsx`, `header.tsx`, `layout.tsx`, the overview page.
 
 Rules for both FE developers:
 

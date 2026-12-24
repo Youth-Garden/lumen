@@ -22,7 +22,7 @@ Learners see where they stand among others, which badges they have, how far the 
 - Hiding oneself from the leaderboard.
 - The date a badge was reached, because the system does not store it.
 - New badges, notifications when a badge is reached.
-- Buying streak freezes (FEAT-06) and the overview page (UI-04).
+- Buying streak freezes (FEAT-06) and the overview page (UI-11).
 
 ## Roles and access
 
