@@ -263,9 +263,9 @@ AC per item:
 | Item | AC |
 | --- | --- |
 | MEM-01 | AC-141 to AC-147 |
-| MEM-02 | AC-148 to AC-172, AC-194, AC-122, AC-123; the backend part of AC-195, AC-197 and AC-198 |
+| MEM-02 | AC-148 to AC-172, AC-194, AC-512, AC-122, AC-123; the backend part of AC-195, AC-197 and AC-198 |
 | MEM-03 | AC-179 to AC-185 |
-| MEM-04 | AC-173 to AC-178 |
+| MEM-04 | AC-173 to AC-178, AC-511 |
 | MEM-05 | AC-186 to AC-191, AC-195 to AC-198, AC-124; screens in `study-ui.md` |
 | MEM-06 | All of the above, following "How QA checks the algorithm" |
 | RBAC-BE-01 to RBAC-FE-01 | AC-200 to AC-246 in `spec-rbac.md` |

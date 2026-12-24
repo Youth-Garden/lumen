@@ -1,7 +1,7 @@
 # Spec: memory algorithm (FSRS)
 
 Author: BA, 2026-12-24. Code read at backend `41218bf`, frontend `ed15d75`.
-Numbers: AC-141 to AC-191 and AC-194 to AC-198, D-74 to D-84. Migrations: `0005` (time zone) and `0010` (memory).
+Numbers: AC-141 to AC-191, AC-194 to AC-198, AC-511 and AC-512, D-74 to D-84. Migrations: `0005` (time zone) and `0010` (memory).
 API contract: "Study and memory" in `api-contract.md`. Work items: `MEM-01` to `MEM-06` in `backlog.md`.
 
 Paths: `BE/` = `backend/src/`, `CTX/` = `backend/src/contexts/`, `WEB/` = `frontend/apps/web/src/`.
@@ -322,11 +322,13 @@ There is no review history, so the exact FSRS state cannot be known. The library
 - AC-169: When undoing or sending with another person's review id, then nothing of theirs changes or is revealed.
 - AC-170: When a word is reset, then it is new again, its log rows remain, and it can be learned like a new word.
 - AC-171: When a word is reviewed three times in one day, then it gives 1 XP and 1 minute.
+- AC-512: When a word is reviewed three times and another once in one day, then the activity list shows one row for that day with `count` 2, 2 XP and 2 minutes.
 - AC-172: When writing fails halfway, then state, log and XP eligibility all stay as before.
 
 ### Time zone (MEM-04)
 
 - AC-173: When a learner in `Asia/Ho_Chi_Minh` studies at 23:59 and 00:01, then the two belong to different days in streak, goal, heatmap and daily limits, whatever the server's time zone is. Run the test with the server in UTC and in another zone.
+- AC-511: When a learner in another time zone studies at a moment that is Monday for them and Sunday on the server, then their activity and heatmap show Monday, and the XP counts in the server's last week on the leaderboard.
 - AC-174: When the time zone changes, then past activity stays on its day, due times do not change, and today's count of new words is kept if the local date is the same.
 - AC-175: When the day has 23 or 25 hours (`America/New_York`, 2026-03-08 and 2026-11-01) or starts at 01:00 (`Africa/Cairo`, 2026-04-24), then the day's limits are right, with no missing or double day.
 - AC-176: When the time zone name is unknown or is an offset such as `+07:00`, then the answer is 400.

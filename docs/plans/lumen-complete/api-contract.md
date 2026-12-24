@@ -566,7 +566,7 @@ Each lesson in `BE/seed/`:
 
 # Achievements (FEAT-04, FEAT-05)
 
-Spec: `spec-progress.md`. "Day" and "week" are cut the same way as in the heatmap; a week starts at 00:00 on Monday.
+Spec: `spec-progress.md`. The leaderboard week starts at 00:00 on Monday by the **server's** day, the same for everyone (`D-62`). Every other "day" here is the **learner's** day, as in the heatmap (`D-79`), from MEM-04 on; until then it is the server's.
 
 ## GET /api/progress/leaderboard
 
@@ -650,9 +650,9 @@ Spec: `spec-progress.md`. "Day" and "week" are cut the same way as in the heatma
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `date` | string | `YYYY-MM-DD`, the server's day. FE formats it directly, without a time zone change |
+| `date` | string | `YYYY-MM-DD`, the learner's day (the server's day until MEM-04). FE formats it directly, without a time zone change |
 | `type` | enum | `flashcard_reviewed` or `dictation_completed` |
-| `count` | integer | Number of card reviews or dictation lessons |
+| `count` | integer | Different words reviewed that day, or dictation lessons that gave XP. It is the number of activity rows: MEM-02 writes one per word per day. Days before MEM-02 keep the number of card reviews. An undone review still counts, like its XP |
 | `xpEarned` | integer | Day total |
 | `durationMinutes` | integer | Day total |
 
@@ -868,3 +868,4 @@ The full contract is in `spec-experience.md`, "API contract", and is binding: st
 | 2026-12-24 | RBAC contract added by reference to `spec-rbac.md`; `role` leaves user data; words need `vocabulary.*` permissions instead of `ADMIN` | RBAC-BE-02 | BE, FE, QA |
 | 2026-12-24 | Admin contract added by reference to `spec-admin.md`; the three word write APIs are removed; rejected text is hidden from learners | ADM-BE-01, ADM-BE-02 | BE, FE, DATA, QA |
 | 2026-12-24 | Learner experience contract added by reference to `spec-experience.md`; daily goal limited to 5 to 180 minutes; session id in access tokens | `EXP-*` | BE, FE, QA |
+| 2026-12-24 | Activity `date` is the learner's day and `count` is different words; the leaderboard week stays on the server's day | Specs disagreed (`D-62`, `D-79`, AC-171) | BE (MEM-02, MEM-04), FE, QA |

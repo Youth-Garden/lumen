@@ -496,8 +496,8 @@ Full rules: `spec-memory.md`.
 
 ### D-62. How is a "week" counted, and what about ties?
 
-- **Choice:** from 00:00 on Monday, by the server's day, as in the overview. Equal XP shares a rank and the next one is skipped (1, 1, 3); the streak does not break ties. People with 0 XP have no rank.
-- **Why:** the streak stored in the DB may be out of date, so ranking by it would be wrong. If the server runs in UTC, the week starts at 7 a.m. on Monday in Vietnam; accepted so that it matches the other numbers.
+- **Choice:** from 00:00 on Monday, by the server's day, the same for everyone. The overview uses the learner's day from MEM-04 on (`D-79`). Equal XP shares a rank and the next one is skipped (1, 1, 3); the streak does not break ties. People with 0 XP have no rank.
+- **Why:** the streak stored in the DB may be out of date, so ranking by it would be wrong. If the server runs in UTC, the week starts at 7 a.m. on Monday in Vietnam; accepted, because everyone shares one ranking.
 - **To reverse:** change the shared date function.
 
 ### D-63. What do others see of me on the leaderboard? (owner must confirm)

@@ -79,8 +79,8 @@ Badges:
 
 Activity:
 
-- AC-100: When reviewing 20 cards in one day, then there is one row with `count` 20 and the right total XP and minutes. Dictation on the same day is a separate row.
-- AC-101: When studying at 00:30, then the row belongs to the new day, the same day as on the heatmap.
+- AC-100: When reviewing 20 different words in one day, then there is one row with `count` 20 (a word reviewed again that day does not add to it, from MEM-02 on) and the right total XP and minutes. Dictation on the same day is a separate row.
+- AC-101: When studying at 00:30 (learner's time from MEM-04 on), then the row belongs to the new day, the same day as on the heatmap.
 - AC-102: When the database has an old activity type that is no longer supported, then the API leaves it out of both the list and the total.
 - AC-103: When paging, then the unit is the grouped row; one day of one type is never split across two pages.
 
@@ -112,7 +112,7 @@ Activity:
 
 - BE: start after ENG-BE-02 is committed, because both change how XP is written and the profile aggregate. Add to `totalXpEarned` exactly where `totalPoints` is added; do not create a second write.
 - BE: badge conditions are in one list in `CTX/progress/domain`; both unlocking and the progress API read from it.
-- BE: queries go through a port and a repository (`D-24`); remove `DataSource` from the handler. The start of the week and of the day use the same date function as the heatmap.
+- BE: queries go through a port and a repository (`D-24`); remove `DataSource` from the handler. Two separate date functions: the leaderboard week uses the server's day (`D-62`); activity rows, streak and heatmap use the learner's day (`D-79`). Until MEM-04 ships both are the server's day; MEM-04 splits them.
 - BE: add an index for the weekly query on `activities.timestamp`; drop the old ranking index if it is no longer used. Delete `UserBadge`, because nothing uses it.
 - FE: put it in `WEB/features/achievements`, with the path `/achievements` added to `RouteEnum`. Change `WEB/services/progress` to the contract: `pagingMapper` for lists, `toI18nString` for badges, and query keys under `progressKeys.all`.
 - FE: remove enum values no longer used. An unknown activity type shows the general name "Hoạt động học tập" and is not turned into another type.
