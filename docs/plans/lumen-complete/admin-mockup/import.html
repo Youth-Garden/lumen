@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import words | Lumen</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="words">
+<div id="app"></div>
+<script src="admin.js"></script>
+<script>
+// ?state=start|checking|ready|errors|badfile|changed|saving|done
+let state = query.get('state') || 'start';
+const pageTitle = () => t('Nhập từ', 'Import words');
+const fail = (text) => `<p class="errs" role="alert">${text}</p>`;
+const drop = () => `<button class="drop" id="pick">${icon('upload')}<b>${t('Chọn file CSV hoặc kéo thả vào đây', 'Choose a CSV file or drop it here')}</b><span class="small sub">${t('Tối đa 5 MB và 5.000 dòng, mã hóa UTF-8', 'Up to 5 MB and 5,000 rows, UTF-8')}</span></button>`;
+const file = () => `<div class="row card" style="padding:10px 10px 10px 18px;margin-bottom:20px"><b style="flex:1;min-width:140px;overflow-wrap:anywhere">december-words.csv</b><button class="btn" id="other">${t('Chọn file khác', 'Choose another file')}</button></div>`;
+const figures = (list) => `<div class="figs num" role="status">${list.map(([number, label]) => `<div><b>${number}</b><span class="small sub">${label}</span></div>`).join('')}</div>`;
+const rows = () => [[14, 'definitionVi', t('Thiếu nghĩa tiếng Việt', 'The Vietnamese meaning is missing')], [27, 'cefrLevel', t('“D1” không phải trình độ. Dùng A1 đến C2.', '“D1” is not a level. Use A1 to C2.')], [31, 'partOfSpeech', t('“nuon” không phải từ loại', '“nuon” is not a part of speech')]];
+function body() {
+  if (state === 'start') return drop() + `<p>${t('Cần có các cột', 'Required columns')}: <span lang="en">term, partOfSpeech, definitionEn, definitionVi</span>.</p><button class="btn" style="margin-top:12px">${icon('download')}${t('Tải file mẫu', 'Download a template')}</button>`;
+  if (state === 'badfile') return fail(t('Không đọc được file này. Lưu lại dưới dạng CSV, mã hóa UTF-8, rồi thử lại.', 'This file could not be read. Save it as CSV in UTF-8 and try again.')) + drop();
+  if (state === 'checking') return file() + `<div role="status"><p>${t('Đang kiểm tra file', 'Checking the file')}</p><div class="sk" style="margin-top:12px;width:60%"></div><div class="sk" style="margin-top:12px;width:40%"></div></div>`;
+  if (state === 'done') return `<div class="state">${icon('check')}<h2 tabindex="-1">${t('Đã thêm 240 từ', '240 words added')}</h2><p>${t('Bỏ qua 12 từ đã có. Nghĩa tiếng Việt đang chờ duyệt.', '12 existing words were skipped. The Vietnamese is waiting for review.')}</p><a class="btn pri" href="review.html">${t('Đi tới duyệt nội dung', 'Go to review')}</a><a class="btn ghost" href="vocabulary.html" style="margin:0">${t('Xem danh sách từ', 'See the words')}</a></div>`;
+  if (state === 'errors') return file() + figures([[3, t('dòng có lỗi', 'rows with errors')], [237, t('từ mới hợp lệ', 'valid new words')]]) + `<p style="margin:16px 0 8px">${t('Chưa có gì được thêm. Sửa các dòng dưới đây trong file rồi chọn lại.', 'Nothing has been added. Fix these rows in the file and choose it again.')}</p><section class="card" aria-label="${t('Lỗi trong file', 'Errors in the file')}"><table><thead><tr><th scope="col">${t('Dòng', 'Row')}</th><th scope="col">${t('Cột', 'Column')}</th><th scope="col">${t('Lỗi', 'Problem')}</th></tr></thead><tbody>${rows().map(([row, column, text]) => `<tr><td class="num">${row}</td><td lang="en" style="white-space:nowrap">${column}</td><td>${text}</td></tr>`).join('')}</tbody></table></section>`;
+  const saving = state === 'saving';
+  return file() + (state === 'changed' ? fail(t('File đã thay đổi sau khi xem trước. Hãy chọn lại file.', 'The file changed after the preview. Choose it again.')) : '') + figures([[240, t('từ mới', 'new words')], [12, t('từ đã có, sẽ bỏ qua', 'existing words, skipped')]]) + `<details style="margin:12px 0 0"><summary style="cursor:pointer;min-height:44px;padding-top:10px">${t('Xem 12 từ sẽ bỏ qua', 'Show the 12 skipped words')}</summary><p class="sub" lang="en">agree, answer, apple, borrow, bridge, chair, clock, cloud, door, early, family, garden</p></details>
+  <section class="sec"><h2 id="from">${t('Nghĩa tiếng Việt từ đâu?', 'Where does the Vietnamese come from?')}</h2><fieldset class="rad" aria-labelledby="from"><label><input type="radio" name="o" checked><span>${t('AI viết', 'AI-written')}<br><span class="small sub">${t('Vào hàng chờ duyệt.', 'Goes to the review queue.')}</span></span></label><label><input type="radio" name="o"><span>${t('Người viết hoặc đã có người kiểm tra', 'Written or checked by a person')}<br><span class="small sub">${t('Không cần duyệt lại.', 'Needs no further review.')}</span></span></label></fieldset></section>
+  <section class="sec"><h2>${t('Thêm vào thư mục', 'Add to a folder')}</h2><div class="g2"><div class="f"><label for="fo">${t('Thư mục (không bắt buộc)', 'Folder (optional)')}</label><select id="fo"><option>${t('Không thêm', 'None')}</option><option>${t('Từ thông dụng', 'Common words')}</option></select></div><div class="f"><label for="to">${t('Chủ đề (không bắt buộc)', 'Topic (optional)')}</label><select id="to" disabled><option>${t('Chọn thư mục trước', 'Choose a folder first')}</option></select></div></div></section>
+  <button class="btn pri" id="add" ${saving || state === 'changed' ? 'disabled' : ''}>${saving ? t('Đang thêm từ', 'Adding the words') : t('Thêm 240 từ', 'Add 240 words')}</button>`;
+}
+function mount(main) {
+  main.innerHTML = `<div class="narrow"><div class="head"><div><h1>${pageTitle()}</h1><p class="sub">${t('Chỉ thêm từ mới. Từ đã có sẽ được giữ nguyên.', 'Only new words are added. Existing words stay as they are.')}</p></div></div>${body()}</div>`;
+  const go = (next) => { state = next; mount(main); };
+  if ($('#pick')) $('#pick').onclick = () => { go('checking'); setTimeout(() => { go('ready'); say(t('240 từ mới, 12 từ sẽ bỏ qua', '240 new words, 12 skipped')); }, 700); };
+  if ($('#other')) $('#other').onclick = () => { go('start'); $('#pick').focus(); }; if ($('#add')) $('#add').onclick = () => { go('done'); $('.state h2').focus(); };
+  if ($('#fo')) $('#fo').onchange = () => { $('#to').disabled = !$('#fo').selectedIndex; $('#to').innerHTML = $('#fo').selectedIndex ? `<option>${t('Không chọn', 'None')}</option><option>${t('Học tập', 'Education')}</option>` : `<option>${t('Chọn thư mục trước', 'Choose a folder first')}</option>`; };
+}
+shell();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Learner pages: UI guide
 
-Author: UI, 2026-12-24. Covers EXP-01 to EXP-08, EXP-10, FEAT-03, FEAT-05 and SEED-09. Behaviour is in `spec-experience.md`, `spec-dictation.md` and `spec-progress.md`, texts in "Interface texts" of `spec-experience.md`; they win if this file differs. Texts that are not there yet are in `ui-texts.md`, waiting for BA.
+Author: UI, 2026-12-24. Covers EXP-01 to EXP-08, EXP-10, FEAT-03, FEAT-05 and SEED-09. Behaviour is in `spec-experience.md`, `spec-dictation.md` and `spec-progress.md`, texts in "Interface texts" of `spec-experience.md`; they win if this file differs. The other texts are in `ui-texts.md`; where a mockup differs, that file wins.
 
 ## 1. Mockups
 
@@ -66,7 +66,7 @@ Build with uikit components and tokens, not by copying the mockup CSS.
 - Reminders save on each change, with a short message. When saving fails, the switch returns and the error stays in the card.
 - Time and weekdays show only while a channel is on.
 - After signing out a device, focus goes to the "Devices" heading.
-- **Delete account:** two dialogs, one after the other. The first lists what is lost and sends the code; the second asks for it. "Delete for good" is enabled at six digits. The texts list a "Cancel" button; the mockup leaves it out, because the frontend rules allow only X and `Escape`.
+- **Delete account:** two dialogs, one after the other. The first lists what is lost and sends the code; the second asks for it. "Delete for good" is enabled at six digits. There is no "Cancel" button (`D-98`, AC-566).
 
 ## 8. Reading pages and unsubscribe
 
@@ -79,3 +79,7 @@ Build with uikit components and tokens, not by copying the mockup CSS.
 ## 9. Report a word
 
 A dialog with six reasons and a note. "Other" changes the label of the note and makes it required. When something fails, the dialog stays open with what was chosen.
+
+## 10. What was checked
+
+Headless Edge at 375, 768 and 1440 px, both languages and themes, every state listed in the files (864 views): no sideways overflow, no text under 12 px, no cut button, no control without a name, no console error, one main button per view, buttons at least 44 px on phones. Not checked: a real phone, a screen reader, an automated accessibility scan.

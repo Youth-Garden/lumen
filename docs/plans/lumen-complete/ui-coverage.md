@@ -8,7 +8,9 @@ Author: UI, 2026-12-24. Every screen FE still has to build in `backlog.md`, and 
 
 Study session (`study-ui.md`), dashboard (`dashboard-ui.md`), step 3 of `/start` (`start-ui.md`), icons (`icon-audit.md`), and in the admin app: words, word editor, review, roles, folders, media, staff (`admin-ui.md`).
 
-## To draw
+## Drawn from this list
+
+All done on 2026-12-24. Guides: `learner-ui.md` and `admin-ui.md`, section 11a.
 
 | Group | Item | Screen | File |
 | ---: | --- | --- | --- |
@@ -22,7 +24,7 @@ Study session (`study-ui.md`), dashboard (`dashboard-ui.md`), step 3 of `/start`
 | 5 | ADM-FE-10 | Dictation lesson editor | `admin-mockup/lesson.html` |
 | 5 | ADM-FE-09 | One learner: account, contact, learning, actions | `admin-mockup/user.html` |
 | 5 | ADM-FE-12 | Banner editor with preview; notification editor and send dialog | `admin-mockup/marketing.html` |
-| 5 | ADM-FE-13 | Overview with numbers; settings | `admin-mockup/overview.html` |
+| 5 | ADM-FE-13 | Overview with numbers; settings | `admin-mockup/overview.html`, `admin-mockup/settings.html` |
 | 5 | ADM-FE-11 | Import: file, preview, confirm | `admin-mockup/import.html` |
 
 ## Reuse, no mockup

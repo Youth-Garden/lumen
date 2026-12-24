@@ -13,6 +13,7 @@ const paths = {
   users: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M19 14a7 7 0 0 1 3 7"/>', shield: '<path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6Z"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1"/>', moon: '<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10Z"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/>', download: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', upload: '<path d="M12 20V9M7 13l5-5 5 5M5 4h14"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', plus: '<path d="M12 5v14M5 12h14"/>', filter: '<path d="M4 5h16l-6 8v6l-4-2v-4Z"/>', more: '<path d="M5 12h.01M12 12h.01M19 12h.01"/>',
   check: '<path d="m5 13 4 4L19 7"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16Z"/>', undo: '<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', left: '<path d="m15 6-6 6 6 6"/>', right: '<path d="m9 6 6 6-6 6"/>', up: '<path d="m6 15 6-6 6 6"/>', down: '<path d="m6 9 6 6 6-6"/>',
@@ -26,24 +27,24 @@ function navigation() {
   const page = document.body.dataset.page;
   const link = (id, iconName, text, href, count) => `<a class="nav" href="${href || '#'}" ${id === page ? 'aria-current="page"' : ''}>${icon(iconName)}<span>${text}</span>${count ? `<span class="c num" aria-label="${count} ${t('chờ duyệt', 'to review')}">${count}</span>` : ''}</a>`;
   return `<div class="brand">${logo}<span>Lumen <small>${t('Quản trị', 'Admin')}</small></span></div>
-  ${link('overview', 'chart', t('Tổng quan', 'Overview'))}
+  ${link('overview', 'chart', t('Tổng quan', 'Overview'), 'overview.html')}
   <h3>${t('Nội dung', 'Content')}</h3>
   ${link('words', 'book', t('Từ vựng', 'Vocabulary'), 'vocabulary.html')}
   ${link('review', 'sparkles', t('Duyệt nội dung', 'Review'), 'review.html', 128)}
   ${link('folders', 'folder', t('Thư mục và chủ đề', 'Folders and topics'), 'folder.html?state=list')}
   ${link('media', 'image', t('Ảnh và âm thanh', 'Images and audio'), 'media.html')}
-  ${link('dictation', 'headphones', t('Bài nghe chép', 'Dictation'))}
+  ${link('dictation', 'headphones', t('Nghe chép', 'Dictation'), 'lesson.html')}
   <h3>${t('Người dùng', 'Users')}</h3>
-  ${link('users', 'users', t('Người học', 'Learners'))}
+  ${link('users', 'users', t('Người học', 'Learners'), 'user.html')}
   <h3>${t('Phân quyền', 'Access')}</h3>
   ${link('roles', 'shield', t('Vai và quyền', 'Roles and permissions'), 'roles.html')}
   ${link('staff', 'users', t('Nhân sự', 'Staff'), 'staff.html')}
   ${link('audit', 'clock', t('Nhật ký thao tác', 'Audit log'))}
   <h3>${t('Tiếp thị', 'Marketing')}</h3>
   ${link('campaigns', 'send', t('Chiến dịch', 'Campaigns'))}
-  ${link('banners', 'flag', t('Banner', 'Banners'))}
-  ${link('notifications', 'bell', t('Thông báo', 'Notifications'))}
-  <div style="height:8px"></div>${link('settings', 'sliders', t('Cài đặt', 'Settings'))}
+  ${link('banners', 'flag', t('Banner', 'Banners'), 'marketing.html?screen=banner')}
+  ${link('notifications', 'bell', t('Thông báo', 'Notifications'), 'marketing.html?screen=broadcast')}
+  <div style="height:8px"></div>${link('settings', 'sliders', t('Cài đặt', 'Settings'), 'settings.html')}
   <div class="end">${link('', 'back', t('Về trang học', 'Back to learning'))}</div>`;
 }
 

@@ -19,6 +19,12 @@ Open the files in `admin-mockup/` directly in a browser. No build or server is n
 | `folder.html` | Folder list, and one folder with topics and words | `state=list\|view\|add` |
 | `media.html` | Images and audio, uploads with one error per file, file details | `state=view\|upload\|detail`, `tab=audio` |
 | `staff.html` | People with roles: assign, remove, lock an account | `state=view\|add\|roles\|lock` |
+| `user.html` | One learner: account, contact, learning, access | `state=contact\|locked\|staff\|nolearning\|learnfail\|loading\|missing`, `open=lock\|revoke\|edit` |
+| `lesson.html` | Dictation lesson: titles, translations, approval | `state=changed\|error\|reviewed\|readonly\|loading` |
+| `marketing.html` | Banner and notification editors with preview | `screen=banner\|broadcast`, `state=draft\|running\|paused\|badpath\|small\|scheduled\|sent`, `open=publish\|send` |
+| `overview.html` | Learner numbers and content to work on | `state=content\|learners\|loading\|error`, `days=7\|30\|90`, `table=1` |
+| `settings.html` | Registration, support email, notice | `state=closed\|bademail\|readonly\|loading`, `open=close` |
+| `import.html` | Import: file, preview, result | `state=start\|checking\|ready\|errors\|badfile\|changed\|saving\|done` |
 
 All pages also take `theme=light|dark` and `lang=vi|en`. The dashed strip at the bottom of the vocabulary page only switches mockup states; it is not part of the product.
 
@@ -234,7 +240,7 @@ Goal: a reviewer works through a long queue without the mouse, and still sees en
 
 ## 10. Folders, media and dictation
 
-Folders and media are drawn in `folder.html` and `media.html`. Dictation has no mockup; it uses the table, forms and dialogs above.
+Folders, media and one dictation lesson are drawn in `folder.html`, `media.html` and `lesson.html`. The lesson list uses the shared table.
 
 - **Folder page:** cover, name and description first, then topics, then the word table. Topics are a list with up and down buttons, the number of words and an action menu. Choosing a topic filters the word table.
 - **Add words:** a dialog with search, results with checkboxes, and a topic field. Words already in the folder are marked and cannot be ticked.
@@ -277,6 +283,37 @@ Folders and media are drawn in `folder.html` and `media.html`. Dictation has no 
 | `IAM_LAST_ADMIN` | At least one active administrator must remain. |
 | `IAM_SELF_ROLE_CHANGE` | You cannot change your own roles. Ask another administrator. |
 | `IAM_PRIVILEGE_EXCEEDED` | You can only grant permissions you have yourself. |
+
+## 11a. Learners, marketing, overview, settings and import
+
+**One learner**
+- One column of sections, no cards. A block the person may not see is absent, without a message (AC-316).
+- "Show contact details" says beforehand that each view is logged. The details replace the masked email in place and hide again on leaving.
+- A staff account has the badge "Staff" and one line on top. Its actions show only to an administrator.
+- The lock dialog is the one from the staff page. Words by memory level are bars of one colour with their numbers; the 30 study days repeat a sentence, so they are hidden from screen readers.
+
+**Dictation lesson**
+- "Approve the lesson" is the main button until something changes. Then only "Save" is offered, because approving must cover the saved text.
+- On phones the English stands above its translation.
+
+**Banner and notification**
+- Form on the left, preview on the right, above 1200 px; below that the preview follows the form. The preview switches language, and for a banner also the screen size. It uses the learner app's own component.
+- In the learner app the banner goes below the steps of "Today" and above the activity calendar, so it never pushes the main task down. Its button is neutral: the page already has a main button.
+- Counters show the length of each text. The audience size stands under the field; 1 to 4 people reads "fewer than 5 people".
+- Sending: the dialog shows the size first, then "Send now" or "Schedule". The button repeats the choice.
+- A sent notification is read only. A scheduled one must be cancelled before editing.
+- The campaign form is the same without preview, with name, dates, audience and goal note.
+
+**Overview**
+- Four charts side by side in two rows, one measure each, all in one colour: the measures have different scales and never share an axis. No legend is needed.
+- Columns start at zero. Moving over or touching a chart shows the day and value; with the keyboard, one Tab stop per chart and the arrow keys. "Show table" gives the same numbers as a table.
+- The previous period is a number, without an arrow or a good or bad colour.
+- A day with 1 to 4 people has a low striped mark and one line that explains it. A day with none has no column.
+- "Content to work on" is a list of links. A number of 0 stays, so nobody wonders whether it is missing.
+
+**Settings:** the switch saves at once; closing registration asks first, opening does not. The two texts have their own save buttons. The notice appears in the learner app as one line above the top bar, in the `info` colour, and has no close button.
+
+**Import:** one page that grows: file, result of the check, two choices, one button that names the number. With errors, the choices and the button are absent. Changing the file starts again. The write is one request, so there is no percentage.
 
 ## 12. uikit components
 
@@ -332,3 +369,5 @@ The mockups ran in headless Edge. The first three pages were checked in ten view
 These worked at 375 px: assign a role, remove a role, lock an account. The permission table had no edit control at 375 px and kept its unsaved changes when widened again.
 
 Not checked: real data and response times, screen readers, a real phone, and an automated accessibility scan. Not drawn: dictation, audit log, learners, marketing, overview, settings and import.
+
+The learner, lesson, marketing, overview, settings and import pages were checked in 588 views: 49 states, three widths, both languages and themes. No sideways overflow, no text under 12 px, no cut button, no console error, one main button per view. On phones buttons are at least 44 px, except chart columns, where the whole chart reacts to touch. Not checked: a real phone, a screen reader, an automated accessibility scan.
