@@ -96,8 +96,8 @@ Bugs in the same flows, found while checking:
 
 ### Deleting a folder (FIX-FE-03)
 
-- AC-14: When the user confirms deleting their own folder, then it leaves the list before the API answers.
-- AC-15: When the delete API fails, then the folder returns to its place, there is exactly one error message, and the console has no `unhandled rejection`.
+- AC-14: When the user confirms deleting their own folder, then Delete waits for the answer and cannot be pressed twice; after success the folder is missing from the list the first time the list shows, without a reload. (Changed on 2026-12-24, `D-90`.)
+- AC-15: When the delete API fails, then the dialog closes, the user stays on the folder page, the folder is still in its place in the list, there is exactly one error message, and the console has no `unhandled rejection`.
 - AC-16: When deletion succeeds, then the overview numbers and the due list are reloaded and no longer count the words of the deleted folder.
 
 ### Retrying on errors (FIX-FE-04)
@@ -208,6 +208,20 @@ Cause: `iam-email.service.ts` sends in the background and returns at once; the e
 
 BUG-16 (reviews at the same moment, repeated submissions): see `spec-memory.md`.
 
+### BUG-17 to BUG-20: browser check of frontend `ed15d75`
+
+- AC-500 (BUG-17): When quick search is opened with Ctrl+K or the search box, the learner waits 5 seconds and then types, then results for the typed text appear, and typing again changes them. Letters typed quickly lead to one request, for the last text. The search box of the word list does the same.
+- AC-501 (BUG-17): When two cards of the same kind follow each other in a session with automatic audio on, then each card plays its own word once. (Found by reading code: `use-study-audio.ts` passes the same delay for both cards; QA has not tried it.)
+- AC-502 (BUG-17): When a hook waits for a delay, then the tests cover a value that changes after the first delay has passed, and a third retry in `useContinuousRetry`. `useTimeout` keeps not restarting when only its callback changes, because the typing exercise relies on that for focus.
+- AC-503 (BUG-17): When running `pnpm test` in `frontend/`, then the tests of every package run, including `packages/hooks`, and a failing one fails the command.
+- AC-504 (BUG-18): When two tabs are open, the access token expires and tab 1 refreshes it, then tab 2 keeps working when used 0, 2 or 12 seconds later, tab 1 stays signed in, and each expiry sends one refresh. Extends AC-459.
+- AC-505 (BUG-18): When signing out in one tab, then the other tab does not sign back in with the old token. When another account signs in, then the other tab never sends the old account's token.
+- AC-506 (BUG-18): When the refresh token is really invalid, then all tabs end at sign-in, with no loop of refresh requests.
+- AC-507 (BUG-19): When the folder page cannot load because of 500, 503 or a lost connection, then the error state with a retry button shows; for 404 the not-found page shows. Retry loads the page once the server answers.
+- AC-508 (BUG-19): When the folder list, the folder choice page, the two dialogs that list folders, the word list or the due list cannot load (403, 5xx or a lost connection), then an error state with a retry button shows, never the empty state. The empty state shows only after a successful answer with no items.
+- AC-509 (BUG-19): When data is already on screen and a reload fails, then the data stays.
+- AC-510 (BUG-20): When searching the web app, then nothing registers a service worker, and `/sw.js` answers 404. The web manifest still works.
+
 ### Editing a word that has sources (SEED-02)
 
 - AC-83: When an `ADMIN` changes the CEFR level, IPA or audio, then the old source of that field is dropped and the sources of other fields stay; the new level has `cefrLevelEstimated` `false`. Sending the old value again changes neither the source nor the estimate label.
@@ -218,7 +232,7 @@ BUG-16 (reviews at the same moment, repeated submissions): see `spec-memory.md`.
 | --- | --- | --- | --- | --- |
 | Profile form | Save is disabled and shows a waiting state | Fields without data are empty, with a hint label | Input errors under the field; API errors reported by `CoreService` | 401 goes to sign-in |
 | Word detail | The pressed button is disabled until there is a result | Without a card id, study buttons are hidden | The old level is restored | 404: message, the detail sheet closes |
-| Delete confirmation | Delete is disabled | Does not apply | The dialog closes, the folder reappears | 403: message, the folder reappears |
+| Delete confirmation | Delete is disabled | Does not apply | The dialog closes, the folder is still there | 403: message, the folder is still there |
 | Folder list | Existing skeleton | Existing empty state | Existing error state with a retry button | Does not apply |
 | Folder page | Existing skeleton | Existing "No words yet" | Existing error state | 404: existing not-found page |
 

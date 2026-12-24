@@ -56,7 +56,7 @@ Lumen is complete when all of the following are true, measured on a clean checko
 | BASE-01 | Set up the local environment and record the baseline | QA | None | No code changes | done (`ca8fa59`) |
 | BASE-02 | Enough migrations to build an empty DB | BE | Local Postgres from BASE-01 | `backend/migrations`, `BE/shared/infrastructure/database`, `backend/package.json` | done (`1d0a064`) |
 | BASE-03 | README, ports and environment variables match the code | BE | BASE-02 | `README.md`, `backend/README.md`, `backend/.env.example`, `frontend/README.md`, `frontend/apps/web/README.md`, `frontend/apps/web/.env.example`, `documents/srs-specification.md`, `backend/Dockerfile`, `backend/package.json`, `validation.schema.ts` | ready · BE 2 |
-| BASE-04 | Clean lint and format | BE, FE | None | BE: `learning-profile.aggregate.ts`, `seed-word-relations.ts`; FE: the 5 files Prettier reports | waiting for QA (BE `bbf2b5c`, FE `5d579bf`) |
+| BASE-04 | Clean lint and format | BE, FE | None | BE: `learning-profile.aggregate.ts`, `seed-word-relations.ts`; FE: the 5 files Prettier reports | done (BE `bbf2b5c`, FE `5d579bf`) |
 
 **BASE-01**
 - When running the README commands exactly on a local machine, then every failing step is recorded with its command and message.
@@ -193,10 +193,10 @@ Full AC in `spec.md`; contract in `api-contract.md`.
 | FIX-BE-02 | Adding cards and editing shared words with the right permission | BE | 20–22, 30, 32, 34–35, 37 | None | `CTX/vocabulary/application/commands`, `CTX/vocabulary/presentation` | done (`d1011b3`) |
 | FIX-BE-03 | Do not expose private folders; cap `limit` | BE | 23–25, 30–31, 33 | FIX-BE-02 | `CTX/vocabulary`, `BE/shared/presentation/dtos` | done (`a488366`) |
 | FIX-BE-04 | `createdBy`, `updatedBy`; remove duplicate paths | BE | 26–29 | FIX-BE-02 | `BE/shared`, `CTX/vocabulary/presentation` | done (`d19f5c4`); AC-28 has only a unit test, QA checks it on the DB when SEED-05 runs |
-| FIX-FE-01 | Saving the profile | FE | 01–07 | FIX-BE-01 to check the whole flow | `WEB/services/auth`, `WEB/features/settings`, `WEB/features/auth/hooks` | waiting for QA (`ec6b473`) |
-| FIX-FE-02 | Reset, mark and refresh when reviewing | FE | 08–13 | None | `WEB/services/study`, `WEB/services/vocabulary`, `WEB/features/study/hooks`, `word-detail-sheet.tsx` | waiting for QA (`3fd9de2`) |
-| FIX-FE-03 | Deleting a folder | FE | 14–16 | FIX-FE-02 (shared cache keys) | `WEB/features/vocabulary` | waiting for QA (`91b2de0`) |
-| FIX-FE-04 | Retry rules; remove unused endpoints | FE | 17–19, 29 | None | `API/`, `WEB/shared/components/providers`, `WEB/shared/constants` | waiting for QA (`336cb12`) |
+| FIX-FE-01 | Saving the profile | FE | 01–07 | FIX-BE-01 to check the whole flow | `WEB/services/auth`, `WEB/features/settings`, `WEB/features/auth/hooks` | waiting for QA (`ec6b473`): AC-01 to AC-07 passed in English, light, 1440 px |
+| FIX-FE-02 | Reset, mark and refresh when reviewing | FE | 08–13 | None | `WEB/services/study`, `WEB/services/vocabulary`, `WEB/features/study/hooks`, `word-detail-sheet.tsx` | waiting for QA (`3fd9de2`): AC-08, AC-10, AC-11 passed in English, light, 1440 px; AC-09, AC-12, AC-13 not checked |
+| FIX-FE-03 | Deleting a folder | FE | 14–16 | FIX-FE-02 (shared cache keys) | `WEB/features/vocabulary` | waiting for QA (`91b2de0`): AC-15, AC-16 passed in English, light, 1440 px; AC-14 reworded (`D-90`) |
+| FIX-FE-04 | Retry rules; remove unused endpoints | FE | 17–19, 29 | None | `API/`, `WEB/shared/components/providers`, `WEB/shared/constants` | waiting for QA (`336cb12`): AC-17 passed in English, light, 1440 px |
 
 ### Learning core fixes
 
@@ -294,7 +294,7 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-BE-08 | Migration `0012`; campaigns, banners, scheduled notifications | BE | ADM-BE-05, ADM-BE-06 | `CTX/marketing`, `CTX/notification` | 327–337 | waiting · BE 2 |
 | ADM-BE-09 | Migration `0013`; settings, learner numbers | BE | MEM-02, RBAC-BE-03 | `CTX/setting`, `CTX/iam`, `CTX/progress` | 338–343 | waiting · BE 2 |
 | ADM-DATA-01 | Seed rules that respect admin edits, reviews and deletions | DATA | ADM-BE-01; done with SEED-05 | `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | 300–302, 192, 193 | waiting |
-| ADM-FE-01 | Move shared frontend code into packages | FE | None; agree a time with FE 1 | `frontend/packages`, `WEB/services/core`, imports in `WEB/` | 250–259, for all of ADM-FE-01 and 02 | ready · FE 2 |
+| ADM-FE-01 | Move shared frontend code into packages | FE | BUG-18; agree a time with FE 1 | `frontend/packages`, `WEB/services/core`, imports in `WEB/` | 250–259, for all of ADM-FE-01 and 02 | waiting · FE 2 |
 | ADM-FE-02 | App shell, sign-in, menu by permission, CI | FE | ADM-FE-01, RBAC-BE-02 | `frontend/apps/admin`, root `package.json`, `ci.yml` | 250–259 | waiting · FE 2 |
 | ADM-FE-03 | Data table, filters, bulk bar, conflict and confirm dialogs | FE | ADM-FE-02, ADM-UI-01 | `ADM/shared` | 260–274 | waiting · FE 2 |
 | ADM-FE-04 | Words and word editor | FE | ADM-FE-03, ADM-BE-01 | `ADM/features/vocabulary` | 275–286 | waiting |
@@ -340,7 +340,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | EXP-03-FE | "Your data"; clearing the device | FE | EXP-03-BE, MEM-05 | 444, 447, 452, 454 | waiting · FE 2 |
 | EXP-06 | Terms and privacy, draft until the owner approves (`D-88`) | BA, FE | EXP-02-BE, EXP-03-BE | 473–476 | waiting |
 | EXP-04-BE | Migration `0016`; session id in the access token, device APIs | BE | RBAC-BE-02 | 455–463 | waiting · BE 2 |
-| EXP-04-FE | Device list; one token refresh across tabs | FE | EXP-04-BE | 456, 458, 459, 461, 463 | waiting · FE 2 |
+| EXP-04-FE | Device list. One refresh across tabs is done earlier, in BUG-18 | FE | EXP-04-BE | 456, 458, 461, 463 | waiting · FE 2 |
 | EXP-07-BE | Migration `0018`; reports of wrong words | BE | MEM-02, RBAC-BE-03; ADM-BE-01 for the admin list | 465–470 | waiting · BE 1 |
 | EXP-07-FE | Report form, admin list, contact link (an email address, not tickets: `D-162`) | FE | EXP-07-BE, ADM-FE-04; ADM-BE-09 for the address | 464–472 | waiting · FE 2 |
 | EXP-08 | Help for learners. Guides for admin roles: ADM-DOC-01 | BA, FE | MEM-05 and the items it describes | 477–479 | waiting |
@@ -463,8 +463,8 @@ The table is in working order. One FE developer does them in turn, one commit pe
 | Id | Work | Package | Role | Depends on | Status |
 | --- | --- | --- | --- | --- | --- |
 | UI-01a | Text colour of the primary button, separate commit | 1 | FE | Before images | waiting for QA (`5337930`) |
-| UI-08 | Usable on phones | 6 | FE | UI-01a (shared `sidebar.tsx`) | ready · FE 1 |
-| UI-10 | Delete 9 unused interface files | 11 | FE | None | ready |
+| UI-08 | Usable on phones | 6 | FE | UI-01a (shared `sidebar.tsx`) | waiting for QA (`27abf77`) |
+| UI-10 | Delete 9 unused interface files | 11 | FE | None | in progress |
 | UI-01b | Primary-coloured text on light backgrounds | 2 | FE | UI-01a, UI-10, FIX-FE-02 (shared `word-detail-sheet.tsx`) | waiting |
 | UI-02 | Status tokens, separate commit | 3 | FE | UI-01b, before images | waiting |
 | UI-03 | Right/wrong feedback frame | 4 | FE | UI-02 | waiting |
@@ -569,11 +569,11 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-01 (QA-B02) | Web and API on the same host: the flag cookie `jwta=true` makes every signed-in API answer 401 | Blocker | BE | AC-75 to AC-79 in `spec.md` | GATE-01, BASE-03 | closed (`428856b`, passed by QA) |
 | BUG-02 (QA-N01) | `db:migrate --baseline` reports success but the DB lacks `pg_trgm`, so word search answers 500 | Medium | BE | AC-80, AC-81 in `spec.md` | Before BASE-03 | new |
 | BUG-03 (QA-H06) | Adding or editing a word loses its definitions and examples | Major | BE | AC-82 in `spec.md` | FIX-BE-02 | closed (`9aa892f`, QA passed AC-82) |
-| BUG-04 | Learning from a topic page says "Session finished" at once, with no word learned | Major | BE first, then FE | BE: AC-117; FE: AC-118 to AC-120; both: AC-121, in `spec.md` | FIX-FE-03, ENG-BE-02 | BE passed AC-117 (`44a2451`); FE to be checked (`ed15d75`) |
+| BUG-04 | Learning from a topic page says "Session finished" at once, with no word learned | Major | BE first, then FE | BE: AC-117; FE: AC-118 to AC-120; both: AC-121, in `spec.md` | FIX-FE-03, ENG-BE-02 | BE passed AC-117 (`44a2451`); FE (`ed15d75`): all three buttons on two topics and AC-119 passed in English, light, 1440 px; the quick search part of AC-118 waits for BUG-17; AC-120 not checked |
 | BUG-05 (QA-L04) | "Often missed" lists words never missed; the error rate is guessed from the mastery score | Medium | BE 1 first, then FE | AC-122 to AC-124 | Done in MEM-02 and MEM-05, not separately | waits for MEM-02 |
 | BUG-06 (QA-L06) | Sending the sign-in code fails but is reported as sent | Medium | BE 2 | AC-125 to AC-127 | With ENG-BE-03a | new |
 | BUG-07 (QA-L08) | An account that has not studied still shows "Today's practice is complete" | Minor | FE | AC-128 | With the FE part of BUG-05 | new |
-| BUG-08 (QA-L09) | A topic that does not exist shows an empty page | Medium | FE | AC-129 | With BUG-04, shared `topic-detail-page.tsx` | new |
+| BUG-08 (QA-L09) | A topic that does not exist shows an empty page | Medium | FE | AC-129 | With BUG-04, shared `topic-detail-page.tsx` | to be checked (`29d65d8`) |
 | BUG-09 (QA-L10) | The tab title is always English | Minor | FE 2 | AC-130 | Before BRAND-04, shared metadata | new |
 | BUG-10 (QA-L11) | The bell button has no name; word set and topic cards cannot be used with a keyboard | Medium | FE | AC-131, AC-132 | With UI-09 | new |
 | BUG-11 (QA-L12) | The console logs what is sent to the API, including emails and sign-in codes | Medium | FE 2 | AC-133 | With BUG-12 | new |
@@ -582,6 +582,10 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-14 (QA-N03) | A NUL character in a full name, folder name or word search answers 500 | Minor | BE 1 | AC-139 | With ENG-BE-03b; changes `BE/shared/presentation/pipes`, separate commit | new |
 | BUG-15 (QA-N04) | Deleting a folder while a card is being added makes the add request answer 500 | Minor | BE 1 | AC-140 | With the BE part of FEAT-01 | new |
 | BUG-16 (QA-N05) | 5 reviews of one card at the same moment count only 2 steps | Medium | BE 1 | Check again on `2bdd07e`; repeated sending: AC in `spec-memory.md` | MEM-02 | QA passed simultaneous reviews (`3c0a0cd`: 2, 5 and 10 parallel requests and 4 batches in reverse order); repeated sending (AC-162, AC-163) waits for MEM-02 |
+| BUG-17 (QA-N06) | Quick search finds nothing once the box has been open for about half a second; the word list search too | Major | FE 1, next | AC-500 to AC-503 | Also checks automatic audio in study sessions | new |
+| BUG-18 (QA-N07) | Using a second tab after the token was refreshed signs out both tabs | Major | FE 2, next; FE 1 after BUG-17 if there is no FE 2 | AC-504 to AC-506 | Taken out of EXP-04-FE. Frontend only, no wait for EXP-04-BE. Before ADM-FE-01, which moves the same file | new |
+| BUG-19 (QA-N08) | A server or network failure looks like "Page Not Found" or an empty list | Medium | FE 1, right after BUG-17 | AC-507 to AC-509 | Same files as BUG-17. The folder page part is already in `29d65d8` and only needs checking | new |
+| BUG-20 (QA-N09) | The unused service worker would break `/` and `/login` if turned on | Minor | FE 1 | AC-510 | With BRAND-02, which changes the manifest (`D-91`) | new |
 
 The AC of every BUG are in `spec.md`.
 
@@ -621,7 +625,7 @@ Status is `new`, `being fixed`, `to be checked`, `closed` or `reopened`.
 | QA-L06 a failed email is reported as sent | Medium | BE | BUG-06 | New |
 | QA-L07 weak sign-in code, unlimited attempts | Major | BE | ENG-BE-03a | Not fixed |
 | QA-L08 reports practice without study | Minor | FE | BUG-07 | New |
-| QA-L09 topic does not exist | Medium | FE | BUG-08 | New |
+| QA-L09 topic does not exist | Medium | FE | BUG-08 | To be checked |
 | QA-L10 text always in English | Minor | FE | Tab title: BUG-09. Word set name error: FEAT-01 | New |
 | QA-L11 screen reader and keyboard | Medium | FE | BUG-10 | New |
 | QA-L12 error logs | Medium | FE | BUG-11 | New. Whether `[object Object]` comes from QA's logging tool or the app is unclear; reading the code showed a different, more serious problem |
@@ -660,11 +664,11 @@ FE 2 works in a separate worktree on logic and new pages. FE 1 keeps the shared 
 
 | Order | FE 2 work | Files | Start when |
 | --- | --- | --- | --- |
-| 1 | BUG-12 with EXP-11, BUG-11 | `login-page.tsx`, `proxy.ts`, `API/base-api.service.ts`, `use-session-expired-listener.ts`, `folder-list-page.tsx` | Now. One shared function checks the return address for both |
+| 1 | BUG-18: `core.service.ts`, `auth.store.ts`. Then BUG-12 with EXP-11, BUG-11 | `login-page.tsx`, `proxy.ts`, `API/base-api.service.ts`, `use-session-expired-listener.ts`, `folder-list-page.tsx` | Now. One shared function checks the return address for both |
 | 2 | FEAT-06 | `WEB/features/settings`, `WEB/services/progress` | Now; ENG-BE-02 is committed |
 | 3 | IMG-05 | `folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | Now |
 | 4 | BUG-09 | `WEB/shared/constants/metadata.ts`, `page.tsx` in `WEB/app` | Now |
-| 5 | ADM-FE-01 → ADM-FE-02 → ADM-FE-03 | `frontend/packages`, `frontend/apps/admin` | ADM-FE-01: now, agree a time with FE 1; ADM-FE-02: RBAC-BE-02 done |
+| 5 | ADM-FE-01 → ADM-FE-02 → ADM-FE-03 | `frontend/packages`, `frontend/apps/admin` | ADM-FE-01: after BUG-18, agree a time with FE 1; ADM-FE-02: RBAC-BE-02 done |
 | 6 | MEM-05, then EXP-10 | `WEB/features/study`, `WEB/services/study`, the parts of `WEB/features/vocabulary` that use levels | MEM-02 done; EXP-10: EXP-05-BE done |
 | 7 | The FE part of FEAT-01, then FEAT-07 | Dialogs and hooks in `WEB/features/vocabulary` | The BE part of FEAT-01 done; FEAT-07 follows |
 | 8 | Content screens: ADM-FE-05, then 04, 06, 07, 10 | `frontend/apps/admin` | Their APIs exist |
@@ -672,7 +676,7 @@ FE 2 works in a separate worktree on logic and new pages. FE 1 keeps the shared 
 | 10 | SEED-09 | Data sources page, word detail | SEED-03 done |
 | 11 | EXP-01-FE, EXP-02-FE, EXP-03-FE, EXP-06, EXP-04-FE, EXP-07-FE, EXP-08 | `WEB/features/onboarding`, `WEB/features/settings`, `WEB/features/legal`, `WEB/features/help` | Their APIs exist. The remaining admin screens fill the gaps |
 
-**FE 1 keeps:** UI-08 with BUG-08 → UI-10 → UI-01b → UI-02 → UI-03 → UI-09 and BUG-10 → UI-04, EXP-05-FE, the FE part of BUG-05 and BUG-07 → UI-05a → UI-05b → UI-06 → UI-07, with BRAND-02 to BRAND-04, IMG-04 and FEAT-08. Own area: `frontend/packages/uikit`, `sidebar.tsx`, `sidebar-nav.tsx`, `header.tsx`, `layout.tsx`, the overview page.
+**FE 1 keeps:** UI-10 → BUG-17 → BUG-19 → UI-01b → UI-02 → UI-03 → UI-09 and BUG-10 → UI-04, EXP-05-FE, the FE part of BUG-05 and BUG-07 → UI-05a → UI-05b → UI-06 → UI-07, with BRAND-02 to BRAND-04, IMG-04 and FEAT-08. Own area: `frontend/packages/uikit`, `sidebar.tsx`, `sidebar-nav.tsx`, `header.tsx`, `layout.tsx`, the overview page.
 
 Rules for both FE developers:
 

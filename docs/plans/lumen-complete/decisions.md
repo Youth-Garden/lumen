@@ -550,6 +550,19 @@ Full rules: `spec-memory.md`.
 - **Why:** all the work left for BE 1 is in `vocabulary`, so the two hardly share files. What can still conflict is migration numbers, which are reserved. The UI items follow each other in the same files, so they cannot be split between two FE developers.
 - **To reverse:** give the items back to one person in the same order.
 
+### D-90. When does a deleted folder leave the list? (changes AC-14)
+
+- **Choice:** after the server confirms. The button waits, then the user returns to a list without the folder.
+- **Why:** Delete exists only on the folder page, and the dialog stays open until the answer, so nobody could see the folder leave earlier. For something that cannot be undone, waiting is also more honest. The code stays as it is.
+- **To reverse:** add Delete to the folder list; the early removal is already in `useDeleteFolder`.
+
+### D-91. What happens to the unused service worker? (BUG-20)
+
+- **Choice:** delete `use-pwa.ts`, `app/sw.js/route.ts` and `offline.html`. Keep the manifest.
+- **Why:** nothing registers it, and once registered it breaks `/` and `/login`. The git history shows no call to `usePWA`. If a browser did register it, a 404 at `/sw.js` makes that browser drop it at its next update check.
+- **Limits:** opening the app without a connection is not supported. Study results waiting on the device (MEM-05) do not need it.
+- **To reverse:** revert the commit, and fix the redirects in the cache before registering.
+
 ### D-85. What is a valid word entry? (BUG-13)
 
 - **Choice:** trim both ends, merge several spaces in the middle into one, then check. 1 to 100 characters. Duplicates are checked on the cleaned value.
