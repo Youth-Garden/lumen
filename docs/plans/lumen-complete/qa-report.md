@@ -25,7 +25,11 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | ENG-BE-03a, ENG-BE-03b | BE `60f266d` | Pass |
 | BUG-06 | BE `60f266d` | API passes with a fake email service; sign-in page not tested yet |
 | BUG-13, BUG-15 | BE `60f266d` | Pass |
-| BUG-14 | BE `60f266d` | Fail: `/iam/refresh` and `/iam/logout` still answer 500 |
+| BUG-14 | BE `92a3990` | Pass |
+| RBAC-BE-02 | BE `92a3990` | Pass |
+| BUG-21, backend | BE `92a3990` | Pass with a fake email service; the page language waits for FE |
+| BUG-18 | FE `8eba501` | Pass |
+| BUG-17 | FE `d5e6456` | AC-500 and AC-542 pass in quick search. The word list page has no URL yet, so only its unit tests cover it |
 | FEAT-01, backend | BE `60f266d` | Pass |
 | FEAT-09 | BE `60f266d` | Pass |
 | MEM-01 | BE `b1fdb89` | Pass; AC-147 waits for BASE-03 |
@@ -44,6 +48,8 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | FE `d5e6456` | Lint, tsc, format, build clean. 71 files, 415 tests pass |
 | BE `60f266d` | ESLint fails on one unused import in `email-otp-login.spec.ts`; the rest is clean. 46 suites, 392 tests pass. Integration: 6 suites, 32 tests pass |
 | BE `b1fdb89` | Same ESLint error; the rest is clean. 47 suites, 403 tests pass. Integration: 8 suites, 52 tests pass |
+| BE `92a3990` | tsc, ESLint, build clean. 466 of 467 unit, 71 integration, 27 end-to-end tests pass. Prettier and one email test fail on a Windows checkout only, because Git writes CRLF; both pass on an LF copy |
+| FE `8eba501` | Lint, tsc, format, build clean. 72 files, 420 tests pass |
 
 ## BUG-01: the `jwta` cookie broke sign-in
 
@@ -101,6 +107,22 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 - **MEM-03:** all rows of the conversion table, merged folders, a stop halfway, going back after a review and a reset. One learner with 4,300 words converts; with 4,400 the command stops (BUG-25). Two conversions at once is a known limit (`D-181`).
 - **SEED-12-BE:** the four word APIs return the field; wrong values and an object on the first definition give 400.
 
+## Backend `92a3990`
+
+- **RBAC-BE-02, matrix:** 43 running routes equal the table in the spec. Each was called as 10 kinds of caller, 430 calls; refused writes changed no row. A trailing slash, another letter case, `HEAD`, `OPTIONS` and method override do not reach a protected handler.
+- **RBAC-BE-02, sessions:** taking a role away or giving it back counts on the next request on two devices. Locked and deleted people get 401; a right code on a locked account gives 403. A forged list of permissions in a token has no effect. One extra statement per request.
+- **RBAC-BE-02, declaration removed:** the route answers 403 to an admin, and the kept test turns red when a declaration is removed, doubled or made public.
+- **Migration `0009`:** an empty database, and a copy with 79 people and 111 sessions. The three old admins, one of them deleted, keep the role; nobody else has one. The rollback SQL gives the same admins.
+- **Admin commands, compiled:** eight refused cases write nothing. Capital letters, `--additional`, and locked or deleted admins behave as in the spec. No password is printed. `seed:demo` refuses a remote host and `production`.
+- **BUG-21:** four emails read as HTML and plain text and viewed at 375 and 720 px. An unknown language gives 400. The sender rules were tried in three environments.
+- **BUG-14:** NUL in values, keys and nested values of five sign-in endpoints; none answers 500.
+- **Regression:** sign-in 37 of 37, XP 47 of 47. In the older API checks the only two differences are an accepted one and a check of the removed `role` field.
+
+## Frontend `8eba501`
+
+- **BUG-18:** second tab 0, 2 and 12 seconds later, then a second expiry: one refresh each, both tabs stay signed in. Twelve expiries with both tabs at the same moment: one refresh each. Sign-out, another account, an invalid token and sign-out during a slow refresh all behave as in AC-505 and AC-506. On `d5e6456` one of two runs at 0 seconds sent two refreshes; nobody was signed out.
+- **BUG-18, lost connection:** with the refresh unreachable or answering 503, nobody is signed out (checked on `d5e6456`).
+
 ## Bugs found
 
 | Bug | What happens | Severity | Tested on |
@@ -116,6 +138,9 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | BUG-21 (QA-N10) | The sign-in email shows the code as a broken "Verify Email" link | Medium | BE `60f266d` |
 | QA-N11 (BUG-25) | `memory:convert` stops for a learner with more than about 4,300 words; later learners are not converted | Medium | BE `b1fdb89` |
 | BUG-20 (QA-N09) | If registered, `/sw.js` makes `/` and `/login` fail with `ERR_FAILED`. The app does not register it today | Minor | FE `ed15d75` |
+| QA-N12 | Signing out does not end the session on the server: the web app sends no refresh token, so the old one still gets new tokens | Major | FE `8eba501` |
+| QA-N13 | When the API cannot be reached, "Log out" shows "Network Error" and the person stays signed in | Medium | FE `8eba501` |
+| QA-N14 | JSON with 200,000 nested lists makes two public sign-in endpoints answer 500; the server keeps running | Minor | BE `92a3990` |
 
 For BUG-18 the expired token was simulated by answering 401 to the old access token; the refresh itself used the real server.
 
