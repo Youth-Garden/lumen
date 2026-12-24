@@ -86,6 +86,10 @@ Each feature is checked against every group that applies.
 | SEED-02 | Backlog criteria, AC-83 | Case-only duplicates, four APIs return the same new fields, query count for 500 cards |
 | BUG-06 | AC-125–127 | Email service fails, hangs, key missing in each environment |
 | BUG-07–12 | AC-128–135 | Encoded and mixed-case redirect URLs; console output on failure |
+| BUG-21 | AC-562–565, 568 | Read the HTML and plain text sent to a local fake service, for a new and an existing address, in both languages and without `language`: every link, the subject and the log are searched for the code. Start with `EMAIL_FROM` missing, empty and not an address |
+| BUG-22 | AC-569 | Record every request on every page, signed in and out, with a cleared cache: no Google host outside sign-in. Go from sign-in to another page without a reload and back |
+| BUG-23 | AC-570 | Force a unique, foreign key, length and syntax error with a marked email and name in the values, an error outside the database, a storage error and a health check error. Search the log for the marks. The request id in the log equals the one in `X-Request-Id`; two requests never share one; an id sent by the caller cannot inject lines |
+| BUG-24 | AC-571, 572 | New Google account through the fake service: name of the file, key in the database, no key in any API answer, key in a profile update ignored. Migration `0020` on accounts with their own picture, another person's picture, an outside picture, a similar address and none |
 
 ### Priority 3: new features
 

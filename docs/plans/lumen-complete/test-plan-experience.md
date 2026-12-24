@@ -62,6 +62,7 @@ Every screen is also opened in both themes, both languages, 1440 px and 375 px, 
 - Ten refreshes keep one row (AC-455). Two and five tabs with an expired token: one refresh (AC-459, AC-504).
 - Another person's session id, an unknown id, the current one: 404, 404, 409, nothing changed (AC-457).
 - Sign out all others while a new device signs in, 50 runs: never signed in but unlisted (AC-458).
+- Expired sessions disappear within a day; ones that end in 1 second or later stay. The job runs on two servers at once and during a refresh of the same session, 50 runs (AC-574).
 - Migration `0016` on a copy with live sessions: they refresh, and no old token is left in any column, dump or log (AC-460).
 
 ## EXP-03
@@ -80,6 +81,9 @@ This item removes data for good, so it runs only on databases made for the test.
 | Same email signs in again; another person signs in on the device | Empty account; no trace, including waiting reviews and local storage (AC-451, AC-452) |
 | Add a table with `userId` in the clone | The coverage test fails (AC-453) |
 
+| Close each dialog with X, `Escape` and a click outside, also with a code typed in and while a request is running (AC-566) | Nothing deleted, focus back on "Delete account"; X has a name; the code field has focus when the second dialog opens; there is no Cancel button (`D-98`) |
+| Replace, remove and delete with a stored picture; an address typed by hand that points to another person's stored picture; storage failing three times; the save itself failing (AC-573) | Only the file of the saved key is deleted, after the change is saved. The account change stays when storage fails, and the log has only the key |
+
 ## EXP-07
 
 - Report from word details and in a session: same word, same result, focus returns (AC-464).
@@ -93,7 +97,12 @@ This item removes data for good, so it runs only on databases made for the test.
 - Both legal pages and `/help` open signed out, on a new device, with printing and with a link to a section (AC-473, AC-478).
 - Each help section is followed step by step in both languages (AC-477).
 
-## Interface texts (AC-561)
+- Before the listed items are finished, `/privacy` and `/terms` answer 404 in both languages and no link, menu, email or sign-in text leads to them. The line under the sign-in button appears only when both exist (AC-575).
+- When the pages are about to appear, QA repeats the comparison at that commit, searches for blanks in capitals and checks that "Draft" shows (AC-576).
+
+## Interface texts (AC-561, AC-567)
+
+- `vi.json`, emails and notifications are searched for "đóng băng" and "khiên": none is left for a streak freeze, which is always "lượt giữ chuỗi" (AC-567).
 
 - A script reads the tables under "Interface texts" in `spec-experience.md` and compares each text with both dictionaries, the email templates and the notifications. Missing, extra and different texts are listed.
 - Every text with a number is rendered in both languages with 0, 1, 2 and 1,000, and read.
