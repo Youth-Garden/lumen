@@ -1,0 +1,2997 @@
+{
+  "source": "Lumen, AI-drawn illustration",
+  "topicNote": "Split topics such as \"describing-2\" reuse the image of the base slug.",
+  "topics": [
+    {
+      "slug": "family",
+      "name": {
+        "en": "Family & Relationships",
+        "vi": "Gia đình & Quan hệ"
+      },
+      "wordCount": 37
+    },
+    {
+      "slug": "jobs",
+      "name": {
+        "en": "Jobs & People at Work",
+        "vi": "Nghề nghiệp & Người đi làm"
+      },
+      "wordCount": 244
+    },
+    {
+      "slug": "people",
+      "name": {
+        "en": "People & Roles",
+        "vi": "Con người & Vai trò"
+      },
+      "wordCount": 83
+    },
+    {
+      "slug": "health",
+      "name": {
+        "en": "Health & Medicine",
+        "vi": "Sức khỏe & Y tế"
+      },
+      "wordCount": 95
+    },
+    {
+      "slug": "body",
+      "name": {
+        "en": "Body & Physical Actions",
+        "vi": "Cơ thể & Hoạt động cơ thể"
+      },
+      "wordCount": 86
+    },
+    {
+      "slug": "food",
+      "name": {
+        "en": "Food & Drink",
+        "vi": "Đồ ăn & Thức uống"
+      },
+      "wordCount": 102
+    },
+    {
+      "slug": "nature",
+      "name": {
+        "en": "Nature, Animals & Plants",
+        "vi": "Thiên nhiên, Động vật & Thực vật"
+      },
+      "wordCount": 112
+    },
+    {
+      "slug": "weather",
+      "name": {
+        "en": "Weather & Environment",
+        "vi": "Thời tiết & Môi trường"
+      },
+      "wordCount": 41
+    },
+    {
+      "slug": "time",
+      "name": {
+        "en": "Time, Dates & Events",
+        "vi": "Thời gian & Sự kiện"
+      },
+      "wordCount": 112
+    },
+    {
+      "slug": "numbers",
+      "name": {
+        "en": "Numbers & Measurement",
+        "vi": "Con số & Đo lường"
+      },
+      "wordCount": 129
+    },
+    {
+      "slug": "education",
+      "name": {
+        "en": "Education & Learning",
+        "vi": "Giáo dục & Học tập"
+      },
+      "wordCount": 66
+    },
+    {
+      "slug": "technology",
+      "name": {
+        "en": "Technology & Devices",
+        "vi": "Công nghệ & Thiết bị"
+      },
+      "wordCount": 89
+    },
+    {
+      "slug": "science",
+      "name": {
+        "en": "Science & Research",
+        "vi": "Khoa học & Nghiên cứu"
+      },
+      "wordCount": 142
+    },
+    {
+      "slug": "law",
+      "name": {
+        "en": "Law, Government & Society",
+        "vi": "Pháp luật, Chính quyền & Xã hội"
+      },
+      "wordCount": 219
+    },
+    {
+      "slug": "money",
+      "name": {
+        "en": "Money & Finance",
+        "vi": "Tiền bạc & Tài chính"
+      },
+      "wordCount": 232
+    },
+    {
+      "slug": "business",
+      "name": {
+        "en": "Business & Work",
+        "vi": "Kinh doanh & Công việc"
+      },
+      "wordCount": 86
+    },
+    {
+      "slug": "travel",
+      "name": {
+        "en": "Travel & Transport",
+        "vi": "Du lịch & Giao thông"
+      },
+      "wordCount": 109
+    },
+    {
+      "slug": "clothes",
+      "name": {
+        "en": "Clothes & Appearance",
+        "vi": "Quần áo & Diện mạo"
+      },
+      "wordCount": 50
+    },
+    {
+      "slug": "home",
+      "name": {
+        "en": "Home & Everyday Objects",
+        "vi": "Nhà cửa & Đồ dùng"
+      },
+      "wordCount": 130
+    },
+    {
+      "slug": "places",
+      "name": {
+        "en": "Places & Locations",
+        "vi": "Địa điểm & Vị trí"
+      },
+      "wordCount": 99
+    },
+    {
+      "slug": "arts",
+      "name": {
+        "en": "Arts, Sport & Entertainment",
+        "vi": "Nghệ thuật, Thể thao & Giải trí"
+      },
+      "wordCount": 125
+    },
+    {
+      "slug": "objects",
+      "name": {
+        "en": "Things & Products",
+        "vi": "Đồ vật & Sản phẩm"
+      },
+      "wordCount": 127
+    },
+    {
+      "slug": "feelings",
+      "name": {
+        "en": "Feelings & Attitudes",
+        "vi": "Cảm xúc & Thái độ"
+      },
+      "wordCount": 107
+    },
+    {
+      "slug": "communication",
+      "name": {
+        "en": "Communication & Language",
+        "vi": "Giao tiếp & Ngôn ngữ"
+      },
+      "wordCount": 439
+    },
+    {
+      "slug": "thinking",
+      "name": {
+        "en": "Thinking & Ideas",
+        "vi": "Suy nghĩ & Ý tưởng"
+      },
+      "wordCount": 327
+    },
+    {
+      "slug": "movement",
+      "name": {
+        "en": "Movement & Handling",
+        "vi": "Di chuyển & Thao tác"
+      },
+      "wordCount": 169
+    },
+    {
+      "slug": "change",
+      "name": {
+        "en": "Change & Creation",
+        "vi": "Thay đổi & Sáng tạo"
+      },
+      "wordCount": 191
+    },
+    {
+      "slug": "social-actions",
+      "name": {
+        "en": "Social Actions & Cooperation",
+        "vi": "Hành động xã hội & Hợp tác"
+      },
+      "wordCount": 105
+    },
+    {
+      "slug": "actions",
+      "name": {
+        "en": "Activities & Actions",
+        "vi": "Hoạt động & Hành động"
+      },
+      "wordCount": 212
+    },
+    {
+      "slug": "qualities",
+      "name": {
+        "en": "Qualities & Abstract Ideas",
+        "vi": "Tính chất & Khái niệm"
+      },
+      "wordCount": 277
+    },
+    {
+      "slug": "states",
+      "name": {
+        "en": "States & Relationships",
+        "vi": "Trạng thái & Mối liên hệ"
+      },
+      "wordCount": 63
+    },
+    {
+      "slug": "describing",
+      "name": {
+        "en": "Describing People & Things",
+        "vi": "Miêu tả người & Sự vật"
+      },
+      "wordCount": 806
+    },
+    {
+      "slug": "adverbs",
+      "name": {
+        "en": "How, When & How Much",
+        "vi": "Cách thức, Thời điểm & Mức độ"
+      },
+      "wordCount": 332
+    },
+    {
+      "slug": "common",
+      "name": {
+        "en": "Common Words",
+        "vi": "Từ thông dụng"
+      },
+      "wordCount": 39
+    },
+    {
+      "slug": "grammar",
+      "name": {
+        "en": "Grammar Words",
+        "vi": "Từ ngữ pháp"
+      },
+      "wordCount": 111
+    }
+  ],
+  "words": [
+    {
+      "term": "apple",
+      "topic": "food",
+      "senseRef": "oewn-apple__1.13.00..",
+      "definition": {
+        "en": "fruit with red or yellow or green skin and sweet to tart crisp whitish flesh",
+        "vi": "quả táo"
+      }
+    },
+    {
+      "term": "banana",
+      "topic": "food",
+      "senseRef": "oewn-banana__1.13.00..",
+      "definition": {
+        "en": "elongated crescent-shaped yellow fruit with soft sweet flesh",
+        "vi": "quả chuối"
+      }
+    },
+    {
+      "term": "orange",
+      "topic": "food",
+      "senseRef": "oewn-orange__1.13.00..",
+      "definition": {
+        "en": "round yellow to orange fruit of any of several citrus trees",
+        "vi": "quả cam"
+      }
+    },
+    {
+      "term": "potato",
+      "topic": "food",
+      "senseRef": "oewn-potato__1.13.00..",
+      "definition": {
+        "en": "an edible tuber native to South America; a staple food of Ireland",
+        "vi": "khoai tây"
+      }
+    },
+    {
+      "term": "tomato",
+      "topic": "food",
+      "senseRef": "oewn-tomato__1.13.00..",
+      "definition": {
+        "en": "mildly acid red or yellow pulpy fruit eaten as a vegetable",
+        "vi": "quả cà chua"
+      }
+    },
+    {
+      "term": "vegetable",
+      "topic": "food",
+      "senseRef": "oewn-vegetable__1.13.00..",
+      "definition": {
+        "en": "edible seeds or roots or stems or leaves or bulbs or tubers or nonsweet fruits of any of numerous herbaceous plant",
+        "vi": "rau, rau củ"
+      }
+    },
+    {
+      "term": "bread",
+      "topic": "food",
+      "senseRef": "oewn-bread__1.13.00..",
+      "definition": {
+        "en": "food made from dough of flour or meal and usually raised with yeast or baking powder and then baked",
+        "vi": "bánh mì"
+      }
+    },
+    {
+      "term": "cheese",
+      "topic": "food",
+      "senseRef": "oewn-cheese__1.13.00..",
+      "definition": {
+        "en": "a solid food prepared from the pressed curd of milk",
+        "vi": "phô mai"
+      }
+    },
+    {
+      "term": "cake",
+      "topic": "food",
+      "senseRef": "oewn-cake__1.13.00..",
+      "definition": {
+        "en": "food made from or based on a mixture of flour, sugar, eggs, and fat, typically cooked in an oven",
+        "vi": "bánh ngọt"
+      }
+    },
+    {
+      "term": "egg",
+      "topic": "food",
+      "senseRef": "oewn-egg__1.13.00..",
+      "definition": {
+        "en": "oval reproductive body of a fowl (especially a hen) used as food",
+        "vi": "quả trứng"
+      }
+    },
+    {
+      "term": "milk",
+      "topic": "food",
+      "senseRef": "oewn-milk__1.08.00..",
+      "definition": {
+        "en": "produced by mammary glands of female mammals for feeding their young",
+        "vi": "sữa"
+      }
+    },
+    {
+      "term": "coffee",
+      "topic": "food",
+      "senseRef": "oewn-coffee__1.13.00..",
+      "definition": {
+        "en": "a beverage consisting of an infusion of ground coffee beans",
+        "vi": "cà phê"
+      }
+    },
+    {
+      "term": "tea",
+      "topic": "food",
+      "senseRef": "oewn-tea__1.13.00..",
+      "definition": {
+        "en": "a beverage made by steeping tea leaves in water",
+        "vi": "trà, chè"
+      }
+    },
+    {
+      "term": "juice",
+      "topic": "food",
+      "senseRef": "oewn-juice__1.13.00..",
+      "definition": {
+        "en": "the liquid part that can be extracted from plant or animal tissue by squeezing or cooking",
+        "vi": "nước ép"
+      }
+    },
+    {
+      "term": "sandwich",
+      "topic": "food",
+      "senseRef": "oewn-sandwich__1.13.00..",
+      "definition": {
+        "en": "two (or more) slices of bread with a filling between them",
+        "vi": "bánh mì kẹp"
+      }
+    },
+    {
+      "term": "pizza",
+      "topic": "food",
+      "senseRef": "oewn-pizza__1.13.00..",
+      "definition": {
+        "en": "Italian open pie made of thin bread dough spread with a spiced mixture of e.g. tomato sauce and cheese",
+        "vi": "bánh pizza"
+      }
+    },
+    {
+      "term": "hamburger",
+      "topic": "food",
+      "senseRef": "oewn-hamburger__1.13.01..",
+      "definition": {
+        "en": "a sandwich consisting of a fried cake of minced beef served on a bun, often with other ingredients",
+        "vi": "bánh hăm-bơ-gơ"
+      }
+    },
+    {
+      "term": "ice cream",
+      "topic": "food",
+      "senseRef": "oewn-ice_cream__1.13.00..",
+      "definition": {
+        "en": "frozen dessert containing cream and sugar and flavoring",
+        "vi": "kem"
+      }
+    },
+    {
+      "term": "soup",
+      "topic": "food",
+      "senseRef": "oewn-soup__1.13.00..",
+      "definition": {
+        "en": "liquid food especially of meat or fish or vegetable stock often containing pieces of solid food",
+        "vi": "súp, canh"
+      }
+    },
+    {
+      "term": "salad",
+      "topic": "food",
+      "senseRef": "oewn-salad__1.13.00..",
+      "definition": {
+        "en": "food mixtures either arranged on a plate or tossed and served with a moist dressing; usually consisting of or including greens",
+        "vi": "món rau trộn, sa lát"
+      }
+    },
+    {
+      "term": "rice",
+      "topic": "food",
+      "senseRef": "oewn-rice__1.13.00..",
+      "definition": {
+        "en": "grains used as food either unpolished or more often polished",
+        "vi": "gạo, cơm"
+      }
+    },
+    {
+      "term": "corn",
+      "topic": "food",
+      "senseRef": "oewn-corn__1.20.00..",
+      "definition": {
+        "en": "tall annual cereal grass bearing kernels on large ears: widely cultivated in America in many varieties; the principal cereal in Mexico and Central and South America since pre-Columbian times",
+        "vi": "cây ngô"
+      }
+    },
+    {
+      "term": "wheat",
+      "topic": "food",
+      "senseRef": "oewn-wheat__1.20.00..",
+      "definition": {
+        "en": "annual or biennial grass having erect flower spikes and light brown grains",
+        "vi": "lúa mì"
+      }
+    },
+    {
+      "term": "cookie",
+      "topic": "food",
+      "senseRef": "oewn-cookie__1.13.00..",
+      "definition": {
+        "en": "any of various small flat sweet cakes",
+        "vi": "bánh quy"
+      }
+    },
+    {
+      "term": "chocolate",
+      "topic": "food",
+      "senseRef": "oewn-chocolate__1.13.00..",
+      "definition": {
+        "en": "a food made from roasted ground cacao beans",
+        "vi": "sô-cô-la"
+      }
+    },
+    {
+      "term": "candy",
+      "topic": "food",
+      "senseRef": "oewn-candy__1.13.00..",
+      "definition": {
+        "en": "a rich sweet made of flavored sugar and often combined with fruit or nuts",
+        "vi": "kẹo"
+      }
+    },
+    {
+      "term": "pie",
+      "topic": "food",
+      "senseRef": "oewn-pie__1.13.00..",
+      "definition": {
+        "en": "dish baked in pastry-lined pan often with a pastry top",
+        "vi": "bánh nướng có nhân"
+      }
+    },
+    {
+      "term": "butter",
+      "topic": "food",
+      "senseRef": "oewn-butter__1.13.00..",
+      "definition": {
+        "en": "an edible emulsion of fat globules made by churning milk or cream; for cooking and table use",
+        "vi": "bơ"
+      }
+    },
+    {
+      "term": "popcorn",
+      "topic": "food",
+      "senseRef": "oewn-popcorn__1.13.00..",
+      "definition": {
+        "en": "small kernels of corn exploded by heat",
+        "vi": "bỏng ngô, bắp rang"
+      }
+    },
+    {
+      "term": "donut",
+      "topic": "food",
+      "senseRef": "oewn-donut__1.13.00..",
+      "definition": {
+        "en": "a small ring-shaped friedcake",
+        "vi": "bánh rán vòng"
+      }
+    },
+    {
+      "term": "pasta",
+      "topic": "food",
+      "senseRef": "oewn-pasta__1.13.00..",
+      "definition": {
+        "en": "shaped and dried dough made from flour and water and sometimes egg",
+        "vi": "mì Ý (các loại)"
+      }
+    },
+    {
+      "term": "pepper",
+      "topic": "food",
+      "senseRef": "oewn-pepper__1.13.01..",
+      "definition": {
+        "en": "pungent seasoning from the berry of the common pepper plant of East India; use whole or ground",
+        "vi": "hạt tiêu"
+      }
+    },
+    {
+      "term": "salt",
+      "topic": "food",
+      "senseRef": "oewn-salt__1.13.00..",
+      "definition": {
+        "en": "white crystalline form of especially sodium chloride used to season and preserve food",
+        "vi": "muối"
+      }
+    },
+    {
+      "term": "sugar",
+      "topic": "food",
+      "senseRef": "oewn-sugar__1.13.00..",
+      "definition": {
+        "en": "a white crystalline carbohydrate used as a sweetener and preservative",
+        "vi": "đường"
+      }
+    },
+    {
+      "term": "bottle",
+      "topic": "home",
+      "senseRef": "oewn-bottle__1.06.00..",
+      "definition": {
+        "en": "a glass or plastic vessel used for storing drinks or other liquids; typically cylindrical without handles and with a narrow neck that can be plugged or capped",
+        "vi": "chai, lọ"
+      }
+    },
+    {
+      "term": "cup",
+      "topic": "home",
+      "senseRef": "oewn-cup__1.06.00..",
+      "definition": {
+        "en": "a small open container usually used for drinking; usually has a handle",
+        "vi": "tách, cốc"
+      }
+    },
+    {
+      "term": "bowl",
+      "topic": "home",
+      "senseRef": "oewn-bowl__1.06.01..",
+      "definition": {
+        "en": "a round vessel that is open at the top; used chiefly for holding grains or liquids",
+        "vi": "cái bát, tô"
+      }
+    },
+    {
+      "term": "plate",
+      "topic": "home",
+      "senseRef": "lumen:plate:1",
+      "definition": {
+        "en": "a flat round dish for food",
+        "vi": "đĩa"
+      }
+    },
+    {
+      "term": "knife",
+      "topic": "home",
+      "senseRef": "oewn-knife__1.06.00..",
+      "definition": {
+        "en": "edge tool used as a cutting instrument; has a pointed blade with a sharp edge and a handle",
+        "vi": "con dao"
+      }
+    },
+    {
+      "term": "fork",
+      "topic": "home",
+      "senseRef": "oewn-fork__1.06.00..",
+      "definition": {
+        "en": "a utensil with two or more prongs, used for serving or eating food",
+        "vi": "cái nĩa"
+      }
+    },
+    {
+      "term": "tray",
+      "topic": "home",
+      "senseRef": "oewn-tray__1.06.00..",
+      "definition": {
+        "en": "an open receptacle for holding or displaying or serving articles or food",
+        "vi": "khay, mâm"
+      }
+    },
+    {
+      "term": "pan",
+      "topic": "home",
+      "senseRef": "oewn-pan__1.06.01..",
+      "definition": {
+        "en": "cooking utensil consisting of a wide metal vessel",
+        "vi": "chảo, xoong"
+      }
+    },
+    {
+      "term": "pot",
+      "topic": "home",
+      "senseRef": "oewn-pot__1.06.00..",
+      "definition": {
+        "en": "metal or earthenware cooking vessel that is usually round and deep; often has a handle and lid",
+        "vi": "nồi"
+      }
+    },
+    {
+      "term": "cat",
+      "topic": "nature",
+      "senseRef": "oewn-cat__1.05.00..",
+      "definition": {
+        "en": "feline mammal usually having thick soft fur and no ability to roar",
+        "vi": "con mèo"
+      }
+    },
+    {
+      "term": "dog",
+      "topic": "nature",
+      "senseRef": "oewn-dog__1.05.00..",
+      "definition": {
+        "en": "a member of the genus Canis (probably descended from the common wolf) that has been domesticated by man since prehistoric times; occurs in many breeds",
+        "vi": "con chó"
+      }
+    },
+    {
+      "term": "bird",
+      "topic": "nature",
+      "senseRef": "oewn-bird__1.05.00..",
+      "definition": {
+        "en": "warm-blooded egg-laying vertebrates characterized by feathers and forelimbs modified as wings",
+        "vi": "con chim"
+      }
+    },
+    {
+      "term": "fish",
+      "topic": "nature",
+      "senseRef": "oewn-fish__1.05.00..",
+      "definition": {
+        "en": "any of various mostly cold-blooded aquatic vertebrates usually having scales and breathing through gills",
+        "vi": "con cá"
+      }
+    },
+    {
+      "term": "horse",
+      "topic": "nature",
+      "senseRef": "oewn-horse__1.05.00..",
+      "definition": {
+        "en": "solid-hoofed herbivorous quadruped domesticated since prehistoric times",
+        "vi": "con ngựa"
+      }
+    },
+    {
+      "term": "cow",
+      "topic": "nature",
+      "senseRef": "oewn-cow__1.05.01..",
+      "definition": {
+        "en": "female of domestic cattle:",
+        "vi": "con bò cái"
+      }
+    },
+    {
+      "term": "pig",
+      "topic": "nature",
+      "senseRef": "oewn-pig__1.05.00..",
+      "definition": {
+        "en": "domestic swine",
+        "vi": "con lợn, heo"
+      }
+    },
+    {
+      "term": "sheep",
+      "topic": "nature",
+      "senseRef": "oewn-sheep__1.05.00..",
+      "definition": {
+        "en": "woolly usually horned ruminant mammal related to the goat",
+        "vi": "con cừu"
+      }
+    },
+    {
+      "term": "goat",
+      "topic": "nature",
+      "senseRef": "oewn-goat__1.05.00..",
+      "definition": {
+        "en": "any of numerous agile ruminants related to sheep but having a beard and straight horns",
+        "vi": "con dê"
+      }
+    },
+    {
+      "term": "chicken",
+      "topic": "nature",
+      "senseRef": "oewn-chicken__1.05.01..",
+      "definition": {
+        "en": "a domestic fowl bred for flesh or eggs; believed to have been developed from the red jungle fowl",
+        "vi": "con gà"
+      }
+    },
+    {
+      "term": "duck",
+      "topic": "nature",
+      "senseRef": "oewn-duck__1.05.00..",
+      "definition": {
+        "en": "small wild or domesticated web-footed broad-billed swimming bird usually having a depressed body and short legs",
+        "vi": "con vịt"
+      }
+    },
+    {
+      "term": "lion",
+      "topic": "nature",
+      "senseRef": "oewn-lion__1.05.00..",
+      "definition": {
+        "en": "large gregarious predatory feline of Africa and India having a tawny coat with a shaggy mane in the male",
+        "vi": "sư tử"
+      }
+    },
+    {
+      "term": "monkey",
+      "topic": "nature",
+      "senseRef": "oewn-monkey__1.05.00..",
+      "definition": {
+        "en": "any of various long-tailed primates (excluding the prosimians)",
+        "vi": "con khỉ"
+      }
+    },
+    {
+      "term": "elephant",
+      "topic": "nature",
+      "senseRef": "oewn-elephant__1.05.00..",
+      "definition": {
+        "en": "five-toed pachyderm",
+        "vi": "con voi"
+      }
+    },
+    {
+      "term": "bear",
+      "topic": "nature",
+      "senseRef": "oewn-bear__1.05.00..",
+      "definition": {
+        "en": "massive plantigrade carnivorous or omnivorous mammals with long shaggy coats and strong claws",
+        "vi": "con gấu"
+      }
+    },
+    {
+      "term": "snake",
+      "topic": "nature",
+      "senseRef": "oewn-snake__1.05.00..",
+      "definition": {
+        "en": "limbless scaly elongate reptile; some are venomous",
+        "vi": "con rắn"
+      }
+    },
+    {
+      "term": "frog",
+      "topic": "nature",
+      "senseRef": "oewn-frog__1.05.00..",
+      "definition": {
+        "en": "any of various tailless stout-bodied amphibians with long hind limbs for leaping; semiaquatic and terrestrial species",
+        "vi": "con ếch"
+      }
+    },
+    {
+      "term": "mouse",
+      "topic": "nature",
+      "senseRef": "oewn-mouse__1.05.00..",
+      "definition": {
+        "en": "any of numerous small rodents typically resembling diminutive rats having pointed snouts and small ears on elongated bodies with slender usually hairless tails",
+        "vi": "con chuột"
+      }
+    },
+    {
+      "term": "bat",
+      "topic": "nature",
+      "senseRef": "oewn-bat__1.05.00..",
+      "definition": {
+        "en": "nocturnal mouselike mammal with forelimbs modified to form membranous wings and anatomical adaptations for echolocation by which they navigate",
+        "vi": "con dơi"
+      }
+    },
+    {
+      "term": "bee",
+      "topic": "nature",
+      "senseRef": "oewn-bee__1.05.00..",
+      "definition": {
+        "en": "any of numerous hairy-bodied insects including social and solitary species",
+        "vi": "con ong"
+      }
+    },
+    {
+      "term": "ant",
+      "topic": "nature",
+      "senseRef": "oewn-ant__1.05.00..",
+      "definition": {
+        "en": "social insect living in organized colonies; characteristically the males and fertile queen have wings during breeding season; wingless sterile females are the workers",
+        "vi": "con kiến"
+      }
+    },
+    {
+      "term": "butterfly",
+      "topic": "nature",
+      "senseRef": "oewn-butterfly__1.05.00..",
+      "definition": {
+        "en": "diurnal insect typically having a slender body with knobbed antennae and broad colorful wings",
+        "vi": "con bướm"
+      }
+    },
+    {
+      "term": "shark",
+      "topic": "nature",
+      "senseRef": "oewn-shark__1.05.00..",
+      "definition": {
+        "en": "any of numerous elongate mostly marine carnivorous fishes with heterocercal caudal fins and tough skin covered with small toothlike scales",
+        "vi": "cá mập"
+      }
+    },
+    {
+      "term": "whale",
+      "topic": "nature",
+      "senseRef": "oewn-whale__1.05.00..",
+      "definition": {
+        "en": "any of the larger cetacean mammals having a streamlined body and breathing through a blowhole on the head",
+        "vi": "cá voi"
+      }
+    },
+    {
+      "term": "penguin",
+      "topic": "nature",
+      "senseRef": "oewn-penguin__1.05.00..",
+      "definition": {
+        "en": "short-legged flightless birds of cold southern especially Antarctic regions having webbed feet and wings modified as flippers",
+        "vi": "chim cánh cụt"
+      }
+    },
+    {
+      "term": "dinosaur",
+      "topic": "nature",
+      "senseRef": "oewn-dinosaur__1.05.00..",
+      "definition": {
+        "en": "any of numerous extinct terrestrial reptiles of the Mesozoic era",
+        "vi": "khủng long"
+      }
+    },
+    {
+      "term": "mosquito",
+      "topic": "nature",
+      "senseRef": "oewn-mosquito__1.05.00..",
+      "definition": {
+        "en": "two-winged insect whose female has a long proboscis to pierce the skin and suck the blood of humans and animals",
+        "vi": "con muỗi"
+      }
+    },
+    {
+      "term": "insect",
+      "topic": "nature",
+      "senseRef": "oewn-insect__1.05.00..",
+      "definition": {
+        "en": "small air-breathing arthropod",
+        "vi": "côn trùng"
+      }
+    },
+    {
+      "term": "tree",
+      "topic": "nature",
+      "senseRef": "oewn-tree__1.20.00..",
+      "definition": {
+        "en": "a tall perennial woody plant having a main trunk and branches forming a distinct elevated crown; includes both gymnosperms and angiosperms",
+        "vi": "cây (thân gỗ)"
+      }
+    },
+    {
+      "term": "flower",
+      "topic": "nature",
+      "senseRef": "oewn-flower__1.20.00..",
+      "definition": {
+        "en": "a plant cultivated for its blooms or blossoms",
+        "vi": "hoa, bông hoa"
+      }
+    },
+    {
+      "term": "leaf",
+      "topic": "nature",
+      "senseRef": "oewn-leaf__1.20.00..",
+      "definition": {
+        "en": "the main organ of photosynthesis and transpiration in higher plants",
+        "vi": "lá cây"
+      }
+    },
+    {
+      "term": "grass",
+      "topic": "nature",
+      "senseRef": "oewn-grass__1.20.00..",
+      "definition": {
+        "en": "narrow-leaved green herbage: grown as lawns; used as pasture for grazing animals; cut and dried as hay",
+        "vi": "cỏ"
+      }
+    },
+    {
+      "term": "rose",
+      "topic": "nature",
+      "senseRef": "oewn-rose__1.20.00..",
+      "definition": {
+        "en": "any of many shrubs of the genus Rosa that bear roses",
+        "vi": "hoa hồng"
+      }
+    },
+    {
+      "term": "branch",
+      "topic": "nature",
+      "senseRef": "oewn-branch__1.20.00..",
+      "definition": {
+        "en": "a division of a stem, or secondary stem arising from the main stem of a plant",
+        "vi": "cành cây"
+      }
+    },
+    {
+      "term": "fruit",
+      "topic": "food",
+      "senseRef": "oewn-fruit__1.20.00..",
+      "definition": {
+        "en": "the ripened reproductive body of a seed plant",
+        "vi": "trái cây, quả"
+      }
+    },
+    {
+      "term": "seed",
+      "topic": "nature",
+      "senseRef": "oewn-seed__1.20.02..",
+      "definition": {
+        "en": "a mature fertilized plant ovule consisting of an embryo and its food source and having a protective coat or testa",
+        "vi": "hạt giống, hạt"
+      }
+    },
+    {
+      "term": "forest",
+      "topic": "nature",
+      "senseRef": "oewn-forest__1.14.00..",
+      "definition": {
+        "en": "the trees and other plants in a large densely wooded area",
+        "vi": "rừng"
+      }
+    },
+    {
+      "term": "mountain",
+      "topic": "nature",
+      "senseRef": "oewn-mountain__1.17.00..",
+      "definition": {
+        "en": "a land mass that projects well above its surroundings; higher than a hill",
+        "vi": "núi, ngọn núi"
+      }
+    },
+    {
+      "term": "island",
+      "topic": "nature",
+      "senseRef": "oewn-island__1.17.00..",
+      "definition": {
+        "en": "a land mass (smaller than a continent) that is surrounded by water",
+        "vi": "hòn đảo"
+      }
+    },
+    {
+      "term": "beach",
+      "topic": "nature",
+      "senseRef": "oewn-beach__1.17.00..",
+      "definition": {
+        "en": "an area of sand sloping down to the water of a sea or lake",
+        "vi": "bãi biển"
+      }
+    },
+    {
+      "term": "river",
+      "topic": "nature",
+      "senseRef": "oewn-river__1.17.00..",
+      "definition": {
+        "en": "a large natural stream of water (larger than a creek)",
+        "vi": "sông, dòng sông"
+      }
+    },
+    {
+      "term": "lake",
+      "topic": "nature",
+      "senseRef": "oewn-lake__1.17.00..",
+      "definition": {
+        "en": "a body of (usually fresh) water surrounded by land",
+        "vi": "hồ"
+      }
+    },
+    {
+      "term": "ocean",
+      "topic": "nature",
+      "senseRef": "oewn-ocean__1.17.00..",
+      "definition": {
+        "en": "a large body of water constituting a principal part of the hydrosphere",
+        "vi": "đại dương"
+      }
+    },
+    {
+      "term": "sea",
+      "topic": "nature",
+      "senseRef": "oewn-sea__1.17.00..",
+      "definition": {
+        "en": "a division of an ocean or a large body of salt water partially enclosed by land",
+        "vi": "biển"
+      }
+    },
+    {
+      "term": "cave",
+      "topic": "nature",
+      "senseRef": "oewn-cave__1.17.00..",
+      "definition": {
+        "en": "a geological formation consisting of an underground enclosure with access from the surface of the ground or from the sea",
+        "vi": "hang, hang động"
+      }
+    },
+    {
+      "term": "desert",
+      "topic": "nature",
+      "senseRef": "oewn-desert__1.15.00..",
+      "definition": {
+        "en": "arid land with little or no vegetation",
+        "vi": "sa mạc"
+      }
+    },
+    {
+      "term": "valley",
+      "topic": "nature",
+      "senseRef": "oewn-valley__1.17.00..",
+      "definition": {
+        "en": "a long depression in the surface of the land that usually contains a river",
+        "vi": "thung lũng"
+      }
+    },
+    {
+      "term": "sun",
+      "topic": "nature",
+      "senseRef": "lumen:sun:1",
+      "definition": {
+        "en": "the star that gives the earth light and heat",
+        "vi": "mặt trời"
+      }
+    },
+    {
+      "term": "moon",
+      "topic": "nature",
+      "senseRef": "lumen:moon:1",
+      "definition": {
+        "en": "the round object that moves around the earth",
+        "vi": "mặt trăng"
+      }
+    },
+    {
+      "term": "star",
+      "topic": "nature",
+      "senseRef": "oewn-star__1.17.00..",
+      "definition": {
+        "en": "(astronomy) a celestial body of hot gases that radiates energy derived from thermonuclear reactions in the interior",
+        "vi": "ngôi sao"
+      }
+    },
+    {
+      "term": "cloud",
+      "topic": "nature",
+      "senseRef": "oewn-cloud__1.17.00..",
+      "definition": {
+        "en": "a visible mass of water or ice particles suspended at a considerable altitude",
+        "vi": "đám mây"
+      }
+    },
+    {
+      "term": "rain",
+      "topic": "weather",
+      "senseRef": "oewn-rain__1.19.00..",
+      "definition": {
+        "en": "water falling in drops from vapor condensed in the atmosphere",
+        "vi": "mưa"
+      }
+    },
+    {
+      "term": "snow",
+      "topic": "weather",
+      "senseRef": "oewn-snow__1.19.00..",
+      "definition": {
+        "en": "precipitation falling from clouds in the form of ice crystals",
+        "vi": "tuyết"
+      }
+    },
+    {
+      "term": "wind",
+      "topic": "weather",
+      "senseRef": "oewn-wind__1.19.00..",
+      "definition": {
+        "en": "air moving (sometimes with considerable force) from an area of high pressure to an area of low pressure",
+        "vi": "gió"
+      }
+    },
+    {
+      "term": "ice",
+      "topic": "food",
+      "senseRef": "oewn-ice__1.27.00..",
+      "definition": {
+        "en": "water frozen in the solid state",
+        "vi": "băng, nước đá"
+      }
+    },
+    {
+      "term": "fire",
+      "topic": "science",
+      "senseRef": "oewn-fire__1.22.00..",
+      "definition": {
+        "en": "the process of combustion of inflammable materials producing heat and light and (often) smoke",
+        "vi": "lửa"
+      }
+    },
+    {
+      "term": "planet",
+      "topic": "science",
+      "senseRef": "oewn-planet__1.17.01..",
+      "definition": {
+        "en": "any celestial body (other than comets or satellites) that revolves around a star",
+        "vi": "hành tinh"
+      }
+    },
+    {
+      "term": "car",
+      "topic": "travel",
+      "senseRef": "oewn-car__1.06.00..",
+      "definition": {
+        "en": "a motor vehicle with four wheels; usually propelled by an internal combustion engine",
+        "vi": "ô tô, xe hơi"
+      }
+    },
+    {
+      "term": "bus",
+      "topic": "travel",
+      "senseRef": "oewn-bus__1.06.00..",
+      "definition": {
+        "en": "a vehicle carrying many passengers; used for public transport",
+        "vi": "xe buýt"
+      }
+    },
+    {
+      "term": "train",
+      "topic": "travel",
+      "senseRef": "oewn-train__1.06.00..",
+      "definition": {
+        "en": "public transport provided by a line of railway cars coupled together and drawn by a locomotive",
+        "vi": "xe lửa, tàu hỏa"
+      }
+    },
+    {
+      "term": "truck",
+      "topic": "travel",
+      "senseRef": "oewn-truck__1.06.00..",
+      "definition": {
+        "en": "an automotive vehicle suitable for hauling",
+        "vi": "xe tải"
+      }
+    },
+    {
+      "term": "taxi",
+      "topic": "travel",
+      "senseRef": "oewn-taxi__1.06.00..",
+      "definition": {
+        "en": "a car driven by a person whose job is to take passengers where they want to go in exchange for money",
+        "vi": "xe taxi"
+      }
+    },
+    {
+      "term": "bicycle",
+      "topic": "travel",
+      "senseRef": "oewn-bicycle__1.06.00..",
+      "definition": {
+        "en": "a wheeled vehicle that has two wheels and is moved by foot pedals",
+        "vi": "xe đạp"
+      }
+    },
+    {
+      "term": "motorcycle",
+      "topic": "travel",
+      "senseRef": "oewn-motorcycle__1.06.00..",
+      "definition": {
+        "en": "a motor vehicle with two wheels and a strong frame",
+        "vi": "xe máy, mô tô"
+      }
+    },
+    {
+      "term": "ship",
+      "topic": "travel",
+      "senseRef": "oewn-ship__1.06.00..",
+      "definition": {
+        "en": "a vessel that carries passengers or freight",
+        "vi": "con tàu"
+      }
+    },
+    {
+      "term": "boat",
+      "topic": "travel",
+      "senseRef": "oewn-boat__1.06.00..",
+      "definition": {
+        "en": "a small vessel for travel on water",
+        "vi": "thuyền"
+      }
+    },
+    {
+      "term": "airplane",
+      "topic": "travel",
+      "senseRef": "oewn-airplane__1.06.00..",
+      "definition": {
+        "en": "an aircraft that has a fixed wing and is powered by propellers or jets",
+        "vi": "máy bay"
+      }
+    },
+    {
+      "term": "helicopter",
+      "topic": "travel",
+      "senseRef": "oewn-helicopter__1.06.00..",
+      "definition": {
+        "en": "an aircraft without wings that obtains its lift from the rotation of overhead blades",
+        "vi": "máy bay trực thăng"
+      }
+    },
+    {
+      "term": "rocket",
+      "topic": "travel",
+      "senseRef": "oewn-rocket__1.06.01..",
+      "definition": {
+        "en": "any vehicle self-propelled by a rocket engine",
+        "vi": "tên lửa"
+      }
+    },
+    {
+      "term": "ferry",
+      "topic": "travel",
+      "senseRef": "oewn-ferry__1.06.00..",
+      "definition": {
+        "en": "a boat that transports people or vehicles across a body of water and operates on a regular schedule",
+        "vi": "phà"
+      }
+    },
+    {
+      "term": "bridge",
+      "topic": "places",
+      "senseRef": "oewn-bridge__1.06.00..",
+      "definition": {
+        "en": "a structure that allows people or vehicles to cross an obstacle such as a river or canal or railway etc.",
+        "vi": "cây cầu"
+      }
+    },
+    {
+      "term": "tunnel",
+      "topic": "travel",
+      "senseRef": "oewn-tunnel__1.06.00..",
+      "definition": {
+        "en": "a passageway through or under something, usually underground (especially one for trains or cars)",
+        "vi": "đường hầm"
+      }
+    },
+    {
+      "term": "airport",
+      "topic": "travel",
+      "senseRef": "oewn-airport__1.06.00..",
+      "definition": {
+        "en": "an airfield equipped with control tower and hangars as well as accommodations for passengers and cargo",
+        "vi": "sân bay"
+      }
+    },
+    {
+      "term": "wheel",
+      "topic": "travel",
+      "senseRef": "oewn-wheel__1.06.00..",
+      "definition": {
+        "en": "a simple machine consisting of a circular frame with spokes (or a solid disc) that can rotate on a shaft or axle (as in vehicles or other machines)",
+        "vi": "bánh xe"
+      }
+    },
+    {
+      "term": "tire",
+      "topic": "travel",
+      "senseRef": "oewn-tire__1.06.00..",
+      "definition": {
+        "en": "hoop that covers a wheel",
+        "vi": "lốp xe"
+      }
+    },
+    {
+      "term": "house",
+      "topic": "home",
+      "senseRef": "oewn-house__1.06.00..",
+      "definition": {
+        "en": "a dwelling that serves as living quarters for one or more families",
+        "vi": "ngôi nhà"
+      }
+    },
+    {
+      "term": "apartment",
+      "topic": "home",
+      "senseRef": "oewn-apartment__1.06.00..",
+      "definition": {
+        "en": "a suite of rooms usually on one floor of an apartment house",
+        "vi": "căn hộ"
+      }
+    },
+    {
+      "term": "castle",
+      "topic": "places",
+      "senseRef": "oewn-castle__1.06.00..",
+      "definition": {
+        "en": "a large building formerly occupied by a ruler and fortified against attack",
+        "vi": "lâu đài"
+      }
+    },
+    {
+      "term": "church",
+      "topic": "places",
+      "senseRef": "oewn-church__1.06.00..",
+      "definition": {
+        "en": "a place for public (especially Christian) worship",
+        "vi": "nhà thờ"
+      }
+    },
+    {
+      "term": "hospital",
+      "topic": "health",
+      "senseRef": "oewn-hospital__1.06.00..",
+      "definition": {
+        "en": "a health facility where patients receive treatment",
+        "vi": "bệnh viện"
+      }
+    },
+    {
+      "term": "school",
+      "topic": "education",
+      "senseRef": "oewn-school__1.06.00..",
+      "definition": {
+        "en": "a building where young people receive education",
+        "vi": "trường học"
+      }
+    },
+    {
+      "term": "hotel",
+      "topic": "travel",
+      "senseRef": "oewn-hotel__1.06.00..",
+      "definition": {
+        "en": "a building where travelers can pay for lodging and meals and other services",
+        "vi": "khách sạn"
+      }
+    },
+    {
+      "term": "tower",
+      "topic": "places",
+      "senseRef": "oewn-tower__1.06.00..",
+      "definition": {
+        "en": "a structure taller than its diameter; can stand alone or be attached to a larger building",
+        "vi": "tháp"
+      }
+    },
+    {
+      "term": "farm",
+      "topic": "nature",
+      "senseRef": "oewn-farm__1.06.00..",
+      "definition": {
+        "en": "workplace consisting of farm buildings and cultivated land as a unit",
+        "vi": "trang trại, nông trại"
+      }
+    },
+    {
+      "term": "tent",
+      "topic": "places",
+      "senseRef": "oewn-tent__1.06.00..",
+      "definition": {
+        "en": "a portable shelter (usually of canvas stretched over supporting poles and fastened to the ground with ropes and pegs)",
+        "vi": "cái lều"
+      }
+    },
+    {
+      "term": "garden",
+      "topic": "nature",
+      "senseRef": "oewn-garden__1.06.01..",
+      "definition": {
+        "en": "a yard or lawn adjoining a house",
+        "vi": "khu vườn"
+      }
+    },
+    {
+      "term": "fence",
+      "topic": "home",
+      "senseRef": "oewn-fence__1.06.00..",
+      "definition": {
+        "en": "a barrier that serves to enclose an area",
+        "vi": "hàng rào"
+      }
+    },
+    {
+      "term": "gate",
+      "topic": "places",
+      "senseRef": "oewn-gate__1.06.00..",
+      "definition": {
+        "en": "a movable barrier in a fence or wall",
+        "vi": "cổng"
+      }
+    },
+    {
+      "term": "door",
+      "topic": "home",
+      "senseRef": "oewn-door__1.06.00..",
+      "definition": {
+        "en": "a swinging or sliding barrier that will close the entrance to a room or building or vehicle",
+        "vi": "cánh cửa, cửa"
+      }
+    },
+    {
+      "term": "window",
+      "topic": "home",
+      "senseRef": "oewn-window__1.06.00..",
+      "definition": {
+        "en": "a framework of wood or metal that contains a glass windowpane and is built into a wall or roof to admit light or air",
+        "vi": "cửa sổ"
+      }
+    },
+    {
+      "term": "roof",
+      "topic": "home",
+      "senseRef": "oewn-roof__1.06.00..",
+      "definition": {
+        "en": "a protective covering that covers or forms the top of a building",
+        "vi": "mái nhà"
+      }
+    },
+    {
+      "term": "elevator",
+      "topic": "objects",
+      "senseRef": "oewn-elevator__1.06.00..",
+      "definition": {
+        "en": "lifting device consisting of a platform or cage that is raised and lowered mechanically in a vertical shaft in order to move people from one floor to another in a building",
+        "vi": "thang máy"
+      }
+    },
+    {
+      "term": "escalator",
+      "topic": "travel",
+      "senseRef": "oewn-escalator__1.06.00..",
+      "definition": {
+        "en": "a stairway whose steps move continuously on a circulating belt",
+        "vi": "thang cuốn"
+      }
+    },
+    {
+      "term": "balcony",
+      "topic": "home",
+      "senseRef": "oewn-balcony__1.06.01..",
+      "definition": {
+        "en": "a platform projecting from the wall of a building and surrounded by a balustrade or railing or parapet",
+        "vi": "ban công"
+      }
+    },
+    {
+      "term": "bakery",
+      "topic": "food",
+      "senseRef": "oewn-bakery__1.06.00..",
+      "definition": {
+        "en": "a workplace where baked goods (breads and cakes and pastries) are produced or sold",
+        "vi": "tiệm bánh, lò bánh"
+      }
+    },
+    {
+      "term": "restaurant",
+      "topic": "food",
+      "senseRef": "oewn-restaurant__1.06.00..",
+      "definition": {
+        "en": "a building where people go to eat",
+        "vi": "nhà hàng"
+      }
+    },
+    {
+      "term": "stadium",
+      "topic": "arts",
+      "senseRef": "oewn-stadium__1.06.00..",
+      "definition": {
+        "en": "a large structure for open-air sports or entertainments",
+        "vi": "sân vận động"
+      }
+    },
+    {
+      "term": "chair",
+      "topic": "home",
+      "senseRef": "oewn-chair__1.06.00..",
+      "definition": {
+        "en": "a seat for one person, with a support for the back",
+        "vi": "cái ghế"
+      }
+    },
+    {
+      "term": "table",
+      "topic": "home",
+      "senseRef": "oewn-table__1.06.01..",
+      "definition": {
+        "en": "a piece of furniture having a smooth flat top that is usually supported by one or more vertical legs",
+        "vi": "cái bàn"
+      }
+    },
+    {
+      "term": "desk",
+      "topic": "home",
+      "senseRef": "oewn-desk__1.06.00..",
+      "definition": {
+        "en": "a piece of furniture with a writing surface and usually drawers or other compartments",
+        "vi": "bàn làm việc, bàn học"
+      }
+    },
+    {
+      "term": "bed",
+      "topic": "home",
+      "senseRef": "oewn-bed__1.06.00..",
+      "definition": {
+        "en": "a piece of furniture that provides a place to sleep",
+        "vi": "giường"
+      }
+    },
+    {
+      "term": "sofa",
+      "topic": "home",
+      "senseRef": "oewn-sofa__1.06.00..",
+      "definition": {
+        "en": "an upholstered seat for more than one person",
+        "vi": "ghế sô pha"
+      }
+    },
+    {
+      "term": "lamp",
+      "topic": "home",
+      "senseRef": "oewn-lamp__1.06.00..",
+      "definition": {
+        "en": "an artificial source of visible illumination",
+        "vi": "đèn"
+      }
+    },
+    {
+      "term": "shelf",
+      "topic": "objects",
+      "senseRef": "oewn-shelf__1.06.00..",
+      "definition": {
+        "en": "a support that consists of a horizontal surface for holding objects",
+        "vi": "kệ, giá"
+      }
+    },
+    {
+      "term": "mirror",
+      "topic": "objects",
+      "senseRef": "oewn-mirror__1.06.00..",
+      "definition": {
+        "en": "polished surface that forms images by reflecting light",
+        "vi": "gương"
+      }
+    },
+    {
+      "term": "clock",
+      "topic": "time",
+      "senseRef": "oewn-clock__1.06.00..",
+      "definition": {
+        "en": "a timepiece that shows the time of day",
+        "vi": "đồng hồ"
+      }
+    },
+    {
+      "term": "pillow",
+      "topic": "home",
+      "senseRef": "oewn-pillow__1.06.00..",
+      "definition": {
+        "en": "a cushion to support the head of a sleeping person",
+        "vi": "cái gối"
+      }
+    },
+    {
+      "term": "blanket",
+      "topic": "home",
+      "senseRef": "oewn-blanket__1.06.00..",
+      "definition": {
+        "en": "bedding that keeps a person warm in bed",
+        "vi": "chăn, mền"
+      }
+    },
+    {
+      "term": "carpet",
+      "topic": "home",
+      "senseRef": "oewn-carpet__1.06.00..",
+      "definition": {
+        "en": "floor covering consisting of a piece of thick heavy fabric (usually with nap or pile)",
+        "vi": "tấm thảm"
+      }
+    },
+    {
+      "term": "curtain",
+      "topic": "home",
+      "senseRef": "oewn-curtain__1.06.00..",
+      "definition": {
+        "en": "hanging cloth used as a blind (especially for a window)",
+        "vi": "rèm, màn"
+      }
+    },
+    {
+      "term": "oven",
+      "topic": "home",
+      "senseRef": "oewn-oven__1.06.00..",
+      "definition": {
+        "en": "kitchen appliance used for baking or roasting",
+        "vi": "lò nướng"
+      }
+    },
+    {
+      "term": "refrigerator",
+      "topic": "home",
+      "senseRef": "oewn-refrigerator__1.06.00..",
+      "definition": {
+        "en": "white goods in which food can be stored at low temperatures",
+        "vi": "tủ lạnh"
+      }
+    },
+    {
+      "term": "sink",
+      "topic": "home",
+      "senseRef": "oewn-sink__1.06.00..",
+      "definition": {
+        "en": "plumbing fixture consisting of a water basin fixed to a wall or floor and having a drainpipe",
+        "vi": "bồn rửa, chậu rửa"
+      }
+    },
+    {
+      "term": "bathroom",
+      "topic": "home",
+      "senseRef": "oewn-bathroom__1.06.00..",
+      "definition": {
+        "en": "a room (as in a residence) containing a bathtub or shower and usually a washbasin and toilet",
+        "vi": "phòng tắm"
+      }
+    },
+    {
+      "term": "kitchen",
+      "topic": "home",
+      "senseRef": "oewn-kitchen__1.06.00..",
+      "definition": {
+        "en": "a room equipped for preparing meals",
+        "vi": "nhà bếp"
+      }
+    },
+    {
+      "term": "bedroom",
+      "topic": "home",
+      "senseRef": "oewn-bedroom__1.06.00..",
+      "definition": {
+        "en": "a room used primarily for sleeping",
+        "vi": "phòng ngủ"
+      }
+    },
+    {
+      "term": "vase",
+      "topic": "home",
+      "senseRef": "oewn-vase__1.06.00..",
+      "definition": {
+        "en": "an open jar of glass or porcelain used as an ornament or to hold flowers",
+        "vi": "lọ hoa, bình hoa"
+      }
+    },
+    {
+      "term": "basket",
+      "topic": "home",
+      "senseRef": "oewn-basket__1.06.00..",
+      "definition": {
+        "en": "a container that is usually woven and has handles",
+        "vi": "giỏ, rổ"
+      }
+    },
+    {
+      "term": "bucket",
+      "topic": "home",
+      "senseRef": "oewn-bucket__1.06.00..",
+      "definition": {
+        "en": "a roughly cylindrical vessel that is open at the top",
+        "vi": "cái xô, thùng"
+      }
+    },
+    {
+      "term": "box",
+      "topic": "home",
+      "senseRef": "oewn-box__1.06.00..",
+      "definition": {
+        "en": "a (usually rectangular) container; may have a lid",
+        "vi": "hộp, thùng"
+      }
+    },
+    {
+      "term": "bag",
+      "topic": "home",
+      "senseRef": "oewn-bag__1.06.00..",
+      "definition": {
+        "en": "a flexible container with a single opening",
+        "vi": "túi, bao"
+      }
+    },
+    {
+      "term": "suitcase",
+      "topic": "travel",
+      "senseRef": "oewn-suitcase__1.06.00..",
+      "definition": {
+        "en": "a portable rectangular container for carrying clothes",
+        "vi": "va li"
+      }
+    },
+    {
+      "term": "backpack",
+      "topic": "education",
+      "senseRef": "oewn-backpack__1.06.00..",
+      "definition": {
+        "en": "a bag carried by a strap on your back or shoulder",
+        "vi": "ba lô"
+      }
+    },
+    {
+      "term": "umbrella",
+      "topic": "home",
+      "senseRef": "oewn-umbrella__1.06.00..",
+      "definition": {
+        "en": "a lightweight handheld collapsible canopy",
+        "vi": "cái ô, cái dù"
+      }
+    },
+    {
+      "term": "key",
+      "topic": "objects",
+      "senseRef": "oewn-key__1.06.00..",
+      "definition": {
+        "en": "metal device shaped in such a way that when it is inserted into the appropriate lock the lock's mechanism can be rotated",
+        "vi": "chìa khóa"
+      }
+    },
+    {
+      "term": "lock",
+      "topic": "home",
+      "senseRef": "oewn-lock__1.06.00..",
+      "definition": {
+        "en": "a fastener fitted to a door or drawer to keep it firmly closed",
+        "vi": "ổ khóa"
+      }
+    },
+    {
+      "term": "broom",
+      "topic": "home",
+      "senseRef": "oewn-broom__1.06.00..",
+      "definition": {
+        "en": "a cleaning implement for sweeping; bundle of straws or twigs attached to a long handle",
+        "vi": "cái chổi"
+      }
+    },
+    {
+      "term": "towel",
+      "topic": "clothes",
+      "senseRef": "oewn-towel__1.06.00..",
+      "definition": {
+        "en": "a rectangular piece of absorbent cloth (or paper) for drying or wiping",
+        "vi": "khăn lau, khăn tắm"
+      }
+    },
+    {
+      "term": "soap",
+      "topic": "home",
+      "senseRef": "oewn-soap__1.06.00..",
+      "definition": {
+        "en": "a cleansing agent made from the salts of vegetable or animal fats",
+        "vi": "xà phòng"
+      }
+    },
+    {
+      "term": "brush",
+      "topic": "home",
+      "senseRef": "oewn-brush__1.06.00..",
+      "definition": {
+        "en": "an implement that has hairs or bristles firmly set into a handle",
+        "vi": "bàn chải, cọ"
+      }
+    },
+    {
+      "term": "comb",
+      "topic": "home",
+      "senseRef": "oewn-comb__1.06.00..",
+      "definition": {
+        "en": "a flat device with narrow pointed teeth on one edge; disentangles or arranges hair",
+        "vi": "cái lược"
+      }
+    },
+    {
+      "term": "scissors",
+      "topic": "home",
+      "senseRef": "oewn-scissors__1.06.00..",
+      "definition": {
+        "en": "an edge tool having two crossed pivoting blades",
+        "vi": "cái kéo"
+      }
+    },
+    {
+      "term": "ladder",
+      "topic": "home",
+      "senseRef": "oewn-ladder__1.06.00..",
+      "definition": {
+        "en": "steps consisting of two parallel members connected by rungs; for climbing up or down",
+        "vi": "cái thang"
+      }
+    },
+    {
+      "term": "rope",
+      "topic": "objects",
+      "senseRef": "oewn-rope__1.06.00..",
+      "definition": {
+        "en": "a strong line",
+        "vi": "dây thừng"
+      }
+    },
+    {
+      "term": "shirt",
+      "topic": "clothes",
+      "senseRef": "oewn-shirt__1.06.00..",
+      "definition": {
+        "en": "a garment worn on the upper half of the body",
+        "vi": "áo sơ mi"
+      }
+    },
+    {
+      "term": "coat",
+      "topic": "clothes",
+      "senseRef": "oewn-coat__1.06.00..",
+      "definition": {
+        "en": "an outer garment that has sleeves and covers the body from shoulder down; worn outdoors",
+        "vi": "áo khoác"
+      }
+    },
+    {
+      "term": "jacket",
+      "topic": "clothes",
+      "senseRef": "oewn-jacket__1.06.00..",
+      "definition": {
+        "en": "a short coat",
+        "vi": "áo khoác ngắn"
+      }
+    },
+    {
+      "term": "dress",
+      "topic": "clothes",
+      "senseRef": "oewn-dress__1.06.00..",
+      "definition": {
+        "en": "a one-piece garment for a woman; has skirt and bodice",
+        "vi": "váy liền, đầm"
+      }
+    },
+    {
+      "term": "skirt",
+      "topic": "clothes",
+      "senseRef": "oewn-skirt__1.06.00..",
+      "definition": {
+        "en": "a garment hanging from the waist; worn mainly by girls and women",
+        "vi": "váy, chân váy"
+      }
+    },
+    {
+      "term": "suit",
+      "topic": "clothes",
+      "senseRef": "oewn-suit__1.06.00..",
+      "definition": {
+        "en": "a set of garments (usually including a jacket and trousers or skirt) for outerwear all of the same fabric and color",
+        "vi": "bộ com lê, bộ vest"
+      }
+    },
+    {
+      "term": "shoe",
+      "topic": "clothes",
+      "senseRef": "oewn-shoe__1.06.00..",
+      "definition": {
+        "en": "footwear shaped to fit the foot (below the ankle) with a flexible upper of leather or plastic and a sole and heel of heavier material",
+        "vi": "giày"
+      }
+    },
+    {
+      "term": "sock",
+      "topic": "clothes",
+      "senseRef": "oewn-sock__1.06.00..",
+      "definition": {
+        "en": "hosiery consisting of a cloth covering for the foot; worn inside the shoe; reaches to between the ankle and the knee",
+        "vi": "chiếc tất, vớ"
+      }
+    },
+    {
+      "term": "hat",
+      "topic": "clothes",
+      "senseRef": "oewn-hat__1.06.00..",
+      "definition": {
+        "en": "headdress that protects the head from bad weather; has shaped crown and usually a brim",
+        "vi": "mũ, nón"
+      }
+    },
+    {
+      "term": "cap",
+      "topic": "clothes",
+      "senseRef": "oewn-cap__1.06.00..",
+      "definition": {
+        "en": "a tight-fitting headdress",
+        "vi": "mũ lưỡi trai"
+      }
+    },
+    {
+      "term": "glove",
+      "topic": "clothes",
+      "senseRef": "oewn-glove__1.06.00..",
+      "definition": {
+        "en": "handwear: covers the hand and wrist",
+        "vi": "găng tay"
+      }
+    },
+    {
+      "term": "scarf",
+      "topic": "clothes",
+      "senseRef": "oewn-scarf__1.06.00..",
+      "definition": {
+        "en": "a garment worn around the head or neck or shoulders for warmth or decoration",
+        "vi": "khăn quàng"
+      }
+    },
+    {
+      "term": "belt",
+      "topic": "clothes",
+      "senseRef": "oewn-belt__1.06.00..",
+      "definition": {
+        "en": "a band to tie or buckle around the body (usually at the waist)",
+        "vi": "thắt lưng"
+      }
+    },
+    {
+      "term": "necklace",
+      "topic": "clothes",
+      "senseRef": "oewn-necklace__1.06.00..",
+      "definition": {
+        "en": "jewelry consisting of a cord or chain (often bearing gems) worn about the neck as an ornament (especially by women)",
+        "vi": "dây chuyền, vòng cổ"
+      }
+    },
+    {
+      "term": "ring",
+      "topic": "communication",
+      "senseRef": "lumen:ring:1",
+      "definition": {
+        "en": "a round piece of jewellery worn on a finger",
+        "vi": "chiếc nhẫn"
+      }
+    },
+    {
+      "term": "helmet",
+      "topic": "clothes",
+      "senseRef": "oewn-helmet__1.06.00..",
+      "definition": {
+        "en": "a protective headgear made of hard material to resist blows",
+        "vi": "mũ bảo hiểm"
+      }
+    },
+    {
+      "term": "sweater",
+      "topic": "clothes",
+      "senseRef": "oewn-sweater__1.06.00..",
+      "definition": {
+        "en": "a crocheted or knitted garment covering the upper part of the body",
+        "vi": "áo len"
+      }
+    },
+    {
+      "term": "jeans",
+      "topic": "clothes",
+      "senseRef": "oewn-jeans__1.06.00..",
+      "definition": {
+        "en": "(used in the plural) close-fitting trousers of heavy denim for manual work or casual wear",
+        "vi": "quần bò, quần jean"
+      }
+    },
+    {
+      "term": "raincoat",
+      "topic": "clothes",
+      "senseRef": "oewn-raincoat__1.06.00..",
+      "definition": {
+        "en": "a water-resistant coat",
+        "vi": "áo mưa"
+      }
+    },
+    {
+      "term": "mask",
+      "topic": "clothes",
+      "senseRef": "oewn-mask__1.06.00..",
+      "definition": {
+        "en": "a covering to disguise or conceal the face",
+        "vi": "mặt nạ"
+      }
+    },
+    {
+      "term": "watch",
+      "topic": "thinking",
+      "senseRef": "oewn-watch__1.06.00..",
+      "definition": {
+        "en": "a small portable timepiece",
+        "vi": "đồng hồ đeo tay"
+      }
+    },
+    {
+      "term": "button",
+      "topic": "clothes",
+      "senseRef": "oewn-button__1.06.00..",
+      "definition": {
+        "en": "a round fastener sewn to shirts and coats etc. to fit through buttonholes",
+        "vi": "cúc áo, khuy"
+      }
+    },
+    {
+      "term": "wallet",
+      "topic": "money",
+      "senseRef": "oewn-wallet__1.06.00..",
+      "definition": {
+        "en": "a pocket-size case for holding papers and paper money",
+        "vi": "ví (tiền)"
+      }
+    },
+    {
+      "term": "hand",
+      "topic": "body",
+      "senseRef": "oewn-hand__1.08.00..",
+      "definition": {
+        "en": "the (prehensile) extremity of the superior limb",
+        "vi": "bàn tay"
+      }
+    },
+    {
+      "term": "foot",
+      "topic": "body",
+      "senseRef": "oewn-foot__1.08.01..",
+      "definition": {
+        "en": "the part of the leg of a human being below the ankle joint",
+        "vi": "bàn chân"
+      }
+    },
+    {
+      "term": "eye",
+      "topic": "body",
+      "senseRef": "oewn-eye__1.08.00..",
+      "definition": {
+        "en": "the organ of sight",
+        "vi": "mắt"
+      }
+    },
+    {
+      "term": "ear",
+      "topic": "body",
+      "senseRef": "oewn-ear__1.08.01..",
+      "definition": {
+        "en": "the externally visible cartilaginous structure of the external ear",
+        "vi": "tai"
+      }
+    },
+    {
+      "term": "nose",
+      "topic": "body",
+      "senseRef": "oewn-nose__1.08.00..",
+      "definition": {
+        "en": "the organ of smell and entrance to the respiratory tract; the prominent part of the face of man or other mammals",
+        "vi": "mũi"
+      }
+    },
+    {
+      "term": "mouth",
+      "topic": "body",
+      "senseRef": "oewn-mouth__1.08.00..",
+      "definition": {
+        "en": "the externally visible part of the oral cavity on the face and the system of organs surrounding the opening",
+        "vi": "miệng"
+      }
+    },
+    {
+      "term": "tooth",
+      "topic": "body",
+      "senseRef": "oewn-tooth__1.08.00..",
+      "definition": {
+        "en": "hard bonelike structures in the jaws of vertebrates; used for biting and chewing or for attack and defense",
+        "vi": "răng"
+      }
+    },
+    {
+      "term": "tongue",
+      "topic": "body",
+      "senseRef": "oewn-tongue__1.08.00..",
+      "definition": {
+        "en": "a mobile mass of muscular tissue covered with mucous membrane and located in the oral cavity",
+        "vi": "lưỡi"
+      }
+    },
+    {
+      "term": "finger",
+      "topic": "body",
+      "senseRef": "oewn-finger__1.08.00..",
+      "definition": {
+        "en": "any of the terminal members of the hand (sometimes excepting the thumb)",
+        "vi": "ngón tay"
+      }
+    },
+    {
+      "term": "thumb",
+      "topic": "body",
+      "senseRef": "oewn-thumb__1.08.00..",
+      "definition": {
+        "en": "the thick short innermost digit of the forelimb",
+        "vi": "ngón tay cái"
+      }
+    },
+    {
+      "term": "toe",
+      "topic": "body",
+      "senseRef": "oewn-toe__1.08.01..",
+      "definition": {
+        "en": "one of the digits of the foot",
+        "vi": "ngón chân"
+      }
+    },
+    {
+      "term": "arm",
+      "topic": "body",
+      "senseRef": "oewn-arm__1.08.00..",
+      "definition": {
+        "en": "a human limb; technically the part of the superior limb between the shoulder and the elbow but commonly used to refer to the whole superior limb",
+        "vi": "cánh tay"
+      }
+    },
+    {
+      "term": "leg",
+      "topic": "body",
+      "senseRef": "oewn-leg__1.08.01..",
+      "definition": {
+        "en": "a human limb; commonly used to refer to a whole limb but technically only the part of the limb between the knee and ankle",
+        "vi": "chân"
+      }
+    },
+    {
+      "term": "knee",
+      "topic": "body",
+      "senseRef": "oewn-knee__1.08.00..",
+      "definition": {
+        "en": "hinge joint in the human leg connecting the tibia and fibula with the femur and protected in front by the patella",
+        "vi": "đầu gối"
+      }
+    },
+    {
+      "term": "shoulder",
+      "topic": "body",
+      "senseRef": "oewn-shoulder__1.08.00..",
+      "definition": {
+        "en": "the part of the body between the neck and the upper arm",
+        "vi": "vai"
+      }
+    },
+    {
+      "term": "hair",
+      "topic": "body",
+      "senseRef": "oewn-hair__1.08.00..",
+      "definition": {
+        "en": "a covering for the body (or parts of it) consisting of a dense growth of threadlike structures (as on the human head); helps to prevent heat loss",
+        "vi": "tóc, lông"
+      }
+    },
+    {
+      "term": "heart",
+      "topic": "body",
+      "senseRef": "oewn-heart__1.08.00..",
+      "definition": {
+        "en": "the hollow muscular organ located behind the sternum and between the lungs; its rhythmic contractions move the blood through the body",
+        "vi": "tim"
+      }
+    },
+    {
+      "term": "brain",
+      "topic": "body",
+      "senseRef": "oewn-brain__1.08.00..",
+      "definition": {
+        "en": "that part of the central nervous system that includes all the higher nervous centers; enclosed within the skull; continuous with the spinal cord",
+        "vi": "não, bộ não"
+      }
+    },
+    {
+      "term": "bone",
+      "topic": "body",
+      "senseRef": "oewn-bone__1.08.00..",
+      "definition": {
+        "en": "rigid connective tissue that makes up the skeleton of vertebrates",
+        "vi": "xương"
+      }
+    },
+    {
+      "term": "computer",
+      "topic": "technology",
+      "senseRef": "oewn-computer__1.06.00..",
+      "definition": {
+        "en": "a machine for performing calculations automatically",
+        "vi": "máy tính"
+      }
+    },
+    {
+      "term": "laptop",
+      "topic": "technology",
+      "senseRef": "oewn-laptop__1.06.00..",
+      "definition": {
+        "en": "a portable computer small enough to use in your lap",
+        "vi": "máy tính xách tay"
+      }
+    },
+    {
+      "term": "keyboard",
+      "topic": "technology",
+      "senseRef": "oewn-keyboard__1.06.01..",
+      "definition": {
+        "en": "device consisting of a set of keys on a piano or organ or typewriter or typesetting machine or computer or the like",
+        "vi": "bàn phím"
+      }
+    },
+    {
+      "term": "smartphone",
+      "topic": "technology",
+      "senseRef": "oewn-smartphone__1.06.01..",
+      "definition": {
+        "en": "a mobile phone with more advanced computing capability and connectivity than basic feature phones",
+        "vi": "điện thoại thông minh"
+      }
+    },
+    {
+      "term": "camera",
+      "topic": "technology",
+      "senseRef": "oewn-camera__1.06.00..",
+      "definition": {
+        "en": "equipment for taking photographs (usually consisting of a lightproof box with a lens at one end and light-sensitive film at the other)",
+        "vi": "máy ảnh"
+      }
+    },
+    {
+      "term": "radio",
+      "topic": "technology",
+      "senseRef": "oewn-radio__1.06.01..",
+      "definition": {
+        "en": "an electronic receiver that detects and demodulates and amplifies transmitted signals",
+        "vi": "máy thu thanh, radio"
+      }
+    },
+    {
+      "term": "printer",
+      "topic": "technology",
+      "senseRef": "oewn-printer__1.06.01..",
+      "definition": {
+        "en": "(computer science) an output device that prints the results of data processing",
+        "vi": "máy in"
+      }
+    },
+    {
+      "term": "calculator",
+      "topic": "technology",
+      "senseRef": "oewn-calculator__1.06.00..",
+      "definition": {
+        "en": "a small machine that is used for mathematical calculations; can be mechanical or electronic",
+        "vi": "máy tính bỏ túi"
+      }
+    },
+    {
+      "term": "robot",
+      "topic": "technology",
+      "senseRef": "oewn-robot__1.06.00..",
+      "definition": {
+        "en": "a mechanism that can move automatically",
+        "vi": "người máy, rô-bốt"
+      }
+    },
+    {
+      "term": "battery",
+      "topic": "technology",
+      "senseRef": "oewn-battery__1.06.00..",
+      "definition": {
+        "en": "a device that produces electricity; may have several primary or secondary cells arranged in parallel or series",
+        "vi": "pin, ắc quy"
+      }
+    },
+    {
+      "term": "microphone",
+      "topic": "technology",
+      "senseRef": "oewn-microphone__1.06.00..",
+      "definition": {
+        "en": "device for converting sound waves into electrical energy",
+        "vi": "mi-crô"
+      }
+    },
+    {
+      "term": "microscope",
+      "topic": "science",
+      "senseRef": "oewn-microscope__1.06.00..",
+      "definition": {
+        "en": "magnifier of the image of small objects",
+        "vi": "kính hiển vi"
+      }
+    },
+    {
+      "term": "telephone",
+      "topic": "technology",
+      "senseRef": "oewn-telephone__1.06.00..",
+      "definition": {
+        "en": "electronic equipment that converts sound into electrical signals that can be transmitted over distances and then converts received signals back into sounds",
+        "vi": "điện thoại"
+      }
+    },
+    {
+      "term": "screen",
+      "topic": "technology",
+      "senseRef": "oewn-screen__1.06.05..",
+      "definition": {
+        "en": "the display that is electronically created on the surface of the large end of a cathode-ray tube",
+        "vi": "màn hình"
+      }
+    },
+    {
+      "term": "book",
+      "topic": "communication",
+      "senseRef": "oewn-book__1.10.00..",
+      "definition": {
+        "en": "a written work or composition that has been published (printed on pages bound together)",
+        "vi": "cuốn sách"
+      }
+    },
+    {
+      "term": "newspaper",
+      "topic": "communication",
+      "senseRef": "oewn-newspaper__1.10.00..",
+      "definition": {
+        "en": "a daily or weekly publication on folded sheets; contains news and articles and advertisements",
+        "vi": "báo, tờ báo"
+      }
+    },
+    {
+      "term": "magazine",
+      "topic": "communication",
+      "senseRef": "oewn-magazine__1.10.00..",
+      "definition": {
+        "en": "a periodic publication containing pictures and stories and articles of interest to those who purchase it or subscribe to it",
+        "vi": "tạp chí"
+      }
+    },
+    {
+      "term": "letter",
+      "topic": "communication",
+      "senseRef": "oewn-letter__1.10.00..",
+      "definition": {
+        "en": "a written message addressed to a person or organization",
+        "vi": "lá thư"
+      }
+    },
+    {
+      "term": "envelope",
+      "topic": "home",
+      "senseRef": "oewn-envelope__1.06.01..",
+      "definition": {
+        "en": "a flat (usually rectangular) container for a letter, thin package, etc.",
+        "vi": "phong bì"
+      }
+    },
+    {
+      "term": "stamp",
+      "topic": "communication",
+      "senseRef": "lumen:stamp:1",
+      "definition": {
+        "en": "a small piece of paper stuck on a letter to show the postage is paid",
+        "vi": "tem"
+      }
+    },
+    {
+      "term": "pen",
+      "topic": "home",
+      "senseRef": "oewn-pen__1.06.00..",
+      "definition": {
+        "en": "a writing implement with a point from which ink flows",
+        "vi": "bút, bút mực"
+      }
+    },
+    {
+      "term": "pencil",
+      "topic": "education",
+      "senseRef": "oewn-pencil__1.06.00..",
+      "definition": {
+        "en": "a thin cylindrical pointed writing implement; a rod of marking substance encased in wood",
+        "vi": "bút chì"
+      }
+    },
+    {
+      "term": "crayon",
+      "topic": "education",
+      "senseRef": "oewn-crayon__1.06.00..",
+      "definition": {
+        "en": "writing implement consisting of a colored stick of composition wax used for writing and drawing",
+        "vi": "bút sáp màu"
+      }
+    },
+    {
+      "term": "map",
+      "topic": "travel",
+      "senseRef": "oewn-map__1.06.00..",
+      "definition": {
+        "en": "a diagrammatic representation of the earth's surface (or part of it)",
+        "vi": "bản đồ"
+      }
+    },
+    {
+      "term": "calendar",
+      "topic": "time",
+      "senseRef": "oewn-calendar__1.14.00..",
+      "definition": {
+        "en": "a tabular array of the days (usually for one year)",
+        "vi": "lịch, tờ lịch"
+      }
+    },
+    {
+      "term": "ticket",
+      "topic": "travel",
+      "senseRef": "oewn-ticket__1.10.01..",
+      "definition": {
+        "en": "a commercial document showing that the holder is entitled to something (as to ride on public transportation or to enter a public entertainment)",
+        "vi": "vé"
+      }
+    },
+    {
+      "term": "passport",
+      "topic": "travel",
+      "senseRef": "oewn-passport__1.10.00..",
+      "definition": {
+        "en": "a document issued by a country to a citizen allowing that person to travel abroad and re-enter the home country",
+        "vi": "hộ chiếu"
+      }
+    },
+    {
+      "term": "coin",
+      "topic": "money",
+      "senseRef": "oewn-coin__1.21.02..",
+      "definition": {
+        "en": "a flat metal piece (usually a disc) used as money",
+        "vi": "đồng xu, tiền xu"
+      }
+    },
+    {
+      "term": "postcard",
+      "topic": "objects",
+      "senseRef": "oewn-postcard__1.10.00..",
+      "definition": {
+        "en": "a card for sending messages by post without an envelope",
+        "vi": "bưu thiếp"
+      }
+    },
+    {
+      "term": "poster",
+      "topic": "communication",
+      "senseRef": "oewn-poster__1.10.00..",
+      "definition": {
+        "en": "a sign posted in a public place as an advertisement",
+        "vi": "áp phích"
+      }
+    },
+    {
+      "term": "folder",
+      "topic": "objects",
+      "senseRef": "oewn-folder__1.06.00..",
+      "definition": {
+        "en": "covering that is folded over to protect the contents",
+        "vi": "bìa kẹp hồ sơ"
+      }
+    },
+    {
+      "term": "stapler",
+      "topic": "home",
+      "senseRef": "oewn-stapler__1.06.00..",
+      "definition": {
+        "en": "a machine that inserts staples into sheets of paper in order to fasten them together",
+        "vi": "cái dập ghim"
+      }
+    },
+    {
+      "term": "ball",
+      "topic": "arts",
+      "senseRef": "oewn-ball__1.06.01..",
+      "definition": {
+        "en": "round object that is hit or thrown or kicked in games",
+        "vi": "quả bóng"
+      }
+    },
+    {
+      "term": "kite",
+      "topic": "arts",
+      "senseRef": "oewn-kite__1.06.00..",
+      "definition": {
+        "en": "plaything consisting of a light frame covered with tissue paper; flown in wind at end of a string",
+        "vi": "con diều"
+      }
+    },
+    {
+      "term": "doll",
+      "topic": "arts",
+      "senseRef": "oewn-doll__1.06.00..",
+      "definition": {
+        "en": "a small replica of a person; used as a toy",
+        "vi": "búp bê"
+      }
+    },
+    {
+      "term": "guitar",
+      "topic": "arts",
+      "senseRef": "oewn-guitar__1.06.00..",
+      "definition": {
+        "en": "a stringed instrument usually having six strings; played by strumming or plucking",
+        "vi": "đàn ghi-ta"
+      }
+    },
+    {
+      "term": "piano",
+      "topic": "arts",
+      "senseRef": "oewn-piano__1.06.00..",
+      "definition": {
+        "en": "a keyboard instrument that is played by depressing keys that cause hammers to strike tuned strings and produce sounds",
+        "vi": "đàn dương cầm, piano"
+      }
+    },
+    {
+      "term": "violin",
+      "topic": "arts",
+      "senseRef": "oewn-violin__1.06.00..",
+      "definition": {
+        "en": "bowed stringed instrument that is the highest member of the violin family; this instrument has four strings and a hollow body and an unfretted fingerboard and is played with a bow",
+        "vi": "đàn vĩ cầm"
+      }
+    },
+    {
+      "term": "drum",
+      "topic": "arts",
+      "senseRef": "oewn-drum__1.06.00..",
+      "definition": {
+        "en": "a musical percussion instrument; usually consists of a hollow cylinder with a membrane stretched across each end",
+        "vi": "cái trống"
+      }
+    },
+    {
+      "term": "chess",
+      "topic": "arts",
+      "senseRef": "oewn-chess__1.04.00..",
+      "definition": {
+        "en": "a board game for two players who move their 16 pieces according to specific rules; the object is to checkmate the opponent's king",
+        "vi": "cờ vua"
+      }
+    },
+    {
+      "term": "balloon",
+      "topic": "objects",
+      "senseRef": "oewn-balloon__1.06.01..",
+      "definition": {
+        "en": "small thin inflatable rubber bag with narrow neck",
+        "vi": "bóng bay"
+      }
+    },
+    {
+      "term": "statue",
+      "topic": "arts",
+      "senseRef": "oewn-statue__1.06.00..",
+      "definition": {
+        "en": "a sculpture representing a human or animal",
+        "vi": "bức tượng"
+      }
+    },
+    {
+      "term": "skateboard",
+      "topic": "travel",
+      "senseRef": "oewn-skateboard__1.06.00..",
+      "definition": {
+        "en": "a board with wheels that is ridden in a standing or crouching position and propelled by foot",
+        "vi": "ván trượt"
+      }
+    },
+    {
+      "term": "swing",
+      "topic": "movement",
+      "senseRef": "oewn-swing__1.06.00..",
+      "definition": {
+        "en": "mechanical device used as a plaything to support someone swinging back and forth",
+        "vi": "xích đu"
+      }
+    },
+    {
+      "term": "football",
+      "topic": "arts",
+      "senseRef": "oewn-football__1.04.00..",
+      "definition": {
+        "en": "any of various games played with a ball (round or oval) in which two teams try to kick or carry or propel the ball into each other's goal",
+        "vi": "bóng đá"
+      }
+    },
+    {
+      "term": "basketball",
+      "topic": "arts",
+      "senseRef": "oewn-basketball__1.04.00..",
+      "definition": {
+        "en": "a game played on a court by two opposing teams of 5 players; points are scored by throwing the ball through an elevated horizontal hoop",
+        "vi": "môn bóng rổ"
+      }
+    },
+    {
+      "term": "baseball",
+      "topic": "arts",
+      "senseRef": "oewn-baseball__1.04.00..",
+      "definition": {
+        "en": "a ball game played with a bat and ball between two teams of nine players; teams take turns at bat trying to score runs",
+        "vi": "môn bóng chày"
+      }
+    },
+    {
+      "term": "doctor",
+      "topic": "jobs",
+      "senseRef": "oewn-doctor__1.18.00..",
+      "definition": {
+        "en": "a licensed medical practitioner",
+        "vi": "bác sĩ"
+      }
+    },
+    {
+      "term": "nurse",
+      "topic": "jobs",
+      "senseRef": "oewn-nurse__1.18.00..",
+      "definition": {
+        "en": "one skilled in caring for young children or the sick (usually under the supervision of a physician)",
+        "vi": "y tá"
+      }
+    },
+    {
+      "term": "teacher",
+      "topic": "education",
+      "senseRef": "oewn-teacher__1.18.00..",
+      "definition": {
+        "en": "a person whose occupation is teaching",
+        "vi": "giáo viên"
+      }
+    },
+    {
+      "term": "student",
+      "topic": "education",
+      "senseRef": "oewn-student__1.18.00..",
+      "definition": {
+        "en": "a learner who is enrolled in an educational institution",
+        "vi": "học sinh, sinh viên"
+      }
+    },
+    {
+      "term": "farmer",
+      "topic": "jobs",
+      "senseRef": "oewn-farmer__1.18.00..",
+      "definition": {
+        "en": "a person who operates a farm",
+        "vi": "nông dân"
+      }
+    },
+    {
+      "term": "chef",
+      "topic": "jobs",
+      "senseRef": "oewn-chef__1.18.01..",
+      "definition": {
+        "en": "a professional cook",
+        "vi": "đầu bếp, bếp trưởng"
+      }
+    },
+    {
+      "term": "waiter",
+      "topic": "jobs",
+      "senseRef": "oewn-waiter__1.18.00..",
+      "definition": {
+        "en": "a person whose occupation is to serve at table (as in a restaurant)",
+        "vi": "người phục vụ bàn (nam)"
+      }
+    },
+    {
+      "term": "firefighter",
+      "topic": "jobs",
+      "senseRef": "oewn-firefighter__1.18.00..",
+      "definition": {
+        "en": "a member of a fire department who tries to extinguish fires",
+        "vi": "lính cứu hỏa"
+      }
+    },
+    {
+      "term": "pilot",
+      "topic": "jobs",
+      "senseRef": "oewn-pilot__1.18.00..",
+      "definition": {
+        "en": "someone who is licensed to operate an aircraft in flight",
+        "vi": "phi công"
+      }
+    },
+    {
+      "term": "soldier",
+      "topic": "jobs",
+      "senseRef": "oewn-soldier__1.18.00..",
+      "definition": {
+        "en": "an enlisted man or woman who serves in an army",
+        "vi": "người lính, binh sĩ"
+      }
+    },
+    {
+      "term": "dentist",
+      "topic": "jobs",
+      "senseRef": "oewn-dentist__1.18.00..",
+      "definition": {
+        "en": "a person qualified to practice dentistry",
+        "vi": "nha sĩ"
+      }
+    },
+    {
+      "term": "singer",
+      "topic": "jobs",
+      "senseRef": "oewn-singer__1.18.00..",
+      "definition": {
+        "en": "a person who sings",
+        "vi": "ca sĩ"
+      }
+    },
+    {
+      "term": "photographer",
+      "topic": "jobs",
+      "senseRef": "oewn-photographer__1.18.00..",
+      "definition": {
+        "en": "someone who takes photographs professionally",
+        "vi": "nhiếp ảnh gia"
+      }
+    },
+    {
+      "term": "carpenter",
+      "topic": "jobs",
+      "senseRef": "oewn-carpenter__1.18.00..",
+      "definition": {
+        "en": "a woodworker who makes or repairs wooden objects",
+        "vi": "thợ mộc"
+      }
+    },
+    {
+      "term": "plumber",
+      "topic": "jobs",
+      "senseRef": "oewn-plumber__1.18.00..",
+      "definition": {
+        "en": "a craftsman who installs and repairs pipes and fixtures and appliances",
+        "vi": "thợ sửa ống nước"
+      }
+    },
+    {
+      "term": "baker",
+      "topic": "jobs",
+      "senseRef": "oewn-baker__1.18.01..",
+      "definition": {
+        "en": "someone who bakes commercially",
+        "vi": "thợ làm bánh"
+      }
+    },
+    {
+      "term": "baby",
+      "topic": "family",
+      "senseRef": "oewn-baby__1.18.00..",
+      "definition": {
+        "en": "a very young child (birth to 1 year) who has not yet begun to walk or talk",
+        "vi": "em bé, trẻ sơ sinh"
+      }
+    },
+    {
+      "term": "bench",
+      "topic": "home",
+      "senseRef": "oewn-bench__1.06.00..",
+      "definition": {
+        "en": "a long seat for more than one person",
+        "vi": "ghế dài, băng ghế"
+      }
+    },
+    {
+      "term": "fountain",
+      "topic": "places",
+      "senseRef": "oewn-fountain__1.06.02..",
+      "definition": {
+        "en": "a structure from which an artificially produced jet of water arises",
+        "vi": "đài phun nước"
+      }
+    },
+    {
+      "term": "wheelchair",
+      "topic": "health",
+      "senseRef": "oewn-wheelchair__1.06.00..",
+      "definition": {
+        "en": "a movable chair mounted on large wheels; for invalids or those who cannot walk; frequently propelled by the occupant",
+        "vi": "xe lăn"
+      }
+    },
+    {
+      "term": "barrel",
+      "topic": "home",
+      "senseRef": "oewn-barrel__1.06.00..",
+      "definition": {
+        "en": "a cylindrical container that holds liquids",
+        "vi": "thùng (tròn)"
+      }
+    },
+    {
+      "term": "cage",
+      "topic": "places",
+      "senseRef": "oewn-cage__1.06.00..",
+      "definition": {
+        "en": "an enclosure made or wire or metal bars in which birds or animals can be kept",
+        "vi": "lồng, chuồng"
+      }
+    },
+    {
+      "term": "bell",
+      "topic": "objects",
+      "senseRef": "oewn-bell__1.06.00..",
+      "definition": {
+        "en": "a hollow device made of metal that makes a ringing sound when struck",
+        "vi": "chuông"
+      }
+    },
+    {
+      "term": "crane",
+      "topic": "objects",
+      "senseRef": "oewn-crane__1.06.00..",
+      "definition": {
+        "en": "lifts and moves heavy objects; lifting tackle is suspended from a pivoted boom that rotates around a vertical axis",
+        "vi": "cần cẩu"
+      }
+    },
+    {
+      "term": "sword",
+      "topic": "law",
+      "senseRef": "oewn-sword__1.06.00..",
+      "definition": {
+        "en": "a cutting or thrusting weapon that has a long metal blade and a hilt with a hand guard",
+        "vi": "thanh kiếm, gươm"
+      }
+    },
+    {
+      "term": "arrow",
+      "topic": "objects",
+      "senseRef": "oewn-arrow__1.06.00..",
+      "definition": {
+        "en": "a projectile with a straight thin shaft and an arrowhead on one end and stabilizing vanes on the other; intended to be shot from a bow",
+        "vi": "mũi tên"
+      }
+    },
+    {
+      "term": "shield",
+      "topic": "objects",
+      "senseRef": "oewn-shield__1.06.01..",
+      "definition": {
+        "en": "armor carried on the arm to intercept blows",
+        "vi": "cái khiên"
+      }
+    },
+    {
+      "term": "net",
+      "topic": "objects",
+      "senseRef": "oewn-net__1.06.02..",
+      "definition": {
+        "en": "a trap made of netting to catch fish or birds or insects",
+        "vi": "lưới"
+      }
+    },
+    {
+      "term": "bulb",
+      "topic": "home",
+      "senseRef": "oewn-bulb__1.06.00..",
+      "definition": {
+        "en": "electric lamp consisting of a transparent or translucent glass housing containing a wire filament (usually tungsten) that emits light when heated by electricity",
+        "vi": "bóng đèn"
+      }
+    },
+    {
+      "term": "plug",
+      "topic": "technology",
+      "senseRef": "lumen:plug:1",
+      "definition": {
+        "en": "a small object with metal pins that connects a machine to electricity",
+        "vi": "phích cắm"
+      }
+    },
+    {
+      "term": "brick",
+      "topic": "objects",
+      "senseRef": "oewn-brick__1.06.00..",
+      "definition": {
+        "en": "rectangular block of clay baked by the sun or in a kiln; used as a building or paving material",
+        "vi": "gạch"
+      }
+    },
+    {
+      "term": "stone",
+      "topic": "nature",
+      "senseRef": "oewn-stone__1.17.00..",
+      "definition": {
+        "en": "a lump or mass of hard consolidated mineral matter",
+        "vi": "hòn đá"
+      }
+    },
+    {
+      "term": "diamond",
+      "topic": "science",
+      "senseRef": "oewn-diamond__1.27.00..",
+      "definition": {
+        "en": "very hard native crystalline carbon valued as a gem",
+        "vi": "kim cương"
+      }
+    },
+    {
+      "term": "firework",
+      "topic": "objects",
+      "senseRef": "oewn-firework__1.06.00..",
+      "definition": {
+        "en": "(usually plural) a device with an explosive that burns at a low rate and with colored flames; can be used to illuminate areas or send signals etc.",
+        "vi": "pháo hoa"
+      }
+    },
+    {
+      "term": "cart",
+      "topic": "travel",
+      "senseRef": "oewn-cart__1.06.01..",
+      "definition": {
+        "en": "wheeled vehicle that can be pushed by a person; may have one or two or four wheels",
+        "vi": "xe đẩy"
+      }
+    }
+  ]
+}
