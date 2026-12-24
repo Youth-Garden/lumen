@@ -4,7 +4,7 @@ Goes with `spec.md` and the other `spec-*.md` files. Common prefix: `/api`.
 
 ## Common conventions
 
-- Response: `{ code, message, data, errors? }`. `errors` lists errors by input field. A nested field is written with dots, for example `definitions.0.pronunciation`.
+- Response: `{ code, message, data, errors? }`. `message` is English, for developers; the interface chooses its text by `code` (`D-186`). `errors` lists errors by input field. A nested field is written with dots, for example `definitions.0.pronunciation`.
 - Authentication: `Authorization: Bearer <accessToken>`. Tokens are still returned in the body.
 - Bilingual text (`I18nString`): `{ en: string, vi?: string }`.
 - Time: ISO 8601, UTC.

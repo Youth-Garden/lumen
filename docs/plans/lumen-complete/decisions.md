@@ -700,6 +700,19 @@ Corrections to the mockup:
 - **Why:** an image belongs to the whole word and appears beside its first definition. For both words that is a verb ("xem", "đu đưa"), while the image shows a wristwatch and a playground swing. The verb is the meaning to learn first, so the order should not follow the image. An image per definition would need a new field for two words.
 - **To reverse:** the files and their rows in `curated/images.tsv` stay. Each row names its definition, so the image can be attached if that definition becomes the first.
 
+### D-186. Who translates the errors of the API? (BUG-30)
+
+- **Choice:** the interface, by `code`. The backend keeps one English `message` for developers.
+- **Why:** the codes are stable and part of the contract, the texts then sit with all other texts of the interface, and each app can word them for its own readers. Translating in the backend would mean a second dictionary.
+- **To reverse:** translate `message` in the exception filter from the `Api-Language` header, which the web app already sends.
+
+### D-187. May the admin app use `@fontsource/be-vietnam-pro`?
+
+- **Choice:** yes, approved by Lead, for the admin app only. Licence: SIL OFL 1.1. The files are served by the app itself; the browser loads nothing from another site.
+- **Why:** it is the font of the web app, which gets it through `next/font`. The admin app does not use Next.
+- **Condition:** the licence text with the copyright line ships with the app, as `packages/uikit/src/icons/LICENSE-lucide.txt` does for the icons.
+- **To reverse:** remove the package and use the font of the device.
+
 ### D-99. How are the gaps found while writing the privacy page closed?
 
 BA-2 compared the page with the code and found seven gaps (`content/privacy-evidence.md`).

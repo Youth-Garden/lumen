@@ -18,6 +18,14 @@ The value in the "Source" column is the exact text stored in the database (`sour
 | `Tatoeba` | Example sentences and some Vietnamese translations | Export of 2026-12-19 | 2026-12-24 | CC BY 2.0 FR | https://tatoeba.org |
 | `AI` | Vietnamese meanings and translations that no source has; 816 English definitions | Written by Claude for Lumen | 2026-12-24 | Original content | none |
 
+**Fonts and icons of the interface.** Not learning content, so not on the "Data sources" page. The licence text of the icons is next to them; the one of the admin font is a condition of `D-187`.
+
+| Item | Where | Licence |
+| --- | --- | --- |
+| Be Vietnam Pro, package `@fontsource/be-vietnam-pro`, served by the app itself | Admin app only (`D-187`) | SIL OFL 1.1 |
+| Be Vietnam Pro through `next/font` | Web app | SIL OFL 1.1 |
+| Lucide icons | Both apps, `packages/uikit/src/icons` | ISC |
+
 Not used: FVDP, Vietnamese Wiktionary, MyMemory, Google Translate, Oxford, TFLAT, Tatoeba audio.
 
 ## Attribution lines to show

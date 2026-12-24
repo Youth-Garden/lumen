@@ -263,6 +263,32 @@ Reasons: `D-99`.
 
 An access token already issued works until it expires, at most 15 minutes. EXP-04-BE ends that.
 
+### BUG-29 to BUG-33: browser check of frontend `356b7ea`
+
+- AC-587 (BUG-29): When the access token has expired and the server refuses the refresh, then only the session-expired message shows, once, also when several requests fail together. A refused refresh never shows the text of a wrong sign-in code; entering a wrong code still does. When the refresh fails because of the connection, there is one connection message and nobody is signed out.
+- AC-588 (BUG-30): When the API answers an error, then the message is in the language of the page, chosen by `code` and never the `message` of the response. A code without a text of its own gets the general text for its status, and a lost connection gets `Error.networkError`. The same holds for `errors` shown under a field. Checked in both languages with a wrong code, a failed email, 429, 500 and no network. The admin app works the same way with its own texts.
+- AC-589 (BUG-31): When the name or email is up to 255 characters without spaces, at 375 px, then it stays inside the profile card and can be read in full, with no sideways scroll.
+- AC-590 (BUG-32): When a topic name has `%`, `#`, `?`, `/`, `&`, `+` or Vietnamese letters, then it opens from the folder page, from quick search, by reloading and by pasting the address. An address with a broken escape, such as `%E0%A4%A`, shows the not-found page, never a blank error page.
+- AC-591 (BUG-33): When opening `/` or `/overview`, in either language, then the first menu item is marked, also for screen readers (`aria-current="page"`). On other pages it is not.
+
+Texts by `code` for the web app (AC-588). Codes not listed use the general texts already in the `Error` group of the dictionaries: 401 session expired, 403 `forbidden`, 404 `notFound`, 400 `validationFailed`, everything else `unknown`.
+
+| Code | Vietnamese | English |
+| --- | --- | --- |
+| `AUTH_INVALID_CREDENTIALS`, when signing in | Mã không đúng hoặc đã hết hạn. | The code is wrong or has expired. |
+| `AUTH_EMAIL_SEND_FAILED` | Chưa gửi được mã đăng nhập. Hãy thử lại. | Could not send the sign-in code. Try again. |
+| `AUTH_ACCOUNT_LOCKED` | the existing `Auth.Login.accountLocked` | the same |
+| 429 | Bạn thao tác quá nhanh. Hãy đợi một lát rồi thử lại. | Too many requests. Wait a moment and try again. |
+| `VOCAB_WORD_NOT_FOUND`, `VOCAB_FLASHCARD_NOT_FOUND` | Không tìm thấy từ này. | This word could not be found. |
+| `VOCAB_WORD_ALREADY_EXISTS` | Từ này đã có. | This word already exists. |
+| `VOCAB_FLASHCARD_ALREADY_EXISTS` | Từ này đã có trong thư mục. | This word is already in the folder. |
+| `VOCAB_FOLDER_NOT_FOUND` | Không tìm thấy thư mục này. | This folder could not be found. |
+| `VOCAB_NOT_FOLDER_OWNER` | Bạn không thể sửa thư mục này. | You cannot change this folder. |
+| `VOCAB_REVIEW_NOT_FOUND`, `VOCAB_REVIEW_NOT_UNDOABLE` | Chỉ hoàn tác được lần ôn mới nhất của từ, trong vòng 24 giờ. | Only the latest review of a word can be undone, within 24 hours. |
+| `PROGRESS_INSUFFICIENT_POINTS` | Bạn chưa đủ XP để đổi lượt giữ chuỗi. | You do not have enough XP for a streak freeze. |
+| `PROGRESS_STREAK_FREEZE_LIMIT_REACHED` | Bạn đã có số lượt giữ chuỗi tối đa. | You already have the maximum number of streak freezes. |
+| `MATERIAL_NOT_FOUND`, `MATERIAL_TRANSCRIPT_NOT_FOUND` | Không tìm thấy bài nghe này. | This lesson could not be found. |
+
 ### Editing a word that has sources (SEED-02)
 
 - AC-83: When an `ADMIN` changes the CEFR level, IPA or audio, then the old source of that field is dropped and the sources of other fields stay; the new level has `cefrLevelEstimated` `false`. Sending the old value again changes neither the source nor the estimate label.

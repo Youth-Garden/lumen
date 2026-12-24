@@ -277,7 +277,7 @@ Specs: `spec-memory.md` (BA), `spec-rbac.md` (BA-2). Done before any new feature
 | RBAC-BE-02 | Role and permission tables, permission check on every endpoint, `GET /iam/me/access`, command to grant the first admin | BE | RBAC-BE-01 | `backend/migrations`, `CTX/iam`, `BE/shared`, `app.module.ts`, every controller, `BE/scripts`, `BE/seed` | done (QA, `92a3990`) |
 | RBAC-BE-03 | Audit log, connected to the three word APIs | BE | RBAC-BE-02 | `CTX/iam`, `BE/shared`, `CTX/vocabulary` | built (`53bd4ac`), waiting for QA |
 | RBAC-BE-04 | APIs for roles and role assignments | BE | RBAC-BE-03 | `CTX/iam` | built (`f1d9bc4`), waiting for QA |
-| RBAC-FE-01 | Remove `role` from the web app; message for a locked account | FE | RBAC-BE-02 | `WEB/services/auth`, `profile-card.tsx` | waiting · FE 2 |
+| RBAC-FE-01 | Remove `role` from the web app; message for a locked account | FE | RBAC-BE-02 | `WEB/services/auth`, `profile-card.tsx` | done (QA, `356b7ea`) |
 
 AC per item:
 
@@ -319,7 +319,7 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-BE-08 | Migration `0012`; campaigns, banners, scheduled notifications | BE | ADM-BE-05, ADM-BE-06 | `CTX/marketing`, `CTX/notification` | 327–337 | waiting · BE 2 |
 | ADM-BE-09 | Migration `0013`; settings (a notice in both languages or neither), learner numbers (totals of 1 to 4 people are hidden too) | BE | MEM-02, RBAC-BE-03 | `CTX/setting`, `CTX/iam`, `CTX/progress` | 338–343 | waiting · BE 2 |
 | ADM-DATA-01 | Seed rules that respect admin edits, reviews and deletions | DATA | ADM-BE-01; done with SEED-05 | `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | 300–302, 192, 193 | waiting |
-| ADM-FE-01 | Move shared frontend code into packages | FE | BUG-18; agree a time with FE 1 | `frontend/packages`, `WEB/services/core`, imports in `WEB/` | 250–259, for all of ADM-FE-01 and 02 | waiting · FE 2 |
+| ADM-FE-01 | Move shared frontend code into packages | FE | BUG-18; agree a time with FE 1 | `frontend/packages`, `WEB/services/core`, imports in `WEB/` | 250–259, for all of ADM-FE-01 and 02 | done (QA, `356b7ea`: the web app works as before) |
 | ADM-FE-02 | App shell, sign-in, menu by permission, CI | FE | ADM-FE-01, RBAC-BE-02 | `frontend/apps/admin`, root `package.json`, `ci.yml` | 250–259 | waiting · FE 2 |
 | ADM-FE-03 | Data table, filters, bulk bar, conflict and confirm dialogs | FE | ADM-FE-02, ADM-UI-01 | `ADM/shared` | 260–274 | waiting · FE 2 |
 | ADM-FE-04 | Words and word editor | FE | ADM-FE-03, ADM-BE-01 | `ADM/features/vocabulary` | 275–286, 358, 359 | waiting |
@@ -354,7 +354,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 
 | Id | Work | Role | Depends on | AC | Status |
 | --- | --- | --- | --- | --- | --- |
-| EXP-11 | Return to the right page after sign-in; remove the card that falsely says notifications are on | FE | None; same code as BUG-12 | 400–403 | ready · FE 2 |
+| EXP-11 | Return to the right page after sign-in; remove the card that falsely says notifications are on | FE | None; same code as BUG-12 | 400–403 | AC-400 to AC-402 passed (QA, `356b7ea`); AC-403 (`0a66607`) to be checked |
 | EXP-05-BE | Forecast of reviews for 7 days | BE | MEM-02 | 423–425, 428 | waiting · BE 1 |
 | EXP-10 | End of session: what was done, when words return, what to do next | UI, FE | MEM-05, EXP-05-BE | 404–410 | waiting · FE 2 |
 | EXP-01-BE | Migration `0014`; level, set in use, suggestions, onboarding, order of new words, account language | BE | MEM-02, SEED-05 | 411–420, 422, 545 | waiting · BE 1; `CTX/iam` and `CTX/progress`: BE 2 |
@@ -380,7 +380,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 
 | Id | Work | Source | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FEAT-01 | Edit a folder, remove a word from a folder | `vocabulary-and-folder-management.md`, `delete-custom-folder-and-empty-state.md` | BE, FE | FIX-FE-03, FIX-BE-03 | `CTX/vocabulary`, `WEB/features/vocabulary`, `WEB/services/vocabulary` | BE part done (QA, `60f266d`); FE part ready · FE 2 |
+| FEAT-01 | Edit a folder, remove a word from a folder | `vocabulary-and-folder-management.md`, `delete-custom-folder-and-empty-state.md` | BE, FE | FIX-FE-03, FIX-BE-03 | `CTX/vocabulary`, `WEB/features/vocabulary`, `WEB/services/vocabulary` | done (QA: BE `60f266d`, FE `356b7ea`) |
 | FEAT-02 | Dictation: API | README section 3 | BE | FEAT-04 (both change `CTX/progress`) | `CTX/material`, `CTX/progress`, `BE/shared/domain/events`, `backend/migrations` | ready · BE 2 |
 | FEAT-03 | Dictation: list and exercise | README section 3 | UI, FE | FEAT-02, UI-08 to start; SEED-07 to check fully | `WEB/features/dictation`, `WEB/services/material`, `WEB/app`, `sidebar-nav.tsx` | waiting · FE 2 |
 | FEAT-04 | API for ranking by period, badges with progress, activity grouped by day | README section 4 | BE | ENG-BE-02 | `CTX/progress`, `backend/migrations` | done (`41218bf`) |
@@ -492,14 +492,14 @@ The table is in working order, except that UI-12a and UI-11 come right after UI-
 
 | Id | Work | Package | Role | Depends on | Status |
 | --- | --- | --- | --- | --- | --- |
-| UI-01a | Text colour of the primary button, separate commit | 1 | FE | Before images | waiting for QA (`5337930`) |
-| UI-08 | Usable on phones | 6 | FE | UI-01a (shared `sidebar.tsx`) | waiting for QA (`27abf77`) |
+| UI-01a | Text colour of the primary button, separate commit | 1 | FE | Before images | done (QA, `356b7ea`) |
+| UI-08 | Usable on phones | 6 | FE | UI-01a (shared `sidebar.tsx`) | done (QA, `356b7ea`) |
 | UI-10 | Delete 9 unused interface files | 11 | FE | None | in progress |
-| UI-01b | Primary-coloured text on light backgrounds | 2 | FE | UI-01a, UI-10, FIX-FE-02 (shared `word-detail-sheet.tsx`) | waiting |
-| UI-02 | Status tokens, separate commit | 3 | FE | UI-01b, before images | waiting |
+| UI-01b | Primary-coloured text on light backgrounds | 2 | FE | UI-01a, UI-10, FIX-FE-02 (shared `word-detail-sheet.tsx`) | done (QA, `356b7ea`) |
+| UI-02 | Status tokens, separate commit | 3 | FE | UI-01b, before images | done (QA, `356b7ea`); the faint text that is left belongs to UI-06, UI-07, UI-09 and UI-11 |
 | UI-03 | Right/wrong feedback frame | 4 | FE | UI-02 | waiting |
 | UI-09 | Focus, inputs and faint text | 5 | FE | UI-02, UI-08 | waiting |
-| UI-12a | One icon set, drawn behind the wrapper, separate commit | — | UI, FE | UI-10 | waiting |
+| UI-12a | One icon set, drawn behind the wrapper, separate commit | — | UI, FE | UI-10 | AC-522 to AC-524 and AC-528 passed (QA, `356b7ea`); FE 1 still has to record the bundle size (AC-526) and the images (AC-529) |
 | UI-11 | New dashboard, separate commit | — | UI, BA, FE | UI-02, UI-08, UI-12a | waiting (direction B chosen, `D-92`) |
 | UI-12b | Icon labels and wrong icons across the app | — | FE | UI-12a, UI-11 | waiting |
 | UI-04 | Overview with one main task | 7 | FE | — | replaced by UI-11 |
@@ -557,10 +557,10 @@ Changes stay behind the wrapper: `frontend/packages/uikit/src/icons`. The web ap
 - AC-523: When placing all icons side by side at 16, 20 and 24 px, then they share one 24×24 frame, one stroke width, one style of line ends and corners, and one rule for when a shape is filled. Exceptions: flags, company logos and the illustrated plants.
 - AC-524: When choosing what to draw, then common icons stay from Lucide, and Lumen's own icons are exactly four, on the same frame and stroke: `study` (learning), `review`, `flame` (streak) and `memory` (memory level). `review` and `memory` are new names.
 - AC-525: When reading `icon-audit.md`, then every name used in the web app is listed with its meaning, where it is used and the verdict keep, redraw or replace with a reason. Icons whose meaning is unclear, or that share a meaning, are named.
-- AC-526: When a name does not exist, then the type check fails. Names used today but found only through the Lucide fallback (`x`, `sliders`, `lightbulb`, `coffee`, `rotate-cw`, `alert-triangle`) are registered, and the fallback that imports the whole library is removed. The size of the web bundle is recorded before and after.
+- AC-526: When a name does not exist, then the type check fails. Names used today but found only through the Lucide fallback (`x`, `sliders`, `lightbulb`, `coffee`, `rotate-cw`, `alert-triangle`) are registered, and the fallback that imports the whole library is removed. The size of the web bundle is recorded before and after in `icon-audit.md`, section 8: total JavaScript in bytes, the two commits, and the command used to measure.
 - AC-527: When QA shows the new icons at 16 px without text to someone who has not seen them, or judges them alone, then learning, reviewing, streak and memory level can be told apart. Icons with meaning reach 3:1 in every theme.
 - AC-528: When checking licences, then every icon is Lucide (ISC), drawn by the team, or from a source whose licence allows this use, and the licence text is kept.
-- AC-529: When delivered, then there are before and after images of the icon sheet and of five main screens; reverting the commit brings the old icons back.
+- AC-529: When delivered, then there are before and after images of the icon sheet and of five main screens, in `ui-before/` and `ui-after/` as `icons-<sheet or screen>--<theme>--<width>.jpg`; reverting the commit brings the old icons back.
 
 **UI-12b. Labels and wrong icons**
 
@@ -647,29 +647,34 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-03 (QA-H06) | Adding or editing a word loses its definitions and examples | Major | BE | AC-82 in `spec.md` | FIX-BE-02 | closed (`9aa892f`, QA passed AC-82) |
 | BUG-04 | Learning from a topic page says "Session finished" at once, with no word learned | Major | BE first, then FE | BE: AC-117; FE: AC-118 to AC-120; both: AC-121, in `spec.md` | FIX-FE-03, ENG-BE-02 | BE passed AC-117 (`44a2451`); FE (`ed15d75`): all three buttons on two topics and AC-119 passed in English, light, 1440 px; the quick search part of AC-118 waits for BUG-17; AC-120 not checked |
 | BUG-05 (QA-L04) | "Often missed" lists words never missed; the error rate is guessed from the mastery score | Medium | BE 1 first, then FE | AC-122 to AC-124 | Done in MEM-02 and MEM-05, not separately | waits for MEM-02 |
-| BUG-06 (QA-L06) | Sending the sign-in code fails but is reported as sent | Medium | BE 2 | AC-125 to AC-127 | With ENG-BE-03a | to be checked: the API passed (`60f266d`), the sign-in page part of AC-125 is not checked yet |
+| BUG-06 (QA-L06) | Sending the sign-in code fails but is reported as sent | Medium | BE 2 | AC-125 to AC-127 | With ENG-BE-03a | closed (QA: API `60f266d`, sign-in page `356b7ea`) |
 | BUG-07 (QA-L08) | An account that has not studied still shows "Today's practice is complete" | Minor | FE | AC-128 | With UI-11 | new |
-| BUG-08 (QA-L09) | A topic that does not exist shows an empty page | Medium | FE | AC-129 | With BUG-04, shared `topic-detail-page.tsx` | to be checked (`29d65d8`) |
-| BUG-09 (QA-L10) | The tab title is always English | Minor | FE 2 | AC-130 | Before BRAND-04, shared metadata | new |
+| BUG-08 (QA-L09) | A topic that does not exist shows an empty page | Medium | FE | AC-129 | With BUG-04, shared `topic-detail-page.tsx` | closed (QA, `356b7ea`) |
+| BUG-09 (QA-L10) | The tab title is always English | Minor | FE 2 | AC-130 | Before BRAND-04, shared metadata | closed (QA, `356b7ea`) |
 | BUG-10 (QA-L11) | The bell button has no name; word set and topic cards cannot be used with a keyboard | Medium | FE | AC-131, AC-132 | With UI-09 | new |
-| BUG-11 (QA-L12) | The console logs what is sent to the API, including emails and sign-in codes | Medium | FE 2 | AC-133 | With BUG-12 | new |
-| BUG-12 (QA-L14) | After sign-in, the page goes to any address in `callbackUrl` | Medium | FE 2 | AC-134, AC-135 | First work of FE 2; with only one FE, right after BUG-04 | new |
+| BUG-11 (QA-L12) | The console logs what is sent to the API, including emails and sign-in codes | Medium | FE 2 | AC-133 | With BUG-12 | closed (QA, `356b7ea`) |
+| BUG-12 (QA-L14) | After sign-in, the page goes to any address in `callbackUrl` | Medium | FE 2 | AC-134, AC-135 | First work of FE 2; with only one FE, right after BUG-04 | closed (QA, `356b7ea`) |
 | BUG-13 (QA-N02) | A word of only spaces, a 300-character word and a duplicate that differs only by spaces can be added | Medium | BE 1 | AC-136 to AC-138 | With ENG-BE-03b | closed (QA, `60f266d`) |
 | BUG-14 (QA-N03) | A NUL character in a full name, folder name or word search answers 500 | Minor | BE 1 | AC-139 | With ENG-BE-03b; changes `BE/shared/presentation/pipes`, separate commit | closed (QA, `92a3990`) |
 | BUG-15 (QA-N04) | Deleting a folder while a card is being added makes the add request answer 500 | Minor | BE 1 | AC-140 | With the BE part of FEAT-01 | closed (QA, `60f266d`) |
 | BUG-16 (QA-N05) | 5 reviews of one card at the same moment count only 2 steps | Medium | BE 1 | Check again on `2bdd07e`; repeated sending: AC in `spec-memory.md` | MEM-02 | QA passed simultaneous reviews (`3c0a0cd`: 2, 5 and 10 parallel requests and 4 batches in reverse order); repeated sending (AC-162, AC-163) waits for MEM-02 |
-| BUG-17 (QA-N06) | Quick search finds nothing once the box has been open for about half a second; the word list search too | Major | FE 1, next | AC-500 to AC-503, AC-542 | QA confirmed three more faults, all given to FE 1: automatic audio plays only on the first card, the replacement voice is called twice, `useContinuousRetry` stops after 2 calls | being fixed |
+| BUG-17 (QA-N06) | Quick search finds nothing once the box has been open for about half a second; the word list search too | Major | FE 1, next | AC-500 to AC-503, AC-542 | QA confirmed three more faults, all given to FE 1: automatic audio plays only on the first card, the replacement voice is called twice, `useContinuousRetry` stops after 2 calls | closed (QA, `356b7ea`); the word list page has no address yet, so its search has unit tests only |
 | BUG-18 (QA-N07) | Using a second tab after the token was refreshed signs out both tabs | Major | FE 2, next; FE 1 after BUG-17 if there is no FE 2 | AC-504 to AC-506 | Taken out of EXP-04-FE. Frontend only, no wait for EXP-04-BE. Before ADM-FE-01, which moves the same file | closed (QA, `8eba501`) |
-| BUG-19 (QA-N08) | A server or network failure looks like "Page Not Found" or an empty list | Medium | FE 1, right after BUG-17 | AC-507 to AC-509 | Same files as BUG-17. The folder page part is already in `29d65d8` and only needs checking | new |
+| BUG-19 (QA-N08) | A server or network failure looks like "Page Not Found" or an empty list | Medium | FE 1, right after BUG-17 | AC-507 to AC-509 | Same files as BUG-17. The folder page part is already in `29d65d8` and only needs checking | closed (QA, `356b7ea`) |
 | BUG-20 (QA-N09) | The unused service worker would break `/` and `/login` if turned on | Minor | FE 1 | AC-510 | With BRAND-02, which changes the manifest (`D-91`) | new |
-| BUG-21 (QA-N10) | The email with the sign-in code puts the code in a "Verify Email" button and a "copy this link" line. Both are broken links, and nothing says it is a code to type | Medium | BE 2; the page language: FE 2 | AC-562 to AC-565, AC-568 | BE: with the rest of BUG-14, same area. FE: with BUG-18, same sign-in files | BE passed (QA, `92a3990`, with a fake mail service; sending through Resend is not checked). FE (`22ef708`): to be checked |
-| BUG-22 (BA-2) | Google's sign-in script loads on every page, also for people who sign in by email | Medium | FE 2 | AC-569 | With BUG-21, same page | new |
+| BUG-21 (QA-N10) | The email with the sign-in code puts the code in a "Verify Email" button and a "copy this link" line. Both are broken links, and nothing says it is a code to type | Medium | BE 2; the page language: FE 2 | AC-562 to AC-565, AC-568 | BE: with the rest of BUG-14, same area. FE: with BUG-18, same sign-in files | closed (QA: BE `92a3990` with a fake mail service, FE `356b7ea`). Sending through Resend is not checked |
+| BUG-22 (BA-2) | Google's sign-in script loads on every page, also for people who sign in by email | Medium | FE 2 | AC-569 | With BUG-21, same page | closed (QA, `356b7ea`); a real Google sign-in is not checked |
 | BUG-23 (BA-2) | Unexpected errors are written whole to the server log, with values that can be personal data | Medium | BE 2 | AC-570 | Right after BUG-21, separate commit | to be checked (`d2fb976`) |
-| BUG-24 (BA-2) | The stored copy of a Google picture has the person's Google id in its public address, and nothing records whose file it is | Medium | BE 2 | AC-571, AC-572 | After BUG-23. Migration `0020`. Deleting the file is in EXP-03-BE | new |
+| BUG-24 (BA-2) | The stored copy of a Google picture has the person's Google id in its public address, and nothing records whose file it is | Medium | BE 2 | AC-571, AC-572 | After BUG-23. Migration `0020`. Deleting the file is in EXP-03-BE | to be checked (`9449f7a`) |
 | BUG-25 (QA-N11) | `memory:convert` stops for a learner with more than about 4,300 words, and nobody after that learner is converted. No data is lost, but running it again stops at the same place. All words of a learner go into one `INSERT`, which passes the Postgres limit of 65,535 parameters | Medium | BE 1 | AC-577 to AC-579 | Now, own commit. Before MEM-02 is done, because the app will then depend on the conversion | to be checked (`4297643`, `895e401`) |
-| BUG-26 (QA-N12) | Signing out does not end the session on the server: the web app sends no refresh token. The old token still gets new ones for up to 30 days | Major | FE 2 | AC-582, AC-583 | Now, before the rest of ADM-FE-02, which needs the same sign-out | new |
-| BUG-27 (QA-N13) | When the API cannot be reached, "Log out" only shows "Network Error" and the person stays signed in | Medium | FE 2 | AC-584 | Same commit as BUG-26, same function (`D-183`) | new |
-| BUG-28 (QA-N14) | A request body with 200,000 nested levels answers 500, also without signing in. The server keeps running | Minor | BE 2 | AC-585 | Next for BE 2, before BUG-24, own commit | new |
+| BUG-26 (QA-N12) | Signing out does not end the session on the server: the web app sends no refresh token. The old token still gets new ones for up to 30 days | Major | FE 2 | AC-582, AC-583 | Now, before the rest of ADM-FE-02, which needs the same sign-out | to be checked (`3f8a57b`) |
+| BUG-27 (QA-N13) | When the API cannot be reached, "Log out" only shows "Network Error" and the person stays signed in | Medium | FE 2 | AC-584 | Same commit as BUG-26, same function (`D-183`) | to be checked (`3f8a57b`) |
+| BUG-28 (QA-N14) | A request body with 200,000 nested levels answers 500, also without signing in. The server keeps running | Minor | BE 2 | AC-585 | Next for BE 2, before BUG-24, own commit | to be checked (`d9940e6`) |
+| BUG-29 (QA-N15) | When a session expires, "Invalid email or OTP" shows before the session-expired message | Medium | FE 2 | AC-587 | Now, with BUG-30; before the rest of ADM-FE-02, which uses the same code | new |
+| BUG-30 (QA-N16) | Errors from the API show in English on Vietnamese pages, such as a wrong sign-in code | Medium | FE 2, no BE work (`D-186`) | AC-588 | Right after BUG-29, own commit | new |
+| BUG-31 (QA-N17) | In Settings at 375 px a long email leaves its card and is cut | Minor | FE 2 | AC-589 | After ADM-FE-02, before ADM-FE-03 | new |
+| BUG-32 (QA-N18) | An address with `%25` answers 500, and a topic with `%` in its name cannot be opened from quick search | Minor | FE 2 | AC-590 | With BUG-31, own commit | new |
+| BUG-33 (QA-N19) | At `/overview` the sidebar marks no item | Minor | FE 1 | AC-591 | With UI-11, which changes the same menu item | new |
 
 The AC of every BUG are in `spec.md`.
 
@@ -694,7 +699,7 @@ Status is `new`, `being fixed`, `to be checked`, `closed` or `reopened`.
 | QA-H04 ordinary users edit shared words | Blocker | BE | FIX-BE-02, AC-22 | Closed |
 | QA-H05 private word sets exposed | Blocker | BE | FIX-BE-03, AC-23 to AC-25 | Closed |
 | QA-H06 adding a word loses definitions and examples | Major | BE | BUG-03, AC-82; US and UK fields in AC-35 | Closed |
-| QA-H07 unusable on phones | Major | FE | UI-08, including the `main-layout` frame cut off when the sidebar is collapsed | Not fixed |
+| QA-H07 unusable on phones | Major | FE | UI-08, including the `main-layout` frame cut off when the sidebar is collapsed | Closed |
 | QA-H08 XP lost when submitting many cards | Blocker | BE | ENG-BE-02 | Closed |
 | QA-H09 half-learned words do not come back | Major | BE | ENG-BE-01 | To be checked |
 | QA-H10 heatmap on the wrong day | Major | BE | ENG-BE-02 | Closed |
@@ -706,15 +711,15 @@ Status is `new`, `being fixed`, `to be checked`, `closed` or `reopened`.
 | QA-L03 deleting someone else's set answers 403 | Minor | BE | FIX-BE-02, `D-10` | Closed |
 | QA-L04 "Often missed" has wrong numbers | Medium | BE, FE | BUG-05 | New |
 | QA-L05 ordinary users can call the debug API | Blocker | BE | ENG-BE-03a | Closed |
-| QA-L06 a failed email is reported as sent | Medium | BE | BUG-06 | API closed; sign-in page to be checked |
+| QA-L06 a failed email is reported as sent | Medium | BE | BUG-06 | Closed |
 | QA-L07 weak sign-in code, unlimited attempts | Major | BE | ENG-BE-03a | Closed |
 | QA-L08 reports practice without study | Minor | FE | BUG-07 | New |
-| QA-L09 topic does not exist | Medium | FE | BUG-08 | To be checked |
-| QA-L10 text always in English | Minor | FE | Tab title: BUG-09. Word set name error: FEAT-01 | New |
+| QA-L09 topic does not exist | Medium | FE | BUG-08 | Closed |
+| QA-L10 text always in English | Minor | FE | Tab title: BUG-09. Word set name error: FEAT-01 | Closed |
 | QA-L11 screen reader and keyboard | Medium | FE | BUG-10 | New |
-| QA-L12 error logs | Medium | FE | BUG-11 | New. Whether `[object Object]` comes from QA's logging tool or the app is unclear; reading the code showed a different, more serious problem |
+| QA-L12 error logs | Medium | FE | BUG-11 | Closed |
 | QA-L13 images from dicebear.com | Medium | UI, FE | IMG-05 | New |
-| QA-L14 `callbackUrl` is not checked | Medium | FE | BUG-12 | New, not tried in a browser. Same code as EXP-11 |
+| QA-L14 `callbackUrl` is not checked | Medium | FE | BUG-12 | Closed |
 | Wrong README and documents | Medium | BE | BASE-03 | Not fixed |
 
 ## Working in parallel
@@ -750,7 +755,7 @@ FE 2 works in a separate worktree on logic and new pages. FE 1 keeps the shared 
 
 | Order | FE 2 work | Files | Start when |
 | --- | --- | --- | --- |
-| 0 | BUG-26 with BUG-27 | `services/auth/auth.service.ts`, `use-logout.ts` | Now |
+| 0 | BUG-29, then BUG-30. After ADM-FE-02: BUG-31 and BUG-32 | `frontend/packages/shared-api`, `services/core`, `vi.json`, `en.json`; `profile-card.tsx`; `topic-detail-page.tsx`, `command-palette.tsx`, `folder-detail-page.tsx` | Now. BUG-26 with BUG-27 is done (`3f8a57b`) |
 | 1 | BUG-18: `core.service.ts`, `auth.store.ts`. Then BUG-12 with EXP-11, BUG-11 | `login-page.tsx`, `proxy.ts`, `API/base-api.service.ts`, `use-session-expired-listener.ts`, `folder-list-page.tsx` | Now. One shared function checks the return address for both |
 | 2 | FEAT-06 | `WEB/features/settings`, `WEB/services/progress` | Now; ENG-BE-02 is committed |
 | 3 | IMG-05 | `folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | Now |
