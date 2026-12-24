@@ -383,6 +383,41 @@ QA simulated 180 days with `ts-fsrs` 6.0.1, 10 new words and 100 reviews a day:
 
 ## Interface
 
+### D-92. Which direction does the new dashboard take? (UI-11)
+
+- **Choice:** direction B, "Today's path", in `dashboard-ui.md` and `dashboard-mockup/direction-b.webp`, with the corrections below.
+- **Why:** the owner asked for clean, nicer and still modern, one main task that stands out, and only useful numbers. B has one card and one primary button, and is the only direction that also shows what comes next. A keeps five cards and still looks like a statistics page. C puts minutes and words in one chart, and is almost empty in the first week. B costs one new component, the list of steps.
+
+The page has these blocks and no others (AC-515):
+
+| Block | Question |
+| --- | --- |
+| Main task | What do I do now? |
+| Next step | What comes after that? |
+| Goal for today, can be changed here | Have I done enough today? |
+| This week | Which days did I meet my goal? |
+| Coming up | How much is waiting in the next days? |
+| Memory | How well do I remember what I learned? |
+| Activity | How regular have I been? |
+
+The streak stays in the header. Pressing it shows the freezes left.
+
+Two smaller choices:
+
+- **Today's bar in "Coming up" has no visible number.** On a normal day it would repeat the main task. Screen readers get the number. The other six days show theirs.
+- **The page is called "Hôm nay" / "Today"**, in the menu, page title, tab title and search palette. It says what the page is for. Admin pages keep "Tổng quan" / "Overview". The address does not change.
+
+Corrections to the mockup:
+
+1. **Large backlog:** step 2 still offers 10 new words, but new words are paused then (`D-81`). It shows the AC-543 text instead, with no number or button (AC-546).
+2. **Goal met is not the same as done.** With reviews still offered today, reviewing stays the main task and only step 3 is ticked. "Done for today" appears when no review and no new word is offered (AC-547).
+3. **Activity** shows the last 5 months and keeps today's choice of year, so older days can still be reached. It also shows when nothing is due, if the learner has any history.
+4. **Phone order:** main task, next step, goal, this week, coming up, memory, activity. History is the least urgent, so it goes last.
+5. **Gaps:** one value in the main column and one in the side column (20 and 36 px). On phones, one value for the whole page. AC-518 now says so.
+6. **Before the study queue and forecast APIs exist:** "Coming up" is left out, not shown empty, and step 2 has no number (AC-548). EXP-05-FE adds both.
+
+- **To reverse:** revert the UI-11 commit; the rename is part of it. Moving to A keeps the same blocks except the next step.
+
 ### D-37. In what order is the interface improved? (owner must confirm)
 
 - **Choice:** as in `ui-direction.md`: contrast first, layout later. UI-01 and UI-05 are each split into a and b. The primary button colour (UI-01a) and the status colours (UI-02) are in separate commits, with before and after images.

@@ -155,7 +155,7 @@ After the first sign-in the learner sees four short steps on one page, `/start`,
 
 ## EXP-05. Upcoming reviews
 
-- The overview shows a small chart of the next 7 days, today first. Today includes overdue words. Each day has its number as text, not only a bar.
+- The overview shows a small chart of the next 7 days, today first. Today includes overdue words. Each day has its number as text, not only a bar; today's number is read by screen readers only (`D-92`).
 - The chart counts words by their current due date. Reviews done meanwhile will add more; a line under the chart says "Based on what you have learned so far".
 - The main review card (UI-11) shows **how many reviews are offered today**: due words limited by what is left of the daily review limit. With a larger backlog, one line says "300 words are waiting. We spread them over the next days." This keeps the rule of one large number.
 - A learner with no started words sees the button to learn instead of an empty chart.

@@ -474,7 +474,7 @@ The table is in working order, except that UI-12a and UI-11 come right after UI-
 | UI-03 | Right/wrong feedback frame | 4 | FE | UI-02 | waiting |
 | UI-09 | Focus, inputs and faint text | 5 | FE | UI-02, UI-08 | waiting |
 | UI-12a | One icon set, drawn behind the wrapper, separate commit | — | UI, FE | UI-10 | waiting |
-| UI-11 | New dashboard, separate commit | — | UI, BA, FE | Direction chosen by BA; UI-02, UI-08, UI-12a | waiting (UI is preparing the directions) |
+| UI-11 | New dashboard, separate commit | — | UI, BA, FE | UI-02, UI-08, UI-12a | waiting (direction B chosen, `D-92`) |
 | UI-12b | Icon labels and wrong icons across the app | — | FE | UI-12a, UI-11 | waiting |
 | UI-04 | Overview with one main task | 7 | FE | — | replaced by UI-11 |
 | UI-05a | Reduced motion | 8 | FE | UI-02 | waiting |
@@ -502,6 +502,8 @@ The table is in working order, except that UI-12a and UI-11 come right after UI-
 
 **UI-11. Dashboard**
 
+Build direction B from `dashboard-ui.md` with the corrections in `D-92`; where they differ, `D-92` wins.
+
 Everything may change: layout, order of blocks and component structure. The old layout does not have to be kept, as long as the style stays modern. It replaces UI-04 completely (package 7 of `ui-direction.md`). Still valid from the older work: tokens and variants from UI-01 and UI-02, and the menu from UI-08. EXP-05-FE later adds upcoming reviews and "offered today" to it; until then the main task uses the due count of today's API. The achievements stay on their own page (`D-65`).
 
 Today the same fact appears several times: the streak is passed to four cards, today's minutes to four and the due count to two.
@@ -511,10 +513,14 @@ Today the same fact appears several times: the streak is passed to four cards, t
 - AC-515: When comparing with the block list in the decision, then every block answers one named question of the learner, and the page has no other block. The daily goal can still be changed, and the number of streak freezes and the study history can still be reached.
 - AC-516: When the account is new, then the page invites the learner to the first session and shows no chart or number that is only zero. When nothing is due, or the goal is reached, then the page says so and still offers one next step.
 - AC-517: When loading, then the placeholders have the shape of the final layout and nothing jumps. When one API fails, then only its block shows an error with retry; when all fail, there is one message, not one per block. No error looks like zero.
-- AC-518: When reading the code, then there is no card inside a card, no decorative border or glow, no CSS class overriding a uikit component and no raw colour. Gaps between blocks use one value; text uses at most four sizes.
+- AC-518: When reading the code, then there is no card inside a card, no decorative border or glow, no CSS class overriding a uikit component and no raw colour. Gaps between blocks use one value per column, and one value for the whole page on phones; text uses at most four sizes.
 - AC-519: When viewing in every theme, both languages, at 375, 768 and 1440 px, then nothing overflows or is cut, also with a streak of 1,000 days and a goal of 180 minutes. Normal text reaches 4.5:1.
 - AC-520: When using only the keyboard or a screen reader, then the order follows what is seen, and each chart has its meaning as text.
 - AC-521: When delivered, then there are before and after images of every state above, in one commit of its own; reverting it brings the old dashboard back. Components no longer used are deleted.
+- AC-546: When new words are paused because of overdue reviews, then the next step shows the AC-543 text, with no number of new words and no button to learn them.
+- AC-547: When the daily goal is reached but reviews are still offered today, then reviewing stays the main task and only the goal is ticked. "Done for today" appears only when neither a review nor a new word is offered.
+- AC-548: When the study queue and forecast APIs do not exist yet, then "Coming up" is absent and the next step has no number of words. No made-up or zero value takes their place.
+- AC-549: When opening the page in either language, then the menu, page title, tab title and search palette all say "Hôm nay" / "Today". Admin pages keep their names, and the address is unchanged.
 
 **UI-12a. Icon set**
 
