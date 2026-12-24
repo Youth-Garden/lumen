@@ -33,11 +33,11 @@ Web bản mốc gọi API qua `127.0.0.1` thay vì `localhost` để tránh QA-B
 ## Khởi động lại
 
 1. Bật database: `docker start lumen_complete_postgres lumen_complete_redis`
-2. Bật API: `powershell -File "C:/Users/Tran Hoang Quan/orca/lumen-qa-tools/start-api.ps1"`
-3. Bật web: `powershell -File "C:/Users/Tran Hoang Quan/orca/lumen-qa-tools/start-web.ps1"`
+2. Bật API: vào `C:/Users/Tran Hoang Quan/orca/lumen-qa/backend`, chạy `node dist/main`.
+3. Bật web: vào `C:/Users/Tran Hoang Quan/orca/lumen-qa/frontend`, chạy `pnpm --filter web dev -p 13000`.
 4. Kiểm: mở `http://127.0.0.1:18080/api/docs` và `http://localhost:13000/en/login`.
 
-Hai script không làm gì nếu cổng đã có app. Lần mở đầu tiên của mỗi trang mất khoảng 7–14 giây để biên dịch. Tài khoản test ghi ở `lumen-qa-tools/ACCOUNTS.md`, ngoài git.
+Mỗi lệnh ở bước 2 và 3 giữ một cửa sổ terminal riêng. Lần mở đầu tiên của mỗi trang mất khoảng 7–14 giây để biên dịch. Tài khoản test ghi ở `lumen-qa-tools/ACCOUNTS.md`, ngoài git.
 
 Dựng từ đầu:
 
