@@ -1,276 +1,276 @@
-# Backlog hoàn thiện Lumen
+# Lumen completion backlog
 
-Mốc code: root `54168d1`, backend `0cebe0b`, frontend `e417bc4`. Cập nhật 2026-12-24.
-Quyết định của BA nằm trong `decisions.md`.
+Code baseline: root `54168d1`, backend `0cebe0b`, frontend `e417bc4`. Updated 2026-12-24.
+BA decisions are in `decisions.md`.
 
-**Thứ tự từ 2026-12-24, sau khi chủ mở rộng phạm vi:**
+**Order since 2026-12-24, after the owner widened the scope:**
 
-1. RBAC (`RBAC-*`) và thuật toán ghi nhớ (`MEM-*`), ở mục "P1. Quyền và ghi nhớ".
-2. Phần Content của trang quản trị (`ADMIN-01`, `ADMIN-02`, mục "Admin app"), để duyệt dữ liệu mẫu.
-3. Các phần quản trị khác và trải nghiệm người học (`EXP-*`).
+1. RBAC (`RBAC-*`) and the memory algorithm (`MEM-*`), in "Permissions and memory" under P1.
+2. The Content part of the admin app (`ADMIN-01`, `ADMIN-02`, section "Admin app"), to review the seed data.
+3. The other admin parts and the learner experience (`EXP-*`).
 
-Sửa lỗi, dữ liệu mẫu, giao diện và các mục P2 đang dở vẫn chạy song song.
+Bug fixes, seed data, interface work and the P2 items already under way continue in parallel.
 
-**Đã bị thay thế, không làm nữa:** cột đếm số lần sai của BUG-05; ENG-FE-01 bản cũ (gộp vào MEM-05); mọi sửa đổi thêm vào công thức cấp độ và hạn ôn hiện tại. ENG-BE-01 giữ nguyên làm mốc chuyển tiến độ và quay lại.
+**Replaced, do not build:** the wrong-answer counter column of BUG-05; the old version of ENG-FE-01 (merged into MEM-05); any further change to the current level formula and due times. ENG-BE-01 stays as the baseline for converting progress and going back.
 
-Trạng thái: `sẵn sàng` (làm được ngay), `chờ` (chờ mục ở cột phụ thuộc), `khung` (chưa đủ thông tin để giao), `đang làm`, `chờ QA` (đã có commit, QA chưa xác nhận), `xong` (QA đã xác nhận).
-Mục ở `chờ QA` là đủ để mục phụ thuộc bắt đầu. QA tìm thấy lỗi thì lỗi đó đi theo bảng "Lỗi QA báo".
+Status: `ready` (can start now), `waiting` (waits for the item in the dependency column), `outline` (not enough detail to assign), `in progress`, `waiting for QA` (committed, not confirmed by QA), `done` (confirmed by QA).
+An item in `waiting for QA` is enough for its dependents to start. If QA finds a bug, it follows the table in "Bugs reported by QA".
 
-Viết tắt: `WEB/` = `frontend/apps/web/src/`, `API/` = `frontend/packages/shared-api/src/`, `BE/` = `backend/src/`, `CTX/` = `backend/src/contexts/`.
+Paths: `WEB/` = `frontend/apps/web/src/`, `API/` = `frontend/packages/shared-api/src/`, `BE/` = `backend/src/`, `CTX/` = `backend/src/contexts/`.
 
-## Định nghĩa hoàn thành
+## Definition of done
 
-Lumen hoàn thành khi tất cả điều dưới đây đúng, đo trên một bản checkout sạch và Postgres local:
+Lumen is complete when all of the following are true, measured on a clean checkout with a local Postgres:
 
-1. Làm theo README từ đầu đến cuối thì cài được, chạy migration, build và mở được cả FE lẫn BE, không cần bước nào ngoài tài liệu.
-2. Lint, format, typecheck và toàn bộ test của FE và BE đạt; không có test bị bỏ qua hoặc nới lỏng. Mốc ban đầu theo hồ sơ dự án: FE 168 test, BE 67 test.
-3. Mọi mục P0 đến P3, gồm cả `MEM-*`, `RBAC-*`, `ADMIN-*`, `EXP-*`, trừ `SEED-11` và phần ảnh vượt 300 từ của `IMG-03`, ở trạng thái `xong` và QA xác nhận từng AC, gồm cả trường hợp lỗi và không có quyền.
-4. Dữ liệu mẫu đạt mọi AC từ `SEED-03` đến `SEED-08`, và mẫu kiểm ở `SEED-10` có tối đa 3% lỗi; chạy lại seed không tạo bản trùng và không đổi dữ liệu người dùng. `SEED-11` không chặn cổng này.
-5. Các luồng chính chạy trọn trên trình duyệt ở 375 px và 1440 px, tiếng Việt và tiếng Anh, không có lỗi mới ở console và server:
-   - Người học: đăng ký, làm quen, chọn mục tiêu, học từ mới, ôn đúng lịch, xem tiến bộ, nhắc học, nghe chép, quản lý thư mục, hồ sơ, xuất và xóa dữ liệu cá nhân.
-   - Quản trị: mỗi vai Admin, CS, Content, Marketing làm trọn việc của mình và bị chặn ở việc không có quyền, kiểm cả khi gọi thẳng API.
-6. Không còn dữ liệu giả hoặc TODO chưa ghi lại. Mọi lỗi mức Chặn, Nặng và Vừa đã đóng; lỗi Nhẹ còn lại được liệt kê. Mục nào kẹt thì nêu rõ và dự án chưa được báo là hoàn thành.
-7. Lịch ôn khớp từng bước với thư viện `ts-fsrs` gốc; chuyển tiến độ cũ không làm mất tiến độ và đã thử quay lại được; kiểm mốc nửa đêm và đổi múi giờ đạt.
-8. Mọi endpoint có khai báo quyền; không ai tự nâng quyền hay xóa được quản trị viên cuối cùng; mọi thao tác ghi của quản trị có nhật ký.
-9. Có hướng dẫn cho người học và cho từng vai quản trị.
+1. Following the README from start to end installs, migrates, builds and opens both FE and BE, with no step outside the documentation.
+2. Lint, format, typecheck and all FE and BE tests pass; no test is skipped or loosened. Starting point in the project records: FE 168 tests, BE 67 tests.
+3. Every item from P0 to P3, including `MEM-*`, `RBAC-*`, `ADMIN-*` and `EXP-*`, except `SEED-11` and the images beyond 300 words in `IMG-03`, is `done`, and QA has confirmed each AC, including error and no-permission cases.
+4. The seed data meets every AC from `SEED-03` to `SEED-08`, and the sample check in `SEED-10` finds at most 3% errors; running the seed again creates no duplicates and does not change user data. `SEED-11` does not block this gate.
+5. The main flows run from start to end in the browser at 375 px and 1440 px, in Vietnamese and English, with no new console or server errors:
+   - Learner: sign up, get started, choose a goal, learn new words, review on time, see progress, get reminded, dictation, manage folders, profile, export and delete personal data.
+   - Admin: each of the roles Admin, CS, Content and Marketing completes its own work and is blocked from what it has no permission for, also when calling the API directly.
+6. No fake data and no unrecorded TODO remain. Every Blocker, Major and Medium bug is closed; remaining Minor bugs are listed. Anything stuck is stated clearly, and the project is not reported as complete until then.
+7. The review schedule matches the original `ts-fsrs` library step by step; converting old progress loses nothing and going back has been tried; the midnight and time zone change checks pass.
+8. Every endpoint declares its permission; nobody can raise their own permissions or remove the last administrator; every admin write is logged.
+9. There is a guide for learners and one for each admin role.
 
-## Hiện trạng so với tài liệu
+## Current state against the documents
 
-| Tính năng trong README/documents | Tình trạng |
+| Feature in README/documents | State |
 | --- | --- |
-| Đăng nhập OTP, Google, phiên | Có. Lưu hồ sơ đang hỏng |
-| Kho từ, thư mục, tìm kiếm nhanh | Có. Thiếu giao diện sửa thư mục và gỡ từ; lộ thư mục riêng |
-| Học và ôn theo SRS | Có, theo quy tắc cấp độ tự viết. Sẽ thay bằng FSRS (`MEM-*`) |
-| Trang quản trị, phân quyền chi tiết | Chưa có. Chỉ có vai `USER` và `ADMIN` |
-| Chuỗi ngày, mục tiêu ngày, bản đồ hoạt động | Có. Ôn nhiều thẻ có thể mất XP; truy vấn bản đồ sai tên cột |
-| Bảng xếp hạng, huy hiệu, hoạt động gần đây | Có API, chưa có giao diện |
-| Mua lượt đóng băng chuỗi | Có API, chưa có giao diện, chưa chặn mức tối đa |
-| Nghe chép (Daily Dictation) | Có API cơ bản, FE đã bị gỡ (`bfb964f`), chưa có trang |
-| Từ đồng nghĩa, trái nghĩa | Có. Chưa có migration cho bảng quan hệ từ |
-| Dữ liệu mẫu | Dở dang. Seed chính xóa sạch dữ liệu cũ; nhiều cấp CEFR, chủ đề, phiên âm và ví dụ sai |
+| Sign-in by OTP and Google, sessions | Present. Saving the profile is broken |
+| Word library, folders, quick search | Present. No interface to edit a folder or remove a word; private folders are exposed |
+| Learning and reviewing with SRS | Present, with home-made level rules. FSRS will replace them (`MEM-*`) |
+| Admin app, fine-grained permissions | Missing. Only the roles `USER` and `ADMIN` exist |
+| Streak, daily goal, activity heatmap | Present. Reviewing many cards can lose XP; the heatmap query uses a wrong column name |
+| Leaderboard, badges, recent activity | API exists, no interface |
+| Buying streak freezes | API exists, no interface, no maximum enforced |
+| Daily Dictation | Basic API exists, FE was removed (`bfb964f`), no page |
+| Synonyms, antonyms | Present. No migration for the word relations table |
+| Seed data | Unfinished. The main seed wipes existing data; many CEFR levels, topics, phonetics and examples are wrong |
 
-## P0. Nền chạy được
+## P0. A foundation that runs
 
-| Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
+| Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
-| BASE-01 | Dựng môi trường local và ghi mốc | QA | Không | Không sửa code | xong (`ca8fa59`) |
-| BASE-02 | Migration đủ để dựng DB trống | BE | Postgres local từ BASE-01 | `backend/migrations`, `BE/shared/infrastructure/database`, `backend/package.json` | xong (`1d0a064`) |
-| BASE-03 | README, cổng và biến môi trường khớp code | BE | BASE-02 | `README.md`, `backend/README.md`, `backend/.env.example`, `frontend/README.md`, `frontend/apps/web/README.md`, `frontend/apps/web/.env.example`, `documents/srs-specification.md`, `backend/Dockerfile`, `backend/package.json`, `validation.schema.ts` | sẵn sàng · BE 2 |
-| BASE-04 | Lint và format sạch | BE, FE | Không | BE: `learning-profile.aggregate.ts`, `seed-word-relations.ts`; FE: 5 file Prettier báo | chờ QA (BE `bbf2b5c`, FE `5d579bf`) |
+| BASE-01 | Set up the local environment and record the baseline | QA | None | No code changes | done (`ca8fa59`) |
+| BASE-02 | Enough migrations to build an empty DB | BE | Local Postgres from BASE-01 | `backend/migrations`, `BE/shared/infrastructure/database`, `backend/package.json` | done (`1d0a064`) |
+| BASE-03 | README, ports and environment variables match the code | BE | BASE-02 | `README.md`, `backend/README.md`, `backend/.env.example`, `frontend/README.md`, `frontend/apps/web/README.md`, `frontend/apps/web/.env.example`, `documents/srs-specification.md`, `backend/Dockerfile`, `backend/package.json`, `validation.schema.ts` | ready · BE 2 |
+| BASE-04 | Clean lint and format | BE, FE | None | BE: `learning-profile.aggregate.ts`, `seed-word-relations.ts`; FE: the 5 files Prettier reports | waiting for QA (BE `bbf2b5c`, FE `5d579bf`) |
 
 **BASE-01**
-- Khi chạy đúng các lệnh trong README trên máy local, thì mọi bước lỗi được ghi lại kèm lệnh và thông báo.
-- Khi ghi mốc xong, thì có kết quả thật của lint, typecheck, test và build cho cả FE và BE.
+- When running the README commands exactly on a local machine, then every failing step is recorded with its command and message.
+- When the baseline is recorded, then it has real results of lint, typecheck, test and build for both FE and BE.
 
 **BASE-02**
-- Khi chạy `pnpm db:migrate` trên Postgres trống, thì có đủ bảng mà entity cần, gồm `vocab_topics`, `vocab_word_relations`, bảng lịch sử mục tiêu ngày, và extension `pg_trgm`.
-- Khi chạy lần thứ hai, thì không file nào chạy lại và không có thay đổi.
-- Khi một file lỗi, thì thay đổi của file đó được hoàn tác, lệnh dừng với mã lỗi khác 0 và các file trước vẫn được ghi là đã chạy.
-- Khi một file đã chạy bị sửa nội dung, thì lệnh dừng và nêu tên file.
-- Khi DB đã có bảng nhưng chưa có bảng ghi migration, thì lệnh dừng, không sửa gì và hướng dẫn hai cách: dựng lại DB local, hoặc dùng `--baseline` để đánh dấu `0000` đã chạy.
-- Khi so sánh DB vừa dựng với entity, thì không có khác biệt.
-- Khi khởi động app ở bất kỳ `NODE_ENV` nào, thì app không tự đổi bảng.
-- Khi tìm từ gần đúng trên DB vừa dựng, thì có kết quả và không có lỗi SQL.
-- Khi chạy `pnpm run db:up`, thì Postgres và Redis trong docker-compose khởi động.
-- Không thêm thư viện mới.
+- When running `pnpm db:migrate` on an empty Postgres, then every table the entities need exists, including `vocab_topics`, `vocab_word_relations`, the daily goal history table, and the `pg_trgm` extension.
+- When running it a second time, then no file runs again and nothing changes.
+- When a file fails, then that file's changes are rolled back, the command stops with a non-zero exit code, and earlier files stay recorded as run.
+- When a file that has run is edited, then the command stops and names the file.
+- When the DB has tables but no migration table, then the command stops, changes nothing and explains two ways: rebuild the local DB, or use `--baseline` to mark `0000` as run.
+- When comparing the new DB with the entities, then there is no difference.
+- When starting the app with any `NODE_ENV`, then the app does not alter tables by itself.
+- When searching for an approximate word on the new DB, then there are results and no SQL error.
+- When running `pnpm run db:up`, then Postgres and Redis in docker-compose start.
+- No new library is added.
 
 **BASE-03**
-- Khi đọc README, thì phần đăng nhập ghi đúng là token trả trong body và gửi bằng header Bearer, không còn nói máy chủ đặt cookie.
-- Khi đọc README, thì bước `pnpm db:migrate` nằm trước bước khởi động, kèm lưu ý chạy lại sau mỗi migration mới và cách xử lý DB local cũ.
-- Khi sao chép file env mẫu và chạy theo README, thì FE ở cổng 3000 gọi được BE ở cổng 8080.
-- Khi đọc README, thì phần thuật toán ôn ghi FSRS qua `ts-fsrs`; không còn nhắc Billing, Grammar, Reading, TOEIC, Quiz, `middleware.ts` hay CI đã gỡ như thể đang có; đường dẫn Swagger là `/api/docs`.
-- Khi build image từ `backend/Dockerfile`, thì trong image có đủ thư mục `migrations`, và chạy được migration trên DB trống bằng một lệnh ghi trong README, không cần cài thêm gì. Chép thư mục thôi chưa đủ: `db:migrate` dùng `ts-node`, gói này bị `pnpm prune --prod` gỡ, nên image phải chạy bản đã biên dịch trong `dist`.
-- Khi container khởi động, thì không tự chạy migration.
-- Khi build image, thì cả hai giai đoạn dùng Node 24, và `package.json` có `engines.node` là `>=24`. `ts-fsrs` 6.0.1 bắt buộc Node 24 trở lên; Dockerfile hiện dùng Node 20.
-- Khi không đặt `PORT`, thì app chạy ở 8080; giá trị mặc định trong `validation.schema.ts` (hiện là 3000) và `EXPOSE` trong Dockerfile đều là 8080.
-- Khi làm theo README từ checkout sạch, thì có bước build `shared-api` và bước tạo file môi trường cho web trước khi chạy hoặc kiểm tra FE.
-- Khi làm theo README mà không có tài khoản Resend, thì vẫn đăng nhập được ở local theo AC-126.
+- When reading the README, then the sign-in part correctly says that tokens are returned in the body and sent in the Bearer header, and no longer says the server sets cookies.
+- When reading the README, then the `pnpm db:migrate` step comes before the start step, with a note to run it again after each new migration and how to handle an old local DB.
+- When copying the sample env files and following the README, then FE on port 3000 can call BE on port 8080.
+- When reading the README, then the review algorithm part says FSRS through `ts-fsrs`; Billing, Grammar, Reading, TOEIC, Quiz, `middleware.ts` and the removed CI are no longer described as if they existed; the Swagger path is `/api/docs`.
+- When building the image from `backend/Dockerfile`, then the image contains the `migrations` folder, and migrations run on an empty DB with one command written in the README and nothing more to install. Copying the folder is not enough: `db:migrate` uses `ts-node`, which `pnpm prune --prod` removes, so the image must run the compiled version in `dist`.
+- When the container starts, then it does not run migrations by itself.
+- When building the image, then both stages use Node 24, and `package.json` has `engines.node` set to `>=24`. `ts-fsrs` 6.0.1 requires Node 24 or later; the Dockerfile uses Node 20 today.
+- When `PORT` is not set, then the app runs on 8080; the default in `validation.schema.ts` (3000 today) and `EXPOSE` in the Dockerfile are both 8080.
+- When following the README from a clean checkout, then there is a step to build `shared-api` and a step to create the web environment file before running or checking FE.
+- When following the README without a Resend account, then local sign-in still works as in AC-126.
 
 **BASE-04**
-- Khi chạy lint và kiểm tra format, thì không có lỗi. Không tắt quy tắc nào.
+- When running lint and the format check, then there are no errors. No rule is turned off.
 
-## P1. Dữ liệu mẫu và sửa lỗi
+## P1. Seed data and bug fixes
 
-Dữ liệu mẫu và sửa lỗi chạy song song.
+Seed data and bug fixes run in parallel.
 
-### Dữ liệu mẫu
+### Seed data
 
-Nguồn, số đo và luật kiểm tra: báo cáo `lumen-seed-and-style.md` của Research, gọi tắt là "báo cáo". Quyết định liên quan: `D-18`, `D-19`, `D-29` đến `D-36`.
+Sources, measurements and validation rules: Research's report `lumen-seed-and-style.md`, called "the report". Related decisions: `D-18`, `D-19`, `D-29` to `D-36`.
 
-> **Không ai chạy `pnpm seed`, `seed:ngsl` hay `seed:enrich` của bản hiện tại, kể cả ở local, cho đến khi SEED-01 xong.** `seed` xóa người dùng và tiến độ rồi mới lỗi; `seed:ngsl` có thể xóa thư mục hệ thống kèm tiến độ.
+> **Nobody runs `pnpm seed`, `seed:ngsl` or `seed:enrich` of the current version, not even locally, until SEED-01 is done.** `seed` deletes users and progress and only then fails; `seed:ngsl` can delete system folders together with progress.
 
-| Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
+| Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
-| SEED-01 | Gỡ phần nguy hiểm của seed cũ và khóa API key | DATA | Không | `BE/seed.ts`, `BE/scripts/`, `BE/shared/infrastructure/enrichment`, `backend/package.json`, `backend/.env.example` | xong (`70d5686`) |
-| SEED-02 | Cột mới cho nghĩa, ví dụ, nguồn | BE | BASE-02, FIX-BE-03 | `backend/migrations`, `CTX/vocabulary` | xong (`ac7116b`) |
-| SEED-03 | Bộ dữ liệu 5.693 từ, chưa có tiếng Việt | DATA | SEED-01 | `BE/seed/`, `BE/scripts/` | đang làm |
-| SEED-04 | Nghĩa Việt và câu ví dụ có dịch | DATA | SEED-03 | `BE/seed/` | chờ |
-| SEED-05 | Nạp bộ dữ liệu vào DB, chạy lại an toàn | DATA | SEED-02, SEED-03, FEAT-09 | `BE/seed.ts`, `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | chờ |
-| SEED-06 | Âm thanh US và UK | DATA | SEED-03 | `BE/seed/`, `BE/scripts/` | chờ |
-| SEED-07 | 30 bài nghe chép | DATA | SEED-01 và SEED-06 (nghe thử giọng) để soạn; FEAT-02 để nạp | `BE/seed/`, `frontend/apps/web/public/audio/dictation` | chờ |
-| SEED-08 | Huy hiệu và dữ liệu demo hợp lệ | DATA | SEED-05, FEAT-04 | `BE/seed/` | chờ |
-| SEED-09 | Trang "Nguồn dữ liệu" và ghi công trên từng từ | FE | SEED-02, SEED-03 | `WEB/app`, `WEB/features/settings`, `WEB/features/vocabulary`, `WEB/services`, `WEB/shared` | chờ · FE 2 |
-| SEED-10 | Kiểm mẫu độc lập | QA | SEED-04, SEED-06 | Báo cáo QA | chờ |
-| SEED-11 | Mở rộng lên khoảng 10.000 từ | DATA | SEED-10 đạt | `BE/seed/` | chờ |
+| SEED-01 | Remove the dangerous parts of the old seed and the API key | DATA | None | `BE/seed.ts`, `BE/scripts/`, `BE/shared/infrastructure/enrichment`, `backend/package.json`, `backend/.env.example` | done (`70d5686`) |
+| SEED-02 | New columns for definitions, examples and sources | BE | BASE-02, FIX-BE-03 | `backend/migrations`, `CTX/vocabulary` | done (`ac7116b`) |
+| SEED-03 | Data set of 5,693 words, without Vietnamese | DATA | SEED-01 | `BE/seed/`, `BE/scripts/` | in progress |
+| SEED-04 | Vietnamese meanings and translated example sentences | DATA | SEED-03 | `BE/seed/` | waiting |
+| SEED-05 | Load the data set into the DB, safe to run again | DATA | SEED-02, SEED-03, FEAT-09 | `BE/seed.ts`, `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | waiting |
+| SEED-06 | US and UK audio | DATA | SEED-03 | `BE/seed/`, `BE/scripts/` | waiting |
+| SEED-07 | 30 dictation lessons | DATA | SEED-01 and SEED-06 (voice trial) to write them; FEAT-02 to load them | `BE/seed/`, `frontend/apps/web/public/audio/dictation` | waiting |
+| SEED-08 | Valid badges and demo data | DATA | SEED-05, FEAT-04 | `BE/seed/` | waiting |
+| SEED-09 | "Data sources" page and credit on each word | FE | SEED-02, SEED-03 | `WEB/app`, `WEB/features/settings`, `WEB/features/vocabulary`, `WEB/services`, `WEB/shared` | waiting · FE 2 |
+| SEED-10 | Independent sample check | QA | SEED-04, SEED-06 | QA report | waiting |
+| SEED-11 | Extend to about 10,000 words | DATA | SEED-10 passes | `BE/seed/` | waiting |
 
 **SEED-01**
-- Khi `NODE_ENV=production`, thì mọi lệnh seed dừng trước khi kết nối DB.
-- Khi chạy `seed` không kèm cờ, thì không bản ghi nào bị xóa. Phần xóa dữ liệu nằm ở lệnh riêng, chỉ chạy ở local và cần cờ xác nhận.
-- Khi tìm trong code, thì không còn API key Pixabay viết cứng; key đọc từ biến môi trường, `.env.example` chỉ có tên biến. Không in giá trị key ra log, báo cáo hay tài liệu.
-- Khi tìm trong code, thì không còn lời gọi tới audio gstatic, Google `gtx`/`clients5`, MyMemory, Oxford hay dữ liệu TFLAT; các lệnh `seed:enrich` và `seed:toeic` được gỡ.
+- When `NODE_ENV=production`, then every seed command stops before connecting to the DB.
+- When running `seed` without flags, then no record is deleted. Deleting data is a separate command that runs only locally and needs a confirmation flag.
+- When searching the code, then no hard-coded Pixabay API key remains; the key is read from an environment variable, and `.env.example` has only the variable name. The key value is never printed to logs, reports or documents.
+- When searching the code, then no call remains to gstatic audio, Google `gtx`/`clients5`, MyMemory, Oxford or TFLAT data; the commands `seed:enrich` and `seed:toeic` are removed.
 
 **SEED-02**
-- Khi chạy migration, thì có đủ các cột ở mục "Cột lưu trữ" của `api-contract.md`.
-- Khi thêm `Apple` trong lúc đã có `apple`, thì bị từ chối.
-- Khi DB đang có hai từ chỉ khác hoa thường, thì migration dừng và nêu các từ đó, không tự xóa.
-- Khi gọi các API từ, gồm cả `/due`, thì nghĩa và ví dụ theo `orderIndex` và có các trường mới trong `api-contract.md`.
-- Khi ví dụ không có nguồn, thì `attribution` là `null`.
-- Khi gọi `/due` với `limit=500`, thì số truy vấn DB không tăng theo số thẻ.
+- When running the migration, then all columns in "Storage columns" of `api-contract.md` exist.
+- When adding `Apple` while `apple` exists, then it is refused.
+- When the DB holds two words that differ only by case, then the migration stops and names them, and deletes nothing.
+- When calling the word APIs, including `/due`, then definitions and examples follow `orderIndex` and have the new fields in `api-contract.md`.
+- When an example has no source, then `attribution` is `null`.
+- When calling `/due` with `limit=500`, then the number of DB queries does not grow with the number of cards.
 
 **SEED-03**
-- Khi dựng bộ dữ liệu hai lần từ cùng nguồn đã khóa, thì hai file kết quả giống hệt nhau.
-- Khi tải lỗi, sai checksum hoặc số dòng lệch quá 2%, thì lệnh dừng và không dùng danh sách dự phòng.
-- Khi đếm kết quả, thì có đủ 6 bộ NGSL và 5.693 từ; bộ NDL nạp từ CSV thật; có `a`, `I`, `café`, `résumé`, `ice cream` đúng chính tả nếu có trong nguồn.
-- Khi một từ có trong CEFR-J hoặc Octanove, thì cấp khớp nguồn. Khi không có, thì cấp để trống, hoặc là ước lượng và có `sources.cefrLevel.estimated = true`. Không ước lượng theo thứ hạng trong từng danh sách như bản cũ.
-- Khi từ không khớp chủ đề nào, thì nằm trong "Từ thông dụng". Không chia chủ đề bằng hash.
-- Khi thiếu IPA Anh-Anh, thì để trống, không chép từ Anh-Mỹ. Dấu nhấn đứng trước âm tiết được nhấn.
-- Khi xem một từ, thì có 1–3 nghĩa, mỗi nghĩa có loại từ; đồng nghĩa và trái nghĩa gắn đúng nghĩa.
-- Khi xem bất kỳ trường nào, thì truy được nguồn và giấy phép.
+- When building the data set twice from the same locked sources, then the two output files are identical.
+- When a download fails, a checksum is wrong or the row count differs by more than 2%, then the command stops and uses no fallback list.
+- When counting the result, then all 6 NGSL sets and 5,693 words are there; the NDL set is loaded from the real CSV; `a`, `I`, `café`, `résumé` and `ice cream` are spelled correctly if the source has them.
+- When a word is in CEFR-J or Octanove, then its level matches the source. When it is not, then the level is empty, or is an estimate with `sources.cefrLevel.estimated = true`. Levels are not estimated from the rank within each list as before.
+- When a word matches no topic, then it is in "Common words". Topics are not assigned by hash.
+- When British IPA is missing, then it is left empty, not copied from American. The stress mark stands before the stressed syllable.
+- When viewing a word, then it has 1–3 definitions, each with a part of speech; synonyms and antonyms belong to the right definition.
+- When viewing any field, then its source and licence can be traced.
 
 **SEED-04**
-- Khi kiểm toàn bộ, thì nghĩa Việt không rỗng, không trùng tiếng Anh hay chính từ đó, dài tối đa 60 ký tự.
-- Khi nghĩa hoặc câu dịch do AI soạn, thì `translationStatus` là `AI_UNREVIEWED`. Chỉ người thật duyệt mới được đổi thành `HUMAN_REVIEWED`.
-- Khi kiểm nguồn, thì không có dữ liệu FVDP hay Wiktionary tiếng Việt.
-- Khi đếm ví dụ, thì mỗi từ có 2 câu, dài 4–14 từ, chứa từ đó hoặc biến thể, có bản dịch, không trùng và không phải câu khuôn mẫu. Từ không đủ câu thật thì ghi vào danh sách thiếu, không bịa cho đủ.
-- Khi câu lấy từ Tatoeba, thì có mã câu và tên tác giả; câu không rõ tác giả bị loại.
+- When checking the whole set, then each Vietnamese meaning is not empty, is not the same as the English or the word itself, and has at most 60 characters.
+- When a meaning or translation was written by AI, then `translationStatus` is `AI_UNREVIEWED`. Only a review by a real person may change it to `HUMAN_REVIEWED`.
+- When checking sources, then there is no FVDP or Vietnamese Wiktionary data.
+- When counting examples, then each word has 2 sentences of 4–14 words that contain the word or a form of it, with a translation, no duplicates and no template sentences. A word without enough real sentences goes into the missing list; nothing is made up to fill the number.
+- When a sentence comes from Tatoeba, then it has the sentence id and author name; sentences without a clear author are dropped.
 
 **SEED-05**
-- Khi nạp, thì tìm từ theo `lower(term)`, nghĩa theo từ và `sourceRef`, flashcard theo thư mục và từ; không tìm theo vị trí hay mã tự sinh.
-- Khi nạp lại, thì `id` của từ không đổi và không từ nào bị xóa, vì trạng thái ghi nhớ gắn với từ và bị xóa theo từ. Seed không đọc hay ghi bảng tiến độ và nhật ký ôn nào (danh sách ở mục "Seed data" của `spec-memory.md`).
-- Khi nạp hai lần liên tiếp trên DB có người dùng, tiến độ và thư mục riêng, thì số bản ghi, `id` và nội dung của người dùng, tiến độ và flashcard không đổi giữa hai lần.
-- Khi một flashcard đã có tiến độ mà từ không còn trong bộ mới, thì flashcard và tiến độ vẫn được giữ.
-- Khi từ cũ bị hỏng chữ được sửa lại, thì giữ nguyên `id`.
-- Khi `ADMIN` đã sửa cấp, IPA hoặc âm thanh của một từ sau lần nạp trước, thì nạp lại không ghi đè. Nhận biết bằng: `sources` khác `null`, trường có giá trị nhưng không có khóa nguồn (`D-59`).
-- Khi lỗi giữa chừng, thì DB trở về trạng thái trước khi nạp.
-- Khi dùng `--dry-run`, thì in số bản ghi sẽ thêm, sửa, giữ và không ghi gì.
-- Khi nạp, thì không gọi mạng; phiên bản và checksum được ghi vào `vocab_seed_versions`.
-- Khi chạy trên DB vừa migrate, thì nạp xong không lỗi.
+- When loading, then words are found by `lower(term)`, definitions by word and `sourceRef`, and flashcards by folder and word; never by position or generated id.
+- When loading again, then word `id`s do not change and no word is deleted, because the memory state hangs on the word and is deleted with it. Seed does not read or write any progress or review log table (list in "Seed data" of `spec-memory.md`).
+- When loading twice in a row on a DB with users, progress and private folders, then the row counts, `id`s and content of users, progress and flashcards do not change between the two runs.
+- When a flashcard has progress but its word is no longer in the new set, then the flashcard and progress are kept.
+- When an old word with broken characters is corrected, then its `id` is kept.
+- When an `ADMIN` has edited a word's level, IPA or audio since the last load, then loading again does not overwrite it. It is recognised by: `sources` is not `null` and the field has a value but no source key (`D-59`).
+- When it fails partway, then the DB returns to the state before loading.
+- When using `--dry-run`, then it prints how many records would be added, changed and kept, and writes nothing.
+- When loading, then there is no network call; the version and checksum are recorded in `vocab_seed_versions`.
+- When running on a newly migrated DB, then loading finishes without errors.
 - When loading, folders and topics have fixed ids that never change between versions of the data.
 - Seed rules for admin edits, reviews and deletions: ADM-DATA-01 (AC-300 to AC-302, AC-192, AC-193). They need `vocab_seed_exclusions` and `reviewReason` from migration `0011`.
 
 **SEED-06**
-- Khi nghe thử 100 từ đầu, thì có ước tính dung lượng cho cả bộ và nhận xét giọng Anh-Anh trước khi sinh tiếp.
-- Khi từ có URL âm thanh, thì file tồn tại, không rỗng và phát được. Khi chưa có file, thì URL để trống và giao diện dùng giọng đọc của trình duyệt như hiện nay.
-- Khi dựng từ checkout sạch, thì tài liệu chỉ đủ lệnh để tạo lại âm thanh. Không tải file lên dịch vụ ngoài.
+- When the first 100 words have been listened to, then there is a size estimate for the whole set and an opinion on the British voice before generating more.
+- When a word has an audio URL, then the file exists, is not empty and plays. When there is no file yet, then the URL is empty and the interface uses the browser's voice as today.
+- When building from a clean checkout, then the documentation gives every command needed to recreate the audio. No file is uploaded to an outside service.
 
-**SEED-07:** AC-70 đến AC-74 trong `spec-dictation.md`; cấu trúc file ở mục "Nghe chép" của `api-contract.md`. Bỏ 12 URL ảnh Unsplash trong `material-data.ts`; bài nghe chép không cần ảnh.
+**SEED-07:** AC-70 to AC-74 in `spec-dictation.md`; file structure in the "Dictation" part of `api-contract.md`. Remove the 12 Unsplash image URLs in `material-data.ts`; dictation lessons need no images.
 
 **SEED-08**
-- Khi xem huy hiệu ở tiếng Việt, thì tên và mô tả là tiếng Việt.
-- Khi đối chiếu với enum và điều kiện mở khóa, thì không có huy hiệu không thể đạt được và không có mã không tồn tại.
-- Khi xem dữ liệu demo, thì hoạt động chỉ có loại `flashcard_reviewed` và `dictation_completed`, và `totalXpEarned` bằng tổng XP của các hoạt động đó.
+- When viewing badges in Vietnamese, then names and descriptions are in Vietnamese.
+- When comparing with the enum and the unlock conditions, then no badge is impossible to earn and no code is unknown.
+- When viewing demo data, then activities have only the types `flashcard_reviewed` and `dictation_completed`, and `totalXpEarned` equals the sum of their XP.
 
 **SEED-09**
-- Khi mở trang từ Cài đặt, thì thấy tên nguồn, giấy phép, đường dẫn và câu trích dẫn bắt buộc của mọi nguồn trong bộ dữ liệu, ở cả hai ngôn ngữ.
-- Khi mở chi tiết từ có nội dung `AI_UNREVIEWED`, thì có dòng nhỏ cho biết bản dịch do AI soạn, chưa có người duyệt. Ví dụ Tatoeba hiện tác giả câu gốc, tác giả câu dịch và giấy phép.
-- Khi cấp CEFR là ước lượng, thì hiện dấu `~` trước cấp độ ở mọi nơi có nhãn CEFR.
+- When opening the page from Settings, then it shows the name, licence, link and required citation of every source in the data set, in both languages.
+- When opening a word with `AI_UNREVIEWED` content, then a small line says the translation was written by AI and not yet reviewed by a person. Tatoeba examples show the author of the original, the author of the translation and the licence.
+- When a CEFR level is an estimate, then `~` appears before the level everywhere a CEFR label is shown.
 
 **SEED-10**
-- Khi kiểm mẫu, thì người kiểm không phải người soạn, lấy ngẫu nhiên 200 từ mỗi đợt, xem nghĩa, loại từ, chủ đề, IPA, ví dụ và âm thanh.
-- Khi tỉ lệ từ có lỗi trên 3%, thì trả lại cả đợt, sửa rồi lấy mẫu mới.
-- Kết quả này không đổi nhãn "chưa có người duyệt".
+- When checking a sample, then the checker is not the author, takes 200 random words per batch, and looks at meaning, part of speech, topic, IPA, examples and audio.
+- When more than 3% of the words have errors, then the whole batch goes back, is fixed, and a new sample is taken.
+- This result does not change the "not reviewed by a person" label.
 
 **SEED-11**
-- Khi mở rộng xong, thì có khoảng 10.000 từ và đạt lại mọi AC của SEED-03 đến SEED-06.
+- When the extension is done, then there are about 10,000 words and every AC of SEED-03 to SEED-06 is met again.
 
-### Sửa lỗi FE/BE
+### FE/BE fixes
 
-AC đầy đủ ở `spec.md`; hợp đồng ở `api-contract.md`.
+Full AC in `spec.md`; contract in `api-contract.md`.
 
-| Mã | Việc | Vai | AC | Phụ thuộc | Thư mục đụng tới | Trạng thái |
+| Id | Work | Role | AC | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FIX-BE-01 | Hồ sơ: gỡ giá trị bằng `null`, trả `phone`, giới hạn | BE | 02–03, 05–06, 36 | Không | `CTX/iam` | xong (`cb5ac08`) |
-| FIX-BE-02 | Thêm thẻ và sửa kho từ đúng quyền | BE | 20–22, 30, 32, 34–35, 37 | Không | `CTX/vocabulary/application/commands`, `CTX/vocabulary/presentation` | xong (`d1011b3`) |
-| FIX-BE-03 | Không lộ thư mục riêng, giới hạn `limit` | BE | 23–25, 30–31, 33 | FIX-BE-02 | `CTX/vocabulary`, `BE/shared/presentation/dtos` | xong (`a488366`) |
-| FIX-BE-04 | `createdBy`, `updatedBy`; bỏ đường dẫn trùng | BE | 26–29 | FIX-BE-02 | `BE/shared`, `CTX/vocabulary/presentation` | xong (`d19f5c4`); AC-28 mới có unit test, QA kiểm trên DB khi chạy SEED-05 |
-| FIX-FE-01 | Lưu hồ sơ | FE | 01–07 | FIX-BE-01 để kiểm trọn luồng | `WEB/services/auth`, `WEB/features/settings`, `WEB/features/auth/hooks` | chờ QA (`ec6b473`) |
-| FIX-FE-02 | Đặt lại, đánh dấu và làm mới khi ôn | FE | 08–13 | Không | `WEB/services/study`, `WEB/services/vocabulary`, `WEB/features/study/hooks`, `word-detail-sheet.tsx` | chờ QA (`3fd9de2`) |
-| FIX-FE-03 | Xóa thư mục | FE | 14–16 | FIX-FE-02 (chung khóa bộ nhớ đệm) | `WEB/features/vocabulary` | chờ QA (`91b2de0`) |
-| FIX-FE-04 | Quy tắc thử lại; bỏ endpoint không dùng | FE | 17–19, 29 | Không | `API/`, `WEB/shared/components/providers`, `WEB/shared/constants` | chờ QA (`336cb12`) |
+| FIX-BE-01 | Profile: remove values with `null`, return `phone`, limits | BE | 02–03, 05–06, 36 | None | `CTX/iam` | done (`cb5ac08`) |
+| FIX-BE-02 | Adding cards and editing shared words with the right permission | BE | 20–22, 30, 32, 34–35, 37 | None | `CTX/vocabulary/application/commands`, `CTX/vocabulary/presentation` | done (`d1011b3`) |
+| FIX-BE-03 | Do not expose private folders; cap `limit` | BE | 23–25, 30–31, 33 | FIX-BE-02 | `CTX/vocabulary`, `BE/shared/presentation/dtos` | done (`a488366`) |
+| FIX-BE-04 | `createdBy`, `updatedBy`; remove duplicate paths | BE | 26–29 | FIX-BE-02 | `BE/shared`, `CTX/vocabulary/presentation` | done (`d19f5c4`); AC-28 has only a unit test, QA checks it on the DB when SEED-05 runs |
+| FIX-FE-01 | Saving the profile | FE | 01–07 | FIX-BE-01 to check the whole flow | `WEB/services/auth`, `WEB/features/settings`, `WEB/features/auth/hooks` | waiting for QA (`ec6b473`) |
+| FIX-FE-02 | Reset, mark and refresh when reviewing | FE | 08–13 | None | `WEB/services/study`, `WEB/services/vocabulary`, `WEB/features/study/hooks`, `word-detail-sheet.tsx` | waiting for QA (`3fd9de2`) |
+| FIX-FE-03 | Deleting a folder | FE | 14–16 | FIX-FE-02 (shared cache keys) | `WEB/features/vocabulary` | waiting for QA (`91b2de0`) |
+| FIX-FE-04 | Retry rules; remove unused endpoints | FE | 17–19, 29 | None | `API/`, `WEB/shared/components/providers`, `WEB/shared/constants` | waiting for QA (`336cb12`) |
 
-### Sửa lõi học tập
+### Learning core fixes
 
-| Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
+| Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
-| ENG-BE-01 | SRS chạy đúng `documents/srs-specification.md` | BE | FIX-BE-03 | `CTX/vocabulary` | chờ QA (`2bdd07e`) |
-| ENG-BE-02 | Không mất XP; bản đồ hoạt động; mức tối đa | BE | BASE-02 | `CTX/progress`, `batch-review-flashcards.handler.ts` | xong (`3c0a0cd`) |
-| ENG-FE-01 | Không mất kết quả học khi mất mạng | FE | FIX-FE-02 | `WEB/features/study` | thay bằng MEM-05 |
-| ENG-BE-03 | Chặn các lỗ hổng còn lại | BE | FIX-BE-03 | `CTX/iam`, `CTX/notification`, `CTX/vocabulary` | a: sẵn sàng · BE 2; b: chờ QA (`a2b05b1`) |
+| ENG-BE-01 | SRS follows `documents/srs-specification.md` | BE | FIX-BE-03 | `CTX/vocabulary` | waiting for QA (`2bdd07e`) |
+| ENG-BE-02 | No lost XP; activity heatmap; maximum | BE | BASE-02 | `CTX/progress`, `batch-review-flashcards.handler.ts` | done (`3c0a0cd`) |
+| ENG-FE-01 | No lost study results when the network drops | FE | FIX-FE-02 | `WEB/features/study` | replaced by MEM-05 |
+| ENG-BE-03 | Close the remaining holes | BE | FIX-BE-03 | `CTX/iam`, `CTX/notification`, `CTX/vocabulary` | a: ready · BE 2; b: waiting for QA (`a2b05b1`) |
 
 **ENG-BE-01**
-- Khi một từ mới đúng 1–5 lần rồi thoát, thì lần "Học từ mới" sau vẫn có từ đó, giữ số bước đã đạt.
-- Khi một từ được đặt lại, thì từ đó xuất hiện lại như từ mới.
-- Khi trả lời đúng một từ cấp 1–5 trước hạn, thì cấp, điểm và hạn ôn không đổi.
-- Khi trả lời đúng đúng hạn nhưng chưa đủ số lần lên cấp, thì hạn ôn kế tiếp bằng hiện tại cộng khoảng cách của cấp đó.
-- Khi trả lời sai, thì luôn bị trừ và hẹn lại sau 4 giờ, kể cả trước hạn.
-- Khi đánh dấu "đã biết" hoặc "nhớ tạm", thì số lần ôn ở cấp hiện tại về 0.
-- Khi `nextReviewAt` đã qua, thì từ được tính là cần ôn ở mọi API.
-- Khi đếm từ đã học, thì chỉ tính từ cấp 1 trở lên.
+- When a new word was correct 1–5 times and the learner left, then the next "Learn new words" still has that word, with the steps already reached.
+- When a word is reset, then it appears again as a new word.
+- When a level 1–5 word is answered correctly before it is due, then level, score and due time do not change.
+- When it is answered correctly on time but not yet often enough to level up, then the next due time is now plus the interval of that level.
+- When answered wrong, then the score always drops and the word returns after 4 hours, even before it was due.
+- When marked "Known" or "Temporary memory", then the number of reviews at the current level returns to 0.
+- When `nextReviewAt` has passed, then every API counts the word as due.
+- When counting learned words, then only words from level 1 count.
 
 **ENG-BE-02**
-- Khi gửi 20 thẻ trong một lô, thì XP bằng tổng khi gửi riêng từng thẻ; hai lô gửi cùng lúc cũng không mất XP.
-- Khi người dùng mới gửi lô đầu tiên, thì chỉ có một hồ sơ học tập được tạo.
-- Khi đặt lại một từ, thì không được cộng XP.
-- Khi có hoạt động trong ngày, thì bản đồ hoạt động hiện đúng ngày đó; lỗi truy vấn không bị nuốt.
-- Khi đã có 5 lượt đóng băng, thì mua thêm trả 400 và không trừ XP.
+- When 20 cards are sent in one batch, then the XP equals the total of sending each card alone; two batches sent at the same time lose no XP either.
+- When a new user sends the first batch, then exactly one learning profile is created.
+- When a word is reset, then no XP is given.
+- When there is activity in a day, then the heatmap shows exactly that day; query errors are not swallowed.
+- When the user already has 5 freezes, then buying another returns 400 and takes no XP.
 
-**ENG-FE-01** (nay kiểm trong MEM-05)
-- Khi gửi kết quả cuối phiên bị lỗi, thì kết quả còn nguyên và có nút gửi lại; gửi lại thành công thì không ghi trùng.
+**ENG-FE-01** (now checked in MEM-05)
+- When sending the results at the end of a session fails, then the results are kept and there is a button to send again; after sending again successfully, nothing is recorded twice.
 
 **ENG-BE-03**
-Tách hai phần để hai BE không đụng file.
+Split in two so that the two BE developers do not touch the same files.
 
-ENG-BE-03a, `CTX/iam` và `CTX/notification`:
-- Khi `USER` gọi `POST /notifications/debug`, thì trả 403.
-- Khi đánh dấu đã đọc với mã không phải uuid, thì trả 400 `VALIDATION_ERROR`.
-- Khi tạo mã OTP, thì dùng bộ sinh số ngẫu nhiên an toàn.
-- Khi nhập sai 5 lần, thì mã hết hiệu lực dù các lần thử đến từ nhiều IP hoặc cùng lúc; mã đúng ở lần thứ 6 vẫn bị từ chối. Gửi mã mới thì đếm lại từ đầu.
+ENG-BE-03a, `CTX/iam` and `CTX/notification`:
+- When a `USER` calls `POST /notifications/debug`, then the answer is 403.
+- When marking as read with an id that is not a uuid, then the answer is 400 `VALIDATION_ERROR`.
+- When creating an OTP code, then a secure random generator is used.
+- When the code is entered wrong 5 times, then it stops working even if the attempts come from several IPs or at the same moment; the right code on the 6th attempt is still refused. Sending a new code starts the count again.
 
 ENG-BE-03b, `CTX/vocabulary`:
-- Khi `sortBy` không nằm trong danh sách cho phép, thì trả 400.
+- When `sortBy` is not in the allowed list, then the answer is 400.
 
-### Quyền và ghi nhớ
+### Permissions and memory
 
-Đặc tả: `spec-memory.md` (BA), `spec-rbac.md` (BA-2). Làm trước mọi tính năng mới. App quản trị ở mục "Admin app" bên dưới.
+Specs: `spec-memory.md` (BA), `spec-rbac.md` (BA-2). Done before any new feature. The admin app is in "Admin app" below.
 
-| Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
+| Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
-| MEM-01 | Thêm `ts-fsrs`, bảng trạng thái và nhật ký, lớp tính lịch, bộ so với thư viện gốc | BE | Không | `CTX/vocabulary/domain`, `CTX/vocabulary/infrastructure/entities`, `backend/migrations`, `backend/package.json` | sẵn sàng · BE 1 |
-| MEM-02 | API hàng đợi ôn, ghi kết quả, hoàn tác, đặt lại, giới hạn ngày; thay mọi truy vấn cấp độ cũ | BE | MEM-01, MEM-04, FEAT-09 | `CTX/vocabulary` | chờ · BE 1 |
-| MEM-03 | Lệnh chuyển tiến độ cũ và lệnh quay lại | BE | MEM-01 | `CTX/vocabulary`, `BE/scripts` | chờ · BE 1 |
-| MEM-04 | Múi giờ của người dùng; ngày học, chuỗi ngày, bản đồ theo múi giờ đó | BE | FEAT-04, RBAC-BE-02 (cùng sửa `iam_users`) | `CTX/iam`, `CTX/progress`, `BE/shared/utils`, `backend/migrations` | chờ · BE 2 |
-| MEM-05 | Phiên học theo mức đánh giá, gửi lại khi mất mạng, hoàn tác, cài đặt giới hạn ngày; bỏ phần tính cấp độ ở FE | UI, FE | MEM-02 | `WEB/features/study`, `WEB/services/study`, `WEB/features/vocabulary`, `WEB/features/settings` | chờ · FE 2 |
-| MEM-06 | Kiểm độc lập thuật toán, chuyển dữ liệu, nửa đêm, múi giờ | QA | MEM-02, MEM-03 | Báo cáo QA | chờ |
-| RBAC-01 | Đặc tả quyền, vai, nhật ký thao tác | BA-2 | Không | `spec-rbac.md` | xong (`0217859`) |
-| RBAC-BE-01 | Kiểm token Google cấp cho Lumen và loại token | BE | Không | `google-auth.service.ts`, `google-login.handler.ts`, `jwt.strategy.ts` | sẵn sàng · BE 2 |
-| RBAC-BE-02 | Bảng vai và quyền, chặn quyền ở mọi endpoint, `GET /iam/me/access`, lệnh cấp admin đầu tiên | BE | RBAC-BE-01 | `backend/migrations`, `CTX/iam`, `BE/shared`, `app.module.ts`, mọi controller, `BE/scripts`, `BE/seed` | chờ · BE 2 |
-| RBAC-BE-03 | Nhật ký thao tác, gắn vào ba API từ | BE | RBAC-BE-02 | `CTX/iam`, `BE/shared`, `CTX/vocabulary` | chờ · BE 2 |
-| RBAC-BE-04 | API vai và gán vai | BE | RBAC-BE-03 | `CTX/iam` | chờ · BE 2 |
-| RBAC-FE-01 | Bỏ `role` khỏi web, thông báo tài khoản bị khóa | FE | RBAC-BE-02 | `WEB/services/auth`, `profile-card.tsx` | chờ · FE 2 |
+| MEM-01 | Add `ts-fsrs`, state and log tables, the scheduler class, and the comparison with the original library | BE | None | `CTX/vocabulary/domain`, `CTX/vocabulary/infrastructure/entities`, `backend/migrations`, `backend/package.json` | ready · BE 1 |
+| MEM-02 | APIs for the study queue, recording reviews, undo, reset and daily limits; replace every query on the old levels | BE | MEM-01, MEM-04, FEAT-09 | `CTX/vocabulary` | waiting · BE 1 |
+| MEM-03 | Command to convert old progress and command to go back | BE | MEM-01 | `CTX/vocabulary`, `BE/scripts` | waiting · BE 1 |
+| MEM-04 | User time zone; study day, streak and heatmap follow it | BE | FEAT-04, RBAC-BE-02 (both change `iam_users`) | `CTX/iam`, `CTX/progress`, `BE/shared/utils`, `backend/migrations` | waiting · BE 2 |
+| MEM-05 | Study session with ratings, sending again after a lost connection, undo, daily limit settings; remove level calculation from FE | UI, FE | MEM-02 | `WEB/features/study`, `WEB/services/study`, `WEB/features/vocabulary`, `WEB/features/settings` | waiting · FE 2 |
+| MEM-06 | Independent check of the algorithm, conversion, midnight and time zones | QA | MEM-02, MEM-03 | QA report | waiting |
+| RBAC-01 | Spec for permissions, roles and the audit log | BA-2 | None | `spec-rbac.md` | done (`0217859`) |
+| RBAC-BE-01 | Check that Google tokens were issued to Lumen, and the token type | BE | None | `google-auth.service.ts`, `google-login.handler.ts`, `jwt.strategy.ts` | ready · BE 2 |
+| RBAC-BE-02 | Role and permission tables, permission check on every endpoint, `GET /iam/me/access`, command to grant the first admin | BE | RBAC-BE-01 | `backend/migrations`, `CTX/iam`, `BE/shared`, `app.module.ts`, every controller, `BE/scripts`, `BE/seed` | waiting · BE 2 |
+| RBAC-BE-03 | Audit log, connected to the three word APIs | BE | RBAC-BE-02 | `CTX/iam`, `BE/shared`, `CTX/vocabulary` | waiting · BE 2 |
+| RBAC-BE-04 | APIs for roles and role assignments | BE | RBAC-BE-03 | `CTX/iam` | waiting · BE 2 |
+| RBAC-FE-01 | Remove `role` from the web app; message for a locked account | FE | RBAC-BE-02 | `WEB/services/auth`, `profile-card.tsx` | waiting · FE 2 |
 
-AC theo mục:
+AC per item:
 
-| Mục | AC |
+| Item | AC |
 | --- | --- |
-| MEM-01 | AC-141 đến AC-147 |
-| MEM-02 | AC-148 đến AC-172, AC-194, AC-122, AC-123; the backend part of AC-195, AC-197 and AC-198 |
-| MEM-03 | AC-179 đến AC-185 |
-| MEM-04 | AC-173 đến AC-178 |
-| MEM-05 | AC-186 đến AC-191, AC-195 đến AC-198, AC-124; screens in `study-ui.md` |
-| MEM-06 | Mọi AC trên, theo mục "How QA checks the algorithm" |
-| RBAC-BE-01 đến RBAC-FE-01 | AC-200 đến AC-246 trong `spec-rbac.md` |
+| MEM-01 | AC-141 to AC-147 |
+| MEM-02 | AC-148 to AC-172, AC-194, AC-122, AC-123; the backend part of AC-195, AC-197 and AC-198 |
+| MEM-03 | AC-179 to AC-185 |
+| MEM-04 | AC-173 to AC-178 |
+| MEM-05 | AC-186 to AC-191, AC-195 to AC-198, AC-124; screens in `study-ui.md` |
+| MEM-06 | All of the above, following "How QA checks the algorithm" |
+| RBAC-BE-01 to RBAC-FE-01 | AC-200 to AC-246 in `spec-rbac.md` |
 
-MEM-02 và MEM-05 gộp cùng lúc, vì API cũ bị bỏ không giữ bí danh. MEM-02 thêm endpoint mới nên phải khai quyền theo `spec-rbac.md` nếu RBAC-BE-02 đã gộp trước.
+MEM-02 and MEM-05 are merged at the same time, because the old APIs are removed without aliases. MEM-02 adds endpoints, so it must declare permissions as in `spec-rbac.md` if RBAC-BE-02 was merged first.
 
 ### Admin app
 
@@ -353,360 +353,360 @@ The loop the owner asked for: sign up, get started, choose a goal, study, review
 
 "Outline" means the spec is not written yet, so developers do not start. BA-2 is writing `spec-experience.md` for all nine items (AC-400 to AC-499, D-150 to D-179). Order: EXP-03, EXP-01, EXP-02, then the rest.
 
-## P2. Tính năng dở dang
+## P2. Unfinished features
 
-| Mã | Việc | Nguồn | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
+| Id | Work | Source | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FEAT-01 | Sửa thư mục, gỡ từ khỏi thư mục | `vocabulary-and-folder-management.md`, `delete-custom-folder-and-empty-state.md` | BE, FE | FIX-FE-03, FIX-BE-03 | `CTX/vocabulary`, `WEB/features/vocabulary`, `WEB/services/vocabulary` | sẵn sàng · BE 1; phần FE: FE 2 |
-| FEAT-02 | Nghe chép: API | README mục 3 | BE | FEAT-04 (cùng sửa `CTX/progress`) | `CTX/material`, `CTX/progress`, `BE/shared/domain/events`, `backend/migrations` | sẵn sàng · BE 2 |
-| FEAT-03 | Nghe chép: danh sách và làm bài | README mục 3 | UI, FE | FEAT-02, UI-08 để bắt đầu; SEED-07 để kiểm trọn | `WEB/features/dictation`, `WEB/services/material`, `WEB/app`, `sidebar-nav.tsx` | chờ · FE 2 |
-| FEAT-04 | API xếp hạng theo kỳ, huy hiệu có tiến độ, hoạt động gộp theo ngày | README mục 4 | BE | ENG-BE-02 | `CTX/progress`, `backend/migrations` | xong (`41218bf`) |
-| FEAT-05 | Trang "Thành tích": bảng xếp hạng, huy hiệu, hoạt động | README mục 4, `gamification-and-progress-tracking.md` | UI, FE | FEAT-04, UI-08 để bắt đầu; SEED-08 để kiểm trọn | `WEB/features/achievements`, `WEB/services/progress`, `WEB/features/settings`, `WEB/app`, `WEB/shared`, `sidebar-nav.tsx` | chờ · FE 2 |
-| FEAT-06 | Mua lượt đóng băng chuỗi | `gamification-and-progress-tracking.md` | FE | ENG-BE-02 | `WEB/features/settings`, `WEB/services/progress` | sẵn sàng · FE 2 |
-| FEAT-07 | Các form còn lại dùng `useZodForm` | `form-management-and-zod-integration.md` | FE | FIX-FE-01 | `WEB/features/*/components` | chờ · FE 2 |
-| FEAT-08 | Focus đúng khi mở và đóng hộp thoại | `modal-auto-focus-management.md` | FE | FEAT-01 | `frontend/packages/uikit`, `WEB/features` | chờ |
-| FEAT-09 | Một nguồn chủ đề cho từ và thẻ | `vocabulary-topic-deduplication-and-enrichment.md` | BE | Không; làm trước SEED-05 và MEM-02 | `CTX/vocabulary`, `backend/migrations` | sẵn sàng · BE 1 |
-| FEAT-10 | Đối chiếu và chốt trạng thái tài liệu tính năng | `documents/features/` | BA | Các mục trên | `documents/features` | chờ |
+| FEAT-01 | Edit a folder, remove a word from a folder | `vocabulary-and-folder-management.md`, `delete-custom-folder-and-empty-state.md` | BE, FE | FIX-FE-03, FIX-BE-03 | `CTX/vocabulary`, `WEB/features/vocabulary`, `WEB/services/vocabulary` | ready · BE 1; FE part: FE 2 |
+| FEAT-02 | Dictation: API | README section 3 | BE | FEAT-04 (both change `CTX/progress`) | `CTX/material`, `CTX/progress`, `BE/shared/domain/events`, `backend/migrations` | ready · BE 2 |
+| FEAT-03 | Dictation: list and exercise | README section 3 | UI, FE | FEAT-02, UI-08 to start; SEED-07 to check fully | `WEB/features/dictation`, `WEB/services/material`, `WEB/app`, `sidebar-nav.tsx` | waiting · FE 2 |
+| FEAT-04 | API for ranking by period, badges with progress, activity grouped by day | README section 4 | BE | ENG-BE-02 | `CTX/progress`, `backend/migrations` | done (`41218bf`) |
+| FEAT-05 | "Achievements" page: leaderboard, badges, activity | README section 4, `gamification-and-progress-tracking.md` | UI, FE | FEAT-04, UI-08 to start; SEED-08 to check fully | `WEB/features/achievements`, `WEB/services/progress`, `WEB/features/settings`, `WEB/app`, `WEB/shared`, `sidebar-nav.tsx` | waiting · FE 2 |
+| FEAT-06 | Buy streak freezes | `gamification-and-progress-tracking.md` | FE | ENG-BE-02 | `WEB/features/settings`, `WEB/services/progress` | ready · FE 2 |
+| FEAT-07 | Remaining forms use `useZodForm` | `form-management-and-zod-integration.md` | FE | FIX-FE-01 | `WEB/features/*/components` | waiting · FE 2 |
+| FEAT-08 | Correct focus when dialogs open and close | `modal-auto-focus-management.md` | FE | FEAT-01 | `frontend/packages/uikit`, `WEB/features` | waiting |
+| FEAT-09 | One source of topics for words and cards | `vocabulary-topic-deduplication-and-enrichment.md` | BE | None; before SEED-05 and MEM-02 | `CTX/vocabulary`, `backend/migrations` | ready · BE 1 |
+| FEAT-10 | Check and settle the status of the feature documents | `documents/features/` | BA | The items above | `documents/features` | waiting |
 
-FEAT-02 và FEAT-03 đã có đặc tả ở `spec-dictation.md`; FEAT-04 và FEAT-05 ở `spec-progress.md`.
+FEAT-02 and FEAT-03 are specified in `spec-dictation.md`; FEAT-04 and FEAT-05 in `spec-progress.md`.
 
-FEAT-04 và FEAT-02 cùng sửa cách ghi XP nên một người làm lần lượt: BE 2 nếu có, nếu không thì BE 1 làm sau BUG-04. FEAT-03 và FEAT-05 cùng sửa `sidebar-nav.tsx`, làm lần lượt.
+FEAT-04 and FEAT-02 both change how XP is written, so one person does them in turn: BE 2 if there is one, otherwise BE 1 after BUG-04. FEAT-03 and FEAT-05 both change `sidebar-nav.tsx` and are done in turn.
 
 **FEAT-01**
-- Khi xóa trống mô tả rồi lưu, thì mô tả bị xóa. Khi chỉ đổi tên, thì mô tả giữ nguyên.
-- Khi tên trống hoặc quá 100 ký tự, hoặc mô tả quá 500 ký tự, thì lỗi hiện dưới ô theo ngôn ngữ đang chọn; form tạo và form sửa dùng chung quy tắc.
-- Khi đổi tên hoặc mô tả thư mục của mình, thì giá trị mới hiện ngay và còn sau khi tải lại trang.
-- Khi gỡ một từ, thì từ rời thư mục, số từ giảm một và từ vẫn còn trong kho chung.
-- Khi mở thư mục hệ thống, thì không có nút sửa hoặc gỡ.
-- Khi thư mục của mình trống, thì có nút "Thêm từ vựng".
+- When the description is cleared and saved, then it is removed. When only the name changes, then the description stays.
+- When the name is empty or over 100 characters, or the description over 500, then the error shows under the field in the chosen language; the create and edit forms share the rules.
+- When renaming or describing one's own folder, then the new value shows at once and remains after reloading.
+- When removing a word, then it leaves the folder, the word count drops by one and the word stays in the shared library.
+- When opening a system folder, then there is no edit or remove button.
+- When one's own folder is empty, then there is an "Add words" button.
 
-**FEAT-02:** AC-38 đến AC-52 trong `spec-dictation.md`.
+**FEAT-02:** AC-38 to AC-52 in `spec-dictation.md`.
 
-**FEAT-03:** AC-53 đến AC-69 trong `spec-dictation.md`.
+**FEAT-03:** AC-53 to AC-69 in `spec-dictation.md`.
 
-**FEAT-04:** AC-84 đến AC-103 trong `spec-progress.md`.
+**FEAT-04:** AC-84 to AC-103 in `spec-progress.md`.
 
-**FEAT-05:** AC-104 đến AC-116 trong `spec-progress.md`.
+**FEAT-05:** AC-104 to AC-116 in `spec-progress.md`.
 
 **FEAT-06**
-- Khi đủ 500 XP và dưới 5 lượt, thì mua được, số XP và số lượt cập nhật ngay.
-- Khi thiếu XP hoặc đã đủ 5 lượt, thì nút bị khóa kèm lý do.
+- When the user has 500 XP and fewer than 5 freezes, then buying works, and XP and the number of freezes update at once.
+- When XP is too low or there are already 5 freezes, then the button is disabled with the reason.
 
 **FEAT-07**
-- Khi tìm trong `WEB/features`, thì không còn form nào gọi `useForm` trực tiếp; lỗi nhập hiện theo ngôn ngữ đang chọn.
+- When searching `WEB/features`, then no form calls `useForm` directly; input errors show in the chosen language.
 
 **FEAT-08**
-- Khi mở hộp thoại có ô nhập, thì con trỏ ở ô đầu tiên; khi đóng, thì focus về nút đã mở.
+- When a dialog with a field opens, then the cursor is in the first field; when it closes, then focus returns to the button that opened it.
 
 **FEAT-09**
-- Khi đổi tên một chủ đề, thì mọi nơi hiện tên mới; không còn cột chủ đề lưu trùng và không mất liên kết nào sau migration.
+- When a topic is renamed, then the new name shows everywhere; no duplicate topic column remains and no link is lost after the migration.
 
 **FEAT-10**
-- Khi đọc một tài liệu tính năng, thì trạng thái và ô kiểm khớp với code.
+- When reading a feature document, then its status and checkboxes match the code.
 
-### Ảnh minh họa
+### Illustrations
 
-Chủ cho phép tự tạo ảnh. Quyết định: `D-34`.
+The owner allows the team to make its own images. Decision: `D-34`.
 
-| Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
+| Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
-| IMG-01 | Kiểm kê ảnh cũ, chốt phong cách, đợt thử 20 ảnh | UI | Không | `docs/plans/lumen-complete` | xong (QA: 19/20 ảnh đạt) |
-| IMG-02 | Ảnh chủ đề và ảnh bìa thư mục hệ thống | ẢNH vẽ, DATA gắn vào bộ dữ liệu | IMG-01, SEED-03 | `frontend/apps/web/public/images/vocabulary`, `BE/seed/` | sẵn sàng |
-| IMG-03 | Ảnh cho 300 từ cụ thể | ẢNH vẽ, DATA gắn vào bộ dữ liệu | IMG-02 | Như trên | chờ |
-| IMG-05 | Ảnh bìa thư mục tự tạo, không gọi dicebear.com | UI, FE | Không | `WEB/features/vocabulary/utils/folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | sẵn sàng · FE 2 |
-| IMG-04 | Trạng thái rỗng và ảnh cũ không rõ nguồn | UI, FE | IMG-01 | `frontend/apps/web/public/images/common`, `frontend/apps/web/public/images/plants`, nơi dùng ảnh trong `WEB/` | chờ |
+| IMG-01 | List the old images, settle the style, trial of 20 images | UI | None | `docs/plans/lumen-complete` | done (QA: 19/20 images pass) |
+| IMG-02 | Topic images and system folder covers | IMAGE draws, DATA attaches them to the data set | IMG-01, SEED-03 | `frontend/apps/web/public/images/vocabulary`, `BE/seed/` | ready |
+| IMG-03 | Images for 300 concrete words | IMAGE draws, DATA attaches them to the data set | IMG-02 | Same as above | waiting |
+| IMG-05 | Covers for folders users create, without calling dicebear.com | UI, FE | None | `WEB/features/vocabulary/utils/folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | ready · FE 2 |
+| IMG-04 | Empty states and old images of unclear origin | UI, FE | IMG-01 | `frontend/apps/web/public/images/common`, `frontend/apps/web/public/images/plants`, places in `WEB/` that use the images | waiting |
 
-**Chung cho mọi ảnh**
-- Khi mở `BE/seed/images/manifest.json`, thì mỗi ảnh mới có: đường dẫn, công cụ, prompt đầy đủ, ngày tạo, SHA-256 và người đã xem. Ảnh lấy từ nguồn mở thì thay prompt bằng địa chỉ gốc, tác giả và giấy phép. Ảnh giao diện do UI, FE làm thì ghi ở `docs/plans/lumen-complete/ui-images.json` với cùng các trường.
-- Khi kiểm file, thì là WebP, đúng kích thước và không vượt dung lượng: từ 512×512, 40 KB; chủ đề 512×512, 60 KB; bìa thư mục 1200×675, 120 KB; trạng thái rỗng cạnh dài tối đa 800 px, 80 KB. Tổng ảnh mới trong repo tối đa 40 MB.
-- Khi ngắt mạng ngoài, thì ảnh vẫn hiện. File nằm trong `frontend/apps/web/public/images/`, DB lưu đường dẫn tương đối như `/images/vocabulary/words/apple.webp`.
-- Khi xem từng ảnh, thì không có chữ, logo thương hiệu, người thật, nội dung bạo lực hay nhạy cảm.
-- Khi thiếu ảnh, thì giao diện không có khung vỡ hay khoảng trống.
-- Khi dùng nhiều công cụ khác nhau, thì ảnh cùng loại vẫn theo chung một phong cách và một mẫu prompt trong `image-style.md`.
-- Khi một công cụ hết hạn mức hoặc chưa đăng nhập, thì dừng lô, giữ phần đã xong và chuyển sang cách khác trong `D-34`. Không tạo tài khoản hay trả tiền.
-- Khi viết prompt, thì không đưa tên, email hay thông tin riêng của chủ và người dùng.
+**For every image**
+- When opening `BE/seed/images/manifest.json`, then each new image has: path, tool, full prompt, creation date, SHA-256 and who looked at it. For an image from an open source, the original address, author and licence replace the prompt. Interface images made by UI and FE are recorded in `docs/plans/lumen-complete/ui-images.json` with the same fields.
+- When checking the file, then it is WebP, has the right dimensions and is within the size limit: words 512×512, 40 KB; topics 512×512, 60 KB; folder covers 1200×675, 120 KB; empty states at most 800 px on the long side, 80 KB. New images in the repo total at most 40 MB.
+- When the outside network is cut, then images still show. Files are in `frontend/apps/web/public/images/`; the DB stores relative paths such as `/images/vocabulary/words/apple.webp`.
+- When looking at each image, then it has no text, brand logo, real person, or violent or sensitive content.
+- When an image is missing, then the interface has no broken frame or gap.
+- When several tools are used, then images of one kind still follow one style and one prompt template in `image-style.md`.
+- When a tool runs out of quota or is not signed in, then the batch stops, finished work is kept, and another way in `D-34` is used. No account is created and nothing is paid.
+- When writing prompts, then no name, email or private information of the owner or users is included.
 
 **IMG-01**
-- Khi chọn công cụ, thì đã so ảnh thử cùng một prompt từ các công cụ dùng được; kết quả và lý do ghi trong `image-style.md`.
-- Khi đọc bảng kiểm kê, thì mỗi ảnh đang dùng trong app và trong cấu hình seed có nguồn, giấy phép và kết luận giữ hay thay. Không xác định được nguồn thì thay.
-- Khi xem đợt thử, thì có 8 chủ đề, 10 từ cụ thể và 2 trạng thái rỗng, cùng một phong cách, rõ hình ở 64 px và hợp cả nền sáng và tối.
-- Khi QA xem 20 ảnh, thì ít nhất 18 ảnh đạt; từng ảnh lỗi có lý do. Chưa đạt thì chỉnh prompt và làm lại, chưa chạy lô.
+- When choosing a tool, then trial images of the same prompt from the available tools have been compared; the result and reason are in `image-style.md`.
+- When reading the list, then every image used in the app and in the seed configuration has a source, a licence and a verdict to keep or replace. If the source cannot be found, it is replaced.
+- When looking at the trial, then it has 8 topics, 10 concrete words and 2 empty states, in one style, clear at 64 px and suited to light and dark backgrounds.
+- When QA looks at the 20 images, then at least 18 pass; each failed image has a reason. Otherwise the prompt is adjusted and the trial repeated before running a batch.
 
-**IMG-02** (6 bìa thư mục: QA đã chấm đạt; ảnh chủ đề chưa kiểm)
-- Khi mở lưới chủ đề và lưới thư mục hệ thống, thì mọi ô có ảnh đúng nội dung.
-- Khi tìm trong cấu hình seed từ vựng, thì không còn URL Unsplash, Pixabay hay Cloudinary: 98 URL trong `ngsl-datasets.config.ts` và 4 URL trong `ngsl-seeder.service.ts`.
+**IMG-02** (6 folder covers: passed by QA; topic images not checked yet)
+- When opening the topic grid and the system folder grid, then every tile has an image that fits its content.
+- When searching the vocabulary seed configuration, then no Unsplash, Pixabay or Cloudinary URL remains: 98 URLs in `ngsl-datasets.config.ts` and 4 in `ngsl-seeder.service.ts`.
 
 **IMG-03**
-- Khi chọn từ, thì chỉ lấy từ gọi tên vật, người, nơi chốn hoặc hành động dễ hình dung, ưu tiên A1 và A2. Từ trừu tượng để trống.
-- Khi QA lấy ngẫu nhiên 30 ảnh, thì ít nhất 29 ảnh khớp nghĩa đầu tiên của từ.
-- Khi đủ 300 từ mà còn hạn mức và dung lượng, thì được làm tiếp theo cùng quy tắc. Phần làm thêm không chặn cổng hoàn thành.
+- When choosing words, then only words naming a thing, person, place or easily pictured action are taken, A1 and A2 first. Abstract words are left empty.
+- When QA takes 30 random images, then at least 29 match the word's first definition.
+- When 300 words are done and quota and size allow, then more may be made under the same rules. The extra part does not block the completion gate.
 
 **IMG-04**
-- Khi mở danh sách từ cần ôn, thư mục, thông báo và biểu đồ lúc chưa có dữ liệu, thì có ảnh hoặc biểu tượng cùng phong cách và một câu hướng dẫn việc tiếp theo.
-- Khi đối chiếu bảng kiểm kê, thì không còn ảnh nào bị kết luận "thay" mà vẫn được dùng.
-- Khi giao, thì đã thay sáu ảnh trong `images/common` (`completed`, `empty-state`, `error-state`, `streak`, `streak-freeze`, `longest-streak`) và cả bảy ảnh trong `images/plants` cùng lúc, giữ ý hạt lớn thành cây.
-- Khi tìm trong repo, thì không còn `home/how-it-works/step1.svg` đến `step4.svg`, vì không nơi nào dùng.
+- When opening due words, folders, notifications and charts with no data, then there is an image or icon in the same style and one sentence saying what to do next.
+- When comparing with the list, then no image with the verdict "replace" is still in use.
+- When delivered, then the six images in `images/common` (`completed`, `empty-state`, `error-state`, `streak`, `streak-freeze`, `longest-streak`) and all seven in `images/plants` are replaced together, keeping the idea of a seed growing into a tree.
+- When searching the repo, then `home/how-it-works/step1.svg` to `step4.svg` are gone, because nothing uses them.
 
 **IMG-05**
-- Khi xem thẻ thư mục ở 375 px (thẻ khoảng 165×144), thì hình chính của bìa hệ thống còn nhận ra được, không bị cắt mất nửa (QA thấy ở chồng xu, cặp sách, thẻ từ).
-- Khi tên thư mục dài, gồm `nawl`, `ndl`, `ngsl`, thì chữ trên bìa vẫn đạt 4,5:1 ở mọi chỗ chữ đè lên hình, sáng và tối (QA đo được 2,5 đến 3,8:1 trên bản mô phỏng).
-- Khi thư mục chưa có ảnh bìa, thì bìa được tạo ngay trong app từ mã thư mục; cùng một thư mục luôn ra cùng một bìa.
-- Khi mở danh sách thư mục và bảng lưu từ, thì trình duyệt và máy chủ web không gửi yêu cầu nào tới `dicebear.com`; ngắt mạng ngoài thì bìa vẫn hiện.
-- Khi xem tên thư mục trên bìa ở chế độ sáng và tối, thì chữ đạt tương phản 4,5:1.
-- Khi người dùng chưa có ảnh đại diện, thì hiện chữ cái đầu hoặc biểu tượng có sẵn, không tải từ ngoài.
-- Khi tìm trong code, thì không còn `getAvatarUrl`, `getAvatarDataUri`. Không thêm thư viện.
+- When viewing a folder card at 375 px (the card is about 165×144), then the main shape of a system cover is still recognisable and not cut in half (QA saw this with the coins, the school bag and the word cards).
+- When the folder name is long, including `nawl`, `ndl` and `ngsl`, then the text on the cover still reaches 4.5:1 wherever it lies over the drawing, light and dark (QA measured 2.5 to 3.8:1 on the mockup).
+- When a folder has no cover, then one is created in the app from the folder id; the same folder always gets the same cover.
+- When opening the folder list and the save-word sheet, then neither the browser nor the web server sends a request to `dicebear.com`; with the outside network cut, covers still show.
+- When viewing the folder name on the cover in light and dark mode, then the text reaches 4.5:1 contrast.
+- When a user has no avatar, then the first letter or a built-in icon shows, with nothing loaded from outside.
+- When searching the code, then `getAvatarUrl` and `getAvatarDataUri` are gone. No library is added.
 
-## P3. Nâng giao diện
+## P3. Interface improvements
 
-UI đề xuất, FE thi công. **Cách làm, danh sách file và AC chi tiết của từng mục nằm ở mục 4 của `ui-direction.md`.** Quyết định: `D-37`, `D-47`, `D-48`.
+UI proposes, FE builds. **How to do it, the file list and the detailed AC of each item are in section 4 of `ui-direction.md`.** Decisions: `D-37`, `D-47`, `D-48`.
 
-Bảng xếp theo thứ tự làm. Một FE làm lần lượt, mỗi mục một commit.
+The table is in working order. One FE developer does them in turn, one commit per item.
 
-| Mã | Việc | Gói | Vai | Phụ thuộc | Trạng thái |
+| Id | Work | Package | Role | Depends on | Status |
 | --- | --- | --- | --- | --- | --- |
-| UI-01a | Màu chữ nút chính, commit riêng | 1 | FE | Ảnh trước | chờ QA (`5337930`) |
-| UI-08 | Dùng được trên điện thoại | 6 | FE | UI-01a (chung `sidebar.tsx`) | sẵn sàng · FE 1 |
-| UI-10 | Xóa 9 file giao diện không dùng | 11 | FE | Không | sẵn sàng |
-| UI-01b | Chữ màu chính trên nền sáng | 2 | FE | UI-01a, UI-10, FIX-FE-02 (chung `word-detail-sheet.tsx`) | chờ |
-| UI-02 | Token trạng thái, commit riêng | 3 | FE | UI-01b, ảnh trước | chờ |
-| UI-03 | Khung phản hồi đúng/sai | 4 | FE | UI-02 | chờ |
-| UI-09 | Focus, ô nhập và chữ mờ | 5 | FE | UI-02, UI-08 | chờ |
-| UI-04 | Tổng quan một việc chính | 7 | FE | UI-08, UI-09 | chờ |
-| UI-05a | Giảm chuyển động | 8 | FE | UI-02 | chờ |
-| UI-05b | Thang chữ | 9 | FE | UI-04 | chờ |
-| UI-06 | Flashcard và lộ trình chủ đề | 10 | FE | UI-05b, SEED-05, MEM-05 | chờ |
-| UI-07 | Màu thô còn lại | 11 | FE | UI-06 | chờ |
+| UI-01a | Text colour of the primary button, separate commit | 1 | FE | Before images | waiting for QA (`5337930`) |
+| UI-08 | Usable on phones | 6 | FE | UI-01a (shared `sidebar.tsx`) | ready · FE 1 |
+| UI-10 | Delete 9 unused interface files | 11 | FE | None | ready |
+| UI-01b | Primary-coloured text on light backgrounds | 2 | FE | UI-01a, UI-10, FIX-FE-02 (shared `word-detail-sheet.tsx`) | waiting |
+| UI-02 | Status tokens, separate commit | 3 | FE | UI-01b, before images | waiting |
+| UI-03 | Right/wrong feedback frame | 4 | FE | UI-02 | waiting |
+| UI-09 | Focus, inputs and faint text | 5 | FE | UI-02, UI-08 | waiting |
+| UI-04 | Overview with one main task | 7 | FE | UI-08, UI-09 | waiting |
+| UI-05a | Reduced motion | 8 | FE | UI-02 | waiting |
+| UI-05b | Type scale | 9 | FE | UI-04 | waiting |
+| UI-06 | Flashcard and topic path | 10 | FE | UI-05b, SEED-05, MEM-05 | waiting |
+| UI-07 | Remaining raw colours | 11 | FE | UI-06 | waiting |
 
-**Chung cho mọi mục**
-- Khi đo ở chế độ sáng và tối, thì chữ thường đạt ít nhất 4,5:1; chữ lớn, viền điều khiển và biểu tượng có nghĩa đạt 3:1.
-- Khi xem ở 375 px và 1440 px, tiếng Anh và tiếng Việt, thì không tràn hay cắt chữ. Trước khi UI-08 xong, chỉ kiểm ở 1440 px.
-- Khi đọc code, thì không có thẻ lồng thẻ, viền thừa hay lớp CSS ghi đè nút.
-- Khi giao UI-01a và UI-02, thì có ảnh trước và sau theo mục 7 của `ui-direction.md`; revert commit đó thì giao diện trở lại như cũ.
+**For every item**
+- When measuring in light and dark mode, then normal text reaches at least 4.5:1; large text, control borders and meaningful icons reach 3:1.
+- When viewing at 375 px and 1440 px, in English and Vietnamese, then no text overflows or is cut. Until UI-08 is done, check only at 1440 px.
+- When reading the code, then there are no cards inside cards, no extra borders and no CSS classes overriding buttons.
+- When delivering UI-01a and UI-02, then there are before and after images as in section 7 of `ui-direction.md`; reverting that commit brings the old interface back.
 
 **UI-08**
-- Khi mở mọi trang chính ở 375 px, tiếng Anh và tiếng Việt, thì trang không cuộn ngang và nội dung rộng ít nhất 340 px.
-- Khi mở menu, thì thấy đủ mục như sidebar và mục đang ở được đánh dấu; chọn mục, bấm ra ngoài hoặc nhấn Escape thì menu đóng và focus về nút mở.
-- Khi vào phiên học ở 375 px, thì làm trọn được một phiên; nút trả lời không bị che.
-- Khi xem ở 768 px trở lên, thì sidebar như trước, gồm cả trạng thái thu gọn đã lưu.
-- Trước khi sửa, QA chụp trang tổng quan ở 375 px để xác nhận lỗi, vì con số 47 px được tính từ code.
+- When opening every main page at 375 px, in English and Vietnamese, then the page does not scroll sideways and the content is at least 340 px wide.
+- When opening the menu, then it has all the items of the sidebar and marks the current one; choosing an item, tapping outside or pressing Escape closes it and focus returns to the button that opened it.
+- When starting a study session at 375 px, then a whole session can be completed; the answer buttons are not covered.
+- When viewing at 768 px or more, then the sidebar is as before, including the saved collapsed state.
+- Before the fix, QA takes a picture of the overview at 375 px to confirm the bug, because the figure of 47 px was calculated from the code.
 
 **UI-09**
-- Khi đi bằng Tab qua đăng nhập, sidebar, tổng quan, thư mục và phiên học, thì mọi điểm dừng có viền focus nhìn thấy ở hai chế độ, đạt ít nhất 3:1.
-- Khi xem ô nhập, checkbox và công tắc đang tắt, thì viền hoặc nền đạt ít nhất 3:1; chữ gợi ý trong ô nhập đạt 4,5:1.
-- Khi ô nhập có lỗi, bị khóa hoặc đang focus, thì ba trạng thái phân biệt được ở hai chế độ.
+- When moving with Tab through sign-in, sidebar, overview, folders and a study session, then every stop has a visible focus ring in both modes, at least 3:1.
+- When viewing inputs, checkboxes and switches that are off, then the border or background reaches at least 3:1; placeholder text reaches 4.5:1.
+- When an input has an error, is disabled or has focus, then the three states can be told apart in both modes.
 
 **UI-10**
-- Khi xóa, thì commit chỉ gồm 9 file nêu ở `D-48` và các khóa dịch mà chỉ những file đó dùng.
-- Khi chạy lint, typecheck, test và build, thì đều đạt.
+- When deleting, then the commit has only the 9 files listed in `D-48` and the translation keys that only those files use.
+- When running lint, typecheck, test and build, then all pass.
 
-### Bộ nhận diện
+### Brand identity
 
-UI vẽ, BA chọn, FE nối vào app, QA xem từng ảnh. Quyết định: `D-49`, `D-50`. Ảnh màn hình trống nằm ở IMG-04.
+UI draws, BA chooses, FE connects it to the app, QA looks at each image. Decisions: `D-49`, `D-50`. Empty state images are in IMG-04.
 
-| Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
+| Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
-| BRAND-01 | Ba hướng logo để BA chọn | UI | Không | `docs/plans/lumen-complete` | xong (`580ea13`, chọn hướng B) |
-| BRAND-02 | Logo, favicon và icon app, commit riêng | UI, FE | UI-01a | `frontend/packages/uikit/src/components/ui/logo.tsx`, `frontend/apps/web/public`, file icon và `manifest.ts`, `opengraph-image.tsx` trong `WEB/app` | chờ |
-| BRAND-03 | Banner trang đăng nhập và chọn ngôn ngữ, commit riêng | UI, FE | BRAND-02, UI-05a | `WEB/features/auth`, `frontend/apps/web/public/images` | chờ |
-| BRAND-04 | Ảnh chia sẻ mạng xã hội | UI, FE | BRAND-02 | `WEB/app/opengraph-image.tsx`, metadata | chờ |
+| BRAND-01 | Three logo directions for BA to choose from | UI | None | `docs/plans/lumen-complete` | done (`580ea13`, direction B chosen) |
+| BRAND-02 | Logo, favicon and app icons, separate commit | UI, FE | UI-01a | `frontend/packages/uikit/src/components/ui/logo.tsx`, `frontend/apps/web/public`, icon files and `manifest.ts`, `opengraph-image.tsx` in `WEB/app` | waiting |
+| BRAND-03 | Banner for the sign-in and language pages, separate commit | UI, FE | BRAND-02, UI-05a | `WEB/features/auth`, `frontend/apps/web/public/images` | waiting |
+| BRAND-04 | Social sharing image | UI, FE | BRAND-02 | `WEB/app/opengraph-image.tsx`, metadata | waiting |
 
 **BRAND-01**
-- Khi xem ba hướng, thì chúng khác nhau về ý tưởng, không chỉ khác màu; mỗi hướng có một câu giải thích.
-- Khi mở file, thì mỗi hướng là SVG tự vẽ, có bản đầy đủ và biểu tượng, hiện trên nền sáng và tối, ở 16, 32 và 192 px, đặt cạnh logo hiện tại.
-- Khi xem ở 16 px và ở một màu, thì vẫn nhận ra hình.
-- Khi so với ứng dụng học ngôn ngữ và thương hiệu tên Lumen đã biết, thì không giống tới mức nhầm lẫn; UI ghi đã so với những bên nào.
-- Khi đọc `ui-direction.md`, thì có phần ngắn về tính cách, màu, kiểu hình và điều nên tránh.
+- When looking at the three directions, then they differ in idea, not only in colour; each has a one-sentence explanation.
+- When opening the files, then each direction is a hand-made SVG with a full version and a symbol, shown on light and dark, at 16, 32 and 192 px, next to the current logo.
+- When viewing at 16 px and in one colour, then the shape is still recognisable.
+- When compared with known language learning apps and brands named Lumen, then it is not close enough to confuse; UI records which ones were compared.
+- When reading `ui-direction.md`, then there is a short part on personality, colours, drawing style and what to avoid.
 
-**BRAND-02:** dựng theo hướng B (`D-49`).
-- Khi tìm trong app, thì tên hiển thị chỉ là "Lumen", không còn "Lumen Learning" ở `manifest.ts`, `opengraph-image.tsx`, `en.json` và `vi.json`.
-- Khi dùng biểu tượng, thì chữ L và khối vàng luôn đi cùng nhau, vì riêng khối vàng dễ bị đọc thành biểu đồ tròn.
-- Khi thay xong, thì không còn dùng `logo.png` và hai file icon cũ không rõ nguồn.
-- Khi kiểm bộ file, thì có bản đầy đủ, biểu tượng, bản cho nền sáng, nền tối và bản một màu, đều là SVG.
-- Khi đổi chế độ sáng hoặc tối, thì logo ở sidebar, đăng nhập và chọn ngôn ngữ vẫn rõ.
-- Khi mở tab trình duyệt, thì favicon đọc được ở 16 px; mỗi loại icon chỉ có một nguồn, không còn cả file tĩnh và file sinh cùng tên.
-- Khi kiểm icon app, thì kích thước thật đúng với kích thước khai báo (icon 192 hiện đang là ảnh 672 px); bản `maskable` riêng, hình nằm trong vùng an toàn.
-- Khi mở manifest, thì chỉ có một manifest, mọi icon tải được và `theme_color` khớp màu thương hiệu. `site.webmanifest` hiện trỏ tới file không tồn tại.
-- Khi giao, thì có ảnh trước và sau; bản cũ được giữ trong `docs/plans/lumen-complete/brand-old/`; revert commit thì trở lại logo cũ.
+**BRAND-02:** built from direction B (`D-49`).
+- When searching the app, then the display name is only "Lumen"; "Lumen Learning" is gone from `manifest.ts`, `opengraph-image.tsx`, `en.json` and `vi.json`.
+- When using the symbol, then the letter L and the yellow shape always go together, because the yellow shape alone is easily read as a pie chart.
+- When replaced, then `logo.png` and the two old icon files of unclear origin are no longer used.
+- When checking the set, then there is a full version, a symbol, versions for light and dark backgrounds and a one-colour version, all SVG.
+- When switching between light and dark mode, then the logo in the sidebar, sign-in and language pages stays clear.
+- When opening the browser tab, then the favicon is readable at 16 px; each icon type has one source, with no static file and generated file of the same name.
+- When checking app icons, then the real size matches the declared size (the 192 icon is a 672 px image today); there is a separate `maskable` version with the shape inside the safe area.
+- When opening the manifest, then there is only one, every icon loads and `theme_color` matches the brand colour. `site.webmanifest` points to missing files today.
+- When delivered, then there are before and after images; the old version is kept in `docs/plans/lumen-complete/brand-old/`; reverting the commit brings back the old logo.
 
 **BRAND-03**
-- Khi mở trang đăng nhập và trang chọn ngôn ngữ, thì thấy banner cùng phong cách với logo. Ở 375 px, banner là dải ngắn và form thấy được không cần cuộn ở chiều cao 812 px.
-- Khi đổi ngôn ngữ, thì chữ trên banner đổi theo. Chữ là chữ thật, không nằm trong ảnh, và đạt tương phản 4,5:1.
-- Khi đo dung lượng, thì bản lớn tối đa 200 KB, bản nhỏ tối đa 80 KB; trình duyệt chỉ tải bản cần dùng.
-- Khi đọc nội dung, thì không có số liệu, đánh giá hay lời khen bịa.
+- When opening the sign-in and language pages, then the banner matches the style of the logo. At 375 px the banner is a short strip and the form is visible without scrolling at a height of 812 px.
+- When changing the language, then the text on the banner changes. It is real text, not part of the image, and reaches 4.5:1 contrast.
+- When measuring the size, then the large version is at most 200 KB and the small one at most 80 KB; the browser loads only the version it needs.
+- When reading the content, then there are no invented numbers, ratings or praise.
 
 **BRAND-04**
-- Khi mở ảnh chia sẻ, thì là 1200×630, tối đa 300 KB, có logo mới, tên và một câu mô tả đúng với phạm vi học từ vựng.
-- Khi xem mã nguồn trang tiếng Anh và tiếng Việt, thì thẻ Open Graph và Twitter có tiêu đề, mô tả và ảnh đúng ngôn ngữ.
+- When opening the sharing image, then it is 1200×630, at most 300 KB, with the new logo, the name and one sentence that truthfully describes vocabulary learning.
+- When viewing the source of the English and Vietnamese pages, then the Open Graph and Twitter tags have the title, description and image in the right language.
 
-## P4. Cổng hoàn thành
+## P4. Completion gate
 
-| Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
+| Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
-| GATE-01 | Test e2e backend cho đăng nhập, quyền và ôn từ | BE | a: không; b: MEM-02 | `backend/test` | phần a sẵn sàng · BE 2; phần b chờ |
-| GATE-02 | Kiểm tra toàn bộ trên checkout sạch | QA | P0–P3, GATE-01 | Báo cáo QA | chờ |
+| GATE-01 | Backend e2e tests for sign-in, permissions and word reviews | BE | a: none; b: MEM-02 | `backend/test` | part a ready · BE 2; part b waiting |
+| GATE-02 | Full check on a clean checkout | QA | P0–P3, GATE-01 | QA report | waiting |
 
-- **GATE-01a:** e2e cho đăng nhập và quyền. **GATE-01b:** e2e cho học và ôn từ.
-- **GATE-01:** Khi chạy `pnpm test:e2e` với DB local, thì đạt và không còn test mẫu của Nest.
-- **GATE-02:** Khi QA chạy đủ định nghĩa hoàn thành, thì mỗi mục có kết quả thật kèm lệnh hoặc ảnh chụp.
+- **GATE-01a:** e2e for sign-in and permissions. **GATE-01b:** e2e for learning and reviewing words.
+- **GATE-01:** When running `pnpm test:e2e` with a local DB, then it passes and Nest's sample test is gone.
+- **GATE-02:** When QA runs the whole definition of done, then each point has a real result with its command or image.
 
-## Lỗi QA báo
+## Bugs reported by QA
 
-Mọi lỗi đi qua BA trước khi tới dev (`D-51`).
+Every bug goes through BA before it reaches a developer (`D-51`).
 
-1. QA báo cho BA: bước làm lại, kết quả thật, kết quả mong đợi, commit đang kiểm, bằng chứng. Che thông tin riêng trong ảnh và log.
-2. BA kết luận là lỗi, thiếu đặc tả, trùng hay không phải lỗi. Nếu đặc tả thiếu hoặc sai thì sửa đặc tả trước.
-3. BA thêm dòng vào bảng dưới, ghi mức, vai sửa, AC và thứ tự. Lead chuyển tới đúng dev.
-4. Dev sửa, thêm test bắt được lỗi, báo commit. QA kiểm lại đúng AC và phần liên quan.
-5. Đạt thì đóng. Chưa đạt thì mở lại cùng mã. Mở lại lần thứ ba thì BA xem lại đặc tả và cách sửa trước khi giao tiếp.
+1. QA reports to BA: steps to reproduce, actual result, expected result, commit under test, evidence. Private information in images and logs is hidden.
+2. BA decides whether it is a bug, a gap in the spec, a duplicate or not a bug. If the spec is missing or wrong, the spec is fixed first.
+3. BA adds a row to the table below with severity, who fixes it, AC and order. Lead passes it to the right developer.
+4. The developer fixes it, adds a test that catches it and reports the commit. QA checks that AC and the related parts again.
+5. If it passes, it is closed. If not, it is reopened under the same id. On the third reopening, BA reviews the spec and the approach before assigning it again.
 
-| Mức | Nghĩa | Thứ tự |
+| Severity | Meaning | Order |
 | --- | --- | --- |
-| Chặn | Mất dữ liệu, lộ dữ liệu, sai quyền, hoặc không chạy được luồng chính | Làm ngay, dừng việc đang làm của vai đó |
-| Nặng | Chức năng sai, không có cách khác | Trước mục mới tiếp theo của vai đó |
-| Vừa | Sai nhưng có cách khác, hoặc sai giao diện rõ | Gộp vào mục đang đụng cùng file |
-| Nhẹ | Sai nhỏ về hình thức | Trước cổng hoàn thành |
+| Blocker | Data loss, data exposure, wrong permissions, or a main flow cannot run | At once; that role stops its current work |
+| Major | A function is wrong and there is no other way | Before that role's next new item |
+| Medium | Wrong but there is another way, or clearly wrong interface | Together with the item touching the same file |
+| Minor | Small visual fault | Before the completion gate |
 
-| Mã | Lỗi | Mức | Vai sửa | AC | Mục liên quan | Trạng thái |
+| Id | Bug | Severity | Fixed by | AC | Related item | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| BUG-01 (QA-B02) | Web và API cùng host: cookie cờ `jwta=true` làm mọi API cần đăng nhập trả 401 | Chặn | BE | AC-75 đến AC-79 trong `spec.md` | GATE-01, BASE-03 | đóng (`428856b`, QA đạt) |
-| BUG-02 (QA-N01) | `db:migrate --baseline` báo thành công nhưng DB thiếu `pg_trgm`, tìm từ trả 500 | Vừa | BE | AC-80, AC-81 trong `spec.md` | Làm trước BASE-03 | mới |
-| BUG-03 (QA-H06) | Thêm hoặc sửa từ làm mất nghĩa và ví dụ | Nặng | BE | AC-82 trong `spec.md` | FIX-BE-02 | đóng (`9aa892f`, QA đạt AC-82) |
-| BUG-04 | Học từ trang chủ đề báo "Đã hoàn thành phiên học" ngay, chưa học từ nào | Nặng | BE trước, FE sau | BE: AC-117; FE: AC-118 đến AC-120; cả hai: AC-121, trong `spec.md` | FIX-FE-03, ENG-BE-02 | BE đạt AC-117 (`44a2451`); FE chờ kiểm (`ed15d75`) |
-| BUG-05 (QA-L04) | "Hay sai" liệt kê từ chưa từng sai; tỉ lệ lỗi được suy từ độ thuộc | Vừa | BE 1 trước, FE sau | AC-122 đến AC-124 | Làm trong MEM-02 và MEM-05, không làm riêng | chờ MEM-02 |
-| BUG-06 (QA-L06) | Gửi email mã đăng nhập lỗi mà vẫn báo đã gửi | Vừa | BE 2 | AC-125 đến AC-127 | Cùng ENG-BE-03a | mới |
-| BUG-07 (QA-L08) | Tài khoản chưa học gì vẫn hiện "Đã hoàn thành luyện tập hôm nay" | Nhẹ | FE | AC-128 | Cùng phần FE của BUG-05 | mới |
-| BUG-08 (QA-L09) | Chủ đề không tồn tại hiện trang trống | Vừa | FE | AC-129 | Cùng BUG-04, chung `topic-detail-page.tsx` | mới |
-| BUG-09 (QA-L10) | Tiêu đề tab luôn là tiếng Anh | Nhẹ | FE 2 | AC-130 | Trước BRAND-04, chung metadata | mới |
-| BUG-10 (QA-L11) | Nút chuông thiếu tên; thẻ bộ từ, chủ đề không dùng được bằng bàn phím | Vừa | FE | AC-131, AC-132 | Cùng UI-09 | mới |
-| BUG-11 (QA-L12) | Console ghi nội dung gửi lên API, gồm email và mã đăng nhập | Vừa | FE 2 | AC-133 | Cùng BUG-12 | mới |
-| BUG-12 (QA-L14) | Sau đăng nhập, trang chuyển tới bất kỳ địa chỉ nào trong `callbackUrl` | Vừa | FE 2 | AC-134, AC-135 | Việc đầu tiên của FE 2; chỉ có một FE thì làm ngay sau BUG-04 | mới |
-| BUG-13 (QA-N02) | Thêm được từ toàn khoảng trắng, từ 300 ký tự, và từ trùng chỉ khác khoảng trắng | Vừa | BE 1 | AC-136 đến AC-138 | Cùng ENG-BE-03b | mới |
-| BUG-14 (QA-N03) | Ký tự NUL trong họ tên, tên thư mục hoặc ô tìm từ trả 500 | Nhẹ | BE 1 | AC-139 | Cùng ENG-BE-03b; sửa `BE/shared/presentation/pipes`, commit riêng | mới |
-| BUG-15 (QA-N04) | Xóa thư mục cùng lúc thêm thẻ thì yêu cầu thêm thẻ trả 500 | Nhẹ | BE 1 | AC-140 | Cùng phần BE của FEAT-01 | mới |
-| BUG-16 (QA-N05) | 5 lần ôn cùng một thẻ đến cùng lúc chỉ tính 2 bước | Vừa | BE 1 | Kiểm lại trên `2bdd07e`; gửi trùng: AC trong `spec-memory.md` | MEM-02 | QA đạt phần ôn cùng lúc (`3c0a0cd`: 2, 5, 10 yêu cầu song song và 4 lô ngược thứ tự); phần gửi trùng (AC-162, AC-163) chờ MEM-02 |
+| BUG-01 (QA-B02) | Web and API on the same host: the flag cookie `jwta=true` makes every signed-in API answer 401 | Blocker | BE | AC-75 to AC-79 in `spec.md` | GATE-01, BASE-03 | closed (`428856b`, passed by QA) |
+| BUG-02 (QA-N01) | `db:migrate --baseline` reports success but the DB lacks `pg_trgm`, so word search answers 500 | Medium | BE | AC-80, AC-81 in `spec.md` | Before BASE-03 | new |
+| BUG-03 (QA-H06) | Adding or editing a word loses its definitions and examples | Major | BE | AC-82 in `spec.md` | FIX-BE-02 | closed (`9aa892f`, QA passed AC-82) |
+| BUG-04 | Learning from a topic page says "Session finished" at once, with no word learned | Major | BE first, then FE | BE: AC-117; FE: AC-118 to AC-120; both: AC-121, in `spec.md` | FIX-FE-03, ENG-BE-02 | BE passed AC-117 (`44a2451`); FE to be checked (`ed15d75`) |
+| BUG-05 (QA-L04) | "Often missed" lists words never missed; the error rate is guessed from the mastery score | Medium | BE 1 first, then FE | AC-122 to AC-124 | Done in MEM-02 and MEM-05, not separately | waits for MEM-02 |
+| BUG-06 (QA-L06) | Sending the sign-in code fails but is reported as sent | Medium | BE 2 | AC-125 to AC-127 | With ENG-BE-03a | new |
+| BUG-07 (QA-L08) | An account that has not studied still shows "Today's practice is complete" | Minor | FE | AC-128 | With the FE part of BUG-05 | new |
+| BUG-08 (QA-L09) | A topic that does not exist shows an empty page | Medium | FE | AC-129 | With BUG-04, shared `topic-detail-page.tsx` | new |
+| BUG-09 (QA-L10) | The tab title is always English | Minor | FE 2 | AC-130 | Before BRAND-04, shared metadata | new |
+| BUG-10 (QA-L11) | The bell button has no name; word set and topic cards cannot be used with a keyboard | Medium | FE | AC-131, AC-132 | With UI-09 | new |
+| BUG-11 (QA-L12) | The console logs what is sent to the API, including emails and sign-in codes | Medium | FE 2 | AC-133 | With BUG-12 | new |
+| BUG-12 (QA-L14) | After sign-in, the page goes to any address in `callbackUrl` | Medium | FE 2 | AC-134, AC-135 | First work of FE 2; with only one FE, right after BUG-04 | new |
+| BUG-13 (QA-N02) | A word of only spaces, a 300-character word and a duplicate that differs only by spaces can be added | Medium | BE 1 | AC-136 to AC-138 | With ENG-BE-03b | new |
+| BUG-14 (QA-N03) | A NUL character in a full name, folder name or word search answers 500 | Minor | BE 1 | AC-139 | With ENG-BE-03b; changes `BE/shared/presentation/pipes`, separate commit | new |
+| BUG-15 (QA-N04) | Deleting a folder while a card is being added makes the add request answer 500 | Minor | BE 1 | AC-140 | With the BE part of FEAT-01 | new |
+| BUG-16 (QA-N05) | 5 reviews of one card at the same moment count only 2 steps | Medium | BE 1 | Check again on `2bdd07e`; repeated sending: AC in `spec-memory.md` | MEM-02 | QA passed simultaneous reviews (`3c0a0cd`: 2, 5 and 10 parallel requests and 4 batches in reverse order); repeated sending (AC-162, AC-163) waits for MEM-02 |
 
-AC của mọi BUG nằm trong `spec.md`.
+The AC of every BUG are in `spec.md`.
 
 **Known and not fixed:** a review batch holding the same card id twice, once in upper case and once in lower case, answers 404 instead of 400 and writes nothing. MEM-02 removes that API; the new one must meet AC-194.
 
-Thứ tự BUG-04: BE làm ngay sau khi commit ENG-BE-02, trước mục khác. FE làm sau FIX-FE-03, trước UI-08; nếu phần BE chưa có thì FE làm UI-01a trong lúc chờ. QA thử lại bước lỗi trên trình duyệt với cả ba nút.
+Order for BUG-04: BE does it right after committing ENG-BE-02, before other items. FE does it after FIX-FE-03, before UI-08; if the BE part is not there yet, FE does UI-01a meanwhile. QA repeats the failing steps in the browser with all three buttons.
 
-Trạng thái là `mới`, `đang sửa`, `chờ kiểm`, `đóng` hoặc `mở lại`.
+Status is `new`, `being fixed`, `to be checked`, `closed` or `reopened`.
 
-### Đối chiếu lỗi trong `baseline.md`
+### Mapping of the bugs in `baseline.md`
 
-"Chờ kiểm" nghĩa là đã có commit, QA chưa kiểm lại trên code mới.
+"To be checked" means there is a commit and QA has not checked the new code yet.
 
-| Lỗi | Mức | Vai | Mục và AC | Tình trạng |
+| Bug | Severity | Role | Item and AC | State |
 | --- | --- | --- | --- | --- |
-| QA-B01 seed xóa dữ liệu rồi hỏng | Chặn | DATA | SEED-01; nạp dữ liệu mới ở SEED-05 | Phần nguy hiểm: đóng; chưa có dữ liệu mới |
-| QA-B02 401 khi cùng host | Chặn | BE | BUG-01 | Đóng |
-| QA-B03 tìm từ trả 500 | Chặn | BE | BASE-02; DB cũ ở BUG-02 | DB trống: đóng. DB cũ: chưa sửa |
-| QA-H01 không lưu được hồ sơ | Nặng | FE | FIX-FE-01, AC-01 | Chờ kiểm |
-| QA-H02 đặt lại từ không về 0 | Nặng | FE | FIX-FE-02, AC-08, AC-09 | Chờ kiểm |
-| QA-H03 thêm thẻ vào bộ của người khác | Chặn | BE | FIX-BE-02, AC-20 | Đóng |
-| QA-H04 người thường sửa từ chung | Chặn | BE | FIX-BE-02, AC-22 | Đóng |
-| QA-H05 lộ bộ từ riêng | Chặn | BE | FIX-BE-03, AC-23 đến AC-25 | Đóng |
-| QA-H06 thêm từ mất nghĩa, ví dụ | Nặng | BE | BUG-03, AC-82; trường US, UK ở AC-35 | Đóng |
-| QA-H07 không dùng được trên điện thoại | Nặng | FE | UI-08, gồm cả khung `main-layout` bị cắt khi thu sidebar | Chưa sửa |
-| QA-H08 mất XP khi nộp nhiều thẻ | Chặn | BE | ENG-BE-02 | Đóng |
-| QA-H09 từ học dở không quay lại | Nặng | BE | ENG-BE-01 | Chờ kiểm |
-| QA-H10 bản đồ hoạt động lệch ngày | Nặng | BE | ENG-BE-02 | Đóng |
-| QA-H11 dữ liệu sai trả 500 | Vừa | BE | Mã sai dạng: AC-30. Thẻ trùng trong lô: hợp đồng ôn nhiều thẻ. Thêm thẻ cùng lúc: AC-37. `sortBy`: ENG-BE-03b. Mã thông báo sai dạng: ENG-BE-03a. Nghe chép: AC-47 | Mã sai dạng, thẻ trùng trong lô, thêm thẻ cùng lúc: đóng. Ba phần sau chưa sửa |
-| QA-H12 web gọi API không tồn tại | Vừa | FE | FIX-FE-04, AC-29 | Chờ kiểm |
-| QA-H13 thiếu `isCorrect` vẫn nhận | Nặng | BE | FIX-BE-03, AC-31 | Đóng |
-| QA-L01 thiếu người tạo, số điện thoại, avatar trống | Vừa | BE | FIX-BE-04, AC-26; FIX-BE-01, AC-02, AC-03, AC-05 | Đóng |
-| QA-L02 thiếu giới hạn độ dài | Vừa | BE | Họ tên: AC-06. `limit`: FIX-BE-03. Tên bộ từ: FEAT-01 | Tên bộ từ chưa sửa; còn lại đóng |
-| QA-L03 xóa bộ của người khác trả 403 | Nhẹ | BE | FIX-BE-02, `D-10` | Đóng |
-| QA-L04 "Hay sai" sai số liệu | Vừa | BE, FE | BUG-05 | Mới |
-| QA-L05 người thường gọi được API debug | Chặn | BE | ENG-BE-03a | Chưa sửa; chỉ tạo thông báo cho chính mình nên không cần dừng việc khác |
-| QA-L06 gửi email lỗi vẫn báo thành công | Vừa | BE | BUG-06 | Mới |
-| QA-L07 mã đăng nhập yếu, không giới hạn lần thử | Nặng | BE | ENG-BE-03a | Chưa sửa |
-| QA-L08 báo đã luyện tập khi chưa học | Nhẹ | FE | BUG-07 | Mới |
-| QA-L09 chủ đề không tồn tại | Vừa | FE | BUG-08 | Mới |
-| QA-L10 chữ luôn là tiếng Anh | Nhẹ | FE | Tiêu đề tab: BUG-09. Lỗi tên bộ từ: FEAT-01 | Mới |
-| QA-L11 trình đọc màn hình và bàn phím | Vừa | FE | BUG-10 | Mới |
-| QA-L12 log lỗi | Vừa | FE | BUG-11 | Mới. `[object Object]` do công cụ ghi log của QA hay do app thì chưa rõ; đọc code thấy vấn đề khác, nặng hơn |
-| QA-L13 ảnh từ dicebear.com | Vừa | UI, FE | IMG-05 | Mới |
-| QA-L14 `callbackUrl` không kiểm tra | Vừa | FE | BUG-12 | Mới, chưa thử trên trình duyệt |
-| README và tài liệu sai | Vừa | BE | BASE-03 | Chưa sửa |
+| QA-B01 seed deletes data, then fails | Blocker | DATA | SEED-01; new data loaded in SEED-05 | Dangerous part: closed; no new data yet |
+| QA-B02 401 on the same host | Blocker | BE | BUG-01 | Closed |
+| QA-B03 word search answers 500 | Blocker | BE | BASE-02; old DB in BUG-02 | Empty DB: closed. Old DB: not fixed |
+| QA-H01 profile cannot be saved | Major | FE | FIX-FE-01, AC-01 | To be checked |
+| QA-H02 resetting a word does not return it to 0 | Major | FE | FIX-FE-02, AC-08, AC-09 | To be checked |
+| QA-H03 adding cards to someone else's set | Blocker | BE | FIX-BE-02, AC-20 | Closed |
+| QA-H04 ordinary users edit shared words | Blocker | BE | FIX-BE-02, AC-22 | Closed |
+| QA-H05 private word sets exposed | Blocker | BE | FIX-BE-03, AC-23 to AC-25 | Closed |
+| QA-H06 adding a word loses definitions and examples | Major | BE | BUG-03, AC-82; US and UK fields in AC-35 | Closed |
+| QA-H07 unusable on phones | Major | FE | UI-08, including the `main-layout` frame cut off when the sidebar is collapsed | Not fixed |
+| QA-H08 XP lost when submitting many cards | Blocker | BE | ENG-BE-02 | Closed |
+| QA-H09 half-learned words do not come back | Major | BE | ENG-BE-01 | To be checked |
+| QA-H10 heatmap on the wrong day | Major | BE | ENG-BE-02 | Closed |
+| QA-H11 bad data answers 500 | Medium | BE | Malformed ids: AC-30. Duplicate cards in a batch: batch review contract. Adding cards at the same time: AC-37. `sortBy`: ENG-BE-03b. Malformed notification id: ENG-BE-03a. Dictation: AC-47 | Malformed ids, duplicate cards in a batch, adding cards at the same time: closed. The last three are not fixed |
+| QA-H12 web calls APIs that do not exist | Medium | FE | FIX-FE-04, AC-29 | To be checked |
+| QA-H13 missing `isCorrect` is accepted | Major | BE | FIX-BE-03, AC-31 | Closed |
+| QA-L01 missing creator, phone number, empty avatar | Medium | BE | FIX-BE-04, AC-26; FIX-BE-01, AC-02, AC-03, AC-05 | Closed |
+| QA-L02 missing length limits | Medium | BE | Full name: AC-06. `limit`: FIX-BE-03. Word set name: FEAT-01 | Word set name not fixed; the rest closed |
+| QA-L03 deleting someone else's set answers 403 | Minor | BE | FIX-BE-02, `D-10` | Closed |
+| QA-L04 "Often missed" has wrong numbers | Medium | BE, FE | BUG-05 | New |
+| QA-L05 ordinary users can call the debug API | Blocker | BE | ENG-BE-03a | Not fixed; it only creates a notification for the caller, so no other work has to stop |
+| QA-L06 a failed email is reported as sent | Medium | BE | BUG-06 | New |
+| QA-L07 weak sign-in code, unlimited attempts | Major | BE | ENG-BE-03a | Not fixed |
+| QA-L08 reports practice without study | Minor | FE | BUG-07 | New |
+| QA-L09 topic does not exist | Medium | FE | BUG-08 | New |
+| QA-L10 text always in English | Minor | FE | Tab title: BUG-09. Word set name error: FEAT-01 | New |
+| QA-L11 screen reader and keyboard | Medium | FE | BUG-10 | New |
+| QA-L12 error logs | Medium | FE | BUG-11 | New. Whether `[object Object]` comes from QA's logging tool or the app is unclear; reading the code showed a different, more serious problem |
+| QA-L13 images from dicebear.com | Medium | UI, FE | IMG-05 | New |
+| QA-L14 `callbackUrl` is not checked | Medium | FE | BUG-12 | New, not tried in a browser |
+| Wrong README and documents | Medium | BE | BASE-03 | Not fixed |
 
-## Làm song song
+## Working in parallel
 
-### Giao cho BE thứ hai
+### Work for the second BE
 
-Chủ cho phép thêm người khi máy đủ tài nguyên. BE 2 làm ở worktree riêng, không sửa `CTX/vocabulary` và không cần chờ BE 1.
+The owner allows more people when the machine has room. BE 2 works in a separate worktree, does not change `CTX/vocabulary` and does not wait for BE 1.
 
-| Thứ tự | Việc của BE 2 | File được sửa | Lưu ý |
+| Order | BE 2 work | Files | Notes |
 | --- | --- | --- | --- |
-| 1 | ENG-BE-03a, BUG-06. Sau đó RBAC-BE-01 → RBAC-BE-02 → MEM-04 → RBAC-BE-03 → RBAC-BE-04, chen trước các dòng dưới | `CTX/iam`, `CTX/notification`, `BE/shared/infrastructure/mail`, `BE/shared/infrastructure/config` | Cùng luồng gửi mã nên một người làm |
-| 2 | BUG-02 | `BE/shared/infrastructure/database/migrations` | Không sửa file SQL đã có |
-| 3 | BASE-03 | README, file env mẫu, `backend/Dockerfile`, `validation.schema.ts` | Sửa cả repo gốc và README của `frontend` |
-| 4 | MEM-04 | `CTX/iam`, `CTX/progress`, `BE/shared/utils/date.util.ts`, migration `0005` | Múi giờ của người dùng; MEM-02 cần |
-| 5 | FEAT-02 | `CTX/material`, `CTX/progress`, `BE/shared/domain/events`, migration `0007` | Chỉ thêm sự kiện mới, không sửa `flashcards-reviewed.event.ts` |
-| 6 | ADM-BE-05 → ADM-BE-06 → ADM-BE-07, rồi ADM-BE-08 → ADM-BE-09 | `CTX/media`, `CTX/iam`, `CTX/material`, `CTX/marketing`, `CTX/setting`, migrations `0012`, `0013` | Bắt đầu khi migration `0011` đã gộp. FEAT-02 phải xong trước migration `0011` |
-| 7 | GATE-01a | `backend/test/*.e2e-spec.ts`, `jest-e2e.json` | Dùng lại, không sửa `test/integration/support` |
+| 1 | ENG-BE-03a, BUG-06. Then RBAC-BE-01 → RBAC-BE-02 → MEM-04 → RBAC-BE-03 → RBAC-BE-04, ahead of the rows below | `CTX/iam`, `CTX/notification`, `BE/shared/infrastructure/mail`, `BE/shared/infrastructure/config` | One person, because the code sending is one flow |
+| 2 | BUG-02 | `BE/shared/infrastructure/database/migrations` | Do not change existing SQL files |
+| 3 | BASE-03 | README, sample env files, `backend/Dockerfile`, `validation.schema.ts` | Changes the root repo and the README of `frontend` too |
+| 4 | MEM-04 | `CTX/iam`, `CTX/progress`, `BE/shared/utils/date.util.ts`, migration `0005` | User time zone; MEM-02 needs it |
+| 5 | FEAT-02 | `CTX/material`, `CTX/progress`, `BE/shared/domain/events`, migration `0007` | Only add new events; do not change `flashcards-reviewed.event.ts` |
+| 6 | ADM-BE-05 → ADM-BE-06 → ADM-BE-07, then ADM-BE-08 → ADM-BE-09 | `CTX/media`, `CTX/iam`, `CTX/material`, `CTX/marketing`, `CTX/setting`, migrations `0012`, `0013` | Start when migration `0011` is merged. FEAT-02 must be done before migration `0011` |
+| 7 | GATE-01a | `backend/test/*.e2e-spec.ts`, `jest-e2e.json` | Reuse `test/integration/support` without changing it |
 
-**BE 1 giữ:** `CTX/vocabulary`, `test/integration` và các việc ENG-BE-03b cùng BUG-13, BUG-14 → phần BE của FEAT-01 cùng BUG-15 → FEAT-09 → MEM-01 → MEM-02 → MEM-03 → ADM-BE-01 → ADM-BE-02 → ADM-BE-03 → GATE-01b → ADM-BE-04. MEM-01 được chen lên ngay sau mục đang làm.
+**BE 1 keeps:** `CTX/vocabulary`, `test/integration`, and the work ENG-BE-03b with BUG-13, BUG-14 → the BE part of FEAT-01 with BUG-15 → FEAT-09 → MEM-01 → MEM-02 → MEM-03 → ADM-BE-01 → ADM-BE-02 → ADM-BE-03 → GATE-01b → ADM-BE-04. MEM-01 may move up to right after the current item.
 
-Quy tắc chung cho hai BE:
+Rules for both BE developers:
 
-- Số migration giữ trước: `0005` MEM-04 (múi giờ; trước đây giữ cho BUG-05 nhưng chưa dùng), `0006` FEAT-04 (đã có), `0007` FEAT-02, `0008` FEAT-09, `0009` RBAC và nhật ký thao tác, `0010` MEM-01, `0011` đến `0013` cho quản trị (`spec-admin.md`). Mục `EXP` cần migration trước thì lấy số trống kế tiếp và các file quản trị chưa chạy lùi lại. Không đổi tên file đã chạy ở đâu đó, vì lệnh migrate nhận file theo tên. Mỗi file không được dựa vào file số nhỏ hơn mà chưa gộp.
-- `backend/package.json`, `pnpm-lock.yaml`, `app.module.ts` và `BE/shared/utils`: ai cần sửa thì commit riêng, nhỏ, và báo Lead trước.
-- Mỗi worktree có DB, Redis DB số riêng và cổng API riêng.
-- BE 2 làm trên nhánh local riêng của submodule, tách từ `lumen-complete`. Gộp từng mục sau khi xong, không để dồn; Lead quyết định lúc gộp. Không push.
+- Reserved migration numbers: `0005` MEM-04 (time zone; once held for BUG-05 but never used), `0006` FEAT-04 (exists), `0007` FEAT-02, `0008` FEAT-09, `0009` RBAC and audit log, `0010` MEM-01, `0011` to `0013` for the admin app (`spec-admin.md`). An `EXP` item that needs a migration earlier takes the next free number, and the admin files that have not run move up. Never rename a file that has run anywhere, because the migrate command recognises files by name. No file may rely on a lower-numbered file that is not merged yet.
+- `backend/package.json`, `pnpm-lock.yaml`, `app.module.ts` and `BE/shared/utils`: whoever needs a change makes a small separate commit and tells Lead first.
+- Each worktree has its own DB, its own Redis DB number and its own API port.
+- BE 2 works on a separate local branch of the submodule, taken from `lumen-complete`. Merge each item when it is done, without piling up; Lead decides when. No push.
 
-### Giao cho FE thứ hai
+### Work for the second FE
 
-FE 2 làm ở worktree riêng: phần logic và trang mới. FE 1 giữ phần giao diện chung, vì các mục UI nối tiếp nhau trên cùng file.
+FE 2 works in a separate worktree on logic and new pages. FE 1 keeps the shared interface, because the UI items follow each other in the same files.
 
-| Thứ tự | Việc của FE 2 | File được sửa | Bắt đầu khi |
+| Order | FE 2 work | Files | Start when |
 | --- | --- | --- | --- |
-| 1 | BUG-12, BUG-11 | `login-page.tsx`, `proxy.ts`, `API/base-api.service.ts` | Ngay |
-| 2 | FEAT-06 | `WEB/features/settings`, `WEB/services/progress` | Ngay; ENG-BE-02 đã có commit |
-| 3 | IMG-05 | `folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | Ngay |
-| 4 | BUG-09 | `WEB/shared/constants/metadata.ts`, `page.tsx` trong `WEB/app` | Ngay |
-| 5 | ADM-FE-01 → ADM-FE-02 → ADM-FE-03 | `frontend/packages`, `frontend/apps/admin` | ADM-FE-01: ngay, hẹn giờ với FE 1; ADM-FE-02: RBAC-BE-02 xong |
-| 6 | MEM-05 | `WEB/features/study`, `WEB/services/study`, phần dùng cấp độ trong `WEB/features/vocabulary` | MEM-02 xong |
-| 7 | Phần FE của FEAT-01, rồi FEAT-07 | Hộp thoại và hook trong `WEB/features/vocabulary` | Phần BE của FEAT-01 xong; FEAT-07 theo sau |
-| 8 | Màn hình phần Content: ADM-FE-05, rồi 04, 06, 07, 10 | `frontend/apps/admin` | API tương ứng đã có |
-| 9 | FEAT-05, FEAT-03 | `WEB/features/achievements`, `WEB/features/dictation` và service tương ứng | UI-08 đã gộp và API đã có |
-| 10 | SEED-09 | Trang nguồn dữ liệu, chi tiết từ | SEED-03 xong |
+| 1 | BUG-12, BUG-11 | `login-page.tsx`, `proxy.ts`, `API/base-api.service.ts` | Now |
+| 2 | FEAT-06 | `WEB/features/settings`, `WEB/services/progress` | Now; ENG-BE-02 is committed |
+| 3 | IMG-05 | `folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | Now |
+| 4 | BUG-09 | `WEB/shared/constants/metadata.ts`, `page.tsx` in `WEB/app` | Now |
+| 5 | ADM-FE-01 → ADM-FE-02 → ADM-FE-03 | `frontend/packages`, `frontend/apps/admin` | ADM-FE-01: now, agree a time with FE 1; ADM-FE-02: RBAC-BE-02 done |
+| 6 | MEM-05 | `WEB/features/study`, `WEB/services/study`, the parts of `WEB/features/vocabulary` that use levels | MEM-02 done |
+| 7 | The FE part of FEAT-01, then FEAT-07 | Dialogs and hooks in `WEB/features/vocabulary` | The BE part of FEAT-01 done; FEAT-07 follows |
+| 8 | Content screens: ADM-FE-05, then 04, 06, 07, 10 | `frontend/apps/admin` | Their APIs exist |
+| 9 | FEAT-05, FEAT-03 | `WEB/features/achievements`, `WEB/features/dictation` and their services | UI-08 merged and APIs exist |
+| 10 | SEED-09 | Data sources page, word detail | SEED-03 done |
 
-**FE 1 giữ:** UI-08 cùng BUG-08 → UI-10 → UI-01b → UI-02 → UI-03 → UI-09 và BUG-10 → UI-04, phần FE của BUG-05 và BUG-07 → UI-05a → UI-05b → UI-06 → UI-07, cùng BRAND-02 đến BRAND-04, IMG-04 và FEAT-08. Vùng riêng: `frontend/packages/uikit`, `sidebar.tsx`, `sidebar-nav.tsx`, `header.tsx`, `layout.tsx`, trang tổng quan.
+**FE 1 keeps:** UI-08 with BUG-08 → UI-10 → UI-01b → UI-02 → UI-03 → UI-09 and BUG-10 → UI-04, the FE part of BUG-05 and BUG-07 → UI-05a → UI-05b → UI-06 → UI-07, with BRAND-02 to BRAND-04, IMG-04 and FEAT-08. Own area: `frontend/packages/uikit`, `sidebar.tsx`, `sidebar-nav.tsx`, `header.tsx`, `layout.tsx`, the overview page.
 
-Quy tắc chung cho hai FE:
+Rules for both FE developers:
 
-- `en.json` và `vi.json`: mỗi người chỉ thêm hoặc sửa khóa của mục mình, không sắp xếp lại file. UI-10 chỉ xóa khóa của 9 file được xóa.
-- Các mục sửa màu hàng loạt (UI-01b, UI-02, UI-07) chỉ bắt đầu khi việc của FE 2 trong cùng thư mục đã gộp. Lead báo FE 2 gộp trước đó.
-- Mục 9 cần thêm mục vào `sidebar-nav.tsx`: FE 2 báo Lead, commit riêng một dòng.
-- Đặt worktree ở đường dẫn ngắn. QA đã gặp lỗi build FE khi đường dẫn thật dài 257–272 ký tự; cách xử lý ghi trong `baseline.md`.
-- Mỗi worktree có cổng web riêng. Nhánh riêng tách từ `lumen-complete`, gộp từng mục, không push.
+- `en.json` and `vi.json`: each person only adds or changes the keys of their own item and does not reorder the file. UI-10 deletes only the keys of its 9 deleted files.
+- Items that change colours in bulk (UI-01b, UI-02, UI-07) start only when FE 2's work in the same folders is merged. Lead tells FE 2 to merge before that.
+- Row 9 needs new entries in `sidebar-nav.tsx`: FE 2 tells Lead and makes a separate one-line commit.
+- Put worktrees in a short path. QA met an FE build failure when real paths were 257–272 characters long; the fix is in `baseline.md`.
+- Each worktree has its own web port. Separate branches come from `lumen-complete`, are merged item by item, and are not pushed.
 
-### Nhóm đầu tiên
+### First group
 
-Các vai không sửa chung file:
+These roles do not change the same files:
 
-| Vai | Việc | Vùng giữ riêng |
+| Role | Work | Own area |
 | --- | --- | --- |
-| QA | BASE-01, viết kế hoạch kiểm thử từ `spec.md` | Không sửa code |
+| QA | BASE-01, write the test plan from `spec.md` | No code changes |
 | BE | FIX-BE-01 → FIX-BE-02 → FIX-BE-03 → FIX-BE-04 | `CTX/iam`, `CTX/vocabulary`, `BE/shared` |
-| FE | FIX-FE-04 → FIX-FE-01 → FIX-FE-02 → FIX-FE-03 → UI-01a → BUG-04 và BUG-08 → UI-08. Các mục sau: xem "Giao cho FE thứ hai" | `frontend/` |
-| DATA | SEED-01 → SEED-03 → SEED-04 | `BE/seed.ts`, `BE/seed/`, `BE/scripts/`, `BE/shared/infrastructure/enrichment`, seeder NGSL |
-| UI | BRAND-01, IMG-01, chụp ảnh trước cho UI-01a, UI-02 và BRAND-02 | Tài liệu; code giao diện do FE sửa |
+| FE | FIX-FE-04 → FIX-FE-01 → FIX-FE-02 → FIX-FE-03 → UI-01a → BUG-04 and BUG-08 → UI-08. Later items: see "Work for the second FE" | `frontend/` |
+| DATA | SEED-01 → SEED-03 → SEED-04 | `BE/seed.ts`, `BE/seed/`, `BE/scripts/`, `BE/shared/infrastructure/enrichment`, NGSL seeder |
+| UI | BRAND-01, IMG-01, before images for UI-01a, UI-02 and BRAND-02 | Documents; FE changes interface code |
 
-Nếu chỉ có một BE, chen BASE-02 lên trước FIX-BE-03, rồi SEED-02 ngay sau FIX-BE-03. SEED-03 và SEED-04 dựng file, không cần DB, nên DATA không phải chờ.
+With only one BE developer, move BASE-02 before FIX-BE-03, then SEED-02 right after FIX-BE-03. SEED-03 and SEED-04 build files and need no DB, so DATA does not wait.
 
-Lưu ý khi chia việc:
+When sharing work:
 
-- Sau BASE-02, QA và DATA chạy `pnpm db:migrate` mỗi khi có migration mới. DB local dựng bằng cách cũ phải dựng lại.
-- Chỉ BE tạo file trong `backend/migrations`. DATA cần đổi bảng thì gửi yêu cầu cho BE.
-- `CTX/vocabulary` chỉ BE sửa, trừ `infrastructure/seed` thuộc DATA.
-- `en.json` và `vi.json` chỉ FE sửa, theo quy tắc ở "Giao cho FE thứ hai".
-- `globals.css` và `badge.tsx` của uikit chỉ một người sửa tại một thời điểm.
-- DATA chỉ thêm file vào `frontend/apps/web/public/images/vocabulary` và `frontend/apps/web/public/audio/dictation`, không sửa phần khác của `frontend/`.
-- `backend/package.json` có cả BE (BASE-02) và DATA (SEED-01) sửa: commit riêng từng thay đổi nhỏ.
+- After BASE-02, QA and DATA run `pnpm db:migrate` whenever there is a new migration. A local DB built the old way must be rebuilt.
+- Only BE creates files in `backend/migrations`. If DATA needs a table change, it asks BE.
+- Only BE changes `CTX/vocabulary`, except `infrastructure/seed`, which belongs to DATA.
+- Only FE changes `en.json` and `vi.json`, following the rules in "Work for the second FE".
+- Only one person at a time changes uikit's `globals.css` and `badge.tsx`.
+- DATA only adds files to `frontend/apps/web/public/images/vocabulary` and `frontend/apps/web/public/audio/dictation` and changes nothing else in `frontend/`.
+- Both BE (BASE-02) and DATA (SEED-01) change `backend/package.json`: commit each small change separately.
 
-## Để lại sau
+## Left for later
 
-Không thuộc đợt này, lý do ở `D-01`: kiểm tra đầu vào, ngữ pháp, đọc hiểu, đề thi thử, trắc nghiệm riêng, nói và viết với AI, thanh toán, ứng dụng di động.
+Not part of this phase; reasons in `D-01`: placement test, grammar, reading, mock exams, separate quizzes, speaking and writing with AI, payment, mobile app.
