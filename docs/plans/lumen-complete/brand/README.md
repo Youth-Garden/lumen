@@ -1,5 +1,7 @@
 # Ba hướng logo Lumen (BRAND-01)
 
+**BA đã chọn hướng B.** Bộ file dùng thật và hướng dẫn cho FE ở `final/`.
+
 Ngày 2026-12-24. Vai UI vẽ, BA chọn theo `D-49`. Xem nhanh: `comparison.png` (có logo hiện tại) và `comparison-16px-zoom.png` (phóng to từ 16 px).
 
 Mỗi thư mục có `symbol-*.svg` (biểu tượng) và `full-*.svg` (có tên), bản `light`, `dark`, `mono`; ảnh xem trước 16, 32, 192 px cho nền sáng và tối. Tất cả là SVG tự vẽ; chữ "Lumen" vẽ bằng nét nên không cần phông.
