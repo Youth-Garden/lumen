@@ -133,6 +133,16 @@ Lỗi cùng luồng, phát hiện thêm khi kiểm tra:
 - AC-36 (FIX-BE-01): Khi lưu hồ sơ rồi gọi `GET /api/iam/me` ngay, thì nhận giá trị mới, không phải bản trong cache.
 - AC-37 (FIX-BE-02): Khi hai yêu cầu thêm cùng một từ vào một thư mục đến cùng lúc, thì chỉ có một thẻ và yêu cầu còn lại trả 400 `VOCAB_FLASHCARD_ALREADY_EXISTS`.
 
+### BUG-01: cookie `jwta` làm hỏng đăng nhập
+
+Nguyên nhân: FE đặt cookie cờ `jwta=true` để `proxy.ts` biết đã đăng nhập. Khi web và API cùng host, trình duyệt gửi cookie này tới API, và `jwt.strategy.ts` đọc nó trước header Bearer. Backend hiện không ghi cookie `jwta` hay `jwtr` ở đâu, nên bỏ đọc cả hai không làm ai mất đăng nhập.
+
+- AC-75: Khi gửi Bearer hợp lệ kèm cookie `jwta=true` hoặc giá trị bất kỳ, thì API trả 200 với đúng người trong Bearer.
+- AC-76: Khi chỉ có cookie `jwta`, kể cả chứa JWT hợp lệ, hoặc Bearer sai kèm cookie đó, thì trả 401.
+- AC-77: Khi gọi làm mới phiên hoặc đăng xuất, thì mã làm mới chỉ lấy từ body hoặc header `x-refresh-token`; chỉ có cookie `jwtr` thì được coi như không gửi mã.
+- AC-78: Khi chạy web và API cùng host `localhost`, đăng nhập rồi mở tổng quan và tải lại trang, thì các API trả 200 và có dữ liệu. Khi token hết hạn, thì phiên được làm mới và không bị đẩy về đăng nhập.
+- AC-79: Khi chạy `pnpm test`, thì có test giữ lại cho AC-75, AC-76 và AC-77, đi qua guard thật với cookie plugin và không cần DB. Test phải đỏ khi trả lại code cũ.
+
 ## Trạng thái giao diện
 
 | Nơi | Đang tải | Rỗng | Lỗi | Không có quyền |

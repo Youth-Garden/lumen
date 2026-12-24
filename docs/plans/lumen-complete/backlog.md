@@ -58,6 +58,7 @@ Lumen hoàn thành khi tất cả điều dưới đây đúng, đo trên một 
 - Không thêm thư viện mới.
 
 **BASE-03**
+- Khi đọc README, thì phần đăng nhập ghi đúng là token trả trong body và gửi bằng header Bearer, không còn nói máy chủ đặt cookie.
 - Khi đọc README, thì bước `pnpm db:migrate` nằm trước bước khởi động, kèm lưu ý chạy lại sau mỗi migration mới và cách xử lý DB local cũ.
 - Khi sao chép file env mẫu và chạy theo README, thì FE ở cổng 3000 gọi được BE ở cổng 8080.
 - Khi đọc README, thì không còn nhắc `ts-fsrs`, Billing, Grammar, Reading, TOEIC, Quiz, `middleware.ts` hay CI đã gỡ như thể đang có; đường dẫn Swagger là `/api/docs`.
@@ -403,8 +404,9 @@ Mọi lỗi đi qua BA trước khi tới dev (`D-51`).
 
 | Mã | Lỗi | Mức | Vai sửa | AC | Mục liên quan | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
+| BUG-01 (QA-B02) | Web và API cùng host: cookie cờ `jwta=true` làm mọi API cần đăng nhập trả 401 | Chặn | BE | AC-75 đến AC-79 trong `spec.md` | GATE-01, BASE-03 | mới |
 
-Chưa có lỗi nào. Mã bắt đầu từ `BUG-01`; trạng thái là `mới`, `đang sửa`, `chờ kiểm`, `đóng` hoặc `mở lại`.
+Trạng thái là `mới`, `đang sửa`, `chờ kiểm`, `đóng` hoặc `mở lại`.
 
 ## Làm song song
 

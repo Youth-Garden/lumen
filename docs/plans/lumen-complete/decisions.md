@@ -110,6 +110,12 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 - **Vì sao:** cùng quy tắc với D-06. Form tạo hiện bắt tên từ 3 ký tự, chặn các tên hợp lệ như "IT".
 - **Đảo lại:** đổi giới hạn ở DTO và schema của form.
 
+### D-58. BUG-01 sửa ở đâu?
+
+- **Chọn:** chỉ sửa backend: bỏ đọc cookie `jwta` và `jwtr`. Frontend giữ nguyên cookie cờ `jwta`.
+- **Vì sao:** đúng D-27. Backend không còn ghi hai cookie này nên việc đọc chúng là code thừa. Chỉ đổi thứ tự đọc thì chưa đủ, vì cookie rác vẫn được dùng khi thiếu Bearer. Đổi tên cookie ở frontend không sửa được gốc và làm người đang đăng nhập phải đăng nhập lại.
+- **Đảo lại:** nếu sau này chuyển sang cookie HttpOnly thì làm trọn cả hai phía, kèm chống CSRF, và dùng tên khác với cookie cờ.
+
 ## Lõi học tập
 
 ### D-14. Ôn đúng trước hạn được tính thế nào?
@@ -332,5 +338,5 @@ BA đồng ý với các mặc định ở cuối `projects/lumen.md`.
 | D-24 | Handler `progress` mới đi qua port và repository | Đúng DDD của dự án | Không nên đảo |
 | D-25 | Local: FE 3000, BE 8080 | Khớp cả hai file env mẫu, tránh trùng cổng | Sửa env mẫu và README |
 | D-26 | Thêm lệnh `db:up` | README đã hướng dẫn lệnh này nhưng chưa có | Sửa README thay cho thêm lệnh |
-| D-27 | Giữ cách trả token trong body | Đổi sang cookie ảnh hưởng toàn bộ đăng nhập, không phải lỗi | Lập mục bảo mật riêng |
+| D-27 | Token trả trong body, gửi bằng Bearer. Backend không đọc token từ cookie (`D-58`) | Đổi sang cookie ảnh hưởng toàn bộ đăng nhập | Lập mục bảo mật riêng |
 | D-28 | Không chạy migration, seed hay deploy lên production | Chủ yêu cầu chỉ làm local | Chủ tự duyệt và chạy |
