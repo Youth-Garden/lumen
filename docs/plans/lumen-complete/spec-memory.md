@@ -1,7 +1,7 @@
 # Spec: memory algorithm (FSRS)
 
 Author: BA, 2026-12-24. Code read at backend `41218bf`, frontend `ed15d75`.
-Numbers: AC-141 to AC-191, AC-194 to AC-198, AC-511, AC-512 and AC-534 to AC-541, D-74 to D-84, D-93. Migrations: `0005` (time zone) and `0010` (memory).
+Numbers: AC-141 to AC-191, AC-194 to AC-198, AC-511, AC-512, AC-534 to AC-541, AC-543 and AC-544, D-74 to D-84, D-93. Migrations: `0005` (time zone) and `0010` (memory).
 API contract: "Study and memory" in `api-contract.md`. Work items: `MEM-01` to `MEM-06` in `backlog.md`.
 
 Paths: `BE/` = `backend/src/`, `CTX/` = `backend/src/contexts/`, `WEB/` = `frontend/apps/web/src/`.
@@ -172,7 +172,7 @@ These are the intervals of the old levels, so converted words keep their level. 
 ### Long breaks
 
 - Overdue words are spread by the daily review limit. Highest recall first saves the words the learner still remembers before they are lost too.
-- While overdue reviews exceed the daily limit, no new words are offered, and the app says why. "Study more" still allows them.
+- While overdue reviews exceed the daily limit, no new words are offered, and the app says why. With the default limits this is ordinary, about one day in five for a learner who is right 85% of the time (`D-94`), so it is worded as today's order of work, not as a stop. "Study more" still allows them.
 - The state is never reset because of a break.
 
 ### Recording reviews
@@ -375,6 +375,17 @@ There is no review history, so the exact FSRS state cannot be known. The library
 - AC-197: When the server recorded a review but its answer was lost, and the learner then undoes it, then after the connection returns the review is undone on the server too, and a later grade of the word is applied after the undo.
 - AC-189: When the daily limit is reached or new words are paused because of overdue reviews, then the app says which, and offers "Study more".
 - AC-198: When choosing "Study more", then up to 20 due words are offered, or up to 10 new words when none is due. When choosing "Study new words anyway" with 300 words due, then up to 10 new words are offered and no due word. The saved limits do not change.
+- AC-543: When new words are paused because of overdue reviews, then the app uses the texts below, in both languages. No text says "paused", "stopped", "limit exceeded", "too many" or "behind", nothing uses a warning colour or icon, and "Study new words anyway" stays available.
+
+  | Place | Vietnamese | English |
+  | --- | --- | --- |
+  | Line at the start of a session | Hôm nay ôn từ cũ trước. Từ mới sẽ tự quay lại. | Reviews come first today. New words will be back by themselves. |
+  | Heading | Hôm nay ôn từ cũ trước | Reviews come first today |
+  | Text | {due} từ đã đến lúc ôn. Ôn trước thì bạn giữ được những từ đã học. Khi còn {limit} từ trở xuống, từ mới sẽ tự quay lại. | {due} words are ready to review. Reviewing them first keeps what you have learned. New words come back by themselves at {limit} or fewer. |
+  | Main button | Ôn từ đến hạn | Review due words |
+  | Second button | Vẫn học từ mới | Study new words anyway |
+
+- AC-544: When the pause ends, then new words are offered at the next queue request, without the learner doing anything. The line at the start of a session appears once per session and needs no press to close.
 - AC-190: When opening study settings, then the learner can change both limits and the time zone mode; errors appear under the field.
 - AC-191: When looking at the app in both languages, then no text mentions "temporary memory", 6 correct answers, or fixed intervals. The plant dialog (`intervalNote` in `vi.json` and `en.json` says 2 hours to 5 days) explains the new levels.
 

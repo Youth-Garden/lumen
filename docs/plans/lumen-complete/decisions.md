@@ -195,7 +195,7 @@ Full rules: `spec-memory.md`.
 ### D-80. What are the daily limits?
 
 - **Choice:** 10 new words and 100 reviews per day, editable by the learner. Limits control what is offered, never what is recorded. "Study more" adds up to 20 due words, or 10 new words when none is due, each time it is chosen.
-- **Why:** 10 new words fill the default goal of 10 minutes for new accounts (`D-154`); unlimited reviews after a break make people quit. The numbers are a BA choice, not measured.
+- **Why:** 10 new words fill the default goal of 10 minutes for new accounts (`D-154`); unlimited reviews after a break make people quit. The numbers are a BA choice; `D-94` keeps them after a simulation.
 - **To reverse:** change two constants.
 
 ### D-81. What happens after a long break?
@@ -203,6 +203,24 @@ Full rules: `spec-memory.md`.
 - **Choice:** spread overdue words by the daily limit, highest chance of recall first, and pause new words until the backlog is within the limit. Never reset progress.
 - **Why:** it saves words that are still remembered. Not measured on Lumen learners.
 - **To reverse:** change the sort order or the pause rule.
+
+### D-94. Do the default limits hold over 180 days?
+
+QA simulated 180 days with `ts-fsrs` 6.0.1, 10 new words and 100 reviews a day:
+
+| Learner | Answers a day: average, highest | New words paused | Remembered at the end |
+| --- | --- | --- | --- |
+| Always correct | 66, 94 | Never | 93–94% |
+| 85% correct | 115, 146 | 39 of 180 days | 93–94% |
+| 85% correct, away from day 60 to 119 | — | 17 days after returning with 583 due words | 93–94% |
+
+"Answers" include introductions and words learned again the same day. The rate of correct answers was fixed and did not depend on how hard a word is.
+
+- **Choice:** keep 10 and 100, and keep the pause. Its message is rewritten to say what comes first and that new words return by themselves (AC-543, AC-544).
+- **Why:** memory holds in all three cases, and the backlog after two months away clears in about two and a half weeks. For the 85% learner a pause on about one day in five is what keeps the load level. A higher review limit would only move those words to the same day, and fewer new words would slow everyone down.
+- **Larger daily choices:** reviews grow with new words, so 20 or 30 new words with 100 reviews would be paused most of the time. Getting started therefore sets the review limit to 10 times the new words, and at least 100 (AC-545). This is reasoned from the numbers above; 20 and 30 new words were not simulated.
+- **Not known:** how long an answer takes, so whether 115 answers fit the time people have; and how real learners behave.
+- **To reverse:** change the constants, the factor or the texts.
 
 ### D-82. How are repeats, late reviews and two devices handled? (replaces D-12 for reviews)
 

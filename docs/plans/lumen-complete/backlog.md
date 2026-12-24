@@ -266,7 +266,7 @@ AC per item:
 | MEM-02 | AC-148 to AC-172, AC-194, AC-512, AC-534 to AC-538, AC-122, AC-123; the backend part of AC-195, AC-197 and AC-198 |
 | MEM-03 | AC-179 to AC-185 |
 | MEM-04 | AC-173 to AC-178, AC-511, AC-539 to AC-541 |
-| MEM-05 | AC-186 to AC-191, AC-195 to AC-198, AC-124; screens in `study-ui.md` |
+| MEM-05 | AC-186 to AC-191, AC-195 to AC-198, AC-543, AC-544, AC-124; screens in `study-ui.md` |
 | MEM-06 | All of the above, following "How QA checks the algorithm" |
 | RBAC-BE-01 to RBAC-FE-01 | AC-200 to AC-246 in `spec-rbac.md` |
 
@@ -333,7 +333,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | EXP-11 | Return to the right page after sign-in; remove the card that falsely says notifications are on | FE | None; same code as BUG-12 | 400–403 | ready · FE 2 |
 | EXP-05-BE | Forecast of reviews for 7 days | BE | MEM-02 | 423–425, 428 | waiting · BE 1 |
 | EXP-10 | End of session: what was done, when words return, what to do next | UI, FE | MEM-05, EXP-05-BE | 404–410 | waiting · FE 2 |
-| EXP-01-BE | Migration `0014`; level, set in use, suggestions, onboarding, order of new words, account language | BE | MEM-02, SEED-05 | 411–420, 422 | waiting · BE 1; `CTX/iam` and `CTX/progress`: BE 2 |
+| EXP-01-BE | Migration `0014`; level, set in use, suggestions, onboarding, order of new words, account language | BE | MEM-02, SEED-05 | 411–420, 422, 545 | waiting · BE 1; `CTX/iam` and `CTX/progress`: BE 2 |
 | EXP-01-FE | Getting started page `/start` | UI, FE | EXP-01-BE, MEM-05, UI-08 | 411–422 | waiting · FE 2 |
 | EXP-05-FE | Upcoming reviews and the main review card in the overview | FE | EXP-05-BE, UI-11 | 423, 426, 427 | waiting · FE 1 |
 | EXP-02-BE | Migration `0017`; reminder settings, job, email, unsubscribe (`D-86`) | BE | MEM-02, MEM-04, BUG-06, migration `0014` | 429–439 | waiting · BE 2 |

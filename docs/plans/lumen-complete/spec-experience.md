@@ -125,6 +125,7 @@ After the first sign-in the learner sees four short steps on one page, `/start`,
 | Serious | 20 | 20 |
 | Intense | 30 | 30 |
 
+- The review limit is set together with the choice: 10 times the new words, at least 100, so 100, 100, 200 and 300. With a fixed 100, the two larger choices would hold back new words most days (`D-94`).
 - The goal is never larger than the number of new words, so it can be reached on the first day.
 - "Skip" on any step keeps the answers given, uses defaults for the rest, and opens the overview. It is not asked again.
 - Answers are saved together at the end, or on Skip. Closing the page halfway saves nothing, and `/start` appears at the next visit.
@@ -142,6 +143,7 @@ After the first sign-in the learner sees four short steps on one page, `/start`,
 - AC-412: When finishing the steps, then a session with 5 new words from the chosen set starts at once.
 - AC-413: When skipping at step 1, 2 or 3, then the given answers are kept, defaults fill the rest, and the overview opens.
 - AC-414: When a learner chooses any row of the goal table and learns all new words offered on the first day, then the daily goal is reached.
+- AC-545: When finishing or skipping getting started, then `reviewsPerDay` is the larger of 100 and 10 × `newPerDay`, at most 1,000. The backend calculates it; the request does not carry it. Changing the limits later in Settings does not calculate it again.
 - AC-415: When an existing learner with activity signs in after release, then `/start` does not open and their goal, limits and set do not change.
 - AC-416: When choosing B1, then the suggested sets follow the ordering rule, checked against counts in the database.
 - AC-417: When a B1 learner studies a set, then no A1 or A2 word is introduced while a new word at B1 or above, or without a level, remains.
