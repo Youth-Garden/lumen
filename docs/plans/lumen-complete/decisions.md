@@ -662,6 +662,25 @@ Corrections to the mockup:
 - **Empty topics after migration `0008`:** left as they are. One can appear when one card has only a Vietnamese topic name and another has the same name in both languages. No link is lost, old seed data has both names, and an admin can delete an empty topic. `0008` has already run, so it is not edited.
 - **To reverse:** return the shared topic again from the system folder that holds the word.
 
+### D-99. How are the gaps found while writing the privacy page closed?
+
+BA-2 compared the page with the code and found seven gaps (`content/privacy-evidence.md`).
+
+| Gap | Choice | Where |
+| --- | --- | --- |
+| Google picture stays after deletion, with the Google id in its name | Random names from now on. The account records the key of its own file, and only that file is deleted, when the picture is replaced or removed or the account is deleted | BUG-24, EXP-03-BE, ADM-BE-06 |
+| Expired sessions keep the IP address and device for ever | A daily job deletes them | EXP-04-BE |
+| Google's script on every page | Only on the sign-in page | BUG-22 |
+| Fixed addresses at `lumen.app` | The sender is a setting. No support address in emails until the `supportEmail` setting exists | BUG-21 |
+| Whole errors in the log | Only what is needed to find the fault, plus a request id | BUG-23 |
+| Export lacks the Google id and lock details | The Google id is added. Lock time and reason are left out: unlocking clears them, so they are always empty for a person who can export. A locked person asks by email | EXP-03-BE |
+| "Khiên đóng băng" in the app | Already AC-567 | FEAT-05 |
+
+- **Why the key and not the address:** a person can type any picture address in the profile. Deleting "the file at that address" would let someone delete another person's picture.
+- **Why the database message is not logged:** it can hold the value that was refused, such as an email.
+- **Existing files:** files already stored keep their old name until they are deleted. No production data was looked at.
+- **To reverse:** each item by itself; `0020` only adds a column.
+
 ### D-98. Does the account deletion dialog get a Cancel button?
 
 - **Choice:** no. The project rule stays without an exception: a dialog closes with X, `Escape` or a click outside.

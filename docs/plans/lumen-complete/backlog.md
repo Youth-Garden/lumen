@@ -175,6 +175,7 @@ Sources, measurements and validation rules: Research's report `lumen-seed-and-st
 - When viewing demo data, then activities have only the types `flashcard_reviewed` and `dictation_completed`, and `totalXpEarned` equals the sum of their XP.
 
 **SEED-09**
+- The page is `/data-sources`. It opens without signing in, in both languages, and is linked from Settings, the terms and the privacy page. Its text is in `content/data-sources.*.md`; `content/README.md` explains the format.
 - When opening the page from Settings, then it shows the name, licence, link and required citation of every source in the data set, in both languages.
 - When opening a word with `AI_UNREVIEWED` content, then a small line says the translation was written by AI and not yet reviewed by a person. Tatoeba examples show the author of the original, the author of the translation and the licence.
 - When a CEFR level is an estimate, then `~` appears before the level everywhere a CEFR label is shown.
@@ -305,7 +306,7 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-BE-03 | Folders and topics API; record what the seed must not restore | BE | ADM-BE-01 | `CTX/vocabulary` | 295–299 | waiting · BE 1 |
 | ADM-BE-04 | Import and export of words | BE | ADM-BE-01, ADM-BE-05 | `CTX/vocabulary` | 344–352 | waiting · BE 1 |
 | ADM-BE-05 | Media API and storage, `local` provider for development | BE | Migration `0011`, RBAC-BE-03 | `CTX/media`, `BE/shared/infrastructure/storage`, `main.ts` | 303–310 | waiting · BE 2 |
-| ADM-BE-06 | Users API, lock, sign out everywhere | BE | RBAC-BE-04, EXP-04-BE, MEM-02 | `CTX/iam`, `CTX/progress` | 313–322 | waiting · BE 2 |
+| ADM-BE-06 | Users API, lock, sign out everywhere | BE | RBAC-BE-04, EXP-04-BE, MEM-02 | `CTX/iam`, `CTX/progress` | 313–322, 573 for removing a picture | waiting · BE 2 |
 | ADM-BE-07 | Dictation lessons admin API | BE | FEAT-02, ADM-BE-01 | `CTX/material` | 311–312 | waiting · BE 2 |
 | ADM-BE-08 | Migration `0012`; campaigns, banners, scheduled notifications | BE | ADM-BE-05, ADM-BE-06 | `CTX/marketing`, `CTX/notification` | 327–337 | waiting · BE 2 |
 | ADM-BE-09 | Migration `0013`; settings, learner numbers | BE | MEM-02, RBAC-BE-03 | `CTX/setting`, `CTX/iam`, `CTX/progress` | 338–343 | waiting · BE 2 |
@@ -352,10 +353,10 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | EXP-05-FE | Upcoming reviews and the main review card in the overview | FE | EXP-05-BE, UI-11 | 423, 426, 427 | waiting · FE 1 |
 | EXP-02-BE | Migration `0017`; reminder settings, job, email, unsubscribe (`D-86`) | BE | MEM-02, MEM-04, BUG-06, migration `0014` | 429–439 | waiting · BE 2 |
 | EXP-02-FE | Reminder settings, invitation, unsubscribe page | FE | EXP-02-BE, EXP-10, EXP-11 | 435, 439, 440 | waiting · FE 2 |
-| EXP-03-BE | Migration `0015`; export and account deletion (`D-87`) | BE | MEM-02, RBAC-BE-04, BUG-06 | 441–451, 453, 454 | waiting · BE 2 |
+| EXP-03-BE | Migration `0015`; export and account deletion (`D-87`) | BE | MEM-02, RBAC-BE-04, BUG-06, BUG-24, ADM-BE-05 (deleting a stored file) | 441–451, 453, 454, 573 | waiting · BE 2 |
 | EXP-03-FE | "Your data"; clearing the device | FE | EXP-03-BE, MEM-05 | 444, 447, 452, 454, 566 | waiting · FE 2 |
-| EXP-06 | Terms and privacy, draft until the owner approves (`D-88`) | BA, FE | EXP-02-BE, EXP-03-BE | 473–476 | waiting |
-| EXP-04-BE | Migration `0016`; session id in the access token, device APIs | BE | RBAC-BE-02 | 455–463 | waiting · BE 2 |
+| EXP-06 | Terms and privacy, texts in `content/`, draft until the owner approves (`D-88`) | BA, FE | EXP-02, EXP-03, EXP-04 and EXP-07, BE and FE; then every other item marked Spec in `content/privacy-evidence.md`. Terms also FEAT-03 | 473–476, 575, 576 | waiting |
+| EXP-04-BE | Migration `0016`; session id in the access token, device APIs | BE | RBAC-BE-02 | 455–463, 574 | waiting · BE 2 |
 | EXP-04-FE | Device list. One refresh across tabs is done earlier, in BUG-18 | FE | EXP-04-BE | 456, 458, 461, 463 | waiting · FE 2 |
 | EXP-07-BE | Migration `0018`; reports of wrong words | BE | MEM-02, RBAC-BE-03; ADM-BE-01 for the admin list | 465–470 | waiting · BE 1 |
 | EXP-07-FE | Report form, admin list, contact link (an email address, not tickets: `D-162`) | FE | EXP-07-BE, ADM-FE-04; ADM-BE-09 for the address | 464–472 | waiting · FE 2 |
@@ -649,7 +650,10 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-18 (QA-N07) | Using a second tab after the token was refreshed signs out both tabs | Major | FE 2, next; FE 1 after BUG-17 if there is no FE 2 | AC-504 to AC-506 | Taken out of EXP-04-FE. Frontend only, no wait for EXP-04-BE. Before ADM-FE-01, which moves the same file | new |
 | BUG-19 (QA-N08) | A server or network failure looks like "Page Not Found" or an empty list | Medium | FE 1, right after BUG-17 | AC-507 to AC-509 | Same files as BUG-17. The folder page part is already in `29d65d8` and only needs checking | new |
 | BUG-20 (QA-N09) | The unused service worker would break `/` and `/login` if turned on | Minor | FE 1 | AC-510 | With BRAND-02, which changes the manifest (`D-91`) | new |
-| BUG-21 (QA-N10) | The email with the sign-in code puts the code in a "Verify Email" button and a "copy this link" line. Both are broken links, and nothing says it is a code to type | Medium | BE 2; the page language: FE 2 | AC-562 to AC-565 | BE: with the rest of BUG-14, same area. FE: with BUG-18, same sign-in files | new |
+| BUG-21 (QA-N10) | The email with the sign-in code puts the code in a "Verify Email" button and a "copy this link" line. Both are broken links, and nothing says it is a code to type | Medium | BE 2; the page language: FE 2 | AC-562 to AC-565, AC-568 | BE: with the rest of BUG-14, same area. FE: with BUG-18, same sign-in files | new |
+| BUG-22 (BA-2) | Google's sign-in script loads on every page, also for people who sign in by email | Medium | FE 2 | AC-569 | With BUG-21, same page | new |
+| BUG-23 (BA-2) | Unexpected errors are written whole to the server log, with values that can be personal data | Medium | BE 2 | AC-570 | Right after BUG-21, separate commit | new |
+| BUG-24 (BA-2) | The stored copy of a Google picture has the person's Google id in its public address, and nothing records whose file it is | Medium | BE 2 | AC-571, AC-572 | After BUG-23. Migration `0020`. Deleting the file is in EXP-03-BE | new |
 
 The AC of every BUG are in `spec.md`.
 
@@ -717,7 +721,7 @@ The owner allows more people when the machine has room. BE 2 works in a separate
 
 Rules for both BE developers:
 
-- Reserved migration numbers: `0005` MEM-04 (time zone; once held for BUG-05 but never used), `0006` FEAT-04 (exists), `0007` FEAT-02, `0008` FEAT-09, `0009` RBAC and audit log, `0010` MEM-01, `0011` to `0013` for the admin app (`spec-admin.md`), `0014` to `0018` for the learner experience (`spec-experience.md`), `0019` SEED-12. The next free number is `0020`. `notifications.path` is in both `0012` and `0017`; whichever is written second leaves it out. Never rename a file that has run anywhere, because the migrate command recognises files by name. No file may rely on a lower-numbered file that is not merged yet.
+- Reserved migration numbers: `0005` MEM-04 (time zone; once held for BUG-05 but never used), `0006` FEAT-04 (exists), `0007` FEAT-02, `0008` FEAT-09, `0009` RBAC and audit log, `0010` MEM-01, `0011` to `0013` for the admin app (`spec-admin.md`), `0014` to `0018` for the learner experience (`spec-experience.md`), `0019` SEED-12. `0020` BUG-24. The next free number is `0021`. `notifications.path` is in both `0012` and `0017`; whichever is written second leaves it out. Never rename a file that has run anywhere, because the migrate command recognises files by name. No file may rely on a lower-numbered file that is not merged yet.
 - `backend/package.json`, `pnpm-lock.yaml`, `app.module.ts` and `BE/shared/utils`: whoever needs a change makes a small separate commit and tells Lead first.
 - Each worktree has its own DB, its own Redis DB number and its own API port.
 - BE 2 works on a separate local branch of the submodule, taken from `lumen-complete`. Merge each item when it is done, without piling up; Lead decides when. No push.

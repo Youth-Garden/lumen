@@ -652,7 +652,7 @@ Learner APIs:
 - AC-315: When showing contact details, then one audit row is written with no email or phone in it, and the details disappear on leaving the page.
 - AC-316: When a CS account without `user.read-progress` opens a person, then the learning block is absent and its API answers 403.
 - AC-317: When locking a learner, then their next request in every open session answers 401 and they cannot sign in again.
-- AC-318: When unlocking, then the person can sign in and their data is as before.
+- AC-318: When unlocking, then the person can sign in and their data is as before; `lockedAt` and `lockedReason` are empty.
 - AC-319: When a CS account locks, edits or signs out a staff account, then the answer is 403 `IAM_PRIVILEGE_EXCEEDED`.
 - AC-320: When locking oneself, then the answer is 403; when locking the last active admin through two requests at once, then one active admin remains.
 - AC-321: When signing a person out everywhere, then tokens issued before no longer work, and a new sign-in works at once.

@@ -243,6 +243,17 @@ The template `verify-email.html` was made for a link, but it is given the 6-digi
 
 The account deletion email (EXP-03) reuses this layout with its own texts.
 
+- AC-568 (BE): When searching the code, then neither `support@lumen.app` nor `noreply@lumen.app` remains. The sender comes from the setting `EMAIL_FROM`; when `RESEND_API_KEY` is set and `EMAIL_FROM` is missing or not an address, the app does not start and says why. `.env.example` has the name with an `example.com` address.
+
+### BUG-22 to BUG-24: found while writing the privacy page
+
+Reasons: `D-99`.
+
+- AC-569 (BUG-22): When opening any page other than sign-in, signed in or not, then the browser sends no request to a Google address, apart from a profile picture that is stored at Google. On the sign-in page, signing in with Google works as before.
+- AC-570 (BUG-23): When an unexpected error happens, then the log has the error type, the request id, the method, the route pattern without real ids or query, and the stack without its message line. For a database error it also has the error code, table and constraint, but no SQL parameters, detail or message; for any other error, the message with email addresses hidden. The answer to the caller has the same request id in the header `X-Request-Id`. The same function is used where files, pictures and the health check log errors. Test with a database error whose values contain a marked email and name: neither is in the log.
+- AC-571 (BUG-24): When a new person signs in with Google, then the stored picture has a random name that contains neither the Google id nor the email, and its storage key is saved in `iam_users.avatarStorageKey`. The key is never returned by an API or taken from a request.
+- AC-572 (BUG-24): When migration `0020` runs, then accounts whose picture address contains `avatars/google_` followed by their own Google id get that key; no other account does, and no address changes.
+
 ### Editing a word that has sources (SEED-02)
 
 - AC-83: When an `ADMIN` changes the CEFR level, IPA or audio, then the old source of that field is dropped and the sources of other fields stay; the new level has `cefrLevelEstimated` `false`. Sending the old value again changes neither the source nor the estimate label.

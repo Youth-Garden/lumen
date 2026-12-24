@@ -210,7 +210,7 @@ Settings → "Your data" → "Download my data". One JSON file, `lumen-data-<dat
 
 | Part | Contents |
 | --- | --- |
-| `account` | Email, name, phone, avatar address, sign-in method, language, time zone, created date, role names |
+| `account` | Email, name, phone, avatar address, sign-in method, Google account id, language, time zone, created date, role names |
 | `settings` | Goal and its history, limits, level, set in use, reminders |
 | `sessions` | Device, IP, signed in, last used |
 | `folders` | Private folders with topics and words |
@@ -219,7 +219,7 @@ Settings → "Your data" → "Download my data". One JSON file, `lumen-data-<dat
 | `dictation` | Attempts |
 | `notifications`, `reports` | Own notifications and error reports |
 
-Never included: tokens, unsubscribe token, sign-in codes, other people's data, internal audit entries.
+Never included: tokens, unsubscribe token, sign-in codes, other people's data, internal audit entries, the storage key of the picture. Lock time and reason are listed as left out, because unlocking clears them and a locked person cannot export (`D-99`).
 
 ### Deletion
 
@@ -239,6 +239,7 @@ Never included: tokens, unsubscribe token, sign-in codes, other people's data, i
 | Error reports | Kept without the person: `userId` and `note` become `null` |
 | Admin audit entries, `created_by`, `updated_by` | Kept. They hold only an id that no longer leads to anyone |
 | Codes in Redis | Deleted |
+| The stored copy of the profile picture | Deleted right after the transaction, by the key saved on the account (`D-99`) |
 
 **No leftovers.** Most tables hold `userId` without a foreign key, so a review arriving during deletion could write rows for a person who no longer exists. Migration `0015` adds foreign keys to `iam_users` with `ON DELETE CASCADE`. They are created `NOT VALID`, so old orphan rows do not block the migration; new ones become impossible. The migration prints how many orphans exist and deletes none. A write that breaks the key answers 401, like any request from a deleted account. `iam_user_roles` keeps `RESTRICT` on purpose.
 
@@ -251,6 +252,7 @@ A test lists every column named `userId` or `authorId` in the database. Each mus
 - AC-445: When deletion succeeds, then a search of every table and Redis for the person's id, email, name and phone finds only the ids allowed in the table above.
 - AC-446: When deleting, then other learners' data, system words and system folders are unchanged. Compare row hashes before and after.
 - AC-447: When the code is wrong, expired, a sign-in code, or was tried 5 times, then nothing is deleted.
+- AC-573: When the picture is replaced or removed, by the person or by staff, or the account is deleted, then the file with the key saved on that account is deleted after the change is saved, and no other file. An address typed by hand never leads to a deletion, even if it points to another person's stored picture. When storage fails three times, then the account change stays and the log has the key only.
 - AC-566: When closing either dialog with X, `Escape` or a click outside, then nothing is deleted and focus returns to "Delete account". X has a name for screen readers. "Delete for good" is not focused when the second dialog opens; the code field is.
 - AC-448: When the last active admin deletes the account, or the last two do so at once, then one active admin remains and the refused one gets 409 `IAM_LAST_ADMIN`.
 - AC-449: When reviews from another device arrive during or after deletion, then no row is left behind and that device returns to the sign-in page.
@@ -279,6 +281,7 @@ A test lists every column named `userId` or `authorId` in the database. Each mus
 - AC-460: When migration `0016` runs, then signed-in people can still refresh, and the table has no usable token.
 - AC-461: When an access token from before the release is used, then the answer is 401, the web app refreshes once, and the person notices nothing.
 - AC-462: When sessions have expired, then they are not listed.
+- AC-574: When a session has expired, then its row, with IP address and device, is gone within a day, also when nobody uses it again. The job uses `@nestjs/schedule`, may run on two servers at once, and never deletes a session that is still valid.
 - AC-463: When the browser cannot be recognised, then the row says "Unknown device" and can still be signed out.
 
 ## EXP-07. Report an error, and contact
@@ -309,7 +312,7 @@ Settings, Help and the locked-account message show the address in the `supportEm
 
 - Pages `/terms` and `/privacy` in both languages, open without signing in and without choosing a language first. They work with the menu closed and can be printed.
 - Under the sign-in button: "By continuing, you agree to the Terms and the Privacy Policy", with links. Settings links to both.
-- BA writes the text from the behaviour below, and the page shows "Draft" until the owner approves (`D-88`). The operator's name and contact are left as marked blanks for the owner.
+- The text is in `content/terms.*.md` and `content/privacy.*.md`; `content/README.md` explains the format. The page shows "Draft" until the owner approves (`D-88`). The operator's name and contact are left as marked blanks for the owner.
 
 The privacy page must state: what is stored (the parts in the export table); why; that name, avatar and XP appear on the leaderboard; that Google receives a request when signing in with Google; that the email provider receives the address and message; where uploaded images are kept; that staff can see limited data, and that viewing contact details is logged; how long data is kept; how to export and delete; what remains after deletion; cookies and browser storage used; that part of the Vietnamese text is written by AI.
 
@@ -317,6 +320,8 @@ The privacy page must state: what is stored (the parts in the export table); why
 - AC-474: When comparing the privacy page with the database, the outside services in code and browser storage, then nothing stored or sent is missing from the page, and nothing on the page is untrue. QA keeps the comparison in the report.
 - AC-475: When the owner has not approved, then "Draft" is visible on both pages in both languages.
 - AC-476: When switching language, then the same page opens in the other language with the same sections.
+- AC-575: When EXP-02, EXP-03, EXP-04, EXP-07 or any other item marked Spec or Mixed in `content/privacy-evidence.md` is not finished, then `/privacy` answers 404, and no link or text in the app leads to it. The same holds for `/terms` until EXP-03 and FEAT-03 are finished. The line under the sign-in button appears only when both pages do.
+- AC-576: When the pages are about to appear, then BA has checked every statement again at that commit, replaced the wording of the gaps closed by `D-99`, and removed what was not built. A page that still has a blank in capitals keeps "Draft", and real users are not invited before the owner has filled the blanks.
 
 ## EXP-08. Help
 
