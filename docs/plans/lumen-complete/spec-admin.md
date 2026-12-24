@@ -239,7 +239,7 @@ A staff account is marked "Staff". Only an admin sees actions on it.
 
 ### D. Access
 
-- **Roles** `/roles` (`role.read`): role list and permission table grouped by resource. Saving first shows what is added and removed and how many people are affected. Turning on any action also turns on the matching `read` permission in the form.
+- **Roles** `/roles` (`role.read`): role list and permission table grouped by resource. Saving first shows what is added and removed and how many people are affected. Turning on any action also turns on the matching `read` permission in the form. Below 768 px the permissions are a read-only list, with one line saying that editing needs a wider screen.
 - **Staff** `/staff` (`role.read`): people with roles, assign by email, remove. The person's own row has no action.
 - **Audit log** `/audit` (`audit.read`): filters actor, action, target type, time. A row opens the before and after values. A `batchId` link shows the whole bulk action.
 
@@ -325,7 +325,11 @@ Secrets and environment variables never appear here.
 | `AI_REJECTED`, new Vietnamese text differs | Replace it and set `AI_UNREVIEWED` |
 | `AI_REJECTED`, same text | Leave it rejected |
 | Folder or topic whose `updated_by` is not null | Leave name, description, image and order alone |
-| Item listed in `vocab_seed_exclusions` | Not create it again |
+| Item listed in `vocab_seed_exclusions` as `WORD`, `FOLDER`, `TOPIC` or `CARD` | Not create it again |
+| Word listed there as `CONTENT` | Add no definition or example to it. Those still there follow the status rules above |
+| Word created by an admin (`created_by` is not null) | Leave the whole word alone |
+
+The last two rows come from `D-89` and are tested by AC-192 and AC-193 in `backlog.md`. An admin action writes the `CONTENT` row in its own transaction when it deletes a definition or example that has a `sourceRef`, or changes its English text.
 
 Word fields keep the `D-59` rule. All admin writes must therefore set `updated_by`.
 
@@ -333,15 +337,14 @@ Word fields keep the `D-59` rule. All admin writes must therefore set `updated_b
 
 Every new entity extends `BaseEntity` unless noted. `down` steps are written in each file as comments, as in `0009`.
 
-### `0011` content and accounts
+### `0011` content
 
 | Table | Change |
 | --- | --- |
 | `vocab_words`, `vocab_folders`, `vocab_topics`, the materials table | `version` integer not null default 1 |
 | `vocab_definitions`, `vocab_examples`, material text with a translation status | `reviewReason` varchar(30) nullable |
-| `iam_users` | `sessionsRevokedAt` timestamptz nullable |
 
-**`vocab_seed_exclusions`**: `kind` (`WORD`, `FOLDER`, `TOPIC`, `CARD`), `key` varchar(255); primary key on both. Keys: lower-cased term; folder id; topic id; `<folderId>:<lower term>`. The seed must give folders and topics fixed ids. Creating the item again in the admin app removes its row.
+**`vocab_seed_exclusions`**: `kind` (`WORD`, `FOLDER`, `TOPIC`, `CARD`, `CONTENT`), `key` varchar(255); primary key on both. Keys: lower-cased term; folder id; topic id; `<folderId>:<lower term>`; and for `CONTENT` the lower-cased term. The seed must give folders and topics fixed ids. Creating the item again in the admin app removes its row; a `CONTENT` row is never removed by the app.
 
 **`media_assets`**
 
@@ -369,7 +372,7 @@ An item in a campaign takes the campaign's audience, and is shown or sent only i
 
 **`app_settings`**: `key` varchar(50) primary key, `value` jsonb, `updated_at`, `updated_by`. A missing row means the default.
 
-If BA-1's `EXP` items need a migration first, they take the next free number and these three move up. Nobody renames a file that has already run.
+`0014` to `0018` belong to `spec-experience.md`. Files may ship in any order, and nobody renames a file that has already run.
 
 ## API contract
 
@@ -492,7 +495,7 @@ Order in the arrays is the display order. `VOCAB_WORD_ALREADY_EXISTS` exists tod
 - `maskedEmail`: first character, `***`, and the domain: `h***@gmail.com`. Search containing `@` matches the whole email only, ignoring case; other text matches the name only. No response has IP, user agent or tokens.
 - Contact is a `POST` because it writes to the audit log. It is never cached.
 - Locking follows the locked transaction in `spec-rbac.md`, deletes the person's sessions and is repeatable without a second audit row.
-- Revoking deletes all sessions and sets `sessionsRevokedAt`. An access token whose `iat` is not later than that second answers 401.
+- Revoking deletes all sessions. Access tokens carry the session id, so they stop working at once (`D-161` in `spec-experience.md`).
 
 ### Marketing
 
@@ -571,7 +574,7 @@ Learner APIs:
 - AC-264: When walking through all pages with equal sort values, then every row appears exactly once.
 - AC-265: When selecting rows on two pages, then both stay selected; changing a filter clears them.
 - AC-266: When loading, empty, without results, or failing, then the four states are different and match the table above.
-- AC-267: When the width is 375 px, then all data and permitted actions are reachable with no sideways page scroll.
+- AC-267: When the width is 375 px, then all data and permitted actions are reachable with no sideways page scroll. Editing a role's permissions is the only exception (`D-143`).
 - AC-268: When using only the keyboard, then search, filter, sort, select, page and open all work, with visible focus.
 - AC-269: When asking for `limit=101`, then the answer is 400.
 
@@ -646,13 +649,15 @@ Learner APIs:
 - AC-318: When unlocking, then the person can sign in and their data is as before.
 - AC-319: When a CS account locks, edits or signs out a staff account, then the answer is 403 `IAM_PRIVILEGE_EXCEEDED`.
 - AC-320: When locking oneself, then the answer is 403; when locking the last active admin through two requests at once, then one active admin remains.
-- AC-321: When signing a person out everywhere, then tokens issued before no longer work, and a new sign-in works at once from the next second.
+- AC-321: When signing a person out everywhere, then tokens issued before no longer work, and a new sign-in works at once.
 - AC-322: When a Marketing or Content account calls any `/admin/users` API, then the answer is 403.
 
 ### Roles and audit screens (ADMIN-03)
 
 - AC-323: When saving a role, then the dialog lists added and removed permissions and the number of people affected.
 - AC-324: When opening `ADMIN`, then it is read-only.
+- AC-355: When opening a role at 375 px, then every granted permission can be read and no edit control is shown. When a window with unsaved changes becomes narrow, the changes are kept and return when it is wide again.
+- AC-356: When using the staff screen at 375 px, then a role can be assigned to and removed from a person.
 - AC-325: When filtering the audit log by person and time, then the results and the URL match, and opening a row shows the before and after values.
 - AC-326: When a role was changed by someone else, then saving answers 409 and the unsaved choices remain on screen.
 
@@ -747,8 +752,9 @@ Learner APIs:
 | D-138 | Four fixed audiences | Covers the usual cases without a query builder | Add to the enum |
 | D-139 | Settings are three fixed keys | A free key-value editor breaks things silently | Add a key in code |
 | D-140 | Import only adds new words | Overwriting curated words from a file cannot be undone | Add an update mode with a diff |
-| D-141 | A revoked session stops at once through `sessionsRevokedAt` | Waiting 15 minutes is too long for a stolen account; the user row is already read on each request | Drop the check |
+| D-141 | A revoked session stops at once, through the session id in the access token (`D-161`, EXP-04-BE) | Waiting 15 minutes is too long for a stolen account | Drop the check |
 | D-142 | A person's translation counts as reviewed | It was written by a real person, which is what `D-30` asks | Send it to the queue |
+| D-143 | A role's permissions cannot be edited below 768 px. Everything else can, including removing a role from a person and locking an account | A wrong tap in a long permission list affects everyone with that role at once, and roles rarely change. Urgent actions on one person still work on a phone | Design a phone layout for the list |
 
 ## Work items
 
@@ -768,7 +774,7 @@ Learner APIs:
 | 3 | ADM-BE-03 | Folders and topics API, seed exclusions written on delete | BE 1 | ADM-BE-01 | `CTX/vocabulary` |
 | 4 | ADM-BE-04 | Import and export | BE 1 | ADM-BE-01, ADM-BE-05 for multipart | `CTX/vocabulary` |
 | Parallel with 1 | ADM-BE-05 | Media API and storage | BE 2 | ADM-BE-01's migration, RBAC-BE-03 | `CTX/media` (new), `BE/shared/infrastructure/storage`, `main.ts` |
-| Parallel | ADM-BE-06 | Users API, `sessionsRevokedAt` | BE 2 | RBAC-BE-04, MEM-02 for progress | `CTX/iam`, `CTX/progress` |
+| Parallel | ADM-BE-06 | Users API | BE 2 | RBAC-BE-04, EXP-04-BE, MEM-02 for progress | `CTX/iam`, `CTX/progress` |
 | Parallel | ADM-BE-07 | Dictation admin API | BE 2 | FEAT-02, ADM-BE-01's shared code | `CTX/material` |
 | Later | ADM-BE-08 | Migration `0012`, marketing, scheduler, banner APIs | BE 2 | ADM-BE-05, ADM-BE-06 | `CTX/marketing` (new), `CTX/notification` |
 | Later | ADM-BE-09 | Migration `0013`, settings, learner analytics | BE 2 | MEM-02 | `CTX/setting` (new), `CTX/iam`, `CTX/progress` |
