@@ -270,12 +270,14 @@ An access token already issued works until it expires, at most 15 minutes. EXP-0
 - AC-589 (BUG-31): When the name or email is up to 255 characters without spaces, at 375 px, then it stays inside the profile card and can be read in full, with no sideways scroll.
 - AC-590 (BUG-32): When a topic name has `%`, `#`, `?`, `/`, `&`, `+` or Vietnamese letters, then it opens from the folder page, from quick search, by reloading and by pasting the address. An address with a broken escape, such as `%E0%A4%A`, shows the not-found page, never a blank error page.
 - AC-591 (BUG-33): When opening `/` or `/overview`, in either language, then the first menu item is marked, also for screen readers (`aria-current="page"`). On other pages it is not.
+- AC-592 (BUG-34): When `POST /iam/google-login` answers 401, then the text for Google in the table below shows once, never the one about a code; the person stays on the sign-in page and can use either way. The interface chooses it by the request that failed, in the web app and the admin app. The backend keeps one code for every reason, so the answer does not tell a stranger whether an account exists or was deleted. A locked account keeps its own text.
 
 Texts by `code` for the web app (AC-588). Codes not listed use the general texts already in the `Error` group of the dictionaries: 401 session expired, 403 `forbidden`, 404 `notFound`, 400 `validationFailed`, everything else `unknown`.
 
 | Code | Vietnamese | English |
 | --- | --- | --- |
-| `AUTH_INVALID_CREDENTIALS`, when signing in | Mã không đúng hoặc đã hết hạn. | The code is wrong or has expired. |
+| `AUTH_INVALID_CREDENTIALS` from `/iam/google-login` | Chưa đăng nhập được bằng Google. Hãy thử lại hoặc đăng nhập bằng email. | Could not sign in with Google. Try again or sign in by email. |
+| `AUTH_INVALID_CREDENTIALS` from `/iam/login` | Mã không đúng hoặc đã hết hạn. | The code is wrong or has expired. |
 | `AUTH_EMAIL_SEND_FAILED` | Chưa gửi được mã đăng nhập. Hãy thử lại. | Could not send the sign-in code. Try again. |
 | `AUTH_ACCOUNT_LOCKED` | the existing `Auth.Login.accountLocked` | the same |
 | 429 | Bạn thao tác quá nhanh. Hãy đợi một lát rồi thử lại. | Too many requests. Wait a moment and try again. |

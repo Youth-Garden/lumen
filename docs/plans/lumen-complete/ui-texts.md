@@ -2,11 +2,19 @@
 
 Author: UI, 2026-12-24. Every text in the new mockups that is not yet in a spec, in the dictionaries of the web app, or in an earlier mockup. BA approves or changes them here; FE copies only approved texts. Sample data, such as lesson and folder names, is left out.
 
-**Status:** the five sections from "End of session" to "Reading pages" are approved by BA on 2026-12-24. The six admin sections, "Admin: changes to the earlier screens" and "Admin: texts added with the 18 changes" are approved by BA on 2026-12-24. Sections added later wait until BA adds them to this line. Where a mockup differs, this file wins; the mockup need not be redrawn for wording.
+**Status:** the five sections from "End of session" to "Reading pages" are approved by BA on 2026-12-24. The six admin sections, "Admin: changes to the earlier screens" and "Admin: texts added with the 18 changes" are approved by BA on 2026-12-24. "Sign-in" is written by BA on 2026-12-25. Sections added later wait until BA adds them to this line. Where a mockup differs, this file wins; the mockup need not be redrawn for wording.
 
 - `{count}` and other names in braces are ICU arguments, never fixed numbers. English forms separated by `/` are the singular and the plural.
 - Badge names and descriptions come from the data (SEED-08), so they are not listed here.
 - A streak freeze is always "lượt giữ chuỗi" in Vietnamese. The texts now in the app that say "đóng băng" or "khiên" change with it (AC-567).
+
+## Sign-in
+
+The other texts for API errors are in `spec.md`, under BUG-29 to BUG-33.
+
+| Place | Vietnamese | English |
+| --- | --- | --- |
+| Google sign-in refused (AC-592) | Chưa đăng nhập được bằng Google. Hãy thử lại hoặc đăng nhập bằng email. | Could not sign in with Google. Try again or sign in by email. |
 
 ## End of session
 

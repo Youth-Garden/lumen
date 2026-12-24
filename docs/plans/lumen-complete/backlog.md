@@ -670,11 +670,12 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-26 (QA-N12) | Signing out does not end the session on the server: the web app sends no refresh token. The old token still gets new ones for up to 30 days | Major | FE 2 | AC-582, AC-583 | Now, before the rest of ADM-FE-02, which needs the same sign-out | to be checked (`3f8a57b`) |
 | BUG-27 (QA-N13) | When the API cannot be reached, "Log out" only shows "Network Error" and the person stays signed in | Medium | FE 2 | AC-584 | Same commit as BUG-26, same function (`D-183`) | to be checked (`3f8a57b`) |
 | BUG-28 (QA-N14) | A request body with 200,000 nested levels answers 500, also without signing in. The server keeps running | Minor | BE 2 | AC-585 | Next for BE 2, before BUG-24, own commit | to be checked (`d9940e6`) |
-| BUG-29 (QA-N15) | When a session expires, "Invalid email or OTP" shows before the session-expired message | Medium | FE 2 | AC-587 | Now, with BUG-30; before the rest of ADM-FE-02, which uses the same code | new |
-| BUG-30 (QA-N16) | Errors from the API show in English on Vietnamese pages, such as a wrong sign-in code | Medium | FE 2, no BE work (`D-186`) | AC-588 | Right after BUG-29, own commit | new |
+| BUG-29 (QA-N15) | When a session expires, "Invalid email or OTP" shows before the session-expired message | Medium | FE 2 | AC-587 | Now, with BUG-30; before the rest of ADM-FE-02, which uses the same code | to be checked (`e02123b`) |
+| BUG-30 (QA-N16) | Errors from the API show in English on Vietnamese pages, such as a wrong sign-in code | Medium | FE 2, no BE work (`D-186`) | AC-588 | Right after BUG-29, own commit | to be checked (`74efb87`) |
 | BUG-31 (QA-N17) | In Settings at 375 px a long email leaves its card and is cut | Minor | FE 2 | AC-589 | After ADM-FE-02, before ADM-FE-03 | new |
 | BUG-32 (QA-N18) | An address with `%25` answers 500, and a topic with `%` in its name cannot be opened from quick search | Minor | FE 2 | AC-590 | With BUG-31, own commit | new |
 | BUG-33 (QA-N19) | At `/overview` the sidebar marks no item | Minor | FE 1 | AC-591 | With UI-11, which changes the same menu item | new |
+| BUG-34 (FE 2) | A refused Google sign-in says "The code is wrong or has expired", although no code was typed | Minor | FE 2, no BE work | AC-592 | Next, right after BUG-30, own commit | new |
 
 The AC of every BUG are in `spec.md`.
 
@@ -755,7 +756,7 @@ FE 2 works in a separate worktree on logic and new pages. FE 1 keeps the shared 
 
 | Order | FE 2 work | Files | Start when |
 | --- | --- | --- | --- |
-| 0 | BUG-29, then BUG-30. After ADM-FE-02: BUG-31 and BUG-32 | `frontend/packages/shared-api`, `services/core`, `vi.json`, `en.json`; `profile-card.tsx`; `topic-detail-page.tsx`, `command-palette.tsx`, `folder-detail-page.tsx` | Now. BUG-26 with BUG-27 is done (`3f8a57b`) |
+| 0 | BUG-34. After ADM-FE-02: BUG-31 and BUG-32 | `frontend/packages/shared-api`, `services/core`, `vi.json`, `en.json`; `profile-card.tsx`; `topic-detail-page.tsx`, `command-palette.tsx`, `folder-detail-page.tsx` | Now. BUG-26 with BUG-27 (`3f8a57b`), BUG-29 (`e02123b`) and BUG-30 (`74efb87`) are done |
 | 1 | BUG-18: `core.service.ts`, `auth.store.ts`. Then BUG-12 with EXP-11, BUG-11 | `login-page.tsx`, `proxy.ts`, `API/base-api.service.ts`, `use-session-expired-listener.ts`, `folder-list-page.tsx` | Now. One shared function checks the return address for both |
 | 2 | FEAT-06 | `WEB/features/settings`, `WEB/services/progress` | Now; ENG-BE-02 is committed |
 | 3 | IMG-05 | `folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | Now |
