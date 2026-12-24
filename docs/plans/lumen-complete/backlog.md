@@ -289,7 +289,7 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-BE-03 | Folders and topics API; record what the seed must not restore | BE | ADM-BE-01 | `CTX/vocabulary` | 295–299 | waiting · BE 1 |
 | ADM-BE-04 | Import and export of words | BE | ADM-BE-01, ADM-BE-05 | `CTX/vocabulary` | 344–352 | waiting · BE 1 |
 | ADM-BE-05 | Media API and storage, `local` provider for development | BE | Migration `0011`, RBAC-BE-03 | `CTX/media`, `BE/shared/infrastructure/storage`, `main.ts` | 303–310 | waiting · BE 2 |
-| ADM-BE-06 | Users API, lock, sign out everywhere | BE | Migration `0011`, RBAC-BE-04, MEM-02 | `CTX/iam`, `CTX/progress` | 313–322 | waiting · BE 2 |
+| ADM-BE-06 | Users API, lock, sign out everywhere | BE | RBAC-BE-04, EXP-04-BE, MEM-02 | `CTX/iam`, `CTX/progress` | 313–322 | waiting · BE 2 |
 | ADM-BE-07 | Dictation lessons admin API | BE | FEAT-02, ADM-BE-01 | `CTX/material` | 311–312 | waiting · BE 2 |
 | ADM-BE-08 | Migration `0012`; campaigns, banners, scheduled notifications | BE | ADM-BE-05, ADM-BE-06 | `CTX/marketing`, `CTX/notification` | 327–337 | waiting · BE 2 |
 | ADM-BE-09 | Migration `0013`; settings, learner numbers | BE | MEM-02, RBAC-BE-03 | `CTX/setting`, `CTX/iam`, `CTX/progress` | 338–343 | waiting · BE 2 |
@@ -301,7 +301,7 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-FE-05 | Review queue | FE | ADM-FE-03, ADM-BE-02 | `ADM/features/review` | 287–293 | waiting |
 | ADM-FE-06 | Folders and topics | FE | ADM-FE-03, ADM-BE-03 | `ADM/features/folder` | 295–299 | waiting |
 | ADM-FE-07 | Media library and file picker | FE | ADM-FE-03, ADM-BE-05 | `ADM/features/media` | 303–310 | waiting |
-| ADM-FE-08 | Roles, staff, audit log | FE | ADM-FE-03, RBAC-BE-04 | `ADM/features/access` | 323–326 | waiting |
+| ADM-FE-08 | Roles, staff, audit log | FE | ADM-FE-03, RBAC-BE-04 | `ADM/features/access` | 323–326, 355, 356 | waiting |
 | ADM-FE-09 | Users | FE | ADM-FE-03, ADM-BE-06 | `ADM/features/user` | 313–322 | waiting |
 | ADM-FE-10 | Dictation lessons | FE | ADM-FE-03, ADM-BE-07 | `ADM/features/material` | 311–312 | waiting |
 | ADM-FE-11 | Import and export | FE | ADM-FE-04, ADM-BE-04 | `ADM/features/vocabulary-import` | 344–352 | waiting |
@@ -312,7 +312,7 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 `ADM/` = `frontend/apps/admin/src/`.
 
 - **Fastest way to review the seed data:** ADM-BE-01 → 02 on one side, ADM-FE-01 → 02 → 03 → 05 on the other, with SEED-05. The review queue does not need the word editor.
-- Migration `0011` is its own first commit of ADM-BE-01, so ADM-BE-05 and 06 can start. It does not need MEM-02.
+- Migration `0011` is its own first commit of ADM-BE-01, so ADM-BE-05 can start. It does not need MEM-02.
 - If MEM-02 is late, ship ADM-BE-01 without the delete and impact APIs, and keep the old `DELETE` API until they are in.
 - If SEED-05 is ready before ADM-BE-01, load the data first and do ADM-DATA-01 as a second step. Nobody may delete or edit content in the admin app before ADM-DATA-01 is in.
 - RBAC-BE-03 also logs the three old word APIs, which ADM-BE-01 removes. Keep that part small.
@@ -324,34 +324,31 @@ Two criteria added by BA (`D-89`):
 
 ### Learner experience
 
-The loop the owner asked for: sign up, get started, choose a goal, study, review on time, see progress, get reminded, manage the profile, export and delete personal data. Checked against the code at frontend `ed15d75` and backend `41218bf`:
+Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get started, choose a goal, study, review on time, see progress, get reminded, manage the profile, export and delete personal data. The table is in priority order; `EXP-03` and `EXP-06` are required before real users.
 
-| Step | Today | Missing | Item |
-| --- | --- | --- | --- |
-| Sign up | Works; the first sign-in creates the account | Terms and privacy pages. Only the labels exist | EXP-06 |
-| Get started | Only a language choice | Level, word set, daily goal, first session | EXP-01 |
-| Choose a goal | Daily minutes, in the overview and settings | Daily word limits, time zone | MEM-05 |
-| Study and review | Works with the old rules | FSRS, undo, no loss when offline | MEM-05 |
-| See progress | Overview, streak, heatmap | Leaderboard and badges; upcoming reviews | FEAT-05, EXP-05 |
-| Get reminded | Nothing sends reminders. A message key promises browser notifications | Reminder settings, scheduler, email | EXP-02 |
-| Profile | Name, photo, phone | Signed-in devices: the API exists, no screen | EXP-04 |
-| Personal data | Nothing | Export and account deletion | EXP-03 |
-| Get help | A short dialog about plants, with the old intervals | Learner guide, guides for each admin role, a way to report a wrong word or ask for help | EXP-07, EXP-08 |
-| Phone | Broken at 375 px | UI-08, then a full check of the loop | UI-08, EXP-09 |
+| Id | Work | Role | Depends on | AC | Status |
+| --- | --- | --- | --- | --- | --- |
+| EXP-11 | Return to the right page after sign-in; remove the card that falsely says notifications are on | FE | None; same code as BUG-12 | 400–403 | ready · FE 2 |
+| EXP-05-BE | Forecast of reviews for 7 days | BE | MEM-02 | 423–425, 428 | waiting · BE 1 |
+| EXP-10 | End of session: what was done, when words return, what to do next | UI, FE | MEM-05, EXP-05-BE | 404–410 | waiting · FE 2 |
+| EXP-01-BE | Migration `0014`; level, set in use, suggestions, onboarding, order of new words, account language | BE | MEM-02, SEED-05 | 411–420, 422 | waiting · BE 1; `CTX/iam` and `CTX/progress`: BE 2 |
+| EXP-01-FE | Getting started page `/start` | UI, FE | EXP-01-BE, MEM-05, UI-08 | 411–422 | waiting · FE 2 |
+| EXP-05-FE | Upcoming reviews and the main review card in the overview | FE | EXP-05-BE, UI-04 | 423, 426, 427 | waiting · FE 1 |
+| EXP-02-BE | Migration `0017`; reminder settings, job, email, unsubscribe (`D-86`) | BE | MEM-02, MEM-04, BUG-06, migration `0014` | 429–439 | waiting · BE 2 |
+| EXP-02-FE | Reminder settings, invitation, unsubscribe page | FE | EXP-02-BE, EXP-10, EXP-11 | 435, 439, 440 | waiting · FE 2 |
+| EXP-03-BE | Migration `0015`; export and account deletion (`D-87`) | BE | MEM-02, RBAC-BE-04, BUG-06 | 441–451, 453, 454 | waiting · BE 2 |
+| EXP-03-FE | "Your data"; clearing the device | FE | EXP-03-BE, MEM-05 | 444, 447, 452, 454 | waiting · FE 2 |
+| EXP-06 | Terms and privacy, draft until the owner approves (`D-88`) | BA, FE | EXP-02-BE, EXP-03-BE | 473–476 | waiting |
+| EXP-04-BE | Migration `0016`; session id in the access token, device APIs | BE | RBAC-BE-02 | 455–463 | waiting · BE 2 |
+| EXP-04-FE | Device list; one token refresh across tabs | FE | EXP-04-BE | 456, 458, 459, 461, 463 | waiting · FE 2 |
+| EXP-07-BE | Migration `0018`; reports of wrong words | BE | MEM-02, RBAC-BE-03; ADM-BE-01 for the admin list | 465–470 | waiting · BE 1 |
+| EXP-07-FE | Report form, admin list, contact link (an email address, not tickets: `D-162`) | FE | EXP-07-BE, ADM-FE-04; ADM-BE-09 for the address | 464–472 | waiting · FE 2 |
+| EXP-08 | Help for learners. Guides for admin roles: ADM-DOC-01 | BA, FE | MEM-05 and the items it describes | 477–479 | waiting |
+| EXP-09 | QA runs the whole loop with new accounts | QA | All above | 480, 481 | waiting |
 
-| Id | Work | Role | Depends on | Status |
-| --- | --- | --- | --- | --- |
-| EXP-01 | Getting started: language, level, word set, daily goal, then the first session. Every step after language can be skipped | UI, FE, BE | MEM-05, SEED-05, UI-08 | outline |
-| EXP-02 | Study reminders: learner's hour and days, in the app and by email, one-click unsubscribe (`D-86`) | BE, FE | MEM-04, BUG-06 | outline |
-| EXP-03 | Export personal data; delete the account (`D-87`) | BE, FE | MEM-02, RBAC-BE-02 | outline |
-| EXP-04 | Signed-in devices: view and sign out | BE, FE | RBAC-BE-02 | outline |
-| EXP-05 | Upcoming reviews for the next 7 days in the overview | BE, FE | MEM-02, UI-04 | outline |
-| EXP-06 | Terms and privacy pages in both languages, linked from sign-in and settings (`D-88`) | BA, FE | EXP-03 | outline |
-| EXP-07 | Report a wrong word; contact support. Received in the admin app | BE, FE | `spec-admin.md` | outline |
-| EXP-08 | Guides: one for learners inside the app, one per admin role | BA, FE | MEM-05, ADMIN-03 | outline |
-| EXP-09 | QA runs the whole loop with a new account, 375 px and 1440 px, both languages | QA | All above | waiting |
-
-"Outline" means the spec is not written yet, so developers do not start. BA-2 is writing `spec-experience.md` for all nine items (AC-400 to AC-499, D-150 to D-179). Order: EXP-03, EXP-01, EXP-02, then the rest.
+- EXP-04-BE goes earlier than its place in the table, because ADM-BE-06 needs the session id.
+- Several FE items change the settings page. One person does them in turn, each in its own section file.
+- MEM-05 builds the session; EXP-10 then replaces only the content of the finished screen.
 
 ## P2. Unfinished features
 
@@ -612,7 +609,7 @@ Status is `new`, `being fixed`, `to be checked`, `closed` or `reopened`.
 | QA-H08 XP lost when submitting many cards | Blocker | BE | ENG-BE-02 | Closed |
 | QA-H09 half-learned words do not come back | Major | BE | ENG-BE-01 | To be checked |
 | QA-H10 heatmap on the wrong day | Major | BE | ENG-BE-02 | Closed |
-| QA-H11 bad data answers 500 | Medium | BE | Malformed ids: AC-30. Duplicate cards in a batch: batch review contract. Adding cards at the same time: AC-37. `sortBy`: ENG-BE-03b. Malformed notification id: ENG-BE-03a. Dictation: AC-47 | Malformed ids, duplicate cards in a batch, adding cards at the same time: closed. The last three are not fixed |
+| QA-H11 bad data answers 500 | Medium | BE | Malformed ids: AC-30. Duplicate cards in a batch: batch review contract. Adding cards at the same time: AC-37. `sortBy`: ENG-BE-03b. Malformed notification id: ENG-BE-03a. Dictation: AC-47 | Malformed ids, duplicate cards in a batch, adding cards at the same time: closed. `sortBy`: to be checked. The other two are not fixed |
 | QA-H12 web calls APIs that do not exist | Medium | FE | FIX-FE-04, AC-29 | To be checked |
 | QA-H13 missing `isCorrect` is accepted | Major | BE | FIX-BE-03, AC-31 | Closed |
 | QA-L01 missing creator, phone number, empty avatar | Medium | BE | FIX-BE-04, AC-26; FIX-BE-01, AC-02, AC-03, AC-05 | Closed |
@@ -628,7 +625,7 @@ Status is `new`, `being fixed`, `to be checked`, `closed` or `reopened`.
 | QA-L11 screen reader and keyboard | Medium | FE | BUG-10 | New |
 | QA-L12 error logs | Medium | FE | BUG-11 | New. Whether `[object Object]` comes from QA's logging tool or the app is unclear; reading the code showed a different, more serious problem |
 | QA-L13 images from dicebear.com | Medium | UI, FE | IMG-05 | New |
-| QA-L14 `callbackUrl` is not checked | Medium | FE | BUG-12 | New, not tried in a browser |
+| QA-L14 `callbackUrl` is not checked | Medium | FE | BUG-12 | New, not tried in a browser. Same code as EXP-11 |
 | Wrong README and documents | Medium | BE | BASE-03 | Not fixed |
 
 ## Working in parallel
@@ -644,14 +641,14 @@ The owner allows more people when the machine has room. BE 2 works in a separate
 | 3 | BASE-03 | README, sample env files, `backend/Dockerfile`, `validation.schema.ts` | Changes the root repo and the README of `frontend` too |
 | 4 | MEM-04 | `CTX/iam`, `CTX/progress`, `BE/shared/utils/date.util.ts`, migration `0005` | User time zone; MEM-02 needs it |
 | 5 | FEAT-02 | `CTX/material`, `CTX/progress`, `BE/shared/domain/events`, migration `0007` | Only add new events; do not change `flashcards-reviewed.event.ts` |
-| 6 | ADM-BE-05 → ADM-BE-06 → ADM-BE-07, then ADM-BE-08 → ADM-BE-09 | `CTX/media`, `CTX/iam`, `CTX/material`, `CTX/marketing`, `CTX/setting`, migrations `0012`, `0013` | Start when migration `0011` is merged. FEAT-02 must be done before migration `0011` |
+| 6 | EXP-04-BE → ADM-BE-05 → ADM-BE-06 → ADM-BE-07 → EXP-02-BE → EXP-03-BE → ADM-BE-08 → ADM-BE-09 | `CTX/iam`, `CTX/media`, `CTX/material`, `CTX/notification`, `CTX/marketing`, `CTX/setting`, migrations `0012`, `0013`, `0015` to `0017` | EXP-04-BE: after RBAC-BE-02. ADM-BE-05: after migration `0011`, which itself needs FEAT-02. If an item waits, take the next one that is ready |
 | 7 | GATE-01a | `backend/test/*.e2e-spec.ts`, `jest-e2e.json` | Reuse `test/integration/support` without changing it |
 
-**BE 1 keeps:** `CTX/vocabulary`, `test/integration`, and the work ENG-BE-03b with BUG-13, BUG-14 → the BE part of FEAT-01 with BUG-15 → FEAT-09 → MEM-01 → MEM-02 → MEM-03 → ADM-BE-01 → ADM-BE-02 → ADM-BE-03 → GATE-01b → ADM-BE-04. MEM-01 may move up to right after the current item.
+**BE 1 keeps:** `CTX/vocabulary`, `test/integration`, and the work ENG-BE-03b with BUG-13, BUG-14 → the BE part of FEAT-01 with BUG-15 → FEAT-09 → MEM-01 → MEM-02 → MEM-03 → ADM-BE-01 → ADM-BE-02 → EXP-05-BE → ADM-BE-03 → GATE-01b → EXP-01-BE → EXP-07-BE → ADM-BE-04. MEM-01 may move up to right after the current item.
 
 Rules for both BE developers:
 
-- Reserved migration numbers: `0005` MEM-04 (time zone; once held for BUG-05 but never used), `0006` FEAT-04 (exists), `0007` FEAT-02, `0008` FEAT-09, `0009` RBAC and audit log, `0010` MEM-01, `0011` to `0013` for the admin app (`spec-admin.md`). An `EXP` item that needs a migration earlier takes the next free number, and the admin files that have not run move up. Never rename a file that has run anywhere, because the migrate command recognises files by name. No file may rely on a lower-numbered file that is not merged yet.
+- Reserved migration numbers: `0005` MEM-04 (time zone; once held for BUG-05 but never used), `0006` FEAT-04 (exists), `0007` FEAT-02, `0008` FEAT-09, `0009` RBAC and audit log, `0010` MEM-01, `0011` to `0013` for the admin app (`spec-admin.md`), `0014` to `0018` for the learner experience (`spec-experience.md`). `notifications.path` is in both `0012` and `0017`; whichever is written second leaves it out. Never rename a file that has run anywhere, because the migrate command recognises files by name. No file may rely on a lower-numbered file that is not merged yet.
 - `backend/package.json`, `pnpm-lock.yaml`, `app.module.ts` and `BE/shared/utils`: whoever needs a change makes a small separate commit and tells Lead first.
 - Each worktree has its own DB, its own Redis DB number and its own API port.
 - BE 2 works on a separate local branch of the submodule, taken from `lumen-complete`. Merge each item when it is done, without piling up; Lead decides when. No push.
@@ -662,18 +659,19 @@ FE 2 works in a separate worktree on logic and new pages. FE 1 keeps the shared 
 
 | Order | FE 2 work | Files | Start when |
 | --- | --- | --- | --- |
-| 1 | BUG-12, BUG-11 | `login-page.tsx`, `proxy.ts`, `API/base-api.service.ts` | Now |
+| 1 | BUG-12 with EXP-11, BUG-11 | `login-page.tsx`, `proxy.ts`, `API/base-api.service.ts`, `use-session-expired-listener.ts`, `folder-list-page.tsx` | Now. One shared function checks the return address for both |
 | 2 | FEAT-06 | `WEB/features/settings`, `WEB/services/progress` | Now; ENG-BE-02 is committed |
 | 3 | IMG-05 | `folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | Now |
 | 4 | BUG-09 | `WEB/shared/constants/metadata.ts`, `page.tsx` in `WEB/app` | Now |
 | 5 | ADM-FE-01 → ADM-FE-02 → ADM-FE-03 | `frontend/packages`, `frontend/apps/admin` | ADM-FE-01: now, agree a time with FE 1; ADM-FE-02: RBAC-BE-02 done |
-| 6 | MEM-05 | `WEB/features/study`, `WEB/services/study`, the parts of `WEB/features/vocabulary` that use levels | MEM-02 done |
+| 6 | MEM-05, then EXP-10 | `WEB/features/study`, `WEB/services/study`, the parts of `WEB/features/vocabulary` that use levels | MEM-02 done; EXP-10: EXP-05-BE done |
 | 7 | The FE part of FEAT-01, then FEAT-07 | Dialogs and hooks in `WEB/features/vocabulary` | The BE part of FEAT-01 done; FEAT-07 follows |
 | 8 | Content screens: ADM-FE-05, then 04, 06, 07, 10 | `frontend/apps/admin` | Their APIs exist |
 | 9 | FEAT-05, FEAT-03 | `WEB/features/achievements`, `WEB/features/dictation` and their services | UI-08 merged and APIs exist |
 | 10 | SEED-09 | Data sources page, word detail | SEED-03 done |
+| 11 | EXP-01-FE, EXP-02-FE, EXP-03-FE, EXP-06, EXP-04-FE, EXP-07-FE, EXP-08 | `WEB/features/onboarding`, `WEB/features/settings`, `WEB/features/legal`, `WEB/features/help` | Their APIs exist. The remaining admin screens fill the gaps |
 
-**FE 1 keeps:** UI-08 with BUG-08 → UI-10 → UI-01b → UI-02 → UI-03 → UI-09 and BUG-10 → UI-04, the FE part of BUG-05 and BUG-07 → UI-05a → UI-05b → UI-06 → UI-07, with BRAND-02 to BRAND-04, IMG-04 and FEAT-08. Own area: `frontend/packages/uikit`, `sidebar.tsx`, `sidebar-nav.tsx`, `header.tsx`, `layout.tsx`, the overview page.
+**FE 1 keeps:** UI-08 with BUG-08 → UI-10 → UI-01b → UI-02 → UI-03 → UI-09 and BUG-10 → UI-04, EXP-05-FE, the FE part of BUG-05 and BUG-07 → UI-05a → UI-05b → UI-06 → UI-07, with BRAND-02 to BRAND-04, IMG-04 and FEAT-08. Own area: `frontend/packages/uikit`, `sidebar.tsx`, `sidebar-nav.tsx`, `header.tsx`, `layout.tsx`, the overview page.
 
 Rules for both FE developers:
 

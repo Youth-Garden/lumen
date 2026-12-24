@@ -4,7 +4,7 @@ Ngày chốt: 2026-12-24. Người chốt: BA, theo ủy quyền của chủ d�
 
 Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc định do Research đề xuất. Đội vẫn làm theo các mục này cho đến khi chủ đổi. Chủ cũng nên xem lại `D-02`, `D-50` và `D-63`.
 
-`D-100` to `D-149` belong to BA-2: RBAC decisions are in `spec-rbac.md`, admin decisions in `spec-admin.md`. BA accepts `D-100` to `D-111` and `D-120` to `D-142`. `D-150` to `D-179` are BA-2's decisions on the learner experience, in `spec-experience.md`.
+`D-100` to `D-149` belong to BA-2: RBAC decisions are in `spec-rbac.md`, admin decisions in `spec-admin.md`. BA accepts `D-100` to `D-111` and `D-120` to `D-143` and, for the learner experience in `spec-experience.md`, `D-150` to `D-166`.
 
 ## Phạm vi
 
@@ -195,7 +195,7 @@ Full rules: `spec-memory.md`.
 ### D-80. What are the daily limits?
 
 - **Choice:** 10 new words and 100 reviews per day, editable by the learner. Limits control what is offered, never what is recorded. "Study more" adds up to 20 due words, or 10 new words when none is due, each time it is chosen.
-- **Why:** 10 new words fit the 15-minute default goal; unlimited reviews after a break make people quit. The numbers are a BA choice, not measured.
+- **Why:** 10 new words fill the default goal of 10 minutes for new accounts (`D-154`); unlimited reviews after a break make people quit. The numbers are a BA choice, not measured.
 - **To reverse:** change two constants.
 
 ### D-81. What happens after a long break?

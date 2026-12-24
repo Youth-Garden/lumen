@@ -826,6 +826,17 @@ Learner APIs that return definitions or examples hide rejected Vietnamese text f
 
 ---
 
+# Learner experience
+
+The full contract is in `spec-experience.md`, "API contract", and is binding: study preferences, suggestions, onboarding, forecast, account language, reminders, export, deletion, sessions and word reports. Changes to APIs that exist today:
+
+- `PUT /api/progress/settings`: `dailyGoalMinutes` must be 5 to 180.
+- `GET /api/iam/me` also returns `language`.
+- The session list no longer returns the IP address.
+- Access tokens carry the session id. A token issued before that release answers 401 once, and the web app refreshes it.
+
+---
+
 ## Changes (date, reason, who must update)
 
 | Date | Change | Reason | Who updates |
@@ -856,3 +867,4 @@ Learner APIs that return definitions or examples hide rejected Vietnamese text f
 | 2026-12-24 | Sending reviews and undoing also return `nextIntervals`; the queue has a new mode `NEW` | A word graded again in one session needs fresh intervals; during a backlog, due words would fill every place before new words | BE, FE, UI, QA |
 | 2026-12-24 | RBAC contract added by reference to `spec-rbac.md`; `role` leaves user data; words need `vocabulary.*` permissions instead of `ADMIN` | RBAC-BE-02 | BE, FE, QA |
 | 2026-12-24 | Admin contract added by reference to `spec-admin.md`; the three word write APIs are removed; rejected text is hidden from learners | ADM-BE-01, ADM-BE-02 | BE, FE, DATA, QA |
+| 2026-12-24 | Learner experience contract added by reference to `spec-experience.md`; daily goal limited to 5 to 180 minutes; session id in access tokens | `EXP-*` | BE, FE, QA |

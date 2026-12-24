@@ -167,7 +167,7 @@ These are the intervals of the old levels, so converted words keep their level. 
 - A new word counts on the day of its first review. A review counts once per word per day, when the word was in the review stage. Words being learned or relearned always appear and do not count.
 - Limits control what the app **offers**. A review that arrives is always recorded. The learner can choose "Study more" to go past the limit that day.
 - "Study more" starts one session: up to 20 due words if any are left, otherwise up to 10 new words. It can be chosen again and does not change the setting. "Study new words anyway", shown during a backlog, starts up to 10 new words without due words in front of them.
-- Order offered: learning and relearning by due time, then reviews with the highest chance of recall first, then new words in folder and topic order.
+- Order offered: learning and relearning by due time, then reviews with the highest chance of recall first, then new words in folder and topic order. EXP-01 adds one rule when a whole folder is studied: new words below the learner's level come after the others (AC-417 in `spec-experience.md`).
 
 ### Long breaks
 
