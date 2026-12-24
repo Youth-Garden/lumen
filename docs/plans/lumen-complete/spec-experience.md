@@ -225,8 +225,9 @@ Never included: tokens, unsubscribe token, sign-in codes, other people's data, i
 
 1. Settings → "Your data" → "Delete account". The dialog lists what will be lost, offers the export, and says it cannot be undone.
 2. "Send code" emails a 6-digit code used only for this. A sign-in code does not work here, nor the reverse.
-3. With the correct code, everything in the table below happens in one transaction.
-4. The device clears its Lumen data except language and theme, and the sign-in page confirms the deletion.
+3. Neither dialog has a Cancel button: X, `Escape` and a click outside close it and change nothing (`D-98`). While the deletion runs, the dialog cannot be closed.
+4. With the correct code, everything in the table below happens in one transaction.
+5. The device clears its Lumen data except language and theme, and the sign-in page confirms the deletion.
 
 | Data | On deletion |
 | --- | --- |
@@ -250,6 +251,7 @@ A test lists every column named `userId` or `authorId` in the database. Each mus
 - AC-445: When deletion succeeds, then a search of every table and Redis for the person's id, email, name and phone finds only the ids allowed in the table above.
 - AC-446: When deleting, then other learners' data, system words and system folders are unchanged. Compare row hashes before and after.
 - AC-447: When the code is wrong, expired, a sign-in code, or was tried 5 times, then nothing is deleted.
+- AC-566: When closing either dialog with X, `Escape` or a click outside, then nothing is deleted and focus returns to "Delete account". X has a name for screen readers. "Delete for good" is not focused when the second dialog opens; the code field is.
 - AC-448: When the last active admin deletes the account, or the last two do so at once, then one active admin remains and the refused one gets 409 `IAM_LAST_ADMIN`.
 - AC-449: When reviews from another device arrive during or after deletion, then no row is left behind and that device returns to the sign-in page.
 - AC-450: When deletion fails halfway, then the account is exactly as before.
@@ -370,7 +372,7 @@ New columns and tables. Entities extend `BaseEntity` unless noted.
 
 ## Interface texts
 
-BA wrote these on 2026-12-24. FE and BE copy them as they are; a text not listed here, or one that does not fit, goes back to BA.
+BA wrote these on 2026-12-24. FE and BE copy them as they are; a text not listed here or in an approved part of `ui-texts.md`, or one that does not fit, goes back to BA.
 
 - **Folder:** "set" in this document is a folder in the app, so every text says "thư mục" / "folder".
 - **Numbers:** `{count}` and similar are ICU arguments. The tables show the English plural; 1 uses the singular ("1 word comes back tomorrow"). Vietnamese has one form.
@@ -379,6 +381,7 @@ BA wrote these on 2026-12-24. FE and BE copy them as they are; a text not listed
 - Texts that already exist in the dictionaries, such as "Thử lại", reuse their key.
 
 - AC-561: When comparing both dictionaries, the emails and the notifications with these tables, then every text exists in both languages and matches. In English, the numbers 0, 1 and 2 give correct sentences.
+- AC-567: When searching `vi.json`, then a streak freeze is called "lượt giữ chuỗi" everywhere, and neither "đóng băng" nor "khiên" remains for it.
 
 ### EXP-01, `/start`: every step
 
@@ -558,7 +561,6 @@ The notification and email texts belong to the backend; the page belongs to the 
 | Code sent | Đã gửi mã đến {email}. Mã dùng được trong 10 phút. | We sent a code to {email}. It works for 10 minutes. |
 | Code field | Mã 6 chữ số | 6-digit code |
 | Final button | Xóa vĩnh viễn | Delete for good |
-| Cancel | Hủy | Cancel |
 | Wrong or expired code | Mã không đúng hoặc đã hết hạn. Kiểm tra lại hoặc gửi mã mới. | The code is wrong or has expired. Check it or send a new one. |
 | Too many codes | Bạn đã yêu cầu quá nhiều mã. Hãy thử lại sau 10 phút. | You have asked for too many codes. Try again in 10 minutes. |
 | Email failed | Chưa gửi được mã. Tài khoản của bạn vẫn còn nguyên. | Could not send the code. Your account is unchanged. |

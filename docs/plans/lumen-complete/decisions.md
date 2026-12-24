@@ -662,6 +662,12 @@ Corrections to the mockup:
 - **Empty topics after migration `0008`:** left as they are. One can appear when one card has only a Vietnamese topic name and another has the same name in both languages. No link is lost, old seed data has both names, and an admin can delete an empty topic. `0008` has already run, so it is not edited.
 - **To reverse:** return the shared topic again from the system folder that holds the word.
 
+### D-98. Does the account deletion dialog get a Cancel button?
+
+- **Choice:** no. The project rule stays without an exception: a dialog closes with X, `Escape` or a click outside.
+- **Why:** the button would protect against a slip, and other steps already do that. Deleting takes a second dialog and a 6-digit code from the learner's email, "Delete for good" works only after six digits, and every way of closing leaves the account unchanged. An exception here would invite the same request for smaller deletions.
+- **To reverse:** add the button to both dialogs, and the exception to the frontend rules.
+
 ### D-91. What happens to the unused service worker? (BUG-20)
 
 - **Choice:** delete `use-pwa.ts`, `app/sw.js/route.ts` and `offline.html`. Keep the manifest.
