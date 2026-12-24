@@ -1,23 +1,55 @@
 # Phong cách ảnh minh họa Lumen (IMG-01)
 
 Ngày 2026-12-24. Vai UI. Theo `D-34`, `D-49` và IMG-01 đến IMG-04 trong `backlog.md`.
-Trạng thái: đã so công cụ, chốt phong cách và danh sách thử. Ảnh 19, 20 đã vẽ; ảnh 1 đến 18 đang được làm.
-
-**Cập nhật cùng ngày:** Antigravity hết hạn mức khi chạy đợt thử. Theo `D-34`, 18 ảnh còn lại chuyển sang SVG vẽ tay ở một session khác. Phong cách, bố cục, kích thước và tiêu chí chấm bên dưới vẫn áp dụng; phần prompt dùng làm mô tả hình.
+Trạng thái: hướng chính là **SVG vẽ tay**. Đã có đủ 20 ảnh thử; ảnh 07 cần vẽ lại trước khi QA chấm.
 
 ## 1. Kết luận
 
-| Loại ảnh | Cách làm | Vì sao |
+| Loại ảnh | Cách làm | Ghi chú |
 | --- | --- | --- |
-| Ảnh từ, ảnh chủ đề | Antigravity | Khoảng 10 giây một ảnh, hình đúng vật, đủ sức làm hàng trăm ảnh |
-| Ảnh bìa thư mục | Antigravity | Như trên. Chưa thử tỉ lệ ngang; nếu công cụ chỉ ra ảnh vuông thì cắt từ ảnh vuông |
-| Trạng thái rỗng | SVG do Claude vẽ | Cần nền trong suốt và đúng mã màu ở hai theme; số lượng ít |
+| Từ gọi tên đồ vật, đồ ăn, xe cộ, cây và con vật dễ nhận | SVG | Theo mục 3 |
+| Chủ đề | SVG | Một vật chính, một vật phụ có liên quan rõ |
+| Bìa thư mục | SVG, ghép từ hình của các chủ đề bên trong | Chưa thử. Chừa một phần ba dưới bên trái cho tên thư mục |
+| Trạng thái rỗng | SVG, nền trong suốt | |
 | Logo, favicon, icon | SVG vẽ tay | Theo `D-49` |
+| Vật ở mục 1.1 | Để trống, hoặc ảnh có giấy phép cho dùng lại kèm tác giả | Theo phần dự phòng của `D-34` |
 
-Copilot không so được vì không có công cụ tạo ảnh.
-**Điều khoản dùng ảnh của Antigravity: chưa xác minh.** Công cụ không hiện điều khoản. Cần kiểm trước khi phát hành ảnh ra ngoài.
+**Vì sao đổi sang SVG:** Antigravity hết hạn mức ngay trong đợt thử và chưa rõ điều khoản dùng ảnh. SVG đúng mã màu, sửa được từng phần, nhẹ (0,9 đến 2,0 KB mỗi file), không phụ thuộc hạn mức và không vướng điều khoản của công cụ tạo ảnh.
+**Đổi lại:** mỗi ảnh phải vẽ và xem riêng, nên số ảnh phụ thuộc công vẽ, không phụ thuộc hạn mức. Làm theo thứ tự từ có tần suất cao trước.
 
-## 2. So ảnh thử
+### 1.1 Vật không nên vẽ SVG
+
+| Nhóm | Ví dụ | Vì sao |
+| --- | --- | --- |
+| Chỉ khác nhau ở chất liệu hoặc bề mặt | wool, cotton, leather, silk, sand | Mảng phẳng không diễn tả được chất liệu |
+| Giống loài gần nhau | trout và salmon, crow và raven | Người học không phân biệt được, dễ học sai |
+| Món ăn không có hình riêng | soup, sauce, rice, porridge | Nhìn giống nhau khi thu nhỏ |
+| Cảm xúc và nét mặt | jealous, proud, nervous | Phong cách này không vẽ nét mặt |
+| Hành động cần nhiều bước hoặc tư thế phức tạp | negotiate, dance, wrestle | Dáng người dễ sai, một khung hình không đủ nghĩa |
+| Địa danh, công trình hoặc sản phẩm có thật | tên thành phố, tượng đài, thương hiệu | Cần đúng chi tiết và có thể vướng quyền |
+| Từ trừu tượng | reason, freedom, quality | Không cần ảnh, theo `D-34` |
+
+Phép thử nhanh: mô tả hình bằng một câu mà không nhắc từ đó. Nếu câu đó hợp với hai từ trong bộ thì để trống.
+
+### 1.2 Nhận xét bộ 18 ảnh SVG
+
+UI xem `svg18/sheet.png` ở 256, 64 và 40 px, trên hai nền. **Đạt về phong cách.** Đây là nhận xét của UI; QA vẫn chấm độc lập theo mục 6.
+
+| Điểm | Nhận xét |
+| --- | --- |
+| Đồng bộ | Cùng nền, cùng cách đánh khối, cùng bảng màu. Đặt cạnh nhau trông như một bộ |
+| 64 px | Cả 18 ảnh nhận ra được |
+| 40 px | 02 xe buýt và 16 nhà bếp bị rối vì nhiều chi tiết; các ảnh khác vẫn rõ |
+| Dung lượng | WebP 512 px từ 4,5 đến 10,7 KB, dưới mức cho phép |
+
+| Ảnh | Việc cần làm |
+| --- | --- |
+| 07 Thời gian, lý lẽ | **Vẽ lại.** Khối lập phương không gợi ra ý nào. Đổi thành đồng hồ cát và cán cân |
+| 17 doctor | Nên sửa. Mũ phẫu thuật khiến hình nghiêng về "surgeon"; bỏ mũ, để tóc ngắn. Thân bị cắt sát mép dưới, khác các ảnh còn lại |
+| 18 swim | Nên sửa. Cánh tay dài quá so với đầu |
+| 16 kitchen | Chấp nhận. Bỏ bớt núm bếp và tay nắm nếu vẽ lại |
+
+## 2. So ảnh thử đầu tiên
 
 Cùng một prompt, từ "umbrella". Ảnh ở `C:/Users/Tran Hoang Quan/orca/lumen-image-trial/`, ngoài repo.
 
@@ -37,6 +69,7 @@ Một ảnh chưa đủ để nói cả bộ đồng nhất. Đợt thử 20 ả
 ## 3. Phong cách chung
 
 - **Hình:** phẳng, mảng màu lớn, góc bo mềm, không viền đen, không bóng đổ, không 3D, không chất liệu giấy hay hạt.
+- **Đánh khối:** mỗi mảng có tối đa một sắc đậm hơn ở bên phải và một vệt sáng ở bên trái. Không chuyển sắc.
 - **Bố cục:** một vật chính ở giữa, chiếm khoảng 65% khung. Tối đa hai chi tiết phụ. Ảnh chủ đề bị cắt tròn nên mọi phần quan trọng nằm trong vòng tròn 75% ở giữa.
 - **Góc nhìn:** ngang hoặc chéo nhẹ, giống nhau trong cả bộ.
 - **Không có:** chữ, số, logo, cờ, người thật, mặt người chi tiết, bạo lực, nội dung nhạy cảm. Cần có người thì vẽ nhân vật đơn giản, không có nét mặt, không gắn nghề với một giới hay màu da.
@@ -51,7 +84,18 @@ Một ảnh chưa đủ để nói cả bộ đồng nhất. Đợt thử 20 ả
 | Sáng | `#ffffff` | Mảng sáng trong vật |
 
 Vật có màu quen thuộc thì giữ màu thật, ví dụ táo đỏ. Đúng nghĩa quan trọng hơn đúng bảng màu.
-Bảng màu này khác ảnh ô đã thử (xanh ngọc, vàng, trắng ngà), nên kết quả màu phải kiểm lại ở đợt 20 ảnh. Công cụ có thể lệch vài đơn vị so với mã màu; lệch nhìn thấy được khi đặt cạnh nhau là lỗi.
+Bộ SVG dùng đúng các mã màu trên. Màu thật của vật và sắc đậm đi kèm:
+
+| Vật | Màu | Sắc đậm |
+| --- | --- | --- |
+| Đỏ (táo, tim) | `#e8504f` | `#c93c42` |
+| Gỗ, bánh, lông vật | `#e3ab70`, `#c9854a` | `#a66633`, `#7a4a28` |
+| Da người | `#d99a6c` | `#c28254` |
+| Xanh dương | `#66abff` | `#4389e0` |
+| Vàng | `#ffb422` | `#e8960c` |
+| Xanh lá | `#2a9d8f` | `#1f7d72` |
+
+Ảnh có người đang dùng cùng một màu da. Khi vẽ nhiều ảnh nghề nghiệp, thay đổi màu da và dáng người giữa các ảnh.
 
 Trong app: ảnh từ bo góc `rounded-2xl`, ảnh chủ đề cắt tròn. Không thêm viền hay hộp nền. Theme tối dùng cùng file.
 
@@ -66,10 +110,12 @@ Theo BA. Tất cả là WebP, riêng SVG gốc của trạng thái rỗng giữ 
 | Bìa thư mục | 1200×675 | 120 KB | `vocabulary/folders/<slug>.webp` |
 | Trạng thái rỗng | Cạnh dài tối đa 800 | 80 KB | `common/<ten>.webp`, nền trong suốt |
 
-Chuyển từ ảnh gốc bằng WebP chất lượng 82. Vượt dung lượng thì giảm dần tới 70; vẫn vượt thì hình quá nhiều chi tiết, tạo lại. Giữ ảnh gốc ngoài repo.
+File SVG là nguồn, lưu trong repo để sửa; app dùng bản WebP xuất ra ở chất lượng 82. Vượt dung lượng thì hình quá nhiều chi tiết, vẽ lại.
 Ước tính theo ảnh thử: 300 từ và 100 chủ đề khoảng 3 đến 8 MB, dưới mức 40 MB.
 
-## 5. Mẫu prompt
+## 5. Mẫu mô tả hình
+
+Phần này viết cho công cụ tạo ảnh. Khi vẽ SVG, dùng cùng nội dung làm đề bài: vật chính, vật phụ, bố cục, màu và điều cấm.
 
 Chỉ thay phần trong `{}`. Không đưa tên app, tên người hay thông tin riêng vào prompt.
 
@@ -100,31 +146,30 @@ Phần "Hình" được điền vào mẫu ở mục 5.
 
 | # | Loại | Tên | Hình (tiếng Anh, đưa vào prompt) | Cách làm |
 | ---: | --- | --- | --- | --- |
-| 1 | Chủ đề | Cooking, Kitchen Tools & Recipes | a cooking pot with a wooden spoon and a carrot | Antigravity |
-| 2 | Chủ đề | Commuting, Vehicles & Transit | a city bus with a small bus stop sign without text | Antigravity |
-| 3 | Chủ đề | Body, Physical Health & Medicine | a stethoscope around a simple heart | Antigravity |
-| 4 | Chủ đề | Seasons, Weather & Landscapes | a sun behind a cloud over two hills | Antigravity |
-| 5 | Chủ đề | Music, Instruments & Fine Arts | an acoustic guitar with a paint palette | Antigravity |
-| 6 | Chủ đề | Supply Chain & Warehousing | stacked boxes on a hand truck | Antigravity |
-| 7 | Chủ đề, trừu tượng | Time, Probability & Reason | an hourglass with one plain die without dots | Antigravity |
-| 8 | Chủ đề, trừu tượng | Casual Greetings & Social Openers | two overlapping empty speech bubbles and a waving hand | Antigravity |
-| 9 | Từ | apple | one red apple with a green leaf | Antigravity |
-| 10 | Từ | umbrella | one open umbrella with three rain drops | Antigravity |
-| 11 | Từ | bicycle | one bicycle seen from the side | Antigravity |
-| 12 | Từ | dog | one sitting dog seen from the side | Antigravity |
-| 13 | Từ | key | one door key | Antigravity |
-| 14 | Từ | bridge | one arched bridge over a river | Antigravity |
-| 15 | Từ | bread | one loaf of bread with two slices | Antigravity |
-| 16 | Từ, nơi chốn | kitchen | a kitchen counter with a stove and a sink | Antigravity |
-| 17 | Từ, người | doctor | a simple faceless figure in a white coat with a stethoscope | Antigravity |
-| 18 | Từ, hành động | swim | a simple faceless swimmer moving through waves | Antigravity |
-| 19 | Rỗng | Không có từ cần ôn | một chồng thẻ đã xếp gọn, dấu tích và mặt trời nhỏ | Claude, SVG |
-| 20 | Rỗng | Chưa có thông báo | một chiếc chuông đang nghỉ và hai chấm sáng | Claude, SVG |
+| 1 | Chủ đề | Cooking, Kitchen Tools & Recipes | a cooking pot with a wooden spoon and a carrot | SVG |
+| 2 | Chủ đề | Commuting, Vehicles & Transit | a city bus with a small bus stop sign without text | SVG |
+| 3 | Chủ đề | Body, Physical Health & Medicine | a stethoscope around a simple heart | SVG |
+| 4 | Chủ đề | Seasons, Weather & Landscapes | a sun behind a cloud over two hills | SVG |
+| 5 | Chủ đề | Music, Instruments & Fine Arts | an acoustic guitar with a paint palette | SVG |
+| 6 | Chủ đề | Supply Chain & Warehousing | stacked boxes on a hand truck | SVG |
+| 7 | Chủ đề, trừu tượng | Time, Probability & Reason | an hourglass with a balance scale | SVG |
+| 8 | Chủ đề, trừu tượng | Casual Greetings & Social Openers | two overlapping empty speech bubbles and a waving hand | SVG |
+| 9 | Từ | apple | one red apple with a green leaf | SVG |
+| 10 | Từ | umbrella | one open umbrella with three rain drops | SVG |
+| 11 | Từ | bicycle | one bicycle seen from the side | SVG |
+| 12 | Từ | dog | one sitting dog seen from the side | SVG |
+| 13 | Từ | key | one door key | SVG |
+| 14 | Từ | bridge | one arched bridge over a river | SVG |
+| 15 | Từ | bread | one loaf of bread with two slices | SVG |
+| 16 | Từ, nơi chốn | kitchen | a kitchen counter with a stove and a sink | SVG |
+| 17 | Từ, người | doctor | a simple faceless figure in a white coat with a stethoscope | SVG |
+| 18 | Từ, hành động | swim | a simple faceless swimmer moving through waves | SVG |
+| 19 | Rỗng | Không có từ cần ôn | một chồng thẻ đã xếp gọn, dấu tích và mặt trời nhỏ | SVG |
+| 20 | Rỗng | Chưa có thông báo | một chiếc chuông đang nghỉ và hai chấm sáng | SVG |
 
-Ảnh 10 dùng để so trực tiếp với ảnh đã thử khi đổi bảng màu.
 Khi chạy lô, DATA đối chiếu mười từ trên với bộ từ đã nạp; từ nào không có thì ảnh chỉ dùng cho đợt thử.
 
-**Cách chạy:** tạo lần lượt trong cùng một phiên, mỗi ảnh tối đa 3 lần. Ghi prompt nguyên văn, ngày, SHA-256 và số lần tạo. Hết hạn mức thì dừng, giữ phần đã có.
+**Đã có:** ảnh 1 đến 18 ở `lumen-image-trial/svg18/`, ảnh 19 và 20 ở `lumen-image-trial/claude/`. Mỗi ảnh có SVG và WebP. Ghi đường dẫn, cách làm, mô tả hình, ngày, SHA-256 và người đã xem vào manifest theo IMG-01.
 
 **QA chấm từng ảnh, đạt khi đủ cả sáu ý.** Cả đợt đạt khi có ít nhất 18/20.
 1. Người không biết trước từ vẫn nói được vật trong ảnh; với chủ đề, nói được lĩnh vực.
