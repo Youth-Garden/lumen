@@ -52,18 +52,18 @@ function flashcard(word, intro) {
   const back = flipped;
   const answer = !back ? `<button class="btn pri big" id="show">${t('Hiện nghĩa', 'Show answer')} ${key('Space')}</button>`
     : intro ? `<div class="two"><button class="grade easy" data-intro="known"><span class="l">${key('1')}${t('Đã biết từ này', 'Already known')}</span></button><button class="grade good" data-intro="learn"><span class="l">${key('2')}${t('Học từ này', 'Learn this word')}</span></button></div>`
-    : `<div class="rate" role="group" aria-label="${t('Bạn nhớ từ này thế nào?', 'How well did you remember?')}">${ratings().map(([id, label], position) => `<button class="grade ${id}" data-rate="${position}"><span class="l">${key(position + 1)}${label}</span>${regraded.has(word.term) ? '' : `<span class="t">${interval(word.next[position])}</span>`}</button>`).join('')}</div>`;
+    : `<div class="rate" role="group" aria-label="${t('Bạn nhớ từ này thế nào?', 'How well did you remember?')}">${ratings().map(([id, label], position) => `<button class="grade ${id}" data-rate="${position}"><span class="l">${key(position + 1)}${label}</span>${regraded.has(word.term) && waiting ? '' : `<span class="t">${interval(word.next[position])}</span>`}</button>`).join('')}</div>`;
   return `<div class="wrap">${lastStrip()}<div class="title"><span>${intro ? t('Từ mới', 'New word') : t('Thẻ ghi nhớ', 'Flashcards')}</span>${intro ? "" : plant(word)}</div>${face(word, back)}<div class="answer">${answer}</div></div>`;
 }
 const image = (name) => `<img src="${name}.svg" alt="">`;
-const ending = (picture, heading, body, buttons, extra = '') => `<div class="end">${extra}${picture ? image(picture) : ''}<h1 tabindex="-1">${heading}</h1>${body.map((line) => `<p>${line}</p>`).join('')}<div class="btns">${buttons.map(([label, id], position) => `<button class="btn ${position ? '' : 'pri'}" data-go="${id}">${label}</button>`).join('')}</div></div>`;
+const ending = (picture, heading, body, buttons, extra = '') => `<div class="end">${extra}${picture ? image(picture) : ''}<h1 tabindex="-1">${heading}</h1>${body.map((line) => `<p>${line}</p>`).join('')}<div class="btns">${buttons.map(([label, id, hint], position) => `<button class="btn ${position ? '' : 'pri'}" data-go="${id}">${label}</button>${hint ? `<span class="small sub">${hint}</span>` : ''}`).join('')}</div></div>`;
 function endings() {
-  const more = [t('Học thêm', 'Study more'), 'back'], done = [t('Xong', 'Done'), 'front'];
+  const due = t('20 từ đến hạn', '20 due words'), fresh = t('10 từ mới', '10 new words'), more = [t('Học thêm', 'Study more'), 'intro', fresh], moreDue = [t('Học thêm', 'Study more'), 'front', due], done = [t('Xong', 'Done'), 'front'];
   return {
     'new-limit': () => ending('empty-due', t('Bạn đã học đủ 10 từ mới hôm nay', 'You have learned your 10 new words today'), [t('Từ mới tiếp theo sẽ có vào ngày mai.', 'More new words will be ready tomorrow.')], [done, more]),
-    'review-limit': () => ending('empty-due', t('Bạn đã ôn đủ 100 từ hôm nay', 'You have reviewed 100 words today'), [t('Còn 200 từ đến hạn, sẽ chia ra các ngày tới. Bạn không mất tiến độ.', '200 due words are left. They are spread over the next days and you keep your progress.')], [done, [t('Ôn thêm', 'Study more'), 'back']]),
-    backlog: () => ending('empty-due', t('Từ mới đang tạm dừng', 'New words are paused'), [t('Bạn có 300 từ đến hạn, nhiều hơn mức 100 từ mỗi ngày. Ôn bớt trước thì dễ nhớ hơn.', 'You have 300 due words, more than your 100 per day. Reviewing some first makes them easier to keep.')], [[t('Ôn từ đến hạn', 'Review due words'), 'front'], [t('Vẫn học từ mới', 'Study new words anyway'), 'intro']]),
-    both: () => ending('empty-due', t('Hôm nay bạn đã học đủ', 'You are done for today'), [t('Đã ôn 100 từ và học 10 từ mới. Còn 40 từ đến hạn cho các ngày tới.', '100 words reviewed and 10 new words learned. 40 due words are left for the next days.')], [done, more]),
+    'review-limit': () => ending('empty-due', t('Bạn đã ôn đủ 100 từ hôm nay', 'You have reviewed 100 words today'), [t('Còn 200 từ đến hạn, sẽ chia ra các ngày tới. Bạn không mất tiến độ.', '200 due words are left. They are spread over the next days and you keep your progress.')], [done, moreDue]),
+    backlog: () => ending('empty-due', t('Từ mới đang tạm dừng', 'New words are paused'), [t('Bạn có 300 từ đến hạn, nhiều hơn mức 100 từ mỗi ngày. Ôn bớt trước thì dễ nhớ hơn.', 'You have 300 due words, more than your 100 per day. Reviewing some first makes them easier to keep.')], [[t('Ôn từ đến hạn', 'Review due words'), 'front'], [t('Vẫn học từ mới', 'Study new words anyway'), 'intro', fresh]]),
+    both: () => ending('empty-due', t('Hôm nay bạn đã học đủ', 'You are done for today'), [t('Đã ôn 100 từ và học 10 từ mới. Còn 40 từ đến hạn cho các ngày tới.', '100 words reviewed and 10 new words learned. 40 due words are left for the next days.')], [done, moreDue]),
     none: () => ending('empty-due', t('Không có từ cần ôn', 'Nothing to review'), [t('Các từ của bạn chưa đến lúc ôn lại.', 'Your words are not due yet.')], [[t('Học từ mới', 'Learn new words'), 'intro'], [t('Ôn trước hạn', 'Review early'), 'front']]),
     'new-off': () => ending('empty-due', t('Bạn đang tắt từ mới', 'New words are turned off'), [t('Giới hạn từ mới mỗi ngày đang là 0.', 'Your daily limit for new words is 0.')], [[t('Đổi giới hạn', 'Change the limit'), 'settings'], more]),
     finished: () => ending('empty-due', t('Đã hoàn thành phiên học', 'Session finished'), waiting ? [t(`${waiting} kết quả đang giữ trên máy này và sẽ được gửi khi có mạng.`, `${waiting} results are kept on this device and will be sent when you are back online.`)] : [], [done], lastStrip()),
@@ -112,7 +112,7 @@ function flip() { flipped = !flipped; flippedAt = Date.now(); shell(); (flipped 
 function rate(position) {
   if (!canRate()) return;
   const word = deck[index % deck.length];
-  last = { term: word.term, label: ratings()[position][1], interval: regraded.has(word.term) ? '' : interval(word.next[position]), from: index, had: regraded.has(word.term) };
+  last = { term: word.term, label: ratings()[position][1], interval: regraded.has(word.term) && waiting ? '' : interval(word.next[position]), from: index, had: regraded.has(word.term) };
   regraded.add(word.term); notice = ''; if (waiting) waiting += 1; index += 1; flipped = false;
   if (index >= deck.length) state = 'finished';
   shell(); say(`${last.term}: ${last.label}`); ($('#show') || $('.end h1'))?.focus({ focusVisible: false });

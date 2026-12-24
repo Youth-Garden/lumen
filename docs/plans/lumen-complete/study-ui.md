@@ -1,6 +1,6 @@
 # Study session: UI guide
 
-Author: UI, 2026-12-24. For MEM-05. Covers AC-186 to AC-191 of `spec-memory.md`; the API is "Study and memory" in `api-contract.md`.
+Author: UI, 2026-12-24. For MEM-05. Covers AC-186 to AC-191 and AC-195 to AC-198 of `spec-memory.md`; the API is "Study and memory" in `api-contract.md`.
 Code read at frontend `29d65d8`. `STUDY/` = `frontend/apps/web/src/features/study/`.
 
 ## 1. Mockup
@@ -61,7 +61,7 @@ Use `Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'long' })`, w
 
 Two buttons may show the same text. Do not change the numbers to make them differ.
 
-**A word seen again in the same session.** `nextIntervals` comes only from the queue, and after the first grading it is out of date. `POST /study/reviews` returns `memory` but not new intervals. Until the contract returns them (section 9), show the buttons without the interval line for that word. Never show the old numbers and never calculate them in the web app (AC-146).
+**A word seen again in the same session (AC-195).** Use the `nextIntervals` returned by the last grading or undo of that word. Until that answer arrives, for example when offline, show its buttons without the interval line. Never show the old numbers and never calculate them in the web app (AC-146). Keep the button height, so the row does not jump when the numbers arrive.
 
 ## 4. New words
 
@@ -74,9 +74,10 @@ The introduction has two buttons after the answer is shown:
 
 "Nhớ tạm" is removed, with its handler, key `3` and the constants in `STUDY/constants/review.ts`. Exercises look the same as today.
 
-## 5. Undo (AC-188)
+## 5. Undo (AC-188, AC-196, AC-197)
 
 - The status line shows what was recorded, for example "agreement: Good, 8 days", and "Undo" with key `Z`. It stays until the next word is graded, not for a few seconds.
+- The interval in the status line is first the one on the button, then `memory.intervalDays` once the answer arrives. The two can differ a little. With neither, show only the rating.
 - It also stays on the "Session finished" screen, so the last word can be corrected.
 - After a wrong typed answer, the feedback drawer has "Undo and retype", because most of these are typing slips.
 - `Z` does nothing while typing in a field. The button is always reachable with Tab.
@@ -85,17 +86,29 @@ The introduction has two buttons after the answer is shown:
 | --- | --- |
 | A flashcard rating | The same card, answer already shown, so the right button can be pressed |
 | Introduction | The same card, answer already shown |
-| An exercise | The exercise that was just answered, empty; earlier correct exercises of that word are kept |
+| An exercise | The exercise just answered, empty. Earlier correct exercises of that word are kept |
 
+- After undoing a typing exercise, the hint button continues from the hints already used: "Hint (1)", not "Hint (3)". They still count.
 - Undo also removes the copy of the word that was queued to come back, and restores progress and the missed-word count.
-- If the review has not been sent yet, remove it from the waiting list and send nothing.
-- If it is being sent, wait for the answer, then undo.
+- The next answer is a new review with a new id.
+
+**What is sent**
+
+| State of the review | On undo |
+| --- | --- |
+| Never tried to send | Drop it from the waiting list. Send nothing |
+| Being sent | Wait for the answer, then send the undo |
+| Recorded | Send the undo |
+| Send was tried and failed on the network | The server may have it. Keep the review and queue, in this order: the review, the undo, any later review of that word |
+
+**What the learner sees**
 
 | Result | Shown |
 | --- | --- |
-| Success | The word returns; "Undone: agreement" is announced |
-| Network error or 5xx | "Could not undo. Try again." The button stays and the session does not move |
-| 409 `VOCAB_REVIEW_NOT_UNDOABLE` or 404 | "This can no longer be undone." The button goes away |
+| Undone, or queued while offline | The word returns at once; "Undone: agreement" is announced. A queued undo is part of the waiting count in the header |
+| 5xx while online | "Could not undo. Try again." The button stays and the session does not move |
+| 409 `VOCAB_REVIEW_NOT_UNDOABLE` or 404, online | "This can no longer be undone." The button goes away |
+| The same errors for a queued undo, sent later | "One undo could not be recorded: agreement." Shown once in the status line; the session goes on |
 
 ## 6. Connection lost (AC-187)
 
@@ -107,25 +120,34 @@ The introduction has two buttons after the answer is shown:
 - `SKIPPED` shows nothing.
 - When the next words cannot be loaded, show the error state with "Try again". Graded words stay in the waiting list.
 
-## 7. Daily limits (AC-189)
+## 7. Daily limits (AC-189, AC-198)
 
 Shown when the queue is empty, and at the end of a session. Read everything from `summary`; the web app does not count.
 
 | Case | Condition | Heading | Main button | Second button |
 | --- | --- | --- | --- | --- |
+| New words off | `newPerDay = 0`, no reviews offered | New words are turned off | Change the limit | Study more |
 | New words done | `newPausedReason = DAILY_LIMIT` | You have learned your 10 new words today | Done | Study more |
 | Reviews done | `isReviewLimitReached` | You have reviewed 100 words today | Done | Study more |
 | Both done | Both of the above | You are done for today | Done | Study more |
 | New words paused | `REVIEW_BACKLOG` and reviews are still offered | New words are paused | Review due words | Study new words anyway |
-| New words off | `newPerDay = 0` | New words are turned off | Change the limit | Study more |
 | Nothing due | No limit reached, `dueCount = 0` | Nothing to review | Learn new words, if `newCount > 0` | Review early (`AHEAD`) |
 
-- Check "New words off" before "New words done", because the limit is also reached at 0.
+- Check the cases from top to bottom, except that "Both done" goes before the two single ones.
 - If `REVIEW_BACKLOG` and the review limit are both true, show "Reviews done". Its text says how many due words are left and that progress is kept.
 - "Done" comes first. The limit is there to protect the learner, so "Study more" is clear but not pushed.
-- "Study more" starts one session with `ignoreDailyLimits=true`. For new words also send `newLimit` = the smaller of 10 and `newCount`. It does not change the setting. When that session ends, the same screen returns.
 - When a session does start but new words are paused, the status line says so at the start: "Reviews only today, because 300 words are due."
 - Never blame the learner for a break or a backlog, and do not use warning colours here.
+
+| Button | Request |
+| --- | --- |
+| Study more, `dueCount > 0` | `mode=REVIEW&limit=20&ignoreDailyLimits=true` |
+| Study more, `dueCount = 0` and `newCount > 0` | `mode=NEW&limit=10&ignoreDailyLimits=true` |
+| Study new words anyway | `mode=NEW&limit=10&ignoreDailyLimits=true` |
+
+- Do not send `newLimit` with these. They start one session and do not change the setting. When it ends, the same screen returns and they can be chosen again.
+- Say what comes next in small text under the button: "20 due words" or "10 new words", or fewer when fewer are left. After "You have learned your 10 new words today", the learner may otherwise expect new words and get reviews.
+- When `dueCount` and `newCount` are both 0, hide "Study more".
 
 ## 8. Settings and plant dialog
 
@@ -182,15 +204,7 @@ Shown when the queue is empty, and at the end of a session. Read everything from
 
 `info-soft`, the other soft variants and the token values depend on UI-02. If MEM-05 is ready first, ask the Lead for the order rather than writing raw colours.
 
-## 11. Questions for BA
-
-UI's proposal is used until BA decides.
-
-1. **Intervals after a word was graded in this session.** Proposal: `POST /study/reviews` and `undo` also return `nextIntervals`. Without it, those buttons have no interval, which AC-186 does not allow for.
-2. **AC-188 for exercises.** Proposal: undo returns to the last exercise only, as in section 5.
-3. **"Study more" amount.** Proposal: 10 new words, or 20 reviews (the API default).
-
-## 12. What was checked
+## 11. What was checked
 
 The mockup ran in headless Edge: all 22 states at 375×812, 375×667, 768×1024 and 1440×900, Vietnamese in light and English in dark, 176 views. No sideways overflow, no cut button text, no text under 12 px, no button under 44 px on phones, and no need to scroll. Flip, the 250 ms guard, keys 1 to 4, undo on a card and from the finish screen, typing `z` in a field, the time zone field and Escape worked. Contrast of the rating colours was calculated from the tokens.
 
