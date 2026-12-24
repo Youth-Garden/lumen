@@ -145,6 +145,8 @@ Nguồn, số đo và luật kiểm tra: báo cáo `lumen-seed-and-style.md` c�
 - Khi câu lấy từ Tatoeba, thì có mã câu và tên tác giả; câu không rõ tác giả bị loại.
 
 **SEED-05**
+- Khi nạp, thì tìm từ theo `lower(term)`, nghĩa theo từ và `sourceRef`, flashcard theo thư mục và từ; không tìm theo vị trí hay mã tự sinh.
+- Khi nạp lại, thì `id` của từ không đổi và không từ nào bị xóa, vì trạng thái ghi nhớ gắn với từ và bị xóa theo từ. Seed không đọc hay ghi bảng tiến độ và nhật ký ôn nào (danh sách ở mục "Seed data" của `spec-memory.md`).
 - Khi nạp hai lần liên tiếp trên DB có người dùng, tiến độ và thư mục riêng, thì số bản ghi, `id` và nội dung của người dùng, tiến độ và flashcard không đổi giữa hai lần.
 - Khi một flashcard đã có tiến độ mà từ không còn trong bộ mới, thì flashcard và tiến độ vẫn được giữ.
 - Khi từ cũ bị hỏng chữ được sửa lại, thì giữ nguyên `id`.
@@ -238,7 +240,7 @@ ENG-BE-03b, `CTX/vocabulary`:
 
 ### Quyền và ghi nhớ
 
-Đặc tả: `spec-memory.md` (BA), `spec-rbac.md` và `spec-admin.md` (BA-2, đang viết). Làm trước mọi tính năng mới.
+Đặc tả: `spec-memory.md` (BA), `spec-rbac.md` (BA-2) đã xong; `spec-admin.md` BA-2 đang viết. Làm trước mọi tính năng mới.
 
 | Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
@@ -249,12 +251,28 @@ ENG-BE-03b, `CTX/vocabulary`:
 | MEM-05 | Phiên học theo mức đánh giá, gửi lại khi mất mạng, hoàn tác, cài đặt giới hạn ngày; bỏ phần tính cấp độ ở FE | UI, FE | MEM-02 | `WEB/features/study`, `WEB/services/study`, `WEB/features/vocabulary`, `WEB/features/settings` | chờ · FE 2 |
 | MEM-06 | Kiểm độc lập thuật toán, chuyển dữ liệu, nửa đêm, múi giờ | QA | MEM-02, MEM-03 | Báo cáo QA | chờ |
 | RBAC-01 | Đặc tả quyền, vai, nhật ký thao tác | BA-2 | Không | `spec-rbac.md` | xong (`0217859`) |
-| RBAC-02 | Quyền theo hành động ở mọi endpoint, vai, gán vai, nhật ký | BE | RBAC-01 | `CTX/iam`, `BE/shared`, `backend/migrations` | chờ · BE 2 |
-| ADMIN-01 | Khung app quản trị React + Vite, đăng nhập, menu theo quyền, bảng dữ liệu dùng chung | UI, FE | RBAC-02, `spec-admin.md` | `frontend/apps/admin`, `frontend/packages` | khung |
+| RBAC-BE-01 | Kiểm token Google cấp cho Lumen và loại token | BE | Không | `google-auth.service.ts`, `google-login.handler.ts`, `jwt.strategy.ts` | sẵn sàng · BE 2 |
+| RBAC-BE-02 | Bảng vai và quyền, chặn quyền ở mọi endpoint, `GET /iam/me/access`, lệnh cấp admin đầu tiên | BE | RBAC-BE-01 | `backend/migrations`, `CTX/iam`, `BE/shared`, `app.module.ts`, mọi controller, `BE/scripts`, `BE/seed` | chờ · BE 2 |
+| RBAC-BE-03 | Nhật ký thao tác, gắn vào ba API từ | BE | RBAC-BE-02 | `CTX/iam`, `BE/shared`, `CTX/vocabulary` | chờ · BE 2 |
+| RBAC-BE-04 | API vai và gán vai | BE | RBAC-BE-03 | `CTX/iam` | chờ · BE 2 |
+| RBAC-FE-01 | Bỏ `role` khỏi web, thông báo tài khoản bị khóa | FE | RBAC-BE-02 | `WEB/services/auth`, `profile-card.tsx` | chờ · FE 2 |
+| ADMIN-01 | Khung app quản trị React + Vite, đăng nhập, menu theo quyền, bảng dữ liệu dùng chung | UI, FE | RBAC-BE-02, `spec-admin.md` | `frontend/apps/admin`, `frontend/packages` | khung |
 | ADMIN-02 | Phần Content: từ, chủ đề, thư mục, ảnh, âm thanh, duyệt nội dung AI | BE, FE | ADMIN-01, FEAT-09, SEED-05 | `CTX/vocabulary`, `frontend/apps/admin` | khung |
 | ADMIN-03 | Các phần còn lại: số liệu, người dùng, vai, hỗ trợ, thông báo, banner, chiến dịch, nhập xuất, cấu hình | BE, FE | ADMIN-02 | Theo `spec-admin.md` | khung |
 
-AC của RBAC và ADMIN do BA-2 viết, BA gộp vào bảng này khi có.
+AC theo mục:
+
+| Mục | AC |
+| --- | --- |
+| MEM-01 | AC-141 đến AC-147 |
+| MEM-02 | AC-148 đến AC-172, AC-122, AC-123 |
+| MEM-03 | AC-179 đến AC-185 |
+| MEM-04 | AC-173 đến AC-178 |
+| MEM-05 | AC-186 đến AC-191, AC-124 |
+| MEM-06 | Mọi AC trên, theo mục "How QA checks the algorithm" |
+| RBAC-BE-01 đến RBAC-FE-01 | AC-200 đến AC-246 trong `spec-rbac.md` |
+
+MEM-02 và MEM-05 gộp cùng lúc, vì API cũ bị bỏ không giữ bí danh. MEM-02 thêm endpoint mới nên phải khai quyền theo `spec-rbac.md` nếu RBAC-BE-02 đã gộp trước.
 
 ## P2. Tính năng dở dang
 
@@ -335,7 +353,7 @@ Chủ cho phép tự tạo ảnh. Quyết định: `D-34`.
 - Khi xem đợt thử, thì có 8 chủ đề, 10 từ cụ thể và 2 trạng thái rỗng, cùng một phong cách, rõ hình ở 64 px và hợp cả nền sáng và tối.
 - Khi QA xem 20 ảnh, thì ít nhất 18 ảnh đạt; từng ảnh lỗi có lý do. Chưa đạt thì chỉnh prompt và làm lại, chưa chạy lô.
 
-**IMG-02**
+**IMG-02** (6 bìa thư mục: QA đã chấm đạt; ảnh chủ đề chưa kiểm)
 - Khi mở lưới chủ đề và lưới thư mục hệ thống, thì mọi ô có ảnh đúng nội dung.
 - Khi tìm trong cấu hình seed từ vựng, thì không còn URL Unsplash, Pixabay hay Cloudinary: 98 URL trong `ngsl-datasets.config.ts` và 4 URL trong `ngsl-seeder.service.ts`.
 
@@ -351,6 +369,8 @@ Chủ cho phép tự tạo ảnh. Quyết định: `D-34`.
 - Khi tìm trong repo, thì không còn `home/how-it-works/step1.svg` đến `step4.svg`, vì không nơi nào dùng.
 
 **IMG-05**
+- Khi xem thẻ thư mục ở 375 px (thẻ khoảng 165×144), thì hình chính của bìa hệ thống còn nhận ra được, không bị cắt mất nửa (QA thấy ở chồng xu, cặp sách, thẻ từ).
+- Khi tên thư mục dài, gồm `nawl`, `ndl`, `ngsl`, thì chữ trên bìa vẫn đạt 4,5:1 ở mọi chỗ chữ đè lên hình, sáng và tối (QA đo được 2,5 đến 3,8:1 trên bản mô phỏng).
 - Khi thư mục chưa có ảnh bìa, thì bìa được tạo ngay trong app từ mã thư mục; cùng một thư mục luôn ra cùng một bìa.
 - Khi mở danh sách thư mục và bảng lưu từ, thì trình duyệt và máy chủ web không gửi yêu cầu nào tới `dicebear.com`; ngắt mạng ngoài thì bìa vẫn hiện.
 - Khi xem tên thư mục trên bìa ở chế độ sáng và tối, thì chữ đạt tương phản 4,5:1.
@@ -538,7 +558,7 @@ Chủ cho phép thêm người khi máy đủ tài nguyên. BE 2 làm ở worktr
 
 | Thứ tự | Việc của BE 2 | File được sửa | Lưu ý |
 | --- | --- | --- | --- |
-| 1 | ENG-BE-03a, BUG-06. Sau đó RBAC-02 ngay khi có đặc tả, chen trước các dòng dưới | `CTX/iam`, `CTX/notification`, `BE/shared/infrastructure/mail`, `BE/shared/infrastructure/config` | Cùng luồng gửi mã nên một người làm |
+| 1 | ENG-BE-03a, BUG-06. Sau đó RBAC-BE-01 đến RBAC-BE-04, rồi MEM-04, chen trước các dòng dưới | `CTX/iam`, `CTX/notification`, `BE/shared/infrastructure/mail`, `BE/shared/infrastructure/config` | Cùng luồng gửi mã nên một người làm |
 | 2 | BUG-02 | `BE/shared/infrastructure/database/migrations` | Không sửa file SQL đã có |
 | 3 | BASE-03 | README, file env mẫu, `backend/Dockerfile`, `validation.schema.ts` | Sửa cả repo gốc và README của `frontend` |
 | 4 | MEM-04 | `CTX/iam`, `CTX/progress`, `BE/shared/utils/date.util.ts`, migration `0005` | Múi giờ của người dùng; MEM-02 cần |

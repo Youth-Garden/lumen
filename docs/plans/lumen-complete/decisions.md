@@ -4,7 +4,7 @@ Ngày chốt: 2026-12-24. Người chốt: BA, theo ủy quyền của chủ d�
 
 Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc định do Research đề xuất. Đội vẫn làm theo các mục này cho đến khi chủ đổi. Chủ cũng nên xem lại `D-02`, `D-50` và `D-63`.
 
-Mã `D-100` đến `D-149` dành cho BA-2 (RBAC, quản trị).
+`D-100` to `D-149` belong to BA-2: RBAC decisions are in `spec-rbac.md`, admin decisions in `spec-admin.md`. BA accepts `D-100` to `D-111`; `D-103` replaces `D-08`.
 
 ## Phạm vi
 
@@ -77,7 +77,7 @@ Mã `D-100` đến `D-149` dành cho BA-2 (RBAC, quản trị).
 - **Vì sao:** chưa từng hoạt động, FE không gọi, và quy tắc dự án cấm bí danh tương thích.
 - **Đảo lại:** dùng `@Get([...])` với nhiều đường dẫn.
 
-### D-12. Một thẻ lỗi trong lô ôn thì sao?
+### D-12. Một thẻ lỗi trong lô ôn thì sao? (đã thay bằng `D-82`)
 
 - **Chọn:** không ghi cả lô.
 - **Vì sao:** FE giữ được toàn bộ kết quả và gửi lại mà không ghi trùng.
@@ -144,6 +144,77 @@ Mã `D-100` đến `D-149` dành cho BA-2 (RBAC, quản trị).
 - **Chọn:** 5 lượt, giá 500 XP, áp dụng cả khi mua.
 - **Vì sao:** theo tài liệu tính năng. Người đang có hơn 5 lượt được giữ nguyên.
 - **Đảo lại:** đổi hằng số.
+
+## Memory algorithm
+
+Full rules: `spec-memory.md`.
+
+### D-74. Which review algorithm? (replaces D-04, D-14, D-15)
+
+- **Choice:** FSRS-7 through `ts-fsrs` 6.0.1, pinned, default parameters, desired retention 90%, one 10-minute learning step, longest interval 365 days, fuzz on. Calculated in the backend only.
+- **Why:** the owner chose FSRS from an open-source library. FSRS-7 is the library default and models several reviews in one day, which every Lumen session has.
+- **To reverse:** add a new configuration id. Moving to FSRS-6 means replaying the log, because the two store different states.
+
+### D-75. Does progress belong to a flashcard or a word?
+
+- **Choice:** to a word. One schedule per learner and word, across all folders.
+- **Why:** people remember words, not cards. Today the same word in two folders is learned twice, and deleting a folder deletes the progress.
+- **To reverse:** hard after release; states would have to be copied back to each flashcard.
+
+### D-76. How do exercises become ratings?
+
+- **Choice:** any wrong exercise is Again; passing typing is Good; passing with a hint is Hard in the review stage. "Already known" is Easy. "Learn this word" is Again. Flashcards let the learner choose among four. The backend decides, not the web app. "Temporary memory" is removed.
+- **Why:** multiple choice can be guessed, and an exercise cannot show that a word was easy. Rating a word the learner has just been shown as Good would schedule it as if they already knew it.
+- **To reverse:** change one mapping function. The log keeps the evidence, so past reviews can be graded again.
+
+### D-77. What do levels and "learned" mean now? (replaces D-16)
+
+- **Choice:** levels 0 to 5 come from the stage and the scheduled interval, with the old interval bounds. Learned means level 1 or higher.
+- **Why:** plants and statistics keep working, and converted words keep their level.
+- **Downside:** a wrong answer drops a word to level 1 at once, where the old rules dropped one level. After it is relearned, the level climbs with the interval.
+- **To reverse:** change one domain function and recalculate the stored level.
+
+### D-78. How is old progress converted?
+
+- **Choice:** by a command, not in the SQL migration. Due times stay. The memory state is one the library produces after a fixed number of Good ratings per old level. The old table is kept as a backup, with a command to go back.
+- **Why:** no review history exists, and the library's guide warns against inventing state values by formula.
+- **To reverse:** `pnpm memory:restore-legacy`.
+
+### D-79. Which day is "today"? (changes D-62 for everything except the leaderboard)
+
+- **Choice:** midnight to midnight in the learner's time zone, updated from the device unless set by hand. The leaderboard week stays on the server's day.
+- **Why:** a server in UTC would start the day at 07:00 in Vietnam.
+- **To reverse:** force one time zone for all accounts.
+
+### D-80. What are the daily limits?
+
+- **Choice:** 10 new words and 100 reviews per day, editable by the learner. Limits control what is offered, never what is recorded.
+- **Why:** 10 new words fit the 15-minute default goal; unlimited reviews after a break make people quit. The numbers are a BA choice, not measured.
+- **To reverse:** change two constants.
+
+### D-81. What happens after a long break?
+
+- **Choice:** spread overdue words by the daily limit, highest chance of recall first, and pause new words until the backlog is within the limit. Never reset progress.
+- **Why:** it saves words that are still remembered. Not measured on Lumen learners.
+- **To reverse:** change the sort order or the pause rule.
+
+### D-82. How are repeats, late reviews and two devices handled? (replaces D-12 for reviews)
+
+- **Choice:** the client gives each review an id, which counts once. Reviews apply in the order they happened, replaying later ones when needed. An item that cannot apply is skipped without rejecting the rest.
+- **Why:** results wait on the device when offline. One deleted word must not block them for good.
+- **To reverse:** apply in arrival order; simpler, but two devices can end with a wrong schedule.
+
+### D-83. How much XP does a review give?
+
+- **Choice:** 1 XP and 1 minute per word per day.
+- **Why:** each word now makes several reviews in one session. Counting them all would reward answering wrong and undoing.
+- **To reverse:** change the check in the review command.
+
+### D-84. How long is the review log kept?
+
+- **Choice:** until the account is deleted. Undone and reset rows are marked, not removed.
+- **Why:** training parameters later needs the full history.
+- **To reverse:** add a cleanup job.
 
 ## Dữ liệu mẫu
 

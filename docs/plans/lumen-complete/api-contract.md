@@ -90,6 +90,8 @@ Lỗi dùng chung cho mọi API cần đăng nhập:
 
 ---
 
+> The next three endpoints are removed by MEM-02. See "Study and memory".
+
 ## POST /api/vocabulary/words/flashcards/review
 
 **Quyền:** đã đăng nhập; thẻ thuộc thư mục hệ thống hoặc thư mục của mình.
@@ -671,6 +673,146 @@ Mỗi bài trong `BE/seed/`:
 
 ---
 
+# Study and memory (MEM-02, MEM-04)
+
+Rules and reasons: `spec-memory.md`. Every endpoint here is `SignedIn` and touches only the caller's data. Words are limited to those in system folders or the caller's own folders. Common errors apply to all.
+
+When MEM-02 ships, these are **removed**, without aliases: `GET /api/vocabulary/words/due`, `POST /api/vocabulary/words/flashcards/review`, `POST /api/vocabulary/words/flashcards/review-batch`. The backend and web changes are merged together.
+
+### The `memory` object
+
+Returned with every word that belongs to a signed-in learner. A new word has level 0, stage `NEW` and `null` elsewhere.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `stage` | `NEW`, `LEARNING`, `REVIEW`, `RELEARNING` | |
+| `level` | integer 0–5 | For the plants |
+| `isDue` | boolean | Uses the learner's day |
+| `dueAt`, `lastReviewedAt` | ISO datetime or null | |
+| `intervalDays` | number or null | May have a fraction |
+| `recallPercent` | integer 0–100 or null | Chance of remembering now. `null` at level 0 |
+
+In the folder word list and word detail, `memory` **replaces** `masteryScore`, `level`, `isWilted`, `learningStep`, `reviewCountAtCurrentLevel`, `intervalDays` and `nextReviewAt`.
+
+## GET /api/vocabulary/study/queue
+
+**Request (query)**
+
+| Field | Type | Required | Limits |
+| --- | --- | --- | --- |
+| `mode` | `LEARN`, `REVIEW`, `AHEAD` | Yes | `LEARN`: due and new words. `REVIEW`: due words only. `AHEAD`: learned words that are not due, soonest first |
+| `folderId` | uuid | No | A visible folder |
+| `topic` | string | No | Id or name, as in the folder word list. Needs `folderId` |
+| `limit` | integer | No | 1–200, default 20 |
+| `newLimit` | integer | No | 0–100. New words in this session. Default: up to the daily limit |
+| `ignoreDailyLimits` | boolean | No | Default `false`. `true` when the learner chose "Study more" |
+
+**Response 200**
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `items` | `StudyWord[]` | In the order to offer. A word appears once |
+| `summary.dueCount` | integer | All due words in this scope, before limits |
+| `summary.newCount` | integer | New words in this scope, before limits |
+| `summary.newToday`, `summary.newPerDay` | integer | Across all folders |
+| `summary.reviewsToday`, `summary.reviewsPerDay` | integer | Across all folders |
+| `summary.newPausedReason` | `DAILY_LIMIT`, `REVIEW_BACKLOG` or null | Why no new word is offered |
+| `summary.isReviewLimitReached` | boolean | |
+
+`StudyWord`: `wordId`, `flashcardId`, `folderId`, `folderName`, `topic`, `term`, phonetics and audio, `imageUrl`, `cefrLevel`, `cefrLevelEstimated`, `definitions[]` with `examples[]` (same shape as the folder word list), `memory`, and `nextIntervals`: `{ again, hard, good, easy }` in seconds, for the flashcard buttons. When the word is in several folders, the requested folder is used; without one, the learner's own folder first.
+
+**Errors**
+
+| HTTP | `code` | When | UI |
+| --- | --- | --- | --- |
+| 400 | `VALIDATION_ERROR` | Bad value, or `topic` without `folderId` | Message |
+| 404 | `VOCAB_FOLDER_NOT_FOUND` | Folder missing or someone else's | Not-found page |
+
+An empty list is 200 with `items: []`; the UI explains it from `summary`.
+
+## POST /api/vocabulary/study/reviews
+
+**Request:** `{ sentAt, reviews }`. `sentAt` is the device clock when sending. `reviews` has 1 to 200 items with distinct `id`.
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `id` | uuid | Yes | Created by the client. Sending it again is safe |
+| `wordId` | uuid | Yes | |
+| `reviewedAt` | ISO datetime | Yes | Device clock when graded |
+| `kind` | `INTRO`, `EXERCISE`, `SELF_RATING` | Yes | |
+| `answer` | `KNOWN`, `LEARN` | With `INTRO` | |
+| `result` | `PASSED`, `FAILED` | With `EXERCISE` | |
+| `exercises` | (`CHOICE_TERM`, `CHOICE_MEANING`, `TYPING`)[] | With `EXERCISE` | 1–3 items. `PASSED` must include `TYPING` |
+| `hintsUsed` | integer | No | 0–50, default 0 |
+| `rating` | `AGAIN`, `HARD`, `GOOD`, `EASY` | With `SELF_RATING` | |
+| `answerMs` | integer | No | 0–3,600,000. Stored only |
+
+A field that does not belong to the `kind` answers 400. The client never sends a rating for exercises.
+
+**Response 200:** `{ results: { id, wordId, outcome, reason, memory }[] }` in request order.
+
+| `outcome` | Meaning | Client |
+| --- | --- | --- |
+| `APPLIED` | Recorded | Remove from the waiting list |
+| `DUPLICATE` | This id was recorded before | Same |
+| `SKIPPED` | Not applied. `reason`: `WORD_NOT_AVAILABLE` or `ALREADY_STARTED` | Same |
+
+`memory` is the state after the request, or `null` when the word is not available.
+
+**Errors**
+
+| HTTP | `code` | When | UI |
+| --- | --- | --- | --- |
+| 400 | `VALIDATION_ERROR` | Malformed request; nothing is recorded | Keep the results, show a message, do not retry by itself |
+
+On a network error, 401 or 5xx, the client keeps the results and sends them again later.
+
+## POST /api/vocabulary/study/reviews/:id/undo
+
+**Request:** no body. **Response 200:** `{ wordId, memory }`. Undoing an undone review also answers 200.
+
+| HTTP | `code` | When | UI |
+| --- | --- | --- | --- |
+| 404 | `VOCAB_REVIEW_NOT_FOUND` | No such review for the caller | Message |
+| 409 | `VOCAB_REVIEW_NOT_UNDOABLE` | Not the latest review of the word, or older than 24 hours | Message, hide the button |
+
+## POST /api/vocabulary/study/words/:wordId/reset
+
+**Request:** no body. **Response 200:** `{ wordId, memory }`. A new word stays new and answers 200.
+
+| HTTP | `code` | When | UI |
+| --- | --- | --- | --- |
+| 404 | `VOCAB_WORD_NOT_FOUND` | Word missing or not visible | Message, restore the old level |
+
+## GET and PUT /api/vocabulary/study/settings
+
+**GET response 200:** `{ newPerDay, reviewsPerDay }`, defaults 10 and 100.
+
+**PUT request:** both required. `newPerDay` 0–100, `reviewsPerDay` 10–1,000, integers. **Response 200:** the saved values. **Errors:** 400 `VALIDATION_ERROR`, shown under the field.
+
+## PUT /api/iam/time-zone
+
+**Request:** `timeZone` (IANA name, at most 64 characters; offsets such as `+07:00` are refused), `mode` (`AUTO`, `MANUAL`). **Response 200:** the saved values. **Errors:** 400 `VALIDATION_ERROR`.
+
+`GET /api/iam/me` also returns `timeZone` and `timeZoneMode`.
+
+## Changes to existing vocabulary and progress APIs
+
+| API | Change |
+| --- | --- |
+| `GET /words/overview` | `memoryLevels` and learned counts use the new levels and count a word once. `frequentlyMissedWords` comes from the review log |
+| `GET /words/folders`, `/folders/:id`, `/folders/:id/topics` | `learnedCount` and `dueCount` keep their names and use the new rules |
+| `GET /words/folders/:id/words` | Each word has `memory` instead of the old fields |
+| `GET /progress/dashboard`, `/progress/heatmap`, `/progress/activities` | Same shape; days follow the learner's time zone |
+
+---
+
+# Access control (RBAC)
+
+The full contract is in `spec-rbac.md`, "API contract", and is binding: permissions, roles, role assignments, audit log, `GET /api/iam/me/access`, the new `AUTH_ACCOUNT_LOCKED` error, and the removal of `role` from user data. The access declaration of every existing endpoint is in the same file. The study endpoints above are `SignedIn`.
+
+---
+
 ## Thay đổi (ngày, lý do, ai cần cập nhật)
 
 | Ngày | Thay đổi | Lý do | Ai cập nhật |
@@ -697,3 +839,5 @@ Mỗi bài trong `BE/seed/`:
 | 2026-12-24 | Xếp hạng, huy hiệu, hoạt động: đổi cấu trúc phản hồi; thêm `totalXpEarned` | FEAT-04, FEAT-05 | BE, DATA, FE, QA |
 | 2026-12-24 | Gửi mã đăng nhập trả 503 khi email không gửi được | BUG-06 | BE, FE, QA |
 | 2026-12-24 | `/overview`: "Hay sai" tính theo số lần sai thật | BUG-05 | BE, FE, QA |
+| 2026-12-24 | New study queue, reviews, undo, reset, settings and time zone APIs; `memory` replaces the old progress fields; `/due` and the two review APIs are removed | MEM-02, MEM-04 | BE, FE, QA |
+| 2026-12-24 | RBAC contract added by reference to `spec-rbac.md`; `role` leaves user data; words need `vocabulary.*` permissions instead of `ADMIN` | RBAC-BE-02 | BE, FE, QA |
