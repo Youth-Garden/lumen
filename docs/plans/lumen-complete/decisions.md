@@ -181,11 +181,14 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 - **Vì sao:** giấy phép Apache 2.0 rõ ràng; tải lên dịch vụ ngoài vượt quá phạm vi local.
 - **Đảo lại:** chủ duyệt thì tải lên R2 và đổi URL. Nếu giọng Anh-Anh không đạt khi nghe thử, chỉ dùng giọng trình duyệt.
 
-### D-34. Ảnh minh họa thì sao?
+### D-34. Ảnh minh họa lấy từ đâu?
 
-- **Chọn:** ảnh không bắt buộc. Không lấy thêm ảnh hàng loạt từ Pixabay hay Unsplash; từ không có ảnh hợp lệ thì để trống.
-- **Vì sao:** Pixabay cấm tải hàng loạt, Unsplash bắt buộc dùng URL gốc. Tài liệu cũ đặt mục tiêu 0 từ thiếu ảnh; quyết định này thay mục tiêu đó.
-- **Đảo lại:** chọn nguồn ảnh có giấy phép phù hợp rồi thêm mục vào backlog.
+- **Chọn:** đội tự tạo ảnh, theo cho phép của chủ ngày 2026-12-24. Làm chủ đề và thư mục trước, rồi 300 từ cụ thể, rồi trạng thái rỗng và ảnh cũ không rõ nguồn. Từ trừu tượng không cần ảnh.
+- **Cách làm:** dùng công cụ tạo ảnh có sẵn trong session; hết hạn mức thì tự vẽ SVG hoặc dùng ảnh có giấy phép cho dùng lại. Đợt thử 20 ảnh phải được QA duyệt trước khi chạy lô.
+- **Nơi lưu:** trong `frontend/apps/web/public/images/`, tổng tối đa 40 MB, không cần dịch vụ ngoài.
+- **Vì sao:** Pixabay cấm tải hàng loạt, Unsplash bắt buộc dùng URL gốc. Mức 300 từ là lựa chọn của BA để giữ repo nhẹ và đủ sức xem từng ảnh. Quyết định này thay mục tiêu "0 từ thiếu ảnh" trong tài liệu cũ.
+- **Ghi rõ với người dùng:** trang "Nguồn dữ liệu" nêu ảnh do AI tạo.
+- **Đảo lại:** xóa đường dẫn ảnh trong bộ dữ liệu; giao diện tự ẩn phần ảnh. Muốn nhiều ảnh hơn thì chuyển file sang nơi lưu riêng.
 
 ### D-35. API key Pixabay viết cứng xử lý thế nào?
 
@@ -237,9 +240,24 @@ Ba mục ghi "chờ chủ xác nhận" (`D-29`, `D-31`, `D-37`) là mặc địn
 
 ### D-37. Thứ tự nâng giao diện? (chờ chủ xác nhận)
 
-- **Chọn:** sửa tương phản trước, sau đó mới tới bố cục. Màu nút chính (mục 1) và màu trạng thái (mục 3) nằm ở commit riêng, có ảnh trước và sau.
-- **Vì sao:** chữ trắng trên nút chính chỉ đạt 2,38:1, chuẩn cần 4,5:1. Hai mục này đổi diện mạo toàn app nên phải dễ xem lại và hoàn tác.
-- **Đảo lại:** revert đúng commit đó.
+- **Chọn:** theo `ui-direction.md`: tương phản trước, bố cục sau. Tách UI-01 thành a/b và UI-05 thành a/b. Màu nút chính (UI-01a) và màu trạng thái (UI-02) ở commit riêng, có ảnh trước và sau.
+- **Khác với UI đề xuất:** đưa UI-08 lên ngay sau UI-01a.
+- **Giá trị màu:** dùng bảng 3.1 của `ui-direction.md` thay cho màu trong báo cáo Research, vì UI tính lại thấy các màu đó chưa đủ đạt ở mép dưới nút và trên nền nhạt.
+- **Vì sao:** chữ trắng trên nút chính chỉ đạt khoảng 2,4:1, chuẩn cần 4,5:1.
+- **Đảo lại:** revert từ mục sau về trước.
+
+### D-47. Có thêm UI-08 (điện thoại) và UI-09 (focus, ô nhập, chữ mờ) không?
+
+- **Chọn:** có cả hai.
+- **Vì sao:** ở 375 px, sidebar chiếm gần hết màn hình nên app gần như không dùng được trên điện thoại. BA đã đọc code và thấy sidebar không có class ẩn trên màn nhỏ; con số 47 px chưa được đo trên trình duyệt. UI-09 cần để dùng bàn phím và đọc được ô nhập. Đây là sửa khả năng dùng của phần đã có, không phải tính năng mới.
+- **Đảo lại:** revert commit tương ứng.
+
+### D-48. Giữ hay xóa 9 file giao diện không dùng?
+
+- **Chọn:** xóa trong một commit riêng (UI-10), trước khi đổi màu để không tốn công sửa.
+- **File:** `study-page`, `study-session-action-card`, `review-readiness-chart`, `daily-goal-widget`, `study-goal-consistency-chart`, `neon-gradient-card`, `highlighter`, `flashcard-review`, `flashcard-grade-buttons`.
+- **Vì sao:** BA đã tìm toàn bộ `frontend/apps` và `frontend/packages`: 7 file không được import ở đâu. `flashcard-review` chỉ được `study-page` dùng, `flashcard-grade-buttons` chỉ được `flashcard-review` dùng. `locale-display-behavior-refinement.md` có nhắc `flashcard-review.tsx`; BA cập nhật tài liệu đó trong FEAT-10, còn hành vi ẩn nghĩa phụ phải giữ ở flashcard đang dùng (`study-flashcard.tsx`).
+- **Đảo lại:** `git revert` commit xóa.
 
 ## Mặc định kỹ thuật
 

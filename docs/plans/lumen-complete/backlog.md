@@ -13,7 +13,7 @@ Lumen hoàn thành khi tất cả điều dưới đây đúng, đo trên một 
 
 1. Làm theo README từ đầu đến cuối thì cài được, chạy migration, build và mở được cả FE lẫn BE, không cần bước nào ngoài tài liệu.
 2. Lint, format, typecheck và toàn bộ test của FE và BE đạt; không có test bị bỏ qua hoặc nới lỏng. Mốc ban đầu theo hồ sơ dự án: FE 168 test, BE 67 test.
-3. Mọi mục P0 đến P3, trừ `SEED-11`, ở trạng thái `xong` và QA xác nhận từng AC, gồm cả trường hợp lỗi và không có quyền.
+3. Mọi mục P0 đến P3, trừ `SEED-11` và phần ảnh vượt 300 từ của `IMG-03`, ở trạng thái `xong` và QA xác nhận từng AC, gồm cả trường hợp lỗi và không có quyền.
 4. Dữ liệu mẫu đạt mọi AC từ `SEED-03` đến `SEED-08`, và mẫu kiểm ở `SEED-10` có tối đa 3% lỗi; chạy lại seed không tạo bản trùng và không đổi dữ liệu người dùng. `SEED-11` không chặn cổng này.
 5. Các luồng chính chạy trọn trên trình duyệt, không có lỗi mới ở console và server: đăng nhập, chọn ngôn ngữ, xem tổng quan, học từ mới, ôn từ, quản lý thư mục, nghe chép, cài đặt.
 6. Không còn dữ liệu giả, TODO hoặc lỗi chặn mà chưa ghi lại. Mục nào kẹt thì nêu rõ và dự án chưa được báo là hoàn thành.
@@ -263,53 +263,85 @@ BA viết đặc tả và hợp đồng riêng cho FEAT-02 đến FEAT-05 trư�
 **FEAT-10**
 - Khi đọc một tài liệu tính năng, thì trạng thái và ô kiểm khớp với code.
 
+### Ảnh minh họa
+
+Chủ cho phép tự tạo ảnh. Quyết định: `D-34`.
+
+| Mã | Việc | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| IMG-01 | Kiểm kê ảnh cũ, chốt phong cách, đợt thử 20 ảnh | UI | Không | `docs/plans/lumen-complete` | sẵn sàng |
+| IMG-02 | Ảnh chủ đề và ảnh bìa thư mục hệ thống | DATA | IMG-01 được QA duyệt, SEED-03 | `frontend/apps/web/public/images/vocabulary`, `BE/seed/` | chờ |
+| IMG-03 | Ảnh cho 300 từ cụ thể | DATA | IMG-02 | Như trên | chờ |
+| IMG-04 | Trạng thái rỗng và ảnh cũ không rõ nguồn | UI, FE | IMG-01 được QA duyệt | `frontend/apps/web/public/images/common`, `frontend/apps/web/public/images/plants`, nơi dùng ảnh trong `WEB/` | chờ |
+
+**Chung cho mọi ảnh**
+- Khi mở `BE/seed/images/manifest.json`, thì mỗi ảnh mới có: đường dẫn, công cụ, prompt đầy đủ, ngày tạo, SHA-256 và người đã xem. Ảnh lấy từ nguồn mở thì thay prompt bằng địa chỉ gốc, tác giả và giấy phép. Ảnh giao diện do UI, FE làm thì ghi ở `docs/plans/lumen-complete/ui-images.json` với cùng các trường.
+- Khi kiểm file, thì là WebP, đúng kích thước và không vượt dung lượng: từ 512×512, 40 KB; chủ đề 512×512, 60 KB; bìa thư mục 1200×675, 120 KB; trạng thái rỗng cạnh dài tối đa 800 px, 80 KB. Tổng ảnh mới trong repo tối đa 40 MB.
+- Khi ngắt mạng ngoài, thì ảnh vẫn hiện. File nằm trong `frontend/apps/web/public/images/`, DB lưu đường dẫn tương đối như `/images/vocabulary/words/apple.webp`.
+- Khi xem từng ảnh, thì không có chữ, logo thương hiệu, người thật, nội dung bạo lực hay nhạy cảm.
+- Khi thiếu ảnh, thì giao diện không có khung vỡ hay khoảng trống.
+- Khi công cụ tạo ảnh hết hạn mức, thì dừng lô, giữ phần đã xong và chuyển sang SVG tự vẽ hoặc ảnh có giấy phép cho dùng lại. Không tạo tài khoản hay trả tiền.
+
+**IMG-01**
+- Khi đọc bảng kiểm kê, thì mỗi ảnh đang dùng trong app và trong cấu hình seed có nguồn, giấy phép và kết luận giữ hay thay. Không xác định được nguồn thì thay.
+- Khi xem đợt thử, thì có 8 chủ đề, 10 từ cụ thể và 2 trạng thái rỗng, cùng một phong cách, rõ hình ở 64 px và hợp cả nền sáng và tối.
+- Khi QA xem 20 ảnh, thì ít nhất 18 ảnh đạt; từng ảnh lỗi có lý do. Chưa đạt thì chỉnh prompt và làm lại, chưa chạy lô.
+
+**IMG-02**
+- Khi mở lưới chủ đề và lưới thư mục hệ thống, thì mọi ô có ảnh đúng nội dung.
+- Khi tìm trong cấu hình seed, thì không còn URL Unsplash, Pixabay hay Cloudinary.
+
+**IMG-03**
+- Khi chọn từ, thì chỉ lấy từ gọi tên vật, người, nơi chốn hoặc hành động dễ hình dung, ưu tiên A1 và A2. Từ trừu tượng để trống.
+- Khi QA lấy ngẫu nhiên 30 ảnh, thì ít nhất 29 ảnh khớp nghĩa đầu tiên của từ.
+- Khi đủ 300 từ mà còn hạn mức và dung lượng, thì được làm tiếp theo cùng quy tắc. Phần làm thêm không chặn cổng hoàn thành.
+
+**IMG-04**
+- Khi mở danh sách từ cần ôn, thư mục, thông báo và biểu đồ lúc chưa có dữ liệu, thì có ảnh hoặc biểu tượng cùng phong cách và một câu hướng dẫn việc tiếp theo.
+- Khi đối chiếu bảng kiểm kê, thì không còn ảnh nào bị kết luận "thay" mà vẫn được dùng.
+
 ## P3. Nâng giao diện
 
-Nguồn: mục 6 của báo cáo. UI đề xuất cụ thể, FE thi công. Làm UI-01 đến UI-03 sớm được vì không chung file với nhóm sửa lỗi.
+UI đề xuất, FE thi công. **Cách làm, danh sách file và AC chi tiết của từng mục nằm ở mục 4 của `ui-direction.md`.** Quyết định: `D-37`, `D-47`, `D-48`.
 
-| Mã | Việc | Mục báo cáo | Vai | Phụ thuộc | Thư mục đụng tới | Trạng thái |
-| --- | --- | --- | --- | --- | --- | --- |
-| UI-01 | Tương phản nút chính và chữ màu chính | 1, 2 | UI, FE | Không | `frontend/packages/uikit/src/styles/globals.css`, `badge.tsx`, `vocabulary-word-card.tsx` | sẵn sàng |
-| UI-02 | Màu trạng thái dùng token | 3 | UI, FE | UI-01 | `globals.css`, `badge.tsx`, `study-rating-button.tsx` | chờ |
-| UI-03 | Khung phản hồi đúng/sai theo theme | 4 | UI, FE | UI-02 | `study-feedback-drawer.tsx` | chờ |
-| UI-04 | Tổng quan tập trung một việc chính | 5, 6 | UI, FE | UI-02 | `WEB/features/dashboard` | chờ |
-| UI-05 | Thang chữ, `font-heading`, giảm chuyển động | 7, 10 | UI, FE | UI-02 | `frontend/packages/uikit`, `WEB/features/dashboard/components`, `WEB/app/[locale]/layout.tsx` | chờ |
-| UI-06 | Flashcard và lộ trình chủ đề | 8, 9 | UI, FE | UI-02, SEED-05, FIX-FE-02 | `study-flashcard.tsx`, `folder-topic-grid.tsx` | chờ |
-| UI-07 | Thay màu Tailwind thô còn lại bằng token | 6.1 | FE | UI-04, UI-05, UI-06 | `WEB/features`, `WEB/shared` | chờ |
+Bảng xếp theo thứ tự làm. Một FE làm lần lượt, mỗi mục một commit.
+
+| Mã | Việc | Gói | Vai | Phụ thuộc | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| UI-01a | Màu chữ nút chính, commit riêng | 1 | FE | Ảnh trước | sẵn sàng |
+| UI-08 | Dùng được trên điện thoại | 6 | FE | UI-01a (chung `sidebar.tsx`) | chờ |
+| UI-10 | Xóa 9 file giao diện không dùng | 11 | FE | Không | sẵn sàng |
+| UI-01b | Chữ màu chính trên nền sáng | 2 | FE | UI-01a, UI-10, FIX-FE-02 (chung `word-detail-sheet.tsx`) | chờ |
+| UI-02 | Token trạng thái, commit riêng | 3 | FE | UI-01b, ảnh trước | chờ |
+| UI-03 | Khung phản hồi đúng/sai | 4 | FE | UI-02 | chờ |
+| UI-09 | Focus, ô nhập và chữ mờ | 5 | FE | UI-02, UI-08 | chờ |
+| UI-04 | Tổng quan một việc chính | 7 | FE | UI-08, UI-09 | chờ |
+| UI-05a | Giảm chuyển động | 8 | FE | UI-02 | chờ |
+| UI-05b | Thang chữ | 9 | FE | UI-04 | chờ |
+| UI-06 | Flashcard và lộ trình chủ đề | 10 | FE | UI-05b, SEED-05, FIX-FE-02 | chờ |
+| UI-07 | Màu thô còn lại | 11 | FE | UI-06 | chờ |
 
 **Chung cho mọi mục**
-- Khi đo ở chế độ sáng và tối, thì chữ thường đạt ít nhất 4,5:1, chữ lớn và biểu tượng có nghĩa đạt 3:1.
-- Khi xem ở 375 px và 1440 px, tiếng Anh và tiếng Việt, thì không tràn hay cắt chữ.
+- Khi đo ở chế độ sáng và tối, thì chữ thường đạt ít nhất 4,5:1; chữ lớn, viền điều khiển và biểu tượng có nghĩa đạt 3:1.
+- Khi xem ở 375 px và 1440 px, tiếng Anh và tiếng Việt, thì không tràn hay cắt chữ. Trước khi UI-08 xong, chỉ kiểm ở 1440 px.
 - Khi đọc code, thì không có thẻ lồng thẻ, viền thừa hay lớp CSS ghi đè nút.
+- Khi giao UI-01a và UI-02, thì có ảnh trước và sau theo mục 7 của `ui-direction.md`; revert commit đó thì giao diện trở lại như cũ.
 
-**UI-01**
-- Khi đo chữ trên nút chính ở chế độ sáng, thì đạt ít nhất 4,5:1 và màu nền `--primary` không đổi.
-- Khi xem tên từ trong lưới và Badge mặc định ở chế độ sáng, thì chữ đạt ít nhất 4,5:1.
-- Khi giao, thì thay đổi màu nút nằm trong commit riêng, có ảnh trước và sau của trang tổng quan, danh sách từ và phiên học ở hai chế độ.
+**UI-08**
+- Khi mở mọi trang chính ở 375 px, tiếng Anh và tiếng Việt, thì trang không cuộn ngang và nội dung rộng ít nhất 340 px.
+- Khi mở menu, thì thấy đủ mục như sidebar và mục đang ở được đánh dấu; chọn mục, bấm ra ngoài hoặc nhấn Escape thì menu đóng và focus về nút mở.
+- Khi vào phiên học ở 375 px, thì làm trọn được một phiên; nút trả lời không bị che.
+- Khi xem ở 768 px trở lên, thì sidebar như trước, gồm cả trạng thái thu gọn đã lưu.
+- Trước khi sửa, QA chụp trang tổng quan ở 375 px để xác nhận lỗi, vì con số 47 px được tính từ code.
 
-**UI-02**
-- Khi đo chữ trắng trên `--success`, `--warning`, `--destructive` ở chế độ sáng, thì đạt ít nhất 4,5:1.
-- Khi xem nút đánh giá, thì không có viền và không dùng màu ngoài token.
-- Khi giao, thì nằm trong commit riêng, có ảnh trước và sau như UI-01.
+**UI-09**
+- Khi đi bằng Tab qua đăng nhập, sidebar, tổng quan, thư mục và phiên học, thì mọi điểm dừng có viền focus nhìn thấy ở hai chế độ, đạt ít nhất 3:1.
+- Khi xem ô nhập, checkbox và công tắc đang tắt, thì viền hoặc nền đạt ít nhất 3:1; chữ gợi ý trong ô nhập đạt 4,5:1.
+- Khi ô nhập có lỗi, bị khóa hoặc đang focus, thì ba trạng thái phân biệt được ở hai chế độ.
 
-**UI-03**
-- Khi trả lời đúng hoặc sai, thì khung phản hồi theo chế độ sáng hoặc tối, không còn mã màu cứng, và đúng/sai phân biệt được cả khi không nhìn màu.
-- Khi nhìn khung, thì không còn biểu tượng cờ vì không có hành động nào gắn với nó.
-
-**UI-04**
-- Khi mở tổng quan, thì việc ôn hôm nay đứng đầu; số từ đến hạn và tổng số từ mỗi số chỉ hiện một lần.
-- Khi không có từ đến hạn, thì thẻ chính dẫn sang học từ mới.
-
-**UI-05**
-- Khi tìm trong code, thì không còn chữ dưới 12 px và `font-heading` hoặc có token hoặc không còn dùng.
-- Khi hệ điều hành bật giảm chuyển động, thì hiệu ứng trang trí dừng và mọi thao tác vẫn dùng được.
-
-**UI-06**
-- Khi lật thẻ, thì mặt sau có tối đa một câu ví dụ, là ví dụ đầu tiên của nghĩa đầu tiên trong dữ liệu `/due`; từ không có ví dụ thì không để khoảng trống.
-- Khi dùng bàn phím, thì chọn được chủ đề và thấy rõ focus; chủ đề nên học tiếp có nhãn.
-
-**UI-07**
-- Khi tìm màu Tailwind thô trong `WEB/`, thì không còn kết quả, trừ màu thương hiệu của bên thứ ba.
+**UI-10**
+- Khi xóa, thì commit chỉ gồm 9 file nêu ở `D-48` và các khóa dịch mà chỉ những file đó dùng.
+- Khi chạy lint, typecheck, test và build, thì đều đạt.
 
 ## P4. Cổng hoàn thành
 
@@ -329,9 +361,9 @@ Nguồn: mục 6 của báo cáo. UI đề xuất cụ thể, FE thi công. Làm
 | --- | --- | --- |
 | QA | BASE-01, viết kế hoạch kiểm thử từ `spec.md` | Không sửa code |
 | BE | FIX-BE-01 → FIX-BE-02 → FIX-BE-03 → FIX-BE-04 | `CTX/iam`, `CTX/vocabulary`, `BE/shared` |
-| FE | FIX-FE-04 → FIX-FE-01 → FIX-FE-02 → FIX-FE-03 | `frontend/` |
+| FE | FIX-FE-04 → FIX-FE-01 → FIX-FE-02 → FIX-FE-03 → UI-01a → UI-08 | `frontend/` |
 | DATA | SEED-01 → SEED-03 → SEED-04 | `BE/seed.ts`, `BE/seed/`, `BE/scripts/`, `BE/shared/infrastructure/enrichment`, seeder NGSL |
-| UI | UI-01 → UI-02 → UI-03: đề xuất, ảnh trước/sau | Tài liệu; code giao diện do FE sửa |
+| UI | IMG-01, chụp ảnh trước cho UI-01a và UI-02 | Tài liệu; code giao diện do FE sửa |
 
 Nếu chỉ có một BE, chen BASE-02 lên trước FIX-BE-03, rồi SEED-02 ngay sau FIX-BE-03. SEED-03 và SEED-04 dựng file, không cần DB, nên DATA không phải chờ.
 
@@ -340,8 +372,10 @@ Lưu ý khi chia việc:
 - Sau BASE-02, QA và DATA chạy `pnpm db:migrate` mỗi khi có migration mới. DB local dựng bằng cách cũ phải dựng lại.
 - Chỉ BE tạo file trong `backend/migrations`. DATA cần đổi bảng thì gửi yêu cầu cho BE.
 - `CTX/vocabulary` chỉ BE sửa, trừ `infrastructure/seed` thuộc DATA.
-- `en.json` và `vi.json` chỉ FE sửa.
+- `en.json` và `vi.json` chỉ FE sửa; mỗi lúc một người.
+- Nếu có FE thứ hai, người đó làm UI-01a → UI-08 → UI-10 ngay; ba mục này không chung file với nhóm sửa lỗi, trừ `en.json` và `vi.json`.
 - `globals.css` và `badge.tsx` của uikit chỉ một người sửa tại một thời điểm.
+- DATA chỉ thêm file vào `frontend/apps/web/public/images/vocabulary`, không sửa phần khác của `frontend/`.
 - `backend/package.json` có cả BE (BASE-02) và DATA (SEED-01) sửa: commit riêng từng thay đổi nhỏ.
 
 ## Để lại sau
