@@ -1,92 +1,92 @@
-# Hợp đồng API: nhóm sửa lệch FE/BE
+# API contract
 
-Đi kèm `spec.md`. Tiền tố chung: `/api`.
+Goes with `spec.md` and the other `spec-*.md` files. Common prefix: `/api`.
 
-## Quy ước chung
+## Common conventions
 
-- Phản hồi: `{ code, message, data, errors? }`. `errors` là danh sách lỗi theo ô nhập.
-- Xác thực: `Authorization: Bearer <accessToken>`. Giữ cách trả token trong body như hiện nay.
-- Chữ song ngữ (`I18nString`): `{ en: string, vi?: string }`.
-- Thời gian: ISO 8601, UTC.
-- Phân trang: `page` từ 1, mặc định 1; `limit` mặc định 20, **tối đa 500**. Vượt quá trả 400 `VALIDATION_ERROR`. FE hiện gọi cao nhất là 500.
-- Mọi mã nhận qua đường dẫn, query hoặc body của API vocabulary (`:id`, `folderId`, `flashcardId`, `wordId`) phải là uuid. Sai dạng trả 400 `VALIDATION_ERROR`, không trả 500. `topic` nhận cả mã lẫn tên nên không áp dụng.
-- Khi mở trang có mã sai dạng, FE hiện trang không tìm thấy, giống 404.
-- FE không tự báo lỗi trong feature; `CoreService` hiện thông báo một lần.
+- Response: `{ code, message, data, errors? }`. `errors` lists errors by input field.
+- Authentication: `Authorization: Bearer <accessToken>`. Tokens are still returned in the body.
+- Bilingual text (`I18nString`): `{ en: string, vi?: string }`.
+- Time: ISO 8601, UTC.
+- Pagination: `page` starts at 1, default 1; `limit` defaults to 20, **at most 500**. Above that: 400 `VALIDATION_ERROR`. The highest value FE uses today is 500.
+- Every id sent in the path, query or body of the vocabulary API (`:id`, `folderId`, `flashcardId`, `wordId`) must be a uuid. A malformed id answers 400 `VALIDATION_ERROR`, not 500. `topic` accepts an id or a name, so this does not apply to it.
+- When a page is opened with a malformed id, FE shows the not-found page, as for 404.
+- FE features do not show errors themselves; `CoreService` shows one message.
 
-Lỗi dùng chung cho mọi API cần đăng nhập:
+Common errors for every API that needs sign-in:
 
-| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
-| 400 | `VALIDATION_ERROR` | Body hoặc query sai | Lỗi dưới ô nhập nếu là form; nếu không thì thông báo |
-| 401 | `UNAUTHORIZED` hoặc `HTTP_ERROR_401` | Thiếu token hoặc hết hạn | Làm mới phiên một lần; không được thì về đăng nhập |
-| 500 | `INTERNAL_ERROR` | Lỗi ngoài dự kiến | Thông báo lỗi chung |
+| 400 | `VALIDATION_ERROR` | Bad body or query | Error under the field in a form; otherwise a message |
+| 401 | `UNAUTHORIZED` or `HTTP_ERROR_401` | Token missing or expired | Refresh the session once; if that fails, go to sign-in |
+| 500 | `INTERNAL_ERROR` | Unexpected error | General error message |
 
 ---
 
 ## GET /api/iam/me
 
-**Quyền:** đã đăng nhập.
+**Access:** signed in.
 
-**Request:** không có tham số.
+**Request:** no parameters.
 
-**Response 200**, `data` là `User`:
+**Response 200**, `data` is `User`:
 
-| Trường | Kiểu | Ghi chú |
+| Field | Type | Notes |
 | --- | --- | --- |
 | `id` | uuid | |
 | `email` | string | |
-| `role` | `ADMIN` hoặc `USER` | |
-| `fullName` | string hoặc null | |
-| `avatarUrl` | string hoặc null | |
-| `phone` | string hoặc null | **Mới** |
+| `role` | `ADMIN` or `USER` | |
+| `fullName` | string or null | |
+| `avatarUrl` | string or null | |
+| `phone` | string or null | **New** |
 | `createdAt` | datetime | |
 
-Đối tượng `user` trong phản hồi đăng nhập có cùng các trường này.
+The `user` object in sign-in responses has the same fields.
 
-**Lỗi:** lỗi dùng chung.
+**Errors:** common errors.
 
 ## PUT /api/iam/profile
 
-**Quyền:** đã đăng nhập, chỉ sửa hồ sơ của mình.
+**Access:** signed in, own profile only.
 
 **Request**
 
-| Trường | Kiểu | Bắt buộc | Giới hạn |
+| Field | Type | Required | Limits |
 | --- | --- | --- | --- |
-| `fullName` | string | Không | Cắt khoảng trắng hai đầu, 1–100 ký tự; không nhận `null` |
-| `avatarUrl` | string hoặc null | Không | URL `http`/`https`, tối đa 2048 ký tự |
-| `phone` | string hoặc null | Không | Cắt khoảng trắng; chỉ gồm chữ số, có thể có `+` ở đầu; 8–15 chữ số |
+| `fullName` | string | No | Trimmed, 1–100 characters; `null` is not accepted |
+| `avatarUrl` | string or null | No | `http`/`https` URL, at most 2048 characters |
+| `phone` | string or null | No | Trimmed; digits only, with an optional leading `+`; 8–15 digits |
 
-- Không gửi trường: giữ nguyên.
-- Gửi `null` cho `avatarUrl` hoặc `phone`: gỡ giá trị.
-- FE đổi ô trống thành `null` trước khi gửi. Chuỗi rỗng trả 400.
+- Field not sent: unchanged.
+- `null` for `avatarUrl` or `phone`: removes the value.
+- FE turns an empty field into `null` before sending. An empty string answers 400.
 
-**Response 200:** `data` là `User` đầy đủ sau khi lưu. FE phải khai mapper cho API này.
+**Response 200:** `data` is the full `User` after saving. FE must declare a mapper for this API.
 
-**Lỗi**
+**Errors**
 
-| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
-| 400 | `VALIDATION_ERROR` | Trường sai giới hạn | Lỗi dưới ô tương ứng, form vẫn mở |
-| 404 | `AUTH_USER_NOT_FOUND` | Tài khoản không còn | Thông báo lỗi |
+| 400 | `VALIDATION_ERROR` | A field breaks its limits | Error under that field, the form stays open |
+| 404 | `AUTH_USER_NOT_FOUND` | The account no longer exists | Error message |
 
 ---
 
 ## POST /api/iam/email-otp/send
 
-**Quyền:** công khai.
+**Access:** public.
 
-**Request:** `{ email }`, giữ như hiện tại.
+**Request:** `{ email }`, unchanged.
 
-**Response 201:** không có dữ liệu. Chỉ trả khi dịch vụ email đã nhận thư (BUG-06).
+**Response 201:** no data. Returned only after the email service has accepted the message (BUG-06).
 
-**Lỗi**
+**Errors**
 
-| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
-| 400 | `VALIDATION_ERROR` | Email sai dạng | Lỗi dưới ô |
-| 429 | Giữ như hiện tại | Gửi quá nhiều lần | Thông báo |
-| 503 | `AUTH_EMAIL_SEND_FAILED` | Dịch vụ email lỗi hoặc quá 10 giây | Thông báo, ở nguyên bước nhập email |
+| 400 | `VALIDATION_ERROR` | Malformed email | Error under the field |
+| 429 | Unchanged | Sent too many times | Message |
+| 503 | `AUTH_EMAIL_SEND_FAILED` | The email service fails or takes over 10 seconds | Message, stay on the email step |
 
 ---
 
@@ -94,440 +94,440 @@ Lỗi dùng chung cho mọi API cần đăng nhập:
 
 ## POST /api/vocabulary/words/flashcards/review
 
-**Quyền:** đã đăng nhập; thẻ thuộc thư mục hệ thống hoặc thư mục của mình.
+**Access:** signed in; the card is in a system folder or the caller's own folder.
 
 **Request**
 
-| Trường | Kiểu | Bắt buộc | Ghi chú |
+| Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `flashcardId` | uuid | Có | Mã thẻ, không phải mã từ |
-| `isCorrect` | boolean | Có | Bắt buộc cả khi gửi theo lô; thiếu thì 400 |
-| `isFastTrackKnown` | boolean | Không | Lên cấp 5 |
-| `isFastTrackTempMemory` | boolean | Không | Lên cấp 2 |
-| `isResetToUnlearned` | boolean | Không | Về cấp 0 |
+| `flashcardId` | uuid | Yes | The card id, not the word id |
+| `isCorrect` | boolean | Yes | Also required in a batch; missing answers 400 |
+| `isFastTrackKnown` | boolean | No | Go to level 5 |
+| `isFastTrackTempMemory` | boolean | No | Go to level 2 |
+| `isResetToUnlearned` | boolean | No | Go to level 0 |
 
-Thứ tự ưu tiên khi có nhiều cờ: đặt lại, đã biết, nhớ tạm, rồi `isCorrect`. Khi đặt lại, FE gửi `isCorrect: false` và `isResetToUnlearned: true`.
+Priority when several flags are set: reset, known, temporary memory, then `isCorrect`. To reset, FE sends `isCorrect: false` and `isResetToUnlearned: true`.
 
-**Response 201:** không có dữ liệu. FE tải lại danh sách từ, thư mục, từ cần ôn, tổng quan và tiến độ.
+**Response 201:** no data. FE reloads the word list, folders, due words, overview and progress.
 
-**Lỗi**
+**Errors**
 
-| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
-| 404 | `VOCAB_FLASHCARD_NOT_FOUND` | Thẻ không có hoặc thuộc thư mục riêng của người khác | Thông báo, trả lại cấp độ cũ |
+| 404 | `VOCAB_FLASHCARD_NOT_FOUND` | The card does not exist or is in someone else's private folder | Message, restore the old level |
 
 ## POST /api/vocabulary/words/flashcards/review-batch
 
-**Quyền:** như trên, áp dụng cho từng thẻ.
+**Access:** as above, applied to each card.
 
-**Request:** `{ reviews: ReviewItem[] }`, từ 1 đến 500 phần tử. `ReviewItem` có các trường như API ôn một thẻ. Mỗi `flashcardId` chỉ xuất hiện một lần; trùng thì trả 400.
+**Request:** `{ reviews: ReviewItem[] }`, 1 to 500 items. `ReviewItem` has the fields of the single review API. Each `flashcardId` appears once; duplicates answer 400.
 
-**Response 201:** không có dữ liệu. Ghi hết hoặc không ghi gì.
+**Response 201:** no data. Everything is saved or nothing is.
 
-**Lỗi**
+**Errors**
 
-| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
-| 400 | `VALIDATION_ERROR` | Danh sách trống, quá 500, trùng thẻ hoặc thiếu `isCorrect` | Thông báo, giữ kết quả chưa gửi |
-| 404 | `VOCAB_FLASHCARD_NOT_FOUND` | Có thẻ không tồn tại hoặc không được phép | Thông báo, giữ kết quả chưa gửi |
+| 400 | `VALIDATION_ERROR` | Empty list, over 500, duplicate card or missing `isCorrect` | Message, keep unsent results |
+| 404 | `VOCAB_FLASHCARD_NOT_FOUND` | A card does not exist or is not allowed | Message, keep unsent results |
 
 ---
 
 ## GET /api/vocabulary/words/due
 
-**Quyền:** đã đăng nhập. Chỉ trả thẻ thuộc thư mục hệ thống hoặc thư mục của mình.
+**Access:** signed in. Returns only cards in system folders or the caller's own folders.
 
 **Request (query)**
 
-| Trường | Kiểu | Bắt buộc | Giới hạn |
+| Field | Type | Required | Limits |
 | --- | --- | --- | --- |
-| `folderId` | uuid | Không | Thư mục hệ thống hoặc của mình |
-| `topic` | string | Không | Mã hoặc tên chủ đề (tiếng Anh hoặc tiếng Việt), như API từ trong thư mục. Phải đi cùng `folderId` |
-| `includeNew` | boolean | Không | Mặc định `false` |
-| `page`, `limit` | integer | Không | Theo quy ước chung |
+| `folderId` | uuid | No | A system folder or the caller's own |
+| `topic` | string | No | Topic id or name (English or Vietnamese), as in the folder word list. Needs `folderId` |
+| `includeNew` | boolean | No | Default `false` |
+| `page`, `limit` | integer | No | Common conventions |
 
-**Response 200:** `data` là mảng `DueWord`, giữ nguyên các trường hiện có: `flashcardId`, `wordId`, `term`, `folderId`, `folderName`, `masteryScore`, `level`, `isWilted`, `learningStep`, `reviewCountAtCurrentLevel`, `intervalDays`, `nextReviewAt`, các trường phiên âm và âm thanh, `imageUrl`, `definitions`. Từ SEED-02 có thêm `cefrLevel` (string hoặc null) và `cefrLevelEstimated` (boolean). API này trả mảng, không trả tổng số. Từ SEED-02, `definitions[]` có cả `examples[]`, cùng cấu trúc với API từ trong thư mục.
+**Response 200:** `data` is an array of `DueWord` and keeps the existing fields: `flashcardId`, `wordId`, `term`, `folderId`, `folderName`, `masteryScore`, `level`, `isWilted`, `learningStep`, `reviewCountAtCurrentLevel`, `intervalDays`, `nextReviewAt`, the phonetic and audio fields, `imageUrl`, `definitions`. SEED-02 adds `cefrLevel` (string or null) and `cefrLevelEstimated` (boolean). This API returns an array without a total. From SEED-02, `definitions[]` includes `examples[]`, in the same shape as the folder word list.
 
-**Lỗi**
+**Errors**
 
-| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
-| 404 | `VOCAB_FOLDER_NOT_FOUND` | `folderId` không có hoặc là thư mục riêng của người khác | Trang không tìm thấy |
-| 400 | `VALIDATION_ERROR` | Có `topic` mà không có `folderId` | Thông báo |
+| 404 | `VOCAB_FOLDER_NOT_FOUND` | `folderId` does not exist or is someone else's private folder | Not-found page |
+| 400 | `VALIDATION_ERROR` | `topic` without `folderId` | Message |
 
-Chủ đề không có trong thư mục thì trả mảng rỗng.
+A topic that is not in the folder returns an empty array.
 
-`GET /api/vocabulary/words/flashcards/due` bị bỏ khỏi code; đường dẫn này chưa từng hoạt động.
+`GET /api/vocabulary/words/flashcards/due` is removed from the code; that path never worked.
 
 ## GET /api/vocabulary/words/overview
 
-**Quyền:** đã đăng nhập.
+**Access:** signed in.
 
-**Request:** không có tham số.
+**Request:** no parameters.
 
-**Response 200:** giữ nguyên cấu trúc. Mọi con số và danh sách từ hay sai chỉ tính thẻ thuộc thư mục hệ thống hoặc thư mục của mình, cùng điều kiện với `/due`. Tiến độ cũ ở thẻ không còn quyền xem được giữ trong DB nhưng không được đếm.
+**Response 200:** same shape. Every number and the often-missed list count only cards in system folders or the caller's own folders, under the same condition as `/due`. Old progress on cards the caller can no longer see stays in the database but is not counted.
 
-Từ BUG-05, `frequentlyMissedWords` chỉ có từ đã sai ít nhất một lần. `errorRate` là số nguyên từ 1 đến 100: số lần sai chia số lần trả lời. Không có từ nào thì trả `[]`.
+From BUG-05, `frequentlyMissedWords` contains only words answered wrong at least once. `errorRate` is an integer from 1 to 100: wrong answers divided by answers. With no such word it returns `[]`.
 
-**Lỗi:** lỗi dùng chung.
+**Errors:** common errors.
 
 ## GET /api/vocabulary/words/folders/:id
 
-**Quyền:** đã đăng nhập; thư mục hệ thống hoặc của mình.
+**Access:** signed in; a system folder or the caller's own.
 
-**Request:** `id` là uuid trên đường dẫn.
+**Request:** `id` is a uuid in the path.
 
-**Response 200:** `data` là chi tiết thư mục, giữ nguyên cấu trúc. `isSystem` là `true` với mọi người, kể cả người tạo, khi thư mục có `isSystem` hoặc có `category`. Danh sách thư mục dùng cùng quy tắc.
+**Response 200:** `data` is the folder detail, same shape. `isSystem` is `true` for everyone, including the creator, when the folder has `isSystem` or a `category`. The folder list uses the same rule.
 
-**Lỗi:** 404 `VOCAB_FOLDER_NOT_FOUND` khi không có hoặc là thư mục riêng của người khác. FE hiện trang không tìm thấy.
+**Errors:** 404 `VOCAB_FOLDER_NOT_FOUND` when it does not exist or is someone else's private folder. FE shows the not-found page.
 
 ## GET /api/vocabulary/words/folders/:id/topics
 
-**Quyền:** đã đăng nhập; thư mục hệ thống hoặc của mình.
+**Access:** signed in; a system folder or the caller's own.
 
-**Request:** `id` là uuid trên đường dẫn.
+**Request:** `id` is a uuid in the path.
 
-**Response 200:** `data` là mảng chủ đề, giữ nguyên cấu trúc.
+**Response 200:** `data` is an array of topics, same shape.
 
-**Lỗi:** 404 `VOCAB_FOLDER_NOT_FOUND`, như API chi tiết thư mục.
+**Errors:** 404 `VOCAB_FOLDER_NOT_FOUND`, as for folder detail.
 
 ## GET /api/vocabulary/words/folders/:id/words
 
-**Quyền:** đã đăng nhập; thư mục hệ thống hoặc của mình.
+**Access:** signed in; a system folder or the caller's own.
 
-**Request (query):** `topic` (string, không bắt buộc, mã hoặc tên chủ đề), `page`, `limit`.
+**Request (query):** `topic` (string, optional, topic id or name), `page`, `limit`.
 
-**Response 200:** `data` là trang dữ liệu có cấu trúc phân trang hiện có. Mỗi phần tử có `id` là **mã thẻ** và `wordId` là mã từ.
+**Response 200:** `data` is a page in the existing pagination shape. In each item, `id` is the **card id** and `wordId` is the word id.
 
-**Lỗi:** 404 `VOCAB_FOLDER_NOT_FOUND`, như trên.
+**Errors:** 404 `VOCAB_FOLDER_NOT_FOUND`, as above.
 
-`GET .../folders/:id/flashcards` bị bỏ khỏi code; đường dẫn này chưa từng hoạt động.
+`GET .../folders/:id/flashcards` is removed from the code; that path never worked.
 
 ## GET /api/vocabulary/words/topics
 
-**Quyền:** đã đăng nhập. Chỉ trả chủ đề thuộc thư mục hệ thống hoặc thư mục của mình.
+**Access:** signed in. Returns only topics in system folders or the caller's own folders.
 
-**Request (query):** `search` (string, không bắt buộc), `page`, `limit`.
+**Request (query):** `search` (string, optional), `page`, `limit`.
 
-**Response 200:** `data` là mảng chủ đề, giữ nguyên cấu trúc.
+**Response 200:** `data` is an array of topics, same shape.
 
-**Lỗi:** lỗi dùng chung.
+**Errors:** common errors.
 
 ---
 
 ## DELETE /api/vocabulary/words/folders/:id
 
-**Quyền:** người tạo thư mục.
+**Access:** the folder's creator.
 
-**Request:** `id` là uuid trên đường dẫn.
+**Request:** `id` is a uuid in the path.
 
-**Response 200:** không có dữ liệu. FE tải lại thư mục, tổng quan và từ cần ôn.
+**Response 200:** no data. FE reloads folders, overview and due words.
 
-**Lỗi**
+**Errors**
 
-| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
-| 403 | `VOCAB_NOT_FOLDER_OWNER` | Thư mục hệ thống | Thông báo, thư mục hiện lại |
-| 404 | `VOCAB_FOLDER_NOT_FOUND` | Không có, hoặc của người khác | Thông báo, tải lại danh sách |
+| 403 | `VOCAB_NOT_FOLDER_OWNER` | System folder | Message, the folder reappears |
+| 404 | `VOCAB_FOLDER_NOT_FOUND` | Does not exist, or belongs to someone else | Message, reload the list |
 
-403 áp dụng cho cả tài khoản đã tạo thư mục hệ thống đó.
+The 403 also applies to the account that created that system folder.
 
-`DELETE /api/vocabulary/words/flashcards/:id` dùng cùng quy tắc 403 và 404. Với thẻ thuộc thư mục riêng của người khác, mã là `VOCAB_FLASHCARD_NOT_FOUND`.
+`DELETE /api/vocabulary/words/flashcards/:id` uses the same 403 and 404 rules. For a card in someone else's private folder the code is `VOCAB_FLASHCARD_NOT_FOUND`.
 
 ## PUT /api/vocabulary/words/folders/:id
 
-Quyền làm trong FIX-BE-02; phần request làm trong FEAT-01.
+Access is done in FIX-BE-02; the request part in FEAT-01.
 
-**Quyền:** người tạo thư mục; thư mục hệ thống không ai sửa được qua API.
+**Access:** the folder's creator; nobody can edit a system folder through this API.
 
 **Request**
 
-| Trường | Kiểu | Bắt buộc | Giới hạn |
+| Field | Type | Required | Limits |
 | --- | --- | --- | --- |
-| `name` | string | Không | Cắt khoảng trắng hai đầu, 1–100 ký tự; không nhận `null` |
-| `description` | string hoặc null | Không | Cắt khoảng trắng hai đầu, 1–500 ký tự; `null` để xóa mô tả |
+| `name` | string | No | Trimmed, 1–100 characters; `null` is not accepted |
+| `description` | string or null | No | Trimmed, 1–500 characters; `null` removes the description |
 
-- Không gửi trường: giữ nguyên. Body rỗng: 200, không đổi gì.
-- FE đổi ô mô tả trống thành `null`. Chuỗi rỗng trả 400.
-- Gửi chữ thường như khi tạo thư mục, không gửi `I18nString`. Tên thư mục được phép trùng.
-- Giới hạn này áp dụng cho cả `POST /api/vocabulary/words/folders`; ở đó `name` là bắt buộc.
+- Field not sent: unchanged. Empty body: 200, nothing changes.
+- FE turns an empty description into `null`. An empty string answers 400.
+- Send plain text as when creating a folder, not `I18nString`. Folder names may repeat.
+- These limits also apply to `POST /api/vocabulary/words/folders`, where `name` is required.
 
-**Response 200:** không có dữ liệu. FE tải lại danh sách và chi tiết thư mục.
+**Response 200:** no data. FE reloads the folder list and detail.
 
-**Lỗi**
+**Errors**
 
-| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
-| 400 | `VALIDATION_ERROR` | Trường sai giới hạn | Lỗi dưới ô, form vẫn mở |
-| 403 | `VOCAB_NOT_FOLDER_OWNER` | Thư mục hệ thống | Thông báo |
-| 404 | `VOCAB_FOLDER_NOT_FOUND` | Không có, hoặc của người khác | Thông báo, tải lại danh sách |
+| 400 | `VALIDATION_ERROR` | A field breaks its limits | Error under the field, the form stays open |
+| 403 | `VOCAB_NOT_FOLDER_OWNER` | System folder | Message |
+| 404 | `VOCAB_FOLDER_NOT_FOUND` | Does not exist, or belongs to someone else | Message, reload the list |
 
 ## POST /api/vocabulary/words/flashcards
 
-**Quyền:** người tạo thư mục.
+**Access:** the folder's creator.
 
 **Request**
 
-| Trường | Kiểu | Bắt buộc |
+| Field | Type | Required |
 | --- | --- | --- |
-| `folderId` | uuid | Có |
-| `wordId` | uuid | Có |
+| `folderId` | uuid | Yes |
+| `wordId` | uuid | Yes |
 
-**Response 201:** `data: { id }`, `id` là mã thẻ mới.
+**Response 201:** `data: { id }`, where `id` is the new card id.
 
-**Lỗi**
+**Errors**
 
-| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
-| 400 | `VOCAB_FLASHCARD_ALREADY_EXISTS` | Từ đã có trong thư mục, kể cả khi hai yêu cầu đến cùng lúc | Thông báo |
-| 403 | `VOCAB_NOT_FOLDER_OWNER` | Thư mục hệ thống | Thông báo |
-| 404 | `VOCAB_FOLDER_NOT_FOUND` | Thư mục không có hoặc của người khác | Thông báo, tải lại danh sách thư mục |
-| 404 | `VOCAB_WORD_NOT_FOUND` | Từ không có | Thông báo |
+| 400 | `VOCAB_FLASHCARD_ALREADY_EXISTS` | The word is already in the folder, including when two requests arrive together | Message |
+| 403 | `VOCAB_NOT_FOLDER_OWNER` | System folder | Message |
+| 404 | `VOCAB_FOLDER_NOT_FOUND` | The folder does not exist or belongs to someone else | Message, reload the folder list |
+| 404 | `VOCAB_WORD_NOT_FOUND` | The word does not exist | Message |
 
 ## POST /api/vocabulary/words
 
-**Quyền:** `ADMIN`.
+**Access:** `ADMIN`.
 
-**Request:** giữ `CreateVocabularyWordDto` hiện có. Controller phải chuyển đủ `phoneticUs`, `phoneticUk`, `audioUsUrl`, `audioUkUrl`; hiện đang bỏ rơi bốn trường này. API không gọi mạng để tự điền: trường nào thiếu thì lưu `null`.
+**Request:** keep the existing `CreateVocabularyWordDto`. The controller must pass on `phoneticUs`, `phoneticUk`, `audioUsUrl` and `audioUkUrl`; today it drops all four. The API does not call the network to fill gaps: a missing field is saved as `null`.
 
 **Response 201:** `data: { id }`.
 
-**Lỗi:** 403 `FORBIDDEN` khi không phải `ADMIN`; 400 `VOCAB_WORD_ALREADY_EXISTS` khi trùng từ. FE chưa có màn hình dùng API này.
+**Errors:** 403 `FORBIDDEN` when not `ADMIN`; 400 `VOCAB_WORD_ALREADY_EXISTS` for a duplicate word. No FE screen uses this API yet.
 
 ## PUT /api/vocabulary/words/:id
 
-**Quyền:** `ADMIN`.
+**Access:** `ADMIN`.
 
-**Request:** giữ `UpdateVocabularyWordDto` hiện có. Controller chuyển đủ `phoneticUs`, `phoneticUk`, `audioUsUrl`, `audioUkUrl`. Không gửi trường thì giữ nguyên; gửi `null` cho phiên âm, âm thanh hoặc `cefrLevel` thì xóa giá trị.
+**Request:** keep the existing `UpdateVocabularyWordDto`. The controller passes on `phoneticUs`, `phoneticUk`, `audioUsUrl` and `audioUkUrl`. A field not sent is unchanged; `null` for phonetics, audio or `cefrLevel` removes the value.
 
-- Đổi `cefrLevel`, `phoneticUs`, `phoneticUk`, `audioUsUrl` hoặc `audioUkUrl` sang giá trị khác thì khóa tương ứng trong `sources` bị bỏ; cấp mới có `cefrLevelEstimated: false`. Gửi lại đúng giá trị cũ thì không đổi gì (`D-59`).
-- Gửi `definitions` thì toàn bộ nghĩa và ví dụ cũ được thay; nghĩa mới có nguồn và `translationStatus` là `null`. Không gửi thì giữ nguyên.
+- Changing `cefrLevel`, `phoneticUs`, `phoneticUk`, `audioUsUrl` or `audioUkUrl` to a different value drops the matching key in `sources`; the new level has `cefrLevelEstimated: false`. Sending the old value again changes nothing (`D-59`).
+- Sending `definitions` replaces all old definitions and examples; the new ones have `null` source and `translationStatus`. Not sending it leaves them unchanged.
 
-**Response 200:** giữ như hiện tại.
+**Response 200:** unchanged.
 
-**Lỗi:** 403 `FORBIDDEN`; 404 `VOCAB_WORD_NOT_FOUND`. FE chưa có màn hình dùng API này.
+**Errors:** 403 `FORBIDDEN`; 404 `VOCAB_WORD_NOT_FOUND`. No FE screen uses this API yet.
 
 ## DELETE /api/vocabulary/words/:id
 
-**Quyền:** `ADMIN`.
+**Access:** `ADMIN`.
 
-**Request:** `id` là uuid trên đường dẫn.
+**Request:** `id` is a uuid in the path.
 
-**Response 200:** giữ như hiện tại.
+**Response 200:** unchanged.
 
-**Lỗi:** 403 `FORBIDDEN`; 404 `VOCAB_WORD_NOT_FOUND`. FE chưa có màn hình dùng API này.
+**Errors:** 403 `FORBIDDEN`; 404 `VOCAB_WORD_NOT_FOUND`. No FE screen uses this API yet.
 
 ---
 
-## Trường mới trong dữ liệu từ (SEED-02)
+## New fields in word data (SEED-02)
 
-Áp dụng cho `GET /api/vocabulary/words`, `GET /api/vocabulary/words/:id`, `GET /api/vocabulary/words/folders/:id/words` và `GET /api/vocabulary/words/due`.
+Applies to `GET /api/vocabulary/words`, `GET /api/vocabulary/words/:id`, `GET /api/vocabulary/words/folders/:id/words` and `GET /api/vocabulary/words/due`.
 
-**Quyền, Request, Lỗi:** không đổi.
+**Access, request, errors:** unchanged.
 
-**Response:** thêm các trường sau, không bỏ trường cũ.
+**Response:** adds these fields and removes none.
 
-| Trường | Kiểu | Ghi chú |
+| Field | Type | Notes |
 | --- | --- | --- |
-| `cefrLevelEstimated` | boolean | `true` khi `cefrLevel` là ước lượng; FE hiện dấu `~` trước cấp độ, kèm nhãn "ước lượng" cho trình đọc màn hình |
-| `definitions[].orderIndex` | integer | Từ 0; mảng đã xếp sẵn, phần tử đầu là nghĩa chính |
-| `definitions[].translationStatus` | enum hoặc null | Trạng thái của `definition.vi` |
-| `definitions[].examples[]` | mảng | **Mới ở `/due`**; các API khác đã có. Không có ví dụ thì là `[]` |
-| `definitions[].examples[].orderIndex` | integer | Từ 0; mảng đã xếp sẵn |
-| `definitions[].examples[].translationStatus` | enum hoặc null | Trạng thái của `sentence.vi` |
-| `definitions[].examples[].attribution` | object hoặc null | `null` khi `source` trống |
+| `cefrLevelEstimated` | boolean | `true` when `cefrLevel` is an estimate; FE shows `~` before the level, with an "estimated" label for screen readers |
+| `definitions[].orderIndex` | integer | From 0; the array is already sorted and the first item is the main meaning |
+| `definitions[].translationStatus` | enum or null | Status of `definition.vi` |
+| `definitions[].examples[]` | array | **New in `/due`**; the other APIs already have it. `[]` when there are no examples |
+| `definitions[].examples[].orderIndex` | integer | From 0; the array is already sorted |
+| `definitions[].examples[].translationStatus` | enum or null | Status of `sentence.vi` |
+| `definitions[].examples[].attribution` | object or null | `null` when `source` is empty |
 
 `attribution`:
 
-| Trường | Kiểu | Ghi chú |
+| Field | Type | Notes |
 | --- | --- | --- |
-| `source` | string | Ví dụ `Tatoeba` |
-| `sourceRef` | string hoặc null | Mã câu tiếng Anh |
-| `author` | string hoặc null | Tác giả câu tiếng Anh |
-| `license` | string hoặc null | Nếu câu gốc và câu dịch khác giấy phép, ghi giấy phép có yêu cầu ghi công |
-| `translationRef` | string hoặc null | Mã câu dịch; `null` khi câu dịch không lấy từ nguồn |
-| `translationAuthor` | string hoặc null | Tác giả câu dịch |
+| `source` | string | For example `Tatoeba` |
+| `sourceRef` | string or null | Id of the English sentence |
+| `author` | string or null | Author of the English sentence |
+| `license` | string or null | If the sentence and its translation have different licences, the one that requires attribution |
+| `translationRef` | string or null | Id of the translated sentence; `null` when the translation is not from a source |
+| `translationAuthor` | string or null | Author of the translation |
 
-- `translationStatus`: `SOURCED` (lấy từ nguồn có giấy phép), `AI_UNREVIEWED` (AI soạn, chưa có người duyệt), `HUMAN_REVIEWED` (người đã duyệt), hoặc `null` khi chưa rõ nguồn, gồm dữ liệu cũ và từ `ADMIN` nhập qua API.
-- `definition.vi` là nghĩa ngắn, tối đa 60 ký tự; `definition.en` là câu định nghĩa tiếng Anh.
-- `cefrLevel`, IPA, URL âm thanh và ảnh đều có thể `null`. FE ẩn phần thiếu; thiếu âm thanh thì dùng giọng đọc của trình duyệt.
-- FE hiện tác giả câu gốc, tác giả câu dịch, tên nguồn và giấy phép ở chi tiết từ; bỏ qua phần `null`.
-- Mặt sau flashcard dùng ví dụ đầu tiên của nghĩa đầu tiên.
-- Không trả ra API: `vocab_words.sources`, `vocab_definitions.source`, `sourceRef`, `translationSource`. Các nguồn này được ghi công chung ở trang "Nguồn dữ liệu".
+- `translationStatus`: `SOURCED` (from a licensed source), `AI_UNREVIEWED` (written by AI, not yet reviewed by a person), `HUMAN_REVIEWED` (reviewed by a person), or `null` when the origin is unknown, including old data and words an `ADMIN` enters through the API.
+- `definition.vi` is a short meaning of at most 60 characters; `definition.en` is an English definition sentence.
+- `cefrLevel`, IPA, audio URLs and image may all be `null`. FE hides what is missing; without audio it uses the browser voice.
+- FE shows the authors of the sentence and the translation, the source name and the licence in word detail, skipping `null` parts.
+- The back of a flashcard uses the first example of the first definition.
+- Not returned by the API: `vocab_words.sources`, `vocab_definitions.source`, `sourceRef`, `translationSource`. These sources are credited together on the "Data sources" page.
 
-### Cột lưu trữ
+### Storage columns
 
-| Bảng | Cột | Kiểu | Ghi chú |
+| Table | Column | Type | Notes |
 | --- | --- | --- | --- |
-| `vocab_words` | `term` | đã có | Index `uq_words_term_lower` trên `lower(term)` thay cho ràng buộc unique cũ |
-| `vocab_words` | `frequencyRank` | integer, null được | |
-| `vocab_words` | `sources` | jsonb, null được | Khóa: `cefrLevel`, `phoneticUs`, `phoneticUk`, `audioUsUrl`, `audioUkUrl`, `relations`. Giá trị: `{ source, license, estimated? }`; `estimated` chỉ có ở `cefrLevel` |
-| `vocab_definitions` | `orderIndex` | integer, mặc định 0 | |
-| `vocab_definitions` | `source` | varchar, null được | Nguồn nghĩa tiếng Anh |
-| `vocab_definitions` | `sourceRef` | varchar, null được, có index, không unique | Mã nghĩa WordNet; cùng mã từ làm khóa nạp lại |
-| `vocab_definitions` | `translationSource` | varchar, null được | Nguồn nghĩa tiếng Việt |
-| `vocab_definitions` | `translationStatus` | varchar, null được | Giá trị như trên |
-| `vocab_examples` | `orderIndex` | integer, mặc định 0 | |
-| `vocab_examples` | `source` | varchar, null được | |
-| `vocab_examples` | `sourceRef` | varchar, null được, có index, không unique | Mã câu tiếng Anh; cùng mã nghĩa làm khóa nạp lại |
-| `vocab_examples` | `attribution` | jsonb, null được | `{ author, license, translationRef?, translationAuthor? }` |
-| `vocab_examples` | `translationStatus` | varchar, null được | Giá trị như trên |
+| `vocab_words` | `term` | existing | Index `uq_words_term_lower` on `lower(term)` replaces the old unique constraint |
+| `vocab_words` | `frequencyRank` | integer, nullable | |
+| `vocab_words` | `sources` | jsonb, nullable | Keys: `cefrLevel`, `phoneticUs`, `phoneticUk`, `audioUsUrl`, `audioUkUrl`, `relations`. Value: `{ source, license, estimated? }`; `estimated` only on `cefrLevel` |
+| `vocab_definitions` | `orderIndex` | integer, default 0 | |
+| `vocab_definitions` | `source` | varchar, nullable | Source of the English definition |
+| `vocab_definitions` | `sourceRef` | varchar, nullable, indexed, not unique | WordNet sense id; with the word id it is the reload key |
+| `vocab_definitions` | `translationSource` | varchar, nullable | Source of the Vietnamese meaning |
+| `vocab_definitions` | `translationStatus` | varchar, nullable | Values as above |
+| `vocab_examples` | `orderIndex` | integer, default 0 | |
+| `vocab_examples` | `source` | varchar, nullable | |
+| `vocab_examples` | `sourceRef` | varchar, nullable, indexed, not unique | English sentence id; with the definition id it is the reload key |
+| `vocab_examples` | `attribution` | jsonb, nullable | `{ author, license, translationRef?, translationAuthor? }` |
+| `vocab_examples` | `translationStatus` | varchar, nullable | Values as above |
 
 ---
 
-# Nghe chép (FEAT-02, FEAT-03, SEED-07)
+# Dictation (FEAT-02, FEAT-03, SEED-07)
 
-Đặc tả: `spec-dictation.md`.
+Spec: `spec-dictation.md`.
 
 ## GET /api/materials
 
-**Quyền:** đã đăng nhập. Trước đây là công khai.
+**Access:** signed in. It used to be public.
 
 **Request (query)**
 
-| Trường | Kiểu | Bắt buộc | Giới hạn |
+| Field | Type | Required | Limits |
 | --- | --- | --- | --- |
-| `type` | enum `AUDIO`, `VIDEO`, `TEXT` | Không | Trang nghe chép luôn gửi `AUDIO` |
-| `level` | enum `A1`…`C2` | Không | |
-| `page`, `limit` | integer | Không | Theo quy ước chung |
+| `type` | enum `AUDIO`, `VIDEO`, `TEXT` | No | The dictation page always sends `AUDIO` |
+| `level` | enum `A1`…`C2` | No | |
+| `page`, `limit` | integer | No | Common conventions |
 
-Chỉ trả bài có `slug` và có ít nhất một câu. Thứ tự: cấp, rồi `slug`; bài không có cấp nằm cuối.
+Returns only lessons that have a `slug` and at least one sentence. Order: level, then `slug`; lessons without a level come last.
 
-**Response 200:** cấu trúc phân trang chung, mỗi phần tử:
+**Response 200:** common pagination shape, each item:
 
-| Trường | Kiểu | Ghi chú |
+| Field | Type | Notes |
 | --- | --- | --- |
 | `id` | uuid | |
 | `title` | I18nString | |
-| `description` | I18nString hoặc null | |
+| `description` | I18nString or null | |
 | `type` | enum | |
-| `level` | enum hoặc null | |
-| `duration` | integer hoặc null | Giây |
-| `thumbnailUrl` | string hoặc null | Đường dẫn tương đối hoặc `https` |
+| `level` | enum or null | |
+| `duration` | integer or null | Seconds |
+| `thumbnailUrl` | string or null | Relative path or `https` |
 | `sentenceCount` | integer | |
-| `hasAudio` | boolean | `false` thì dùng giọng của trình duyệt |
-| `bestScore` | integer 0–100 hoặc null | Của người đang đăng nhập; `null` khi chưa làm |
+| `hasAudio` | boolean | `false` means use the browser voice |
+| `bestScore` | integer 0–100 or null | The caller's; `null` when never done |
 
-Không trả lời câu, `tags`, `viewCount`, `slug`, `sources`.
+Does not return sentence text, `tags`, `viewCount`, `slug` or `sources`.
 
-**Lỗi:** 400 `VALIDATION_ERROR` khi `type` hoặc `level` sai. FE bỏ lọc và tải lại.
+**Errors:** 400 `VALIDATION_ERROR` when `type` or `level` is wrong. FE clears the filter and reloads.
 
 ## GET /api/materials/:id
 
-**Quyền:** đã đăng nhập. Trước đây là công khai.
+**Access:** signed in. It used to be public.
 
-**Request:** `id` là uuid trên đường dẫn.
+**Request:** `id` is a uuid in the path.
 
-**Response 200:** các trường của danh sách, thêm:
+**Response 200:** the list fields, plus:
 
-| Trường | Kiểu | Ghi chú |
+| Field | Type | Notes |
 | --- | --- | --- |
-| `mediaUrl` | string hoặc null | Một file cho cả bài |
-| `translationStatus` | enum hoặc null | Như dữ liệu từ; FE hiện nhãn AI khi là `AI_UNREVIEWED` |
-| `sentences[].id` | uuid | Dùng làm `transcriptId` khi nộp |
-| `sentences[].sequenceNumber` | integer | Từ 1; mảng đã xếp sẵn |
-| `sentences[].startTime`, `endTime` | number hoặc null | Giây; `null` khi `mediaUrl` là `null` |
-| `sentences[].speechText` | string hoặc null | Câu tiếng Anh, chỉ có khi `mediaUrl` là `null` |
+| `mediaUrl` | string or null | One file for the whole lesson |
+| `translationStatus` | enum or null | As in word data; FE shows the AI label for `AI_UNREVIEWED` |
+| `sentences[].id` | uuid | Used as `transcriptId` when submitting |
+| `sentences[].sequenceNumber` | integer | From 1; the array is already sorted |
+| `sentences[].startTime`, `endTime` | number or null | Seconds; `null` when `mediaUrl` is `null` |
+| `sentences[].speechText` | string or null | The English sentence, only when `mediaUrl` is `null` |
 
-Trường `transcripts` được thay bằng `sentences`.
+`sentences` replaces the `transcripts` field.
 
-**Lỗi**
+**Errors**
 
-| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
-| 400 | `VALIDATION_ERROR` | `id` không phải uuid | Trang không tìm thấy |
-| 404 | `MATERIAL_NOT_FOUND` | Không có, không có `slug` hoặc không có câu | Trang không tìm thấy |
+| 400 | `VALIDATION_ERROR` | `id` is not a uuid | Not-found page |
+| 404 | `MATERIAL_NOT_FOUND` | Does not exist, has no `slug` or has no sentences | Not-found page |
 
 ## POST /api/materials/dictation
 
-**Quyền:** đã đăng nhập.
+**Access:** signed in.
 
 **Request**
 
-| Trường | Kiểu | Bắt buộc | Giới hạn |
+| Field | Type | Required | Limits |
 | --- | --- | --- | --- |
-| `materialId` | uuid | Có | Bài loại `AUDIO` |
-| `answers` | mảng | Có | 1–100 phần tử, không trùng `transcriptId` |
-| `answers[].transcriptId` | uuid | Có | Thuộc bài |
-| `answers[].userInput` | string | Có | Tối đa 500 ký tự, được trống |
+| `materialId` | uuid | Yes | An `AUDIO` lesson |
+| `answers` | array | Yes | 1–100 items, distinct `transcriptId` |
+| `answers[].transcriptId` | uuid | Yes | Belongs to the lesson |
+| `answers[].userInput` | string | Yes | At most 500 characters, may be empty |
 
-Ít nhất một câu có nội dung sau khi chuẩn hóa. Câu không gửi được coi là trống.
+At least one answer has content after normalising. A sentence that is not sent counts as empty.
 
 **Response 201**
 
-| Trường | Kiểu | Ghi chú |
+| Field | Type | Notes |
 | --- | --- | --- |
 | `materialId` | uuid | |
-| `score` | integer 0–100 | Điểm lần này |
-| `bestScore` | integer 0–100 | Đã gồm lần này |
-| `correctCount` | integer | Số câu 100 điểm |
+| `score` | integer 0–100 | This attempt |
+| `bestScore` | integer 0–100 | Includes this attempt |
+| `correctCount` | integer | Sentences scoring 100 |
 | `sentenceCount` | integer | |
-| `xpEarned` | integer | 0 khi đã được tính trong ngày hoặc không câu nào đúng |
-| `alreadyRewardedToday` | boolean | `true` khi bài này đã được tính trước đó trong ngày |
-| `results[]` | mảng | Mọi câu của bài, theo `sequenceNumber` |
+| `xpEarned` | integer | 0 when already rewarded today or no sentence is correct |
+| `alreadyRewardedToday` | boolean | `true` when this lesson was rewarded earlier today |
+| `results[]` | array | Every sentence of the lesson, by `sequenceNumber` |
 | `results[].transcriptId` | uuid | |
 | `results[].sequenceNumber` | integer | |
-| `results[].userInput` | string | Nguyên văn; trống khi không gửi |
-| `results[].text` | I18nString | Câu gốc và bản dịch |
+| `results[].userInput` | string | As typed; empty when not sent |
+| `results[].text` | I18nString | The sentence and its translation |
 | `results[].score` | integer 0–100 | |
-| `results[].isCorrect` | boolean | `true` khi 100 điểm |
-| `results[].tokens[]` | mảng | `{ status, expected, typed }`, xem dưới |
+| `results[].isCorrect` | boolean | `true` at 100 |
+| `results[].tokens[]` | array | `{ status, expected, typed }`, see below |
 
-Bỏ `correctAnswer` và `diff` cũ.
+The old `correctAnswer` and `diff` are removed.
 
 | `status` | `expected` | `typed` |
 | --- | --- | --- |
-| `CORRECT` | Từ gốc, giữ dấu câu | Từ đã gõ |
-| `WRONG` | Từ gốc | Từ đã gõ |
-| `MISSING` | Từ gốc | `null` |
-| `EXTRA` | `null` | Từ đã gõ |
+| `CORRECT` | Original word, punctuation kept | Typed word |
+| `WRONG` | Original word | Typed word |
+| `MISSING` | Original word | `null` |
+| `EXTRA` | `null` | Typed word |
 
-**Lỗi**
+**Errors**
 
-| Mã HTTP | `code` | Khi nào | FE hiển thị gì |
+| HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
-| 400 | `VALIDATION_ERROR` | Sai giới hạn, trùng câu, hoặc trống hết | Thông báo, giữ bài làm |
-| 404 | `MATERIAL_NOT_FOUND` | Bài không có hoặc không phải `AUDIO` | Thông báo, giữ bài làm |
-| 404 | `MATERIAL_TRANSCRIPT_NOT_FOUND` | Có câu không thuộc bài | Thông báo, giữ bài làm |
+| 400 | `VALIDATION_ERROR` | Limits broken, duplicate sentence, or all empty | Message, keep the answers |
+| 404 | `MATERIAL_NOT_FOUND` | The lesson does not exist or is not `AUDIO` | Message, keep the answers |
+| 404 | `MATERIAL_TRANSCRIPT_NOT_FOUND` | A sentence is not in the lesson | Message, keep the answers |
 
-## Cách chấm
+## Scoring
 
-1. **Chuẩn hóa** cả câu gốc và câu gõ: Unicode NFKC, chữ thường, bỏ dấu nháy (`don't` thành `dont`), đổi gạch nối và mọi dấu câu khác thành khoảng trắng, gộp khoảng trắng, tách thành từ. Từ gốc có gạch nối thành nhiều từ.
-2. **So khớp** bằng dãy con chung dài nhất. Từ khớp là `CORRECT`. Có nhiều cách khớp thì lấy cách khớp sớm nhất trong câu gốc.
-3. **Phần giữa hai từ khớp:** ghép lần lượt từ gốc với từ gõ thành `WRONG`; phần dư là `MISSING` hoặc `EXTRA`.
-4. **Điểm câu:** `floor(100 × số CORRECT / max(số từ gốc, số từ gõ))`. Trống là 0.
-5. **Điểm bài:** `floor(tổng điểm các câu / số câu của bài)`.
+1. **Normalise** both the original and the typed sentence: Unicode NFKC, lower case, remove apostrophes (`don't` becomes `dont`), turn hyphens and all other punctuation into spaces, collapse spaces, split into words. A hyphenated original word becomes several words.
+2. **Match** with the longest common subsequence. Matched words are `CORRECT`. If several matches are possible, take the earliest in the original sentence.
+3. **Between two matched words:** pair original and typed words in order as `WRONG`; what is left over is `MISSING` or `EXTRA`.
+4. **Sentence score:** `floor(100 × number of CORRECT / max(original words, typed words))`. Empty is 0.
+5. **Lesson score:** `floor(sum of sentence scores / number of sentences in the lesson)`.
 
-| Câu gốc | Đã gõ | Điểm | Kết quả từng từ |
+| Original | Typed | Score | Result per word |
 | --- | --- | ---: | --- |
-| Sure, what do you need? | `sure what do you need` | 100 | Đúng hết |
-| Sure, what do you need? | `sure what you needs` | 60 | `do` thiếu, `need` sai |
-| I don't know. | `i dont know` | 100 | Đúng hết |
-| I don't know. | `I do not know` | 50 | `don't` sai với `do`, `not` thừa |
-| It is late. | `late is it` | 33 | Chỉ một từ khớp |
-| Good morning. | `good morning everyone` | 66 | `everyone` thừa |
+| Sure, what do you need? | `sure what do you need` | 100 | All correct |
+| Sure, what do you need? | `sure what you needs` | 60 | `do` missing, `need` wrong |
+| I don't know. | `i dont know` | 100 | All correct |
+| I don't know. | `I do not know` | 50 | `don't` wrong against `do`, `not` extra |
+| It is late. | `late is it` | 33 | Only one word matches |
+| Good morning. | `good morning everyone` | 66 | `everyone` extra |
 
-## XP và hoạt động
+## XP and activity
 
-- **XP:** 1 cho mỗi câu đúng hoàn toàn. **Phút học:** 1 cho mỗi câu có trả lời, cùng cách tính với ôn thẻ.
-- Mỗi bài chỉ được tính một lần mỗi ngày cho mỗi người. "Ngày" cắt theo cùng cách với tổng quan.
-- `DictationCompletedEvent` có `userId`, `materialId`, `title` (tiếng Anh), `xpEarned`, `durationMinutes`; chỉ phát ở lần được tính.
-- `progress` ghi một dòng `activities` với `type = 'dictation_completed'` và cập nhật hồ sơ học tập. FE hiện tên hoạt động theo `type`, không dùng `title` tiếng Anh làm câu thông báo.
+- **XP:** 1 for each fully correct sentence. **Study minutes:** 1 for each answered sentence, as for card reviews.
+- Each lesson is rewarded once per day per person. The "day" is cut the same way as in the overview.
+- `DictationCompletedEvent` has `userId`, `materialId`, `title` (English), `xpEarned`, `durationMinutes`; it is published only for the rewarded attempt.
+- `progress` writes one `activities` row with `type = 'dictation_completed'` and updates the learning profile. FE names the activity from `type` and does not use the English `title` as a message.
 
-## Cột lưu trữ và dữ liệu SEED-07
+## Storage columns and SEED-07 data
 
-BE thêm bằng migration trong FEAT-02:
+BE adds these with the FEAT-02 migration:
 
-| Bảng | Cột hoặc index | Ghi chú |
+| Table | Column or index | Notes |
 | --- | --- | --- |
-| `materials` | `slug` varchar(120), null được, unique | Khóa nạp lại |
-| `materials` | `sources` jsonb, null được | Khóa `text`, `translation`, `audio`; giá trị `{ source, license }` |
-| `materials` | `translationStatus` varchar, null được | |
-| `transcripts` | unique (`materialId`, `sequenceNumber`) | Khóa nạp lại |
-| `activity_logs` | `rewardedOn` date, null được | Ngày được tính XP; `null` ở các lần sau trong ngày |
-| `activity_logs` | unique (`userId`, `materialId`, `rewardedOn`) | Chặn tính hai lần khi gửi cùng lúc |
+| `materials` | `slug` varchar(120), nullable, unique | Reload key |
+| `materials` | `sources` jsonb, nullable | Keys `text`, `translation`, `audio`; value `{ source, license }` |
+| `materials` | `translationStatus` varchar, nullable | |
+| `transcripts` | unique (`materialId`, `sequenceNumber`) | Reload key |
+| `activity_logs` | `rewardedOn` date, nullable | The day XP was given; `null` for later attempts that day |
+| `activity_logs` | unique (`userId`, `materialId`, `rewardedOn`) | Prevents double rewards when requests arrive together |
 
-Mỗi bài trong `BE/seed/`:
+Each lesson in `BE/seed/`:
 
 ```json
 {
@@ -555,42 +555,42 @@ Mỗi bài trong `BE/seed/`:
 }
 ```
 
-- `type` luôn là `AUDIO`. `slug` bắt đầu bằng cấp, chữ thường, không dấu.
-- Số từ mỗi câu: A1–A2 3–8, B1–B2 6–14, C1–C2 8–20. Các câu trong bài nối thành một tình huống.
-- Không dùng chữ số, ký hiệu, chữ viết tắt, từ có hai cách viết Anh và Mỹ, hay tên riêng khó đoán.
-- `endTime` lớn hơn `startTime`; giữa hai câu có ít nhất 0,6 giây im lặng; mốc cách lời đọc 0,1–0,2 giây ở hai đầu.
-- File MP3 một kênh, giọng Mỹ, tối đa 500 KB mỗi bài và 15 MB cả bộ, đặt ở `frontend/apps/web/public/audio/dictation/` và đưa vào repo.
-- Không tạo được âm thanh thì để `mediaUrl`, `startTime`, `endTime` là `null`; bài vẫn dùng được bằng giọng của trình duyệt.
+- `type` is always `AUDIO`. `slug` starts with the level, in lower case without accents.
+- Words per sentence: A1–A2 3–8, B1–B2 6–14, C1–C2 8–20. The sentences of a lesson form one situation.
+- No digits, symbols, abbreviations, words spelled differently in British and American English, or names that are hard to guess.
+- `endTime` is greater than `startTime`; there is at least 0.6 seconds of silence between sentences; marks sit 0.1–0.2 seconds away from the speech at both ends.
+- Mono MP3, American voice, at most 500 KB per lesson and 15 MB for the set, stored in `frontend/apps/web/public/audio/dictation/` and committed to the repo.
+- When audio cannot be made, leave `mediaUrl`, `startTime` and `endTime` as `null`; the lesson still works with the browser voice.
 
 ---
 
-# Thành tích (FEAT-04, FEAT-05)
+# Achievements (FEAT-04, FEAT-05)
 
-Đặc tả: `spec-progress.md`. "Ngày" và "tuần" cắt theo cùng cách với bản đồ hoạt động; tuần bắt đầu 0 giờ thứ Hai.
+Spec: `spec-progress.md`. "Day" and "week" are cut the same way as in the heatmap; a week starts at 00:00 on Monday.
 
 ## GET /api/progress/leaderboard
 
-**Quyền:** đã đăng nhập.
+**Access:** signed in.
 
 **Request (query)**
 
-| Trường | Kiểu | Bắt buộc | Giới hạn |
+| Field | Type | Required | Limits |
 | --- | --- | --- | --- |
-| `period` | enum | Không | `weekly` hoặc `all-time`, mặc định `all-time`. FE luôn gửi |
-| `page`, `limit` | integer | Không | Theo quy ước chung |
+| `period` | enum | No | `weekly` or `all-time`, default `all-time`. FE always sends it |
+| `page`, `limit` | integer | No | Common conventions |
 
-**Response 200:** `data` là `{ items, meta, currentUser }`. `meta` theo cấu trúc phân trang có sẵn: `{ currentPage, perPage, totalItems, totalPages }`. `totalItems` là số người có XP trong kỳ.
+**Response 200:** `data` is `{ items, meta, currentUser }`. `meta` uses the existing pagination shape: `{ currentPage, perPage, totalItems, totalPages }`. `totalItems` is the number of people with XP in the period.
 
-| Trường | Kiểu | Ghi chú |
+| Field | Type | Notes |
 | --- | --- | --- |
-| `items[].rank` | integer | Bằng XP thì cùng hạng: 1, 1, 3 |
-| `items[].userId` | uuid | FE dùng làm khóa của dòng |
-| `items[].fullName` | string hoặc null | `null` thì FE hiện "Người học". Không trả email thay thế |
-| `items[].avatarUrl` | string hoặc null | |
-| `items[].xp` | integer | XP kiếm được trong kỳ, luôn lớn hơn 0 |
+| `items[].rank` | integer | Equal XP shares a rank: 1, 1, 3 |
+| `items[].userId` | uuid | FE uses it as the row key |
+| `items[].fullName` | string or null | FE shows "Learner" for `null`. The email is never returned instead |
+| `items[].avatarUrl` | string or null | |
+| `items[].xp` | integer | XP earned in the period, always above 0 |
 | `items[].isCurrentUser` | boolean | |
-| `currentUser.rank` | integer hoặc null | `null` khi chưa có XP trong kỳ |
-| `currentUser.xp` | integer | 0 khi chưa có |
+| `currentUser.rank` | integer or null | `null` without XP in the period |
+| `currentUser.xp` | integer | 0 when none |
 
 ```json
 {
@@ -602,28 +602,28 @@ Mỗi bài trong `BE/seed/`:
 }
 ```
 
-- Thứ tự: `xp` giảm dần, rồi `userId` tăng dần.
-- Trang vượt quá số trang trả `items: []`, `meta` và `currentUser` vẫn đúng.
-- Bỏ `topUsers`, `currentUserRank`, `totalPoints`, `streak`, `unlockedBadges` của phản hồi cũ.
+- Order: `xp` descending, then `userId` ascending.
+- A page past the last returns `items: []`; `meta` and `currentUser` are still right.
+- Removes `topUsers`, `currentUserRank`, `totalPoints`, `streak` and `unlockedBadges` from the old response.
 
-**Lỗi:** 400 `VALIDATION_ERROR` khi `period`, `page` hoặc `limit` sai; FE hiện trạng thái lỗi và nút thử lại. Còn lại theo lỗi dùng chung.
+**Errors:** 400 `VALIDATION_ERROR` when `period`, `page` or `limit` is wrong; FE shows the error state with a retry button. Otherwise common errors.
 
 ## GET /api/progress/badges
 
-**Quyền:** đã đăng nhập; chỉ trả trạng thái của người gọi.
+**Access:** signed in; returns only the caller's status.
 
-**Request:** không có tham số.
+**Request:** no parameters.
 
-**Response 200:** `data` là mảng, theo đúng thứ tự bảng điều kiện bên dưới.
+**Response 200:** `data` is an array in the order of the condition table below.
 
-| Trường | Kiểu | Ghi chú |
+| Field | Type | Notes |
 | --- | --- | --- |
 | `code` | string | |
 | `name`, `description` | `I18nString` | |
-| `icon` | string | Tên biểu tượng; FE không có biểu tượng đó thì dùng biểu tượng huy hiệu chung |
-| `unlocked` | boolean | Đã lưu là đạt, hoặc hiện đang đủ điều kiện |
-| `progress.metric` | enum | `XP` hoặc `STREAK`, để FE chọn đơn vị |
-| `progress.current` | integer | Không vượt quá `target`; đã đạt thì bằng `target` |
+| `icon` | string | Icon name; FE uses a general badge icon when it does not have that one |
+| `unlocked` | boolean | Saved as reached, or the condition is met now |
+| `progress.metric` | enum | `XP` or `STREAK`, so FE can choose the unit |
+| `progress.current` | integer | Never above `target`; equals `target` when reached |
 | `progress.target` | integer | |
 
 | `code` | `metric` | `target` |
@@ -635,41 +635,41 @@ Mỗi bài trong `BE/seed/`:
 | `XP_1000` | `XP` | 1000 |
 | `XP_5000` | `XP` | 5000 |
 
-- `XP` là `totalXpEarned`. `STREAK` là chuỗi ngày hiện tại, cùng số với tổng quan.
-- Huy hiệu có trong DB nhưng không có điều kiện thì không trả. Gọi API này không ghi gì vào DB.
+- `XP` is `totalXpEarned`. `STREAK` is the current streak, the same number as in the overview.
+- Badges in the database without a condition are not returned. Calling this API writes nothing.
 
-**Lỗi:** lỗi dùng chung.
+**Errors:** common errors.
 
 ## GET /api/progress/activities
 
-**Quyền:** đã đăng nhập; chỉ trả hoạt động của người gọi.
+**Access:** signed in; returns only the caller's activity.
 
-**Request (query):** `page`, `limit` theo quy ước chung. FE dùng `limit=10`.
+**Request (query):** `page`, `limit` by the common conventions. FE uses `limit=10`.
 
-**Response 200:** `data` là `{ items, meta }`. Mỗi phần tử là một loại hoạt động trong một ngày.
+**Response 200:** `data` is `{ items, meta }`. Each item is one activity type on one day.
 
-| Trường | Kiểu | Ghi chú |
+| Field | Type | Notes |
 | --- | --- | --- |
-| `date` | string | `YYYY-MM-DD`, ngày của máy chủ. FE định dạng thẳng, không đổi múi giờ |
-| `type` | enum | `flashcard_reviewed` hoặc `dictation_completed` |
-| `count` | integer | Số lượt ôn thẻ, hoặc số bài nghe chép |
-| `xpEarned` | integer | Tổng trong ngày |
-| `durationMinutes` | integer | Tổng trong ngày |
+| `date` | string | `YYYY-MM-DD`, the server's day. FE formats it directly, without a time zone change |
+| `type` | enum | `flashcard_reviewed` or `dictation_completed` |
+| `count` | integer | Number of card reviews or dictation lessons |
+| `xpEarned` | integer | Day total |
+| `durationMinutes` | integer | Day total |
 
-- Thứ tự: `date` giảm dần, rồi `type` tăng dần.
-- Loại khác hai loại trên không được trả và không tính vào `totalItems`.
-- Bỏ `id`, `title`, `description`, `timestamp` của phản hồi cũ. FE đặt tên theo `type`.
+- Order: `date` descending, then `type` ascending.
+- Other types are not returned and do not count in `totalItems`.
+- Removes `id`, `title`, `description` and `timestamp` from the old response. FE names items from `type`.
 
-**Lỗi:** lỗi dùng chung.
+**Errors:** common errors.
 
-## Cột lưu trữ của FEAT-04
+## Storage columns for FEAT-04
 
-| Bảng | Cột | Kiểu | Ghi chú |
+| Table | Column | Type | Notes |
 | --- | --- | --- | --- |
-| `learning_profiles` | `totalXpEarned` | integer, không null, mặc định 0 | Tổng XP từng kiếm, không giảm khi tiêu. Dữ liệu cũ: lấy số lớn hơn giữa `totalPoints` và tổng `activities.xpEarned`. Có index để xếp hạng |
-| `activities` | `timestamp` | đã có | Thêm index phục vụ lọc theo tuần |
+| `learning_profiles` | `totalXpEarned` | integer, not null, default 0 | All XP ever earned; spending does not lower it. Old data: the larger of `totalPoints` and the sum of `activities.xpEarned`. Indexed for ranking |
+| `activities` | `timestamp` | existing | Add an index for the weekly filter |
 
-`totalPoints` vẫn là XP còn lại, dùng cho tổng quan và mua lượt đóng băng.
+`totalPoints` is still the XP left to spend, used by the overview and for buying streak freezes.
 
 ---
 
@@ -813,31 +813,31 @@ The full contract is in `spec-rbac.md`, "API contract", and is binding: permissi
 
 ---
 
-## Thay đổi (ngày, lý do, ai cần cập nhật)
+## Changes (date, reason, who must update)
 
-| Ngày | Thay đổi | Lý do | Ai cập nhật |
+| Date | Change | Reason | Who updates |
 | --- | --- | --- | --- |
-| 2026-12-24 | Hồ sơ: FE dùng `PUT`; nhận `null` để gỡ ảnh và số điện thoại; trả thêm `phone`; thêm giới hạn | Lưu hồ sơ đang lỗi 404, sau đó sẽ lỗi 400 | FE, BE, QA |
-| 2026-12-24 | FE gửi `isResetToUnlearned` khi ôn một thẻ và nhiều thẻ | Đặt lại đang bị tính là trả lời sai | FE, QA |
-| 2026-12-24 | Ôn nhiều thẻ: tối đa 500, không trùng, ghi hết hoặc không ghi gì | Tránh lưu dở dang | BE, FE, QA |
-| 2026-12-24 | Thêm thẻ, đọc thư mục, chủ đề, từ cần ôn: kiểm tra chủ sở hữu | Lộ và sửa được dữ liệu người khác | BE, QA |
-| 2026-12-24 | Thư mục hoặc thẻ riêng của người khác trả 404 thay cho 403 | Không để lộ việc dữ liệu có tồn tại | BE, FE, QA |
-| 2026-12-24 | Thêm, sửa, xóa từ chung chỉ dành cho `ADMIN` | Người dùng thường đang xóa được kho từ | BE, QA |
-| 2026-12-24 | Bỏ hai đường dẫn không hoạt động | Code gây hiểu nhầm | BE, FE |
-| 2026-12-24 | `limit` tối đa 500 | Chưa có giới hạn | BE, FE, QA |
-| 2026-12-24 | Thêm thứ tự, trạng thái bản dịch và ghi công cho nghĩa, ví dụ | Dữ liệu mới có nhiều nghĩa và giấy phép buộc ghi tác giả | BE, DATA, FE, QA |
-| 2026-12-24 | Mã sai dạng uuid trả 400; `isCorrect` bắt buộc khi ôn theo lô | Đang trả 500 hoặc bị tính là sai | BE, FE, QA |
-| 2026-12-24 | Thư mục hệ thống là `isSystem: true` với cả người tạo; `/overview` lọc như `/due` | Quyền và số liệu phải khớp nhau | BE, QA |
-| 2026-12-24 | Thêm và sửa từ: chuyển đủ bốn trường US/UK, không gọi mạng | Trường bị bỏ rơi; nguồn ngoài chưa rõ giấy phép | BE, QA |
-| 2026-12-24 | Mô tả request `PUT folders/:id`, giới hạn tên và mô tả thư mục | FEAT-01 cần, hiện không xóa được mô tả | BE, FE, QA |
-| 2026-12-24 | `/due` trả `examples`; thêm `cefrLevelEstimated`; mở rộng `attribution` | Flashcard cần ví dụ; phải ghi công cả câu dịch | BE, DATA, FE, QA |
-| 2026-12-24 | Nghe chép: ba API cần đăng nhập, không trả đáp án trước khi nộp, chấm theo từ, tính XP mỗi bài một lần mỗi ngày | FEAT-02, FEAT-03 | BE, DATA, FE, QA |
-| 2026-12-24 | `/due` nhận thêm `topic` | BUG-04 | BE, FE, QA |
-| 2026-12-24 | `/due` trả thêm `cefrLevel` | Nhãn ước lượng cần đi cùng cấp | FE, QA |
-| 2026-12-24 | `PUT` từ: đổi trường nào thì bỏ nguồn của trường đó; ghi rõ cách thay `definitions` | Tránh ghi công sai | BE, DATA, QA |
-| 2026-12-24 | Unique của `term` là `uq_words_term_lower` | Chặn trùng khác hoa thường | DATA, QA |
-| 2026-12-24 | Xếp hạng, huy hiệu, hoạt động: đổi cấu trúc phản hồi; thêm `totalXpEarned` | FEAT-04, FEAT-05 | BE, DATA, FE, QA |
-| 2026-12-24 | Gửi mã đăng nhập trả 503 khi email không gửi được | BUG-06 | BE, FE, QA |
-| 2026-12-24 | `/overview`: "Hay sai" tính theo số lần sai thật | BUG-05 | BE, FE, QA |
+| 2026-12-24 | Profile: FE uses `PUT`; `null` removes photo and phone; `phone` is returned; limits added | Saving the profile fails with 404, and would then fail with 400 | FE, BE, QA |
+| 2026-12-24 | FE sends `isResetToUnlearned` for one card and for batches | Reset is counted as a wrong answer | FE, QA |
+| 2026-12-24 | Batch review: at most 500, no duplicates, all or nothing | Avoid partial saves | BE, FE, QA |
+| 2026-12-24 | Adding cards, reading folders, topics and due words: check the owner | Other people's data could be read and changed | BE, QA |
+| 2026-12-24 | Someone else's private folder or card answers 404 instead of 403 | Do not reveal that the data exists | BE, FE, QA |
+| 2026-12-24 | Adding, editing and deleting shared words is for `ADMIN` only | Ordinary users can delete words | BE, QA |
+| 2026-12-24 | Two paths that never worked are removed | The code was misleading | BE, FE |
+| 2026-12-24 | `limit` is at most 500 | There was no limit | BE, FE, QA |
+| 2026-12-24 | Order, translation status and attribution added to definitions and examples | New data has several meanings, and licences require author credit | BE, DATA, FE, QA |
+| 2026-12-24 | A malformed uuid answers 400; `isCorrect` is required in batches | It answered 500 or counted as wrong | BE, FE, QA |
+| 2026-12-24 | System folders are `isSystem: true` for the creator too; `/overview` filters like `/due` | Access and numbers must agree | BE, QA |
+| 2026-12-24 | Adding and editing words: pass all four US/UK fields, no network calls | Fields were dropped; the outside source has no clear licence | BE, QA |
+| 2026-12-24 | `PUT folders/:id` request described, with folder name and description limits | FEAT-01 needs it; the description cannot be removed today | BE, FE, QA |
+| 2026-12-24 | `/due` returns `examples`; `cefrLevelEstimated` added; `attribution` extended | Flashcards need examples; translations need credit too | BE, DATA, FE, QA |
+| 2026-12-24 | Dictation: three APIs need sign-in, answers are hidden before submitting, scoring by word, XP once per lesson per day | FEAT-02, FEAT-03 | BE, DATA, FE, QA |
+| 2026-12-24 | `/due` accepts `topic` | BUG-04 | BE, FE, QA |
+| 2026-12-24 | `/due` returns `cefrLevel` | The estimate label needs the level | FE, QA |
+| 2026-12-24 | `PUT` word: a changed field loses its source; how `definitions` is replaced is stated | Avoid wrong credit | BE, DATA, QA |
+| 2026-12-24 | `term` is unique through `uq_words_term_lower` | Blocks duplicates that differ only in case | DATA, QA |
+| 2026-12-24 | Leaderboard, badges, activities: new response shapes; `totalXpEarned` added | FEAT-04, FEAT-05 | BE, DATA, FE, QA |
+| 2026-12-24 | Sending a sign-in code answers 503 when the email cannot be sent | BUG-06 | BE, FE, QA |
+| 2026-12-24 | `/overview`: "often missed" uses real wrong answers | BUG-05 | BE, FE, QA |
 | 2026-12-24 | New study queue, reviews, undo, reset, settings and time zone APIs; `memory` replaces the old progress fields; `/due` and the two review APIs are removed | MEM-02, MEM-04 | BE, FE, QA |
 | 2026-12-24 | RBAC contract added by reference to `spec-rbac.md`; `role` leaves user data; words need `vocabulary.*` permissions instead of `ADMIN` | RBAC-BE-02 | BE, FE, QA |
