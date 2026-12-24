@@ -90,6 +90,9 @@ Each feature is checked against every group that applies.
 | BUG-22 | AC-569 | Record every request on every page, signed in and out, with a cleared cache: no Google host outside sign-in. Go from sign-in to another page without a reload and back |
 | BUG-23 | AC-570 | Force a unique, foreign key, length and syntax error with a marked email and name in the values, an error outside the database, a storage error and a health check error. Search the log for the marks. The request id in the log equals the one in `X-Request-Id`; two requests never share one; an id sent by the caller cannot inject lines |
 | BUG-24 | AC-571, 572 | New Google account through the fake service: name of the file, key in the database, no key in any API answer, key in a profile update ignored. Migration `0020` on accounts with their own picture, another person's picture, an outside picture, a similar address and none |
+| BUG-26 | AC-582, 583 | Sign out from the user menu and from quick search with a second device signed in: rows in `iam_sessions`, and the old token sent to `/iam/refresh`. Sign out during a refresh held for 3 seconds, and 0 to 500 ms after another tab refreshed, 20 runs: no session of this sign-in is left |
+| BUG-27 | AC-584 | Sign out with the API unreachable, answering 500, and silent for longer than 5 seconds: time until the sign-in page, storage and cookies, the second tab, "Back" and reload, messages on screen. Results waiting on the device are still there |
+| BUG-28 | AC-585 | 32, 33 and 200,000 levels of lists and of objects on every endpoint with a body, signed in and not; NUL at levels 1 and 32; a normal word with all its fields is still saved |
 
 ### Priority 3: new features
 

@@ -138,9 +138,9 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | BUG-21 (QA-N10) | The sign-in email shows the code as a broken "Verify Email" link | Medium | BE `60f266d` |
 | QA-N11 (BUG-25) | `memory:convert` stops for a learner with more than about 4,300 words; later learners are not converted | Medium | BE `b1fdb89` |
 | BUG-20 (QA-N09) | If registered, `/sw.js` makes `/` and `/login` fail with `ERR_FAILED`. The app does not register it today | Minor | FE `ed15d75` |
-| QA-N12 | Signing out does not end the session on the server: the web app sends no refresh token, so the old one still gets new tokens | Major | FE `8eba501` |
-| QA-N13 | When the API cannot be reached, "Log out" shows "Network Error" and the person stays signed in | Medium | FE `8eba501` |
-| QA-N14 | JSON with 200,000 nested lists makes two public sign-in endpoints answer 500; the server keeps running | Minor | BE `92a3990` |
+| BUG-26 (QA-N12) | Signing out does not end the session on the server: the web app sends no refresh token, so the old one still gets new tokens | Major | FE `8eba501` |
+| BUG-27 (QA-N13) | When the API cannot be reached, "Log out" shows "Network Error" and the person stays signed in | Medium | FE `8eba501` |
+| BUG-28 (QA-N14) | JSON with 200,000 nested lists makes two public sign-in endpoints answer 500; the server keeps running | Minor | BE `92a3990` |
 
 For BUG-18 the expired token was simulated by answering 401 to the old access token; the refresh itself used the real server.
 
