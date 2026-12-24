@@ -106,6 +106,9 @@ For BUG-18 the expired token was simulated by answering 401 to the old access to
 - Trial: 19 of 20 passed; images 10, 17 and 18 passed after changes.
 - Six folder covers pass as images. On the card, a long name crosses the drawing and contrast drops to 2.5 to 3.8 (IMG-05).
 - All 35 topic images pass at 96, 64 and 40 px on both themes. They were checked in a rendered copy of the card, not in the app.
+- `describing`, `objects` and `grammar` were redrawn and pass again.
+- Word images: 235 of 301 existed on 2026-12-24 and all 235 were viewed. 224 pass. These 11 need another drawing: `sea`, `ocean`, `coat`, `seed`, `tunnel`, `hair`, `pasta`, `blanket`, `tray`, `football`, `brain`.
+- Images appear only on the word card and in the answer feedback, so no multiple-choice question depends on one. Wrong options are picked at random from the same topic; a future image question must keep pairs such as `hand` and `finger` apart.
 
 ## Not verified
 

@@ -38,6 +38,8 @@ Every screen is also opened in both themes, both languages, 1440 px and 375 px, 
 | --- | --- |
 | Finish; skip at each step; close halfway; press Back in the browser; reload on step 3 | Answers as in AC-411 to AC-413 |
 | Each goal row, then learn every new word offered (AC-414) | Goal reached. Limits, goal and minutes read from the database |
+| Select each of the four choices with mouse, keyboard and screen reader, in Vietnamese and English, at 375 and 1440 px, both themes (AC-550) | The line below shows 50, 100, 200 and 300 and changes with the choice. It is visible before Continue, has no warning colour or icon, and is announced |
+| Read all text of the four choices in both languages (AC-551) | Minutes are labelled as the daily goal; nothing says or implies they are the time needed |
 | Existing learner with activity; one with an account but no activity (AC-415) | The first never sees `/start` and nothing changes; the second sees it |
 | B1, C2 and "Not sure" against SQL counts; a set with no words; no set at all (AC-416, AC-422) | Same order as the query |
 | B1 learner studies until every new word is used (AC-417) | Order checked over the whole set; words are not hidden |
