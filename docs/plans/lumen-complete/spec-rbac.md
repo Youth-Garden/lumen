@@ -1,252 +1,252 @@
-# Đặc tả: phân quyền theo vai (RBAC) và nhật ký thao tác
+# Spec: role-based access control (RBAC) and audit log
 
-Người viết: BA-2, 2026-12-24. Mốc code đã đọc: backend `5495a4e`, frontend `ed15d75`.
-Dải số: AC-200 đến AC-249, D-100 đến D-119. Migration: `0009`. Màn hình quản trị nằm ở `spec-admin.md`.
+Author: BA-2, 2026-12-24. Code read at backend `5495a4e`, frontend `ed15d75`.
+Numbers: AC-200 to AC-249, D-100 to D-119. Migration: `0009`. Admin screens are in `spec-admin.md`.
 
-Viết tắt: `BE/` = `backend/src/`, `CTX/` = `backend/src/contexts/`, `WEB/` = `frontend/apps/web/src/`.
+Paths: `BE/` = `backend/src/`, `CTX/` = `backend/src/contexts/`, `WEB/` = `frontend/apps/web/src/`.
 
-## Mục tiêu
+## Goal
 
-Nhiều người cùng quản trị Lumen, mỗi người chỉ làm được phần việc của mình. Backend kiểm quyền ở mọi endpoint. Mọi thao tác ghi của người quản trị đều truy lại được.
+Several people administer Lumen, and each can do only their own part. The backend checks access on every endpoint. Every administrative write can be traced.
 
-## Phạm vi
+## Scope
 
-- Danh mục quyền, vai, gán vai, bốn vai ban đầu.
-- Kiểm quyền cho mọi endpoint, gồm cả endpoint đang có.
-- Khóa tài khoản: cột dữ liệu và chỗ kiểm tra. API khóa và mở khóa nằm ở `spec-admin.md`.
-- Nhật ký thao tác.
-- Lệnh tạo admin đầu tiên.
-- Bịt hai đường chiếm tài khoản ở phần đăng nhập, vì từ nay một tài khoản bị chiếm có thể là tài khoản admin.
+- Permission catalog, roles, role assignment, four initial roles.
+- Access checks on every endpoint, including existing ones.
+- Account lock: the columns and the check. The lock and unlock APIs are in `spec-admin.md`.
+- Audit log.
+- The command that creates the first admin.
+- Two account takeover holes in sign-in, because a hijacked account can now be an admin account.
 
-## Ngoài phạm vi
+## Out of scope
 
-- Giao diện quản trị: `spec-admin.md`.
-- Quyền trên từng bản ghi, ví dụ chỉ sửa được một thư mục cụ thể.
-- Xác thực hai bước. Đăng nhập vẫn bằng mã gửi email hoặc Google.
-- Nhật ký cho thao tác của người học (ôn thẻ, thư mục riêng, hồ sơ của mình).
+- Admin screens: `spec-admin.md`.
+- Per-record permissions, such as editing only one given folder.
+- Two-factor authentication. Sign-in stays email code or Google.
+- Auditing learner actions (reviews, private folders, own profile).
 
-## Hiện trạng
+## Current state
 
-| Phần | Đang có | Vấn đề |
+| Part | Today | Problem |
 | --- | --- | --- |
-| Vai | Cột `iam_users.role`, enum `USER`, `ADMIN` | Mỗi người một vai, thêm vai phải đổi enum |
-| Token | `role` nằm trong access token, sống 15 phút (`JWT_EXPIRES_IN=900`) | Hạ quyền xong, token cũ vẫn có quyền tới 15 phút |
-| Guard | `JwtAuthGuard` toàn cục. `RolesGuard` và `@Roles` chỉ gắn ở ba API từ vựng | Endpoint quên gắn thì ai đăng nhập cũng gọi được |
-| Tài khoản | Không có trạng thái khóa. `deleted_at` không được kiểm khi đăng nhập | Không chặn được tài khoản lạm dụng |
-| Nhật ký | Chỉ có `created_by`, `updated_by` | Không biết đã đổi gì; xóa thì mất dấu |
-| Admin đầu tiên | `seed:demo` tạo `admin@lumen.com`, chỉ chạy ở local | Không có cách tạo admin ở môi trường thật |
+| Role | `iam_users.role`, enum `USER`, `ADMIN` | One role per person; a new role means changing the enum |
+| Token | `role` is inside the access token, which lives 15 minutes (`JWT_EXPIRES_IN=900`) | After a demotion the old token keeps its power for up to 15 minutes |
+| Guard | `JwtAuthGuard` is global. `RolesGuard` and `@Roles` are on three word APIs only | A forgotten decorator opens an endpoint to everyone signed in |
+| Account | No lock state. `deleted_at` is not checked at sign-in | An abusive account cannot be stopped |
+| Log | Only `created_by`, `updated_by` | No record of what changed; a delete leaves no trace |
+| First admin | `seed:demo` creates `admin@lumen.com`, local only | No way to create an admin in a real environment |
 
-Hai lỗi đăng nhập đọc thấy trong code, chưa thử với Google thật:
+Two sign-in holes found by reading code, not yet tried against real Google:
 
-| Lỗi | Bằng chứng | Hậu quả |
+| Hole | Evidence | Consequence |
 | --- | --- | --- |
-| Không kiểm token Google được cấp cho ứng dụng nào | `BE/shared/application/services/google-auth.service.ts`: gọi `userinfo` bằng access token do FE gửi, không so `aud`, không xét `email_verified` | Ứng dụng khác mà nạn nhân từng đăng nhập bằng Google có thể dùng token đó để vào Lumen với tư cách nạn nhân |
-| Không kiểm loại token | `BE/shared/infrastructure/strategies/jwt.strategy.ts` không xét `type` | Nếu `JWT_SECRET` và `JWT_REFRESH_SECRET` trùng nhau, như giá trị mẫu trong `.env.example`, refresh token dùng được như access token trong 30 ngày |
+| The Google token's intended application is not checked | `BE/shared/application/services/google-auth.service.ts` calls `userinfo` with the access token sent by the client; it never compares `aud` and ignores `email_verified` | Another application the victim signed in to with Google can use that token to enter Lumen as the victim |
+| The token type is not checked | `BE/shared/infrastructure/strategies/jwt.strategy.ts` ignores `type` | If `JWT_SECRET` equals `JWT_REFRESH_SECRET`, as in the sample values of `.env.example`, a refresh token works as an access token for 30 days |
 
-## Khái niệm
+## Concepts
 
-- **Quyền** là một chuỗi `<đối tượng>.<hành động>`, ví dụ `vocabulary.update`. Danh mục nằm trong code dưới dạng enum. Admin không tạo được quyền mới, chỉ chọn quyền cho vai.
-- **Vai** là một tập quyền có tên. Một người có từ 0 đến nhiều vai; quyền của người đó là hợp của các vai.
-- **Nhân sự** là người có ít nhất một vai. Người học là người không có vai nào; không có vai `USER`.
-- **Admin** là người có vai mang mã `ADMIN`. Vai này luôn có toàn bộ danh mục, kể cả quyền thêm sau, và không sửa hay xóa được.
-- **Admin đang hoạt động** là admin không bị khóa và chưa bị xóa.
+- **Permission**: a string `<resource>.<action>`, such as `vocabulary.update`. The catalog is an enum in code. Admins cannot invent permissions, only choose them for roles.
+- **Role**: a named set of permissions. A person has zero or more roles; their permissions are the union.
+- **Staff**: anyone with at least one role. A learner has no role; there is no `USER` role.
+- **Admin**: anyone whose roles include the one with code `ADMIN`. That role always has the whole catalog, including permissions added later, and cannot be edited or deleted.
+- **Active admin**: an admin who is neither locked nor deleted.
 
-## Danh mục quyền và bốn vai ban đầu
+## Permission catalog and the four initial roles
 
-`x` là có. Admin sửa được ba vai CS, Content, Marketing và tạo thêm vai khác.
+`x` means granted. Admins can edit CS, Content and Marketing, and create more roles.
 
-| Quyền | Cho phép | Admin | CS | Content | Marketing |
+| Permission | Allows | Admin | CS | Content | Marketing |
 | --- | --- | :-: | :-: | :-: | :-: |
-| `vocabulary.read` | Xem kho từ trong trang quản trị, gồm nguồn và trạng thái duyệt | x | | x | |
-| `vocabulary.create` | Thêm từ | x | | x | |
-| `vocabulary.update` | Sửa từ, nghĩa, ví dụ | x | | x | |
-| `vocabulary.delete` | Xóa từ | x | | | |
-| `vocabulary.review` | Duyệt nội dung AI soạn | x | | x | |
-| `vocabulary.import` | Nhập từ bằng file | x | | x | |
-| `vocabulary.export` | Xuất từ ra file | x | | x | |
-| `folder.read` | Xem thư mục hệ thống và chủ đề trong trang quản trị | x | | x | |
-| `folder.create` | Tạo thư mục hệ thống | x | | x | |
-| `folder.update` | Sửa thư mục hệ thống, thêm và gỡ từ | x | | x | |
-| `folder.delete` | Xóa thư mục hệ thống | x | | | |
-| `topic.create` | Tạo chủ đề | x | | x | |
-| `topic.update` | Sửa, sắp xếp chủ đề, chuyển từ giữa các chủ đề | x | | x | |
-| `topic.delete` | Xóa chủ đề | x | | x | |
-| `material.read` | Xem bài nghe chép trong trang quản trị | x | | x | |
-| `material.update` | Sửa và duyệt bài nghe chép | x | | x | |
-| `media.read` | Xem kho ảnh và âm thanh | x | | x | x |
-| `media.upload` | Tải ảnh, âm thanh lên | x | | x | x |
-| `media.delete` | Xóa ảnh, âm thanh không còn dùng | x | | x | |
-| `user.read` | Xem danh sách người học, email đã che | x | x | | |
-| `user.read-contact` | Xem đủ email và số điện thoại của một người | x | x | | |
-| `user.read-progress` | Xem tiến độ học của một người | x | x | | |
-| `user.update` | Sửa tên, gỡ ảnh đại diện không phù hợp | x | x | | |
-| `user.lock` | Khóa, mở khóa tài khoản | x | x | | |
-| `user.revoke-sessions` | Đăng xuất một người khỏi mọi thiết bị | x | x | | |
-| `banner.read`, `.create`, `.update`, `.delete`, `.publish` | Quản lý banner | x | | | x |
-| `campaign.read`, `.create`, `.update`, `.delete`, `.publish` | Quản lý chiến dịch | x | | | x |
-| `notification.read`, `.create`, `.update`, `.delete`, `.send` | Soạn và gửi thông báo | x | | | x |
-| `analytics.read` | Xem số liệu tổng hợp, không có dữ liệu từng người | x | | | x |
-| `setting.read`, `setting.update` | Cấu hình hệ thống | x | | | |
-| `role.read`, `.create`, `.update`, `.delete` | Quản lý vai | x | | | |
-| `role.assign` | Gán, gỡ vai của người khác | x | | | |
-| `audit.read` | Xem nhật ký thao tác | x | | | |
+| `vocabulary.read` | View words in the admin app, with sources and review status | x | | x | |
+| `vocabulary.create` | Add a word | x | | x | |
+| `vocabulary.update` | Edit a word, its definitions and examples | x | | x | |
+| `vocabulary.delete` | Delete a word | x | | | |
+| `vocabulary.review` | Approve AI-written content | x | | x | |
+| `vocabulary.import` | Import words from a file | x | | x | |
+| `vocabulary.export` | Export words to a file | x | | x | |
+| `folder.read` | View system folders and topics in the admin app | x | | x | |
+| `folder.create` | Create a system folder | x | | x | |
+| `folder.update` | Edit a system folder, add and remove words | x | | x | |
+| `folder.delete` | Delete a system folder | x | | | |
+| `topic.create` | Create a topic | x | | x | |
+| `topic.update` | Edit and order topics, move words between topics | x | | x | |
+| `topic.delete` | Delete a topic | x | | x | |
+| `material.read` | View dictation lessons in the admin app | x | | x | |
+| `material.update` | Edit and approve dictation lessons | x | | x | |
+| `media.read` | View the image and audio library | x | | x | x |
+| `media.upload` | Upload images and audio | x | | x | x |
+| `media.delete` | Delete unused images and audio | x | | x | |
+| `user.read` | List learners, with masked email | x | x | | |
+| `user.read-contact` | See one person's full email and phone | x | x | | |
+| `user.read-progress` | See one person's learning progress | x | x | | |
+| `user.update` | Correct a name, remove an unsuitable avatar | x | x | | |
+| `user.lock` | Lock and unlock an account | x | x | | |
+| `user.revoke-sessions` | Sign a person out everywhere | x | x | | |
+| `banner.read`, `.create`, `.update`, `.delete`, `.publish` | Manage banners | x | | | x |
+| `campaign.read`, `.create`, `.update`, `.delete`, `.publish` | Manage campaigns | x | | | x |
+| `notification.read`, `.create`, `.update`, `.delete`, `.send` | Write and send notifications | x | | | x |
+| `analytics.read` | View aggregate numbers, never one person's data | x | | | x |
+| `setting.read`, `setting.update` | System settings | x | | | |
+| `role.read`, `.create`, `.update`, `.delete` | Manage roles | x | | | |
+| `role.assign` | Assign and remove other people's roles | x | | | |
+| `audit.read` | View the audit log | x | | | |
 
-Tổng cộng 49 quyền. Danh mục có đủ ngay từ RBAC-BE-02, kể cả quyền mà màn hình của nó làm sau, để không phải đổi vai mỗi khi thêm màn hình.
+49 permissions in total. RBAC-BE-02 ships the whole catalog, including permissions whose screens come later, so roles do not change with every new screen.
 
-Content không có `vocabulary.delete` và `folder.delete` vì xóa từ hoặc thư mục sẽ xóa luôn thẻ và tiến độ của người học (khóa ngoại `ON DELETE CASCADE`). Admin thêm được nếu cần.
+Content lacks `vocabulary.delete` and `folder.delete` because deleting a word or folder also deletes learners' cards and progress (`ON DELETE CASCADE`). An admin can grant them if needed.
 
-Không quyền nào cho xem hay sửa thư mục riêng của người học.
+No permission gives access to a learner's private folders.
 
-## Kiểm quyền ở backend
+## Access checks in the backend
 
-### Cách khai báo
+### Declaration
 
-Mỗi hàm xử lý HTTP phải có **đúng một** trong ba khai báo:
+Every HTTP handler has **exactly one** of:
 
-| Khai báo | Ai gọi được |
+| Declaration | Who may call |
 | --- | --- |
-| `@Public()` (đã có) | Mọi người |
-| `@SignedIn()` (mới) | Người đã đăng nhập. Quyền sở hữu vẫn kiểm trong handler như hiện nay |
-| `@RequirePermissions(...)` (mới) | Người có **đủ mọi** quyền được liệt kê |
+| `@Public()` (exists) | Everyone |
+| `@SignedIn()` (new) | Anyone signed in. Ownership is still checked in the handler, as today |
+| `@RequirePermissions(...)` (new) | People who have **all** listed permissions |
 
-- `PermissionsGuard` là guard toàn cục, chạy sau `JwtAuthGuard` và `ThrottlerGuard`. Endpoint không khai báo gì thì trả 403 với mọi người và ghi lỗi vào log server.
-- Có test duyệt mọi controller trong `AppModule` và báo lỗi khi một hàm thiếu khai báo hoặc có nhiều hơn một.
-- Bỏ `RolesGuard`, `@Roles`, enum `Role`. Ba API từ vựng đang giữ `@Roles(Role.ADMIN)` cho tới commit thay bằng quyền, để không có lúc nào bị mở.
+- `PermissionsGuard` is a global guard that runs after `JwtAuthGuard` and `ThrottlerGuard`. An endpoint without a declaration answers 403 to everyone and logs an error on the server.
+- A test walks every controller in `AppModule` and fails when a handler has no declaration or more than one.
+- Remove `RolesGuard`, `@Roles` and the `Role` enum. The three word APIs keep `@Roles(Role.ADMIN)` until the commit that replaces it, so they are never open.
 
-### Quyền có hiệu lực khi nào
+### When a change takes effect
 
-- Access token không còn chứa vai. Mỗi yêu cầu có token hợp lệ, backend đọc DB **một truy vấn** để lấy trạng thái tài khoản và quyền, không lưu đệm.
-- Gán, gỡ hay sửa vai có hiệu lực từ **yêu cầu kế tiếp**, trên mọi phiên và thiết bị, không cần đăng nhập lại. Yêu cầu đã qua guard trước lúc đổi được chạy nốt, trừ các lệnh ở mục "Chống tự nâng quyền" vốn kiểm lại quyền trong transaction.
-- Khóa tài khoản: yêu cầu kế tiếp trả 401 và mọi phiên của người đó bị xóa, nên không làm mới token được.
-- Token cũ còn trường `role` vẫn dùng được tới khi hết hạn; trường đó bị bỏ qua.
-- Giao diện quản trị tải lại quyền khi mở app, khi quay lại tab và khi gặp 403.
+- The access token no longer carries a role. For each request with a valid token, the backend reads account state and permissions from the database in **one query**, without a cache.
+- Assigning, removing or editing a role takes effect on the **next request**, in every session and device, without signing in again. A request that already passed the guard finishes, except the commands under "Preventing privilege escalation", which check again inside their transaction.
+- Locking an account: the next request answers 401 and all sessions of that person are deleted, so the token cannot be refreshed.
+- Old tokens that still contain `role` work until they expire; the field is ignored.
+- The admin app reloads permissions when it opens, when the tab regains focus and after a 403.
 
-### Bảng quyền cho mọi endpoint đang có
+### Access for every existing endpoint
 
-42 endpoint, đọc từ controller ở backend `5495a4e`.
+42 endpoints, read from the controllers at backend `5495a4e`.
 
-| Endpoint (tiền tố `/api`) | Khai báo | Kiểm thêm trong handler |
+| Endpoint (prefix `/api`) | Declaration | Also checked in the handler |
 | --- | --- | --- |
 | `GET /` | Public | |
 | `POST /iam/email-otp/send` | Public | |
-| `POST /iam/login` | Public | Tài khoản khóa trả 403 |
-| `POST /iam/google-login` | Public | Token cấp cho Lumen; tài khoản khóa trả 403 |
-| `POST /iam/refresh` | Public | Phiên còn hiệu lực; tài khoản không khóa |
+| `POST /iam/login` | Public | A locked account answers 403 |
+| `POST /iam/google-login` | Public | Token issued for Lumen; a locked account answers 403 |
+| `POST /iam/refresh` | Public | Session valid; account not locked |
 | `POST /iam/logout` | Public | |
-| `GET /iam/me` | SignedIn | Chỉ của mình |
-| `GET /iam/sessions` | SignedIn | Chỉ của mình |
-| `PUT /iam/profile` | SignedIn | Chỉ của mình |
+| `GET /iam/me` | SignedIn | Own data |
+| `GET /iam/sessions` | SignedIn | Own data |
+| `PUT /iam/profile` | SignedIn | Own data |
 | `GET /vocabulary/words` | Public | |
 | `GET /vocabulary/words/:id` | Public | |
 | `POST /vocabulary/words` | `vocabulary.create` | |
 | `PUT /vocabulary/words/:id` | `vocabulary.update` | |
 | `DELETE /vocabulary/words/:id` | `vocabulary.delete` | |
-| `GET /vocabulary/words/folders` | SignedIn | Thư mục hệ thống và của mình |
-| `GET /vocabulary/words/folders/:id` | SignedIn | Như trên |
-| `GET /vocabulary/words/folders/:id/topics` | SignedIn | Như trên |
-| `GET /vocabulary/words/folders/:id/words` | SignedIn | Như trên |
-| `GET /vocabulary/words/topics` | SignedIn | Như trên |
-| `POST /vocabulary/words/folders` | SignedIn | Tạo cho mình |
-| `PUT /vocabulary/words/folders/:id` | SignedIn | Người tạo thư mục riêng |
-| `DELETE /vocabulary/words/folders/:id` | SignedIn | Người tạo thư mục riêng |
-| `POST /vocabulary/words/flashcards` | SignedIn | Người tạo thư mục riêng |
-| `DELETE /vocabulary/words/flashcards/:id` | SignedIn | Người tạo thư mục riêng |
-| `GET /vocabulary/words/due` | SignedIn | Chỉ của mình |
-| `GET /vocabulary/words/overview` | SignedIn | Chỉ của mình |
-| `POST /vocabulary/words/flashcards/review` | SignedIn | Thẻ được phép xem |
-| `POST /vocabulary/words/flashcards/review-batch` | SignedIn | Như trên |
-| `GET /progress/dashboard` | SignedIn | Chỉ của mình |
+| `GET /vocabulary/words/folders` | SignedIn | System folders and own folders |
+| `GET /vocabulary/words/folders/:id` | SignedIn | Same |
+| `GET /vocabulary/words/folders/:id/topics` | SignedIn | Same |
+| `GET /vocabulary/words/folders/:id/words` | SignedIn | Same |
+| `GET /vocabulary/words/topics` | SignedIn | Same |
+| `POST /vocabulary/words/folders` | SignedIn | Created for the caller |
+| `PUT /vocabulary/words/folders/:id` | SignedIn | Owner of a private folder |
+| `DELETE /vocabulary/words/folders/:id` | SignedIn | Owner of a private folder |
+| `POST /vocabulary/words/flashcards` | SignedIn | Owner of a private folder |
+| `DELETE /vocabulary/words/flashcards/:id` | SignedIn | Owner of a private folder |
+| `GET /vocabulary/words/due` | SignedIn | Own data |
+| `GET /vocabulary/words/overview` | SignedIn | Own data |
+| `POST /vocabulary/words/flashcards/review` | SignedIn | Card visible to the caller |
+| `POST /vocabulary/words/flashcards/review-batch` | SignedIn | Same |
+| `GET /progress/dashboard` | SignedIn | Own data |
 | `GET /progress/leaderboard` | SignedIn | |
-| `GET /progress/badges` | SignedIn | Chỉ của mình |
-| `GET /progress/heatmap` | SignedIn | Chỉ của mình |
-| `GET /progress/activities` | SignedIn | Chỉ của mình |
-| `PUT /progress/settings` | SignedIn | Chỉ của mình |
-| `POST /progress/streak-freeze` | SignedIn | Chỉ của mình |
-| `GET /materials` | Public; FEAT-02 đổi thành SignedIn | |
-| `GET /materials/:id` | Public; FEAT-02 đổi thành SignedIn | |
-| `POST /materials/dictation` | SignedIn | Chỉ của mình |
-| `GET /notifications` | SignedIn | Chỉ của mình |
-| `PATCH /notifications/:id/read` | SignedIn | Thông báo của mình |
-| `PATCH /notifications/read-all` | SignedIn | Chỉ của mình |
-| `POST /notifications/debug` | `notification.send` | Vẫn chỉ tạo cho chính người gọi |
+| `GET /progress/badges` | SignedIn | Own data |
+| `GET /progress/heatmap` | SignedIn | Own data |
+| `GET /progress/activities` | SignedIn | Own data |
+| `PUT /progress/settings` | SignedIn | Own data |
+| `POST /progress/streak-freeze` | SignedIn | Own data |
+| `GET /materials` | Public; FEAT-02 makes it SignedIn | |
+| `GET /materials/:id` | Public; FEAT-02 makes it SignedIn | |
+| `POST /materials/dictation` | SignedIn | Own data |
+| `GET /notifications` | SignedIn | Own data |
+| `PATCH /notifications/:id/read` | SignedIn | Own notification |
+| `PATCH /notifications/read-all` | SignedIn | Own data |
+| `POST /notifications/debug` | `notification.send` | Still creates only for the caller |
 
-Người có vai vẫn học bình thường: ở các endpoint `SignedIn`, vai không thêm quyền nào.
+Staff study like anyone else: on `SignedIn` endpoints a role adds nothing.
 
-Endpoint thêm trong lúc làm RBAC (FEAT-01, FEAT-02, thuật toán ghi nhớ...) phải tự khai báo; test duyệt controller sẽ bắt được nếu quên.
+Endpoints added while RBAC is in progress (FEAT-01, FEAT-02, the review algorithm...) must declare their access; the controller test catches omissions.
 
-## Chống tự nâng quyền và giữ admin cuối cùng
+## Preventing privilege escalation and keeping the last admin
 
-1. Không ai gán hay gỡ vai **của chính mình**, kể cả admin.
-2. Chỉ gán, gỡ được vai có mọi quyền nằm trong quyền của người làm. Vì vậy chỉ admin gán, gỡ được vai `ADMIN`.
-3. Tạo hoặc sửa vai: tập quyền cũ và mới đều phải nằm trong quyền của người làm.
-4. Người không phải admin không sửa được vai mà chính họ đang có.
-5. Tài khoản của nhân sự chỉ admin mới khóa, sửa hay đăng xuất được. Không ai tự khóa mình.
-6. Luôn còn ít nhất một admin đang hoạt động. Quy tắc này áp dụng cho gỡ vai, khóa, xóa tài khoản và cả tính năng tự xóa tài khoản ở phần trải nghiệm người dùng.
+1. Nobody assigns or removes **their own** roles, not even an admin.
+2. A role can be assigned or removed only by someone who has every permission in it. So only admins assign or remove `ADMIN`.
+3. Creating or editing a role: both the old and the new permission sets must be within the caller's permissions.
+4. A non-admin cannot edit a role they hold.
+5. Only admins can lock, edit or sign out a staff account. Nobody can lock themselves.
+6. At least one active admin always remains. This covers removing roles, locking, deleting accounts, and the learner's own "delete my account" feature.
 
-**Khi hai yêu cầu đến cùng lúc.** Mọi lệnh tạo, sửa, xóa, gán, gỡ vai và khóa, xóa tài khoản chạy trong một transaction:
+**Concurrent requests.** Every command that creates, edits, deletes, assigns or removes a role, or locks or deletes an account, runs in one transaction:
 
-1. Câu lệnh đầu tiên lấy khóa `pg_advisory_xact_lock` với một mã cố định, khác mã của migration (`727001`).
-2. Đọc lại quyền của người làm trong transaction. Không còn đủ quyền thì trả 403.
-3. Kiểm các quy tắc trên.
-4. Ghi thay đổi và nhật ký.
-5. Đếm admin đang hoạt động. Bằng 0 thì hoàn tác và trả 409 `IAM_LAST_ADMIN`.
+1. The first statement takes `pg_advisory_xact_lock` with a fixed number that differs from the migration lock (`727001`).
+2. Read the caller's permissions again. If they are no longer enough, answer 403.
+3. Check the rules above.
+4. Write the change and its audit entry.
+5. Count active admins. If zero, roll back and answer 409 `IAM_LAST_ADMIN`.
 
-Ví dụ: admin A và B gỡ vai của nhau cùng lúc. Yêu cầu chạy trước thành công; yêu cầu sau thấy người làm không còn là admin nên trả 403. Hệ thống còn đúng một admin.
+Example: admins A and B remove each other at the same time. The first request succeeds; the second finds its caller is no longer an admin and answers 403. Exactly one admin remains.
 
-Khóa ngoại từ bảng gán vai tới `iam_users` là `ON DELETE RESTRICT`: đoạn code nào xóa thẳng một nhân sự mà quên quy trình trên sẽ bị DB chặn.
+The foreign key from role assignments to `iam_users` is `ON DELETE RESTRICT`: code that deletes a staff account directly and skips this procedure is stopped by the database.
 
-## Dữ liệu
+## Data
 
-Một file migration: `0009`. Entity mới kế thừa `BaseEntity`, trừ bảng nhật ký.
+One migration file: `0009`. New entities extend `BaseEntity`, except the audit log.
 
 **`iam_roles`**
 
-| Cột | Kiểu | Ghi chú |
+| Column | Type | Notes |
 | --- | --- | --- |
-| `code` | varchar(50), null được, unique | Chỉ `ADMIN` có mã trong logic. Ba vai kia có mã `CS`, `CONTENT`, `MARKETING` để nhận biết; vai tự tạo là `null` |
-| `name` | jsonb `I18nString` | `en` và `vi` đều bắt buộc. Unique không phân biệt hoa thường theo từng ngôn ngữ |
-| `description` | jsonb, null được | |
-| `permissions` | `text[]`, không null, mặc định rỗng | Với `ADMIN` để rỗng; code trả về toàn bộ danh mục |
-| `version` | integer, mặc định 1 | Tăng mỗi lần sửa, dùng để phát hiện hai người sửa cùng lúc |
+| `code` | varchar(50), nullable, unique | Only `ADMIN` has meaning in logic. The other three carry `CS`, `CONTENT`, `MARKETING` for reference; custom roles have `null` |
+| `name` | jsonb `I18nString` | `en` and `vi` both required. Unique per language, ignoring case |
+| `description` | jsonb, nullable | |
+| `permissions` | `text[]`, not null, default empty | Empty for `ADMIN`; code returns the whole catalog |
+| `version` | integer, default 1 | Incremented on each edit, to detect two people editing at once |
 
 **`iam_user_roles`**
 
-| Cột | Kiểu | Ghi chú |
+| Column | Type | Notes |
 | --- | --- | --- |
-| `userId` | uuid | Khóa ngoại `iam_users`, `ON DELETE RESTRICT` |
-| `roleId` | uuid | Khóa ngoại `iam_roles`, `ON DELETE RESTRICT`; có index |
+| `userId` | uuid | Foreign key to `iam_users`, `ON DELETE RESTRICT` |
+| `roleId` | uuid | Foreign key to `iam_roles`, `ON DELETE RESTRICT`; indexed |
 
-Unique (`userId`, `roleId`). `created_by` là người gán.
+Unique (`userId`, `roleId`). `created_by` is the person who assigned it.
 
-**`iam_users`**: thêm `lockedAt` timestamp null được, `lockedReason` varchar(30) null được. Bỏ cột `role` và enum `iam_users_role_enum`.
+**`iam_users`**: add `lockedAt` timestamp nullable and `lockedReason` varchar(30) nullable. Drop the `role` column and the `iam_users_role_enum` type.
 
-**`iam_audit_logs`** (chỉ thêm, không có `updated_at`, không có API sửa hay xóa)
+**`iam_audit_logs`** (append-only: no `updated_at`, no API to edit or delete)
 
-| Cột | Kiểu | Ghi chú |
+| Column | Type | Notes |
 | --- | --- | --- |
 | `id` | uuid | |
-| `created_at` | timestamp | Có index, kèm `id` để sắp xếp ổn định |
-| `actorType` | varchar(20) | `USER` hoặc `SYSTEM` (lệnh chạy trên máy chủ) |
-| `actorId` | uuid, null được | Không có khóa ngoại, để còn lại khi tài khoản bị xóa. Có index |
-| `action` | varchar(80) | Ví dụ `vocabulary.update`, `role.assign` |
-| `targetType` | varchar(40) | Ví dụ `WORD`, `ROLE`, `USER`. Index (`targetType`, `targetId`) |
-| `targetId` | uuid, null được | |
-| `targetLabel` | varchar(255), null được | Từ, tên vai... Luôn `null` khi đối tượng là người |
-| `before`, `after` | jsonb, null được | Chỉ các trường đã đổi |
-| `batchId` | uuid, null được | Chung cho các dòng của một thao tác hàng loạt |
+| `created_at` | timestamp | Indexed with `id` for a stable order |
+| `actorType` | varchar(20) | `USER`, or `SYSTEM` for a server command |
+| `actorId` | uuid, nullable | No foreign key, so it survives account deletion. Indexed |
+| `action` | varchar(80) | Such as `vocabulary.update`, `role.assign` |
+| `targetType` | varchar(40) | Such as `WORD`, `ROLE`, `USER`. Index on (`targetType`, `targetId`) |
+| `targetId` | uuid, nullable | |
+| `targetLabel` | varchar(255), nullable | The word, the role name... Always `null` when the target is a person |
+| `before`, `after` | jsonb, nullable | Changed fields only |
+| `batchId` | uuid, nullable | Shared by all rows of one bulk action |
 
-**Việc migration `0009` làm, theo thứ tự**
+**What migration `0009` does, in order**
 
-1. Tạo ba bảng và hai cột khóa.
-2. Thêm bốn vai theo bảng quyền ở trên.
-3. Mỗi người có `role = 'ADMIN'` được gán vai `ADMIN`.
-4. Bỏ cột `role` và enum.
+1. Create the three tables and the two lock columns.
+2. Insert the four roles from the table above.
+3. Assign the `ADMIN` role to everyone with `role = 'ADMIN'`.
+4. Drop the `role` column and its enum.
 
-Người dùng cũ khác không có vai nào và không mất dữ liệu. Vai chỉ được thêm một lần trong migration, nên chỉnh sửa sau này của admin không bị ghi đè.
+Other existing users get no role and lose no data. Roles are inserted once, by the migration, so later edits by an admin are never overwritten.
 
-**Thứ tự triển khai.** Code cũ đọc cột `role`, nên phải dừng bản cũ, chạy migration, rồi mới bật bản mới.
+**Rollout order.** The old code reads `role`, so stop the old version, run the migration, then start the new version.
 
-**Quay lại bản cũ** (chạy tay, trước khi bật code cũ):
+**Rolling back** (run by hand before starting the old code):
 
 ```sql
 CREATE TYPE "iam_users_role_enum" AS ENUM('USER', 'ADMIN');
@@ -257,239 +257,239 @@ UPDATE "iam_users" SET "role" = 'ADMIN' WHERE "id" IN (
 );
 ```
 
-## Admin đầu tiên
+## First admin
 
-Lumen không dùng mật khẩu, nên không có mật khẩu mặc định nào để lộ. Quyền admin chỉ được cấp bằng lệnh chạy trên máy chủ:
+Lumen has no passwords, so there is no default password to leak. The first admin is granted only by a command on the server:
 
-1. Người đó đăng nhập vào Lumen một lần, tức là đã chứng minh sở hữu email.
-2. Người vận hành chạy `pnpm admin:grant --email=<email>`. Bản production chạy file đã biên dịch trong `dist`.
+1. The person signs in to Lumen once, which proves they own the email.
+2. The operator runs `pnpm admin:grant --email=<email>`. Production runs the compiled file in `dist`.
 
-| Tình huống | Kết quả |
+| Situation | Result |
 | --- | --- |
-| Email chưa có tài khoản, bị khóa hoặc đã xóa | Dừng, mã thoát khác 0, không ghi gì |
-| Đã có admin đang hoạt động | Dừng, hướng dẫn dùng trang quản trị. Thêm cờ `--additional` thì vẫn cấp, dùng khi admin duy nhất mất quyền vào email |
-| Người đó đã là admin | Báo đã có, mã thoát 0, không ghi gì |
-| Hợp lệ | Gán vai, ghi nhật ký với `actorType = SYSTEM` |
+| No account with that email, or it is locked or deleted | Stop, non-zero exit code, nothing written |
+| An active admin already exists | Stop and point to the admin app. With `--additional` it still grants, for when the only admin has lost their email |
+| The person is already an admin | Say so, exit code 0, nothing written |
+| Valid | Assign the role, write an audit entry with `actorType = SYSTEM` |
 
-Lệnh in tên máy chủ và tên DB trước khi ghi, không in chuỗi kết nối. `pnpm admin:list` liệt kê email các admin và trạng thái khóa.
+The command prints the database host and name before writing, never the connection string. `pnpm admin:list` lists admin emails and lock state.
 
-**Kiểm trước khi phát hành.** Bản seed cũ từng tạo `admin@lumen.com` với vai `ADMIN`. `lumen.com` không phải tên miền của dự án, nên người nhận được thư ở đó có thể đăng nhập làm admin. Sau migration, người vận hành chạy `admin:list` và gỡ mọi tài khoản lạ. Đội không chạy việc này trên DB thật.
+**Check before release.** The old seed created `admin@lumen.com` with the `ADMIN` role. The project does not own `lumen.com`, so whoever receives mail there could sign in as an admin. After the migration, the operator runs `admin:list` and removes unknown accounts. The team does not run this on a real database.
 
-`seed:demo` (chỉ local) gán vai `ADMIN` cho `admin@lumen.com` và thêm ba tài khoản `cs@lumen.test`, `content@lumen.test`, `marketing@lumen.test` với vai tương ứng. `.test` là đuôi dành riêng, không gửi thư tới ai được.
+`seed:demo` (local only) assigns `ADMIN` to `admin@lumen.com` and adds `cs@lumen.test`, `content@lumen.test` and `marketing@lumen.test` with their roles. `.test` is a reserved suffix that cannot receive mail.
 
-## Nhật ký thao tác
+## Audit log
 
-- **Ghi khi nào:** mọi lệnh ghi đi qua `@RequirePermissions`, xem thông tin liên hệ của người học, và hai lệnh trên máy chủ. Thao tác không làm thay đổi gì thì không ghi.
-- **Cùng transaction:** thay đổi và nhật ký cùng được lưu hoặc cùng không. BE đặt interface ghi nhật ký ở `BE/shared`, nhận `EntityManager` của transaction đang chạy; phần cài đặt nằm ở `CTX/iam`.
-- **Trước và sau:** chỉ các trường đã đổi, lấy từ danh sách trường **được phép ghi** của từng loại đối tượng. Trường ngoài danh sách không tự lọt vào nhật ký. Tạo mới thì `before` là `null`; xóa thì `after` là `null`. Chuỗi dài hơn 2.000 ký tự được cắt và có dấu `…`.
-- **Không bao giờ ghi:** email, số điện thoại, họ tên, ảnh đại diện, IP, mã đăng nhập, token, giá trị bí mật. Khi các trường của người học đổi, chỉ ghi `{ "fullName": "[changed]" }`.
-- **Hàng loạt:** mỗi đối tượng một dòng, chung `batchId`.
-- **Lưu bao lâu:** không tự xóa trong đợt này.
-- Yêu cầu bị từ chối vì thiếu quyền chỉ ghi vào log server: mã người dùng, endpoint, quyền còn thiếu.
+- **When:** every write behind `@RequirePermissions`, every view of a learner's contact details, and the server grant command. An action that changes nothing writes nothing.
+- **Same transaction:** the change and its entry are both saved or both not. Put the writer interface in `BE/shared`, taking the running transaction's `EntityManager`; the implementation lives in `CTX/iam`.
+- **Before and after:** changed fields only, taken from an **allow list** per target type, so a new field never leaks into the log by itself. On create, `before` is `null`; on delete, `after` is `null`. Strings over 2,000 characters are cut and end with `…`.
+- **Never recorded:** email, phone, full name, avatar, IP, sign-in codes, tokens, secrets. When a learner's field changes, record only `{ "fullName": "[changed]" }`.
+- **Bulk:** one row per target, sharing `batchId`.
+- **Retention:** nothing is deleted automatically in this phase.
+- A request refused for lack of permission goes to the server log only: user id, endpoint, missing permission.
 
-## Hợp đồng API
+## API contract
 
-Theo quy ước chung ở `api-contract.md`. Thêm lỗi dùng chung cho mọi API:
+Conventions are in `api-contract.md`. Common errors added for every API:
 
-| Mã HTTP | `code` | Khi nào | Giao diện |
+| HTTP | `code` | When | UI |
 | --- | --- | --- | --- |
-| 401 | `UNAUTHORIZED` | Thiếu token, token sai loại, tài khoản đã khóa hoặc xóa | Về đăng nhập |
-| 403 | `FORBIDDEN` | Thiếu quyền | Tải lại quyền, hiện "Bạn không có quyền" |
-| 409 | Xem từng API | Dữ liệu đã đổi hoặc vi phạm ràng buộc | Giữ nội dung đang nhập, hiện lý do |
+| 401 | `UNAUTHORIZED` | No token, wrong token type, account locked or deleted | Go to sign-in |
+| 403 | `FORBIDDEN` | Missing permission | Reload permissions, show "You do not have access" |
+| 409 | See each API | Data changed or a rule was broken | Keep what was typed, show the reason |
 
-### Thay đổi ở API đang có
+### Changes to existing APIs
 
-- `GET /api/iam/me`, `PUT /api/iam/profile` và `user` trong phản hồi đăng nhập: **bỏ trường `role`**.
-- `POST /api/iam/login`, `google-login`, `refresh`: thêm 403 `AUTH_ACCOUNT_LOCKED`. Với `login`, chỉ trả lỗi này sau khi mã đúng, để người lạ không dò được trạng thái tài khoản.
-- `POST /api/iam/google-login`: token không cấp cho `GOOGLE_CLIENT_ID` hoặc email chưa xác minh trả 401 `AUTH_INVALID_CREDENTIALS`. Email được đổi về chữ thường trước khi tìm tài khoản.
+- `GET /api/iam/me`, `PUT /api/iam/profile` and `user` in sign-in responses: **remove `role`**.
+- `POST /api/iam/login`, `google-login`, `refresh`: add 403 `AUTH_ACCOUNT_LOCKED`. `login` returns it only after the code is correct, so strangers cannot probe account state.
+- `POST /api/iam/google-login`: a token not issued for `GOOGLE_CLIENT_ID`, or an unverified email, answers 401 `AUTH_INVALID_CREDENTIALS`. The email is lower-cased before looking up the account.
 
 ### GET /api/iam/me/access
 
-- **Quyền:** SignedIn. Không lưu đệm.
-- **Response 200:** `{ isAdmin: boolean, roles: { id, name }[], permissions: string[] }`. Người học nhận hai mảng rỗng. `permissions` xếp theo thứ tự danh mục.
+- **Access:** SignedIn. Never cached.
+- **Response 200:** `{ isAdmin: boolean, roles: { id, name }[], permissions: string[] }`. Learners get two empty arrays. `permissions` follows catalog order.
 
 ### GET /api/admin/permissions
 
-- **Quyền:** `role.read`.
-- **Response 200:** `{ group: string, permissions: string[] }[]`, theo thứ tự danh mục. Tên hiển thị do giao diện dịch theo mã.
+- **Access:** `role.read`.
+- **Response 200:** `{ group: string, permissions: string[] }[]` in catalog order. The UI translates labels by code.
 
 ### GET /api/admin/roles
 
-- **Quyền:** `role.read`.
-- **Response 200:** mảng, không phân trang, `ADMIN` đứng đầu rồi theo tên: `{ id, code, name, description, isProtected, permissions, memberCount, version, updatedAt }`. `isProtected` là `true` với `ADMIN`; `permissions` của `ADMIN` là toàn bộ danh mục.
+- **Access:** `role.read`.
+- **Response 200:** array, not paginated, `ADMIN` first then by name: `{ id, code, name, description, isProtected, permissions, memberCount, version, updatedAt }`. `isProtected` is `true` for `ADMIN`, whose `permissions` is the whole catalog.
 
 ### POST /api/admin/roles
 
-- **Quyền:** `role.create`.
+- **Access:** `role.create`.
 
-| Trường | Kiểu | Bắt buộc | Giới hạn |
+| Field | Type | Required | Limits |
 | --- | --- | --- | --- |
-| `name.en`, `name.vi` | string | Có | Cắt khoảng trắng, 1–60 ký tự |
-| `description` | I18nString hoặc null | Không | Mỗi ngôn ngữ tối đa 300 ký tự |
-| `permissions` | string[] | Có | Có trong danh mục, không trùng; được rỗng |
+| `name.en`, `name.vi` | string | Yes | Trimmed, 1–60 characters |
+| `description` | I18nString or null | No | At most 300 characters per language |
+| `permissions` | string[] | Yes | In the catalog, no duplicates; may be empty |
 
-- **Response 201:** `{ id }`. Tối đa 50 vai.
-- **Lỗi:** 400 `VALIDATION_ERROR`; 403 `IAM_PRIVILEGE_EXCEEDED`; 409 `IAM_ROLE_NAME_TAKEN`; 409 `IAM_ROLE_LIMIT_REACHED`.
+- **Response 201:** `{ id }`. At most 50 roles.
+- **Errors:** 400 `VALIDATION_ERROR`; 403 `IAM_PRIVILEGE_EXCEEDED`; 409 `IAM_ROLE_NAME_TAKEN`; 409 `IAM_ROLE_LIMIT_REACHED`.
 
 ### PUT /api/admin/roles/:id
 
-- **Quyền:** `role.update`.
-- **Request:** đủ các trường như tạo, thêm `version` (integer, bắt buộc).
-- **Response 200:** không có dữ liệu. Không đổi gì thì vẫn 200, không tăng `version`, không ghi nhật ký.
-- **Lỗi:** như tạo; 403 `IAM_ROLE_PROTECTED` với `ADMIN`; 403 `IAM_SELF_ROLE_CHANGE` khi sửa vai mình đang có mà không phải admin; 404 `IAM_ROLE_NOT_FOUND`; 409 `IAM_ROLE_VERSION_CONFLICT`.
+- **Access:** `role.update`.
+- **Request:** all fields of create, plus `version` (integer, required).
+- **Response 200:** no data. When nothing changes it is still 200, `version` stays and no audit entry is written.
+- **Errors:** as create; 403 `IAM_ROLE_PROTECTED` for `ADMIN`; 403 `IAM_SELF_ROLE_CHANGE` when a non-admin edits a role they hold; 404 `IAM_ROLE_NOT_FOUND`; 409 `IAM_ROLE_VERSION_CONFLICT`.
 
 ### DELETE /api/admin/roles/:id
 
-- **Quyền:** `role.delete`.
-- **Response 200:** không có dữ liệu.
-- **Lỗi:** 403 `IAM_ROLE_PROTECTED`; 403 `IAM_PRIVILEGE_EXCEEDED`; 404 `IAM_ROLE_NOT_FOUND`; 409 `IAM_ROLE_IN_USE` khi còn người có vai này.
+- **Access:** `role.delete`.
+- **Response 200:** no data.
+- **Errors:** 403 `IAM_ROLE_PROTECTED`; 403 `IAM_PRIVILEGE_EXCEEDED`; 404 `IAM_ROLE_NOT_FOUND`; 409 `IAM_ROLE_IN_USE` while anyone holds it.
 
 ### GET /api/admin/role-assignments
 
-- **Quyền:** `role.read`. Trả danh sách nhân sự.
-- **Request (query):** `search` (tên hoặc email, tối đa 100 ký tự), `roleId`, `page`, `limit` (tối đa 100).
-- **Response 200:** phân trang, mỗi phần tử `{ userId, fullName, email, avatarUrl, isLocked, roles: { id, name }[] }`, xếp theo email.
+- **Access:** `role.read`. Lists staff.
+- **Request (query):** `search` (name or email, at most 100 characters), `roleId`, `page`, `limit` (at most 100).
+- **Response 200:** paginated `{ userId, fullName, email, avatarUrl, isLocked, roles: { id, name }[] }`, ordered by email.
 
 ### POST /api/admin/role-assignments
 
-- **Quyền:** `role.assign`.
-- **Request:** `{ email, roleId }`. Email khớp chính xác, không phân biệt hoa thường.
-- **Response 201:** không có dữ liệu. Đã có vai đó thì vẫn 201, không ghi thêm gì.
-- **Lỗi:** 400 `VALIDATION_ERROR`; 403 `IAM_SELF_ROLE_CHANGE`; 403 `IAM_PRIVILEGE_EXCEEDED`; 404 `AUTH_USER_NOT_FOUND` (gồm tài khoản đã xóa); 404 `IAM_ROLE_NOT_FOUND`; 409 `IAM_USER_LOCKED`.
+- **Access:** `role.assign`.
+- **Request:** `{ email, roleId }`. The email must match exactly, ignoring case.
+- **Response 201:** no data. If the person already has the role it is still 201 and nothing is written.
+- **Errors:** 400 `VALIDATION_ERROR`; 403 `IAM_SELF_ROLE_CHANGE`; 403 `IAM_PRIVILEGE_EXCEEDED`; 404 `AUTH_USER_NOT_FOUND` (also for deleted accounts); 404 `IAM_ROLE_NOT_FOUND`; 409 `IAM_USER_LOCKED`.
 
 ### DELETE /api/admin/role-assignments/:userId/:roleId
 
-- **Quyền:** `role.assign`.
-- **Response 200:** không có dữ liệu. Không có gán này thì vẫn 200, không ghi nhật ký.
-- **Lỗi:** 403 `IAM_SELF_ROLE_CHANGE`; 403 `IAM_PRIVILEGE_EXCEEDED`; 409 `IAM_LAST_ADMIN`.
+- **Access:** `role.assign`.
+- **Response 200:** no data. If there is no such assignment it is still 200 and no audit entry is written.
+- **Errors:** 403 `IAM_SELF_ROLE_CHANGE`; 403 `IAM_PRIVILEGE_EXCEEDED`; 409 `IAM_LAST_ADMIN`.
 
 ### GET /api/admin/audit-logs
 
-- **Quyền:** `audit.read`.
+- **Access:** `audit.read`.
 
-| Tham số | Kiểu | Ghi chú |
+| Parameter | Type | Notes |
 | --- | --- | --- |
 | `actorId`, `targetId`, `batchId` | uuid | |
-| `action` | string | Khớp chính xác |
+| `action` | string | Exact match |
 | `targetType` | string | |
-| `from`, `to` | datetime ISO | `from` tính cả, `to` không tính; `from` phải trước `to` |
-| `page`, `limit` | integer | `limit` tối đa 100 |
+| `from`, `to` | ISO datetime | `from` inclusive, `to` exclusive; `from` must be before `to` |
+| `page`, `limit` | integer | `limit` at most 100 |
 
-- **Response 200:** phân trang, mới nhất trước: `{ id, createdAt, actor: { type, id, fullName }, action, targetType, targetId, targetLabel, before, after, batchId }`. `actor.fullName` đọc lúc truy vấn; tài khoản không còn thì là `null`.
+- **Response 200:** paginated, newest first: `{ id, createdAt, actor: { type, id, fullName }, action, targetType, targetId, targetLabel, before, after, batchId }`. `actor.fullName` is read at query time and is `null` when the account is gone.
 
-## Yêu cầu
+## Acceptance criteria
 
-### Bịt đường chiếm tài khoản (RBAC-BE-01)
+### Close account takeover holes (RBAC-BE-01)
 
-- AC-200: Khi đăng nhập Google bằng token cấp cho một `client_id` khác, thì trả 401 và không tạo tài khoản hay phiên.
-- AC-201: Khi Google báo email chưa xác minh, thì trả 401.
-- AC-202: Khi email Google có chữ hoa và đã có tài khoản với email đó viết thường, thì vào đúng tài khoản cũ.
-- AC-203: Khi gửi refresh token ở header `Authorization`, thì trả 401, kể cả khi hai khóa JWT giống nhau.
-- AC-204: Khi đăng nhập Google bằng token hợp lệ của Lumen, thì vẫn vào được như trước.
+- AC-200: When signing in with a Google token issued for another `client_id`, then the answer is 401 and no account or session is created.
+- AC-201: When Google reports the email as unverified, then the answer is 401.
+- AC-202: When the Google email has capital letters and a lower-case account exists, then that same account is used.
+- AC-203: When a refresh token is sent in the `Authorization` header, then the answer is 401, even if both JWT secrets are equal.
+- AC-204: When signing in with a valid Google token for Lumen, then it works as before.
 
-### Vai và kiểm quyền (RBAC-BE-02)
+### Roles and access checks (RBAC-BE-02)
 
-- AC-205: Khi chạy migration trên DB trống và trên DB có người dùng, thì có đủ bốn vai đúng bảng quyền; mỗi `ADMIN` cũ có đúng một vai `ADMIN`; người khác không có vai; số người dùng và phiên không đổi.
-- AC-206: Khi so DB vừa migrate với entity, thì không có khác biệt.
-- AC-207: Khi chạy test duyệt controller, thì mọi endpoint có đúng một khai báo, và khai báo khớp bảng ở trên. Bỏ khai báo của một hàm bất kỳ thì test lỗi.
-- AC-208: Khi một endpoint không có khai báo, thì mọi người, kể cả admin, nhận 403.
-- AC-209: Khi khách gọi endpoint cần quyền, thì trả 401; khi người học gọi, thì trả 403 `FORBIDDEN` và handler không chạy.
-- AC-210: Khi người có vai Content gọi API sửa từ, thì được; gọi API xóa từ, thì 403. Người có vai CS hoặc Marketing gọi cả hai đều 403.
-- AC-211: Khi một người có hai vai, thì dùng được quyền của cả hai.
-- AC-212: Khi admin gỡ vai Content của một người đang mở phiên, thì yêu cầu sửa từ kế tiếp của người đó trả 403 mà không cần đăng nhập lại; gán lại thì yêu cầu kế tiếp được.
-- AC-213: Khi `lockedAt` của một người có giá trị, thì mọi yêu cầu cần đăng nhập trả 401, làm mới token và đăng nhập trả 403 `AUTH_ACCOUNT_LOCKED`; nhập sai mã thì vẫn chỉ báo mã sai.
-- AC-214: Khi tài khoản có `deleted_at`, thì không đăng nhập và không dùng tiếp được token cũ.
-- AC-215: Khi danh mục có thêm quyền mới, thì admin có ngay quyền đó, không cần migration.
-- AC-216: Khi DB có vai chứa mã quyền không còn trong danh mục, thì mã đó bị bỏ qua, không gây lỗi.
-- AC-217: Khi người học dùng các tính năng hiện có, thì không có gì thay đổi. Người có vai không thấy thư mục riêng của người khác.
-- AC-218: Khi đếm truy vấn của một yêu cầu đã đăng nhập, thì phần kiểm quyền thêm đúng một truy vấn.
-- AC-219: Khi tìm trong backend, thì không còn `RolesGuard`, `@Roles`, enum `Role` hay `iam_users.role` ngoài các file migration cũ.
+- AC-205: When the migration runs on an empty database and on one with users, then the four roles match the table; each old `ADMIN` has exactly the `ADMIN` role; nobody else has a role; the number of users and sessions is unchanged.
+- AC-206: When comparing the migrated database with the entities, then there is no difference.
+- AC-207: When the controller test runs, then every endpoint has exactly one declaration and it matches the table above. Removing any declaration makes the test fail.
+- AC-208: When an endpoint has no declaration, then everyone, admins included, gets 403.
+- AC-209: When a guest calls an endpoint that needs a permission, then the answer is 401; when a learner does, it is 403 `FORBIDDEN` and the handler does not run.
+- AC-210: When a Content member calls the word update API, then it works; the delete API answers 403. CS and Marketing members get 403 on both.
+- AC-211: When a person has two roles, then they can use the permissions of both.
+- AC-212: When an admin removes Content from a person with an open session, then that person's next word edit answers 403 without signing in again; once reassigned, the next request works.
+- AC-213: When a person has a `lockedAt` value, then every signed-in request answers 401, and sign-in and refresh answer 403 `AUTH_ACCOUNT_LOCKED`; a wrong code still only says the code is wrong.
+- AC-214: When an account has `deleted_at`, then it cannot sign in and its old token stops working.
+- AC-215: When the catalog gains a permission, then admins have it at once, without a migration.
+- AC-216: When a stored role contains a code that is no longer in the catalog, then the code is ignored without an error.
+- AC-217: When learners use existing features, then nothing changes. Staff do not see other people's private folders.
+- AC-218: When counting queries for a signed-in request, then the access check adds exactly one.
+- AC-219: When searching the backend, then `RolesGuard`, `@Roles`, the `Role` enum and `iam_users.role` appear only in old migration files.
 
-### Admin đầu tiên (RBAC-BE-02)
+### First admin (RBAC-BE-02)
 
-- AC-220: Khi chạy `admin:grant` cho tài khoản hợp lệ trên DB chưa có admin, thì người đó gọi được API cần quyền ngay bằng phiên đang mở.
-- AC-221: Khi chạy trong các tình huống bị từ chối ở bảng trên, thì mã thoát khác 0 và DB không đổi.
-- AC-222: Khi chạy bản đã biên dịch trong image production, thì lệnh hoạt động mà không cần `ts-node`.
-- AC-223: Khi tìm trong repo, thì không có email hay bí mật nào được cấp quyền admin tự động ngoài `seed:demo`, vốn từ chối chạy khi không phải local.
+- AC-220: When `admin:grant` runs for a valid account on a database without an admin, then that person can call protected APIs at once with their open session.
+- AC-221: When it runs in any refused situation in the table above, then the exit code is non-zero and the database is unchanged.
+- AC-222: When running the compiled version in the production image, then it works without `ts-node`.
+- AC-223: When searching the repo, then no email or secret is granted admin automatically except by `seed:demo`, which refuses to run outside local.
 
-### Nhật ký (RBAC-BE-03)
+### Audit log (RBAC-BE-03)
 
-- AC-224: Khi sửa cấp CEFR của một từ, thì có một dòng nhật ký với người làm, `vocabulary.update`, `before` và `after` chỉ gồm trường đã đổi.
-- AC-225: Khi ghi nhật ký lỗi, thì thay đổi cũng bị hoàn tác. Khi thay đổi lỗi, thì không có dòng nhật ký.
-- AC-226: Khi gửi lại đúng giá trị cũ, thì không có dòng nhật ký mới.
-- AC-227: Khi xóa một từ, thì `before` có nội dung chính của từ để biết đã xóa gì.
-- AC-228: Khi tìm trong bảng nhật ký sau khi chạy mọi thao tác trên tài khoản người dùng, thì không có email, số điện thoại, họ tên, IP, mã đăng nhập hay token.
-- AC-229: Khi tìm trong code và danh sách route, thì không có cách nào sửa hay xóa nhật ký qua API.
+- AC-224: When a word's CEFR level is edited, then there is one entry with the actor, `vocabulary.update`, and `before` and `after` holding only the changed fields.
+- AC-225: When writing the entry fails, then the change is rolled back. When the change fails, then there is no entry.
+- AC-226: When the same values are sent again, then there is no new entry.
+- AC-227: When a word is deleted, then `before` holds its main content, enough to know what was removed.
+- AC-228: When searching the log after running every action on a user account, then it has no email, phone, full name, IP, sign-in code or token.
+- AC-229: When reading the code and route list, then no API can edit or delete log entries.
 
-### Quản lý vai (RBAC-BE-04)
+### Role management (RBAC-BE-04)
 
-- AC-230: Khi admin tạo vai với hai quyền rồi gán cho một người, thì người đó có đúng hai quyền đó.
-- AC-231: Khi admin sửa quyền của một vai, thì mọi người có vai đó bị ảnh hưởng từ yêu cầu kế tiếp.
-- AC-232: Khi sửa hoặc xóa vai `ADMIN`, thì trả 403 `IAM_ROLE_PROTECTED`.
-- AC-233: Khi xóa vai còn người dùng, thì trả 409 và vai còn nguyên.
-- AC-234: Khi hai người cùng mở một vai và lần lượt lưu, thì người lưu sau nhận 409 và thay đổi của người trước còn nguyên.
-- AC-235: Khi gán hoặc gỡ vai của chính mình, thì trả 403, kể cả admin.
-- AC-236: Khi người có `role.assign` nhưng không phải admin gán vai `ADMIN` hoặc vai có quyền mà họ không có, thì trả 403 `IAM_PRIVILEGE_EXCEEDED`.
-- AC-237: Khi người có `role.update` nhưng không phải admin thêm quyền mà họ không có vào một vai, hoặc sửa vai họ đang có, thì trả 403.
-- AC-238: Khi hai admin gỡ vai `ADMIN` của nhau cùng lúc, lặp lại 50 lần, thì lần nào cũng còn đúng một admin và không có lỗi 500.
-- AC-239: Khi một thao tác bất kỳ làm số admin đang hoạt động về 0, thì trả 409 `IAM_LAST_ADMIN` và không đổi gì. Kiểm cả trường hợp admin còn lại đang bị khóa.
-- AC-240: Khi hai yêu cầu gán cùng một vai cho cùng một người đến cùng lúc, thì cả hai thành công và chỉ có một bản ghi, một dòng nhật ký.
-- AC-241: Khi gửi mã quyền lạ hoặc trùng, thì trả 400 và nêu trường lỗi.
-- AC-242: Khi người học gọi `GET /api/iam/me/access`, thì nhận `isAdmin: false` và hai mảng rỗng.
-- AC-243: Khi lọc nhật ký theo người, đối tượng và khoảng thời gian, thì kết quả và `totalItems` đúng; hai dòng cùng thời điểm không bị lặp hay sót khi chuyển trang.
+- AC-230: When an admin creates a role with two permissions and assigns it, then the person has exactly those two.
+- AC-231: When an admin edits a role's permissions, then everyone with the role is affected from their next request.
+- AC-232: When editing or deleting `ADMIN`, then the answer is 403 `IAM_ROLE_PROTECTED`.
+- AC-233: When deleting a role someone holds, then the answer is 409 and the role remains.
+- AC-234: When two people open the same role and save one after the other, then the second gets 409 and the first person's change remains.
+- AC-235: When assigning or removing one's own role, then the answer is 403, admins included.
+- AC-236: When a non-admin with `role.assign` assigns `ADMIN` or a role containing a permission they lack, then the answer is 403 `IAM_PRIVILEGE_EXCEEDED`.
+- AC-237: When a non-admin with `role.update` adds a permission they lack to a role, or edits a role they hold, then the answer is 403.
+- AC-238: When two admins remove each other's `ADMIN` role at the same time, repeated 50 times, then exactly one admin remains each time and there is no 500.
+- AC-239: When any action would leave zero active admins, then the answer is 409 `IAM_LAST_ADMIN` and nothing changes. Also test with the other admin locked.
+- AC-240: When two requests assign the same role to the same person at once, then both succeed and there is one assignment and one log entry.
+- AC-241: When sending an unknown or duplicate permission code, then the answer is 400 naming the field.
+- AC-242: When a learner calls `GET /api/iam/me/access`, then the answer is `isAdmin: false` and two empty arrays.
+- AC-243: When filtering the log by actor, target and time range, then results and `totalItems` are right; entries with the same timestamp are neither repeated nor skipped between pages.
 
-### Web người học (RBAC-FE-01)
+### Learner web app (RBAC-FE-01)
 
-- AC-244: Khi mở Cài đặt, thì thẻ hồ sơ không còn dòng vai; không còn `role` trong `UserInfo` và khóa dịch `roleAdmin`, `roleUser`.
-- AC-245: Khi mở web với phiên đã lưu từ bản cũ, thì vẫn đăng nhập và không có lỗi console.
-- AC-246: Khi đăng nhập vào tài khoản đã khóa, thì hiện đúng một thông báo nói tài khoản đã bị khóa, theo ngôn ngữ đang chọn, và ở lại trang đăng nhập.
+- AC-244: When opening Settings, then the profile card has no role line; `role` is gone from `UserInfo`, and so are the `roleAdmin` and `roleUser` translation keys.
+- AC-245: When opening the web app with a session saved by the old version, then the person stays signed in and the console has no error.
+- AC-246: When signing in to a locked account, then exactly one message says the account is locked, in the chosen language, and the person stays on the sign-in page.
 
-## Ảnh hưởng tới phần đang có
+## Effect on existing work
 
-| Phần | Ảnh hưởng |
+| Part | Effect |
 | --- | --- |
-| `D-01` | Bỏ câu xếp trang quản trị vào "để lại sau"; chủ đã đưa vào phạm vi |
-| `D-08`, AC-22, bảng quyền trong `spec.md`, ba API từ trong `api-contract.md` | "Chỉ `ADMIN`" đổi thành quyền `vocabulary.*`. Kết quả với người học không đổi: 403 |
-| `D-09`, `D-39` | Giữ nguyên cho API của người học. Thư mục hệ thống được sửa qua API quản trị riêng, cần `folder.*` |
-| `ENG-BE-03a` | AC "`USER` gọi `POST /notifications/debug` thì 403" vẫn đúng, thực hiện bằng `notification.send`. Giới hạn 5 lần thử mã phải xong trước khi có admin thật |
-| `api-contract.md`, `GET /iam/me` | Bỏ `role` |
-| Seed demo (`BE/seed/demo`, `BE/seed/user-data.ts`) | BE sửa phần vai trong cùng commit với migration; báo DATA |
-| Test hiện có dùng `Role.ADMIN` | Đổi sang quyền, không xóa trường hợp kiểm tra |
-| Migration `0010` trở đi | Không dùng lại cột `iam_users.role` |
+| `D-01` | Drop the admin app from "left for later"; the owner has put it in scope |
+| `D-08`, AC-22, the access table in `spec.md`, the three word APIs in `api-contract.md` | "`ADMIN` only" becomes the `vocabulary.*` permissions. Learners still get 403 |
+| `D-09`, `D-39` | Unchanged for learner APIs. System folders are edited through separate admin APIs that need `folder.*` |
+| `ENG-BE-03a` | "`USER` calling `POST /notifications/debug` gets 403" still holds, through `notification.send`. The limit of 5 code attempts must be done before a real admin exists |
+| `api-contract.md`, `GET /iam/me` | Remove `role` |
+| Demo seed (`BE/seed/demo`, `BE/seed/user-data.ts`) | BE changes the role part in the migration commit and tells DATA |
+| Existing tests that use `Role.ADMIN` | Switch to permissions; do not remove cases |
+| Migrations from `0010` on | Must not use `iam_users.role` |
 
-## Quyết định
+## Decisions
 
-| Mã | Chọn | Vì sao | Đảo lại |
+| Id | Choice | Why | To reverse |
 | --- | --- | --- | --- |
-| D-100 | Quyền là enum trong code; vai và gán vai nằm trong DB | Quyền chỉ có nghĩa khi có code kiểm nó; vai thì admin phải sửa được | Chuyển danh mục vào DB |
-| D-101 | Đọc quyền từ DB ở mỗi yêu cầu, không để trong token | Hạ quyền và khóa có hiệu lực ngay. Đổi lại thêm một truy vấn theo khóa chính | Lưu đệm vài giây nếu đo thấy chậm |
-| D-102 | Endpoint không khai báo thì bị chặn, và có test | Quên gắn quyền là nguyên nhân của lỗi cũ | Không nên đảo |
-| D-103 | Bỏ hẳn cột `role` và enum `Role`. Thay `D-08` | Hai nguồn sự thật về quyền sẽ lệch nhau; repo cấm bí danh tương thích | SQL quay lại ở trên |
-| D-104 | Vai `ADMIN` luôn đủ quyền, không sửa được | Tránh tự khóa mình khỏi hệ thống và tránh quên cấp quyền mới | Cho sửa như vai khác |
-| D-105 | Không ai đổi vai của chính mình | Quy tắc rõ và đủ để chặn tự nâng quyền. Admin muốn thôi vai thì nhờ admin khác | Cho phép tự gỡ |
-| D-106 | Content mặc định không được xóa từ và thư mục hệ thống | Xóa sẽ mất tiến độ của người học và không khôi phục được | Admin thêm quyền cho vai |
-| D-107 | Cấp admin đầu tiên bằng lệnh trên máy chủ | Không có mật khẩu mặc định, không có email đặc biệt trong code | Thêm biến môi trường |
-| D-108 | Nhật ký dùng danh sách trường được phép, không ghi thông tin cá nhân | Danh sách cấm dễ sót khi thêm trường mới | Thêm trường vào danh sách |
-| D-109 | Nhật ký chỉ cho thao tác quản trị | Thao tác của người học rất nhiều và có nhật ký ôn tập riêng | Mở rộng phạm vi ghi |
-| D-110 | Kiểm `aud` của token Google bằng `getTokenInfo` trong `google-auth-library` | Thư viện đã có sẵn; không phải đổi luồng đăng nhập ở web | Chuyển sang ID token |
-| D-111 | Bỏ nhãn vai trong hồ sơ của web người học | Người học không cần thấy vai; tránh giữ `role` chỉ vì một dòng chữ | Đọc từ `/iam/me/access` |
+| D-100 | Permissions are an enum in code; roles and assignments are in the database | A permission means nothing without code that checks it; roles must be editable | Move the catalog to the database |
+| D-101 | Read permissions from the database on each request, not from the token | Demotion and lock take effect at once, for one extra primary-key query | Cache for a few seconds if measurements show it is slow |
+| D-102 | Undeclared endpoints are blocked, and a test covers it | A forgotten check caused the old bug | Should not be reversed |
+| D-103 | Remove the `role` column and `Role` enum. Replaces `D-08` | Two sources of truth would drift; the repo forbids compatibility aliases | Rollback SQL above |
+| D-104 | `ADMIN` always has everything and cannot be edited | Avoids locking everyone out and forgetting new permissions | Make it editable like the others |
+| D-105 | Nobody changes their own roles | A clear rule that stops self-promotion. An admin who wants to step down asks another admin | Allow removing one's own role |
+| D-106 | Content cannot delete words or system folders by default | Deleting loses learners' progress for good | An admin grants the permission |
+| D-107 | The first admin comes from a server command | No default password, no special email in code | Add an environment variable |
+| D-108 | The log uses an allow list and holds no personal data | A block list misses new fields | Add fields to the list |
+| D-109 | The log covers administrative actions only | Learner actions are many and reviews have their own log | Widen the scope |
+| D-110 | Check the Google token's `aud` with `getTokenInfo` from `google-auth-library` | The library is already installed; the web sign-in flow stays | Switch to ID tokens |
+| D-111 | Remove the role label from the learner's profile | Learners do not need it, and it would keep `role` alive for one line of text | Read it from `/iam/me/access` |
 
-## Mục giao việc
+## Work items
 
-| Thứ tự | Mã | Việc | Vai | Phụ thuộc | File đụng tới |
+| Order | Id | Work | Role | Depends on | Files |
 | --- | --- | --- | --- | --- | --- |
-| 1 | RBAC-BE-01 | Kiểm token Google và loại token | BE 2 | Không | `google-auth.service.ts`, `google-login.handler.ts`, `jwt.strategy.ts` |
-| 2 | RBAC-BE-02 | Migration `0009`, guard, khai báo cho mọi endpoint, `GET /iam/me/access`, lệnh admin, seed demo | BE 2 | RBAC-BE-01 | `backend/migrations`, `CTX/iam`, `BE/shared`, `app.module.ts`, mọi controller, `BE/scripts`, `backend/package.json`, `BE/seed` |
-| 3 | RBAC-BE-03 | Ghi nhật ký, gắn vào ba API từ, `GET /admin/audit-logs` | BE 2 | RBAC-BE-02 | `CTX/iam`, `BE/shared`, `CTX/vocabulary` |
-| 4 | RBAC-BE-04 | API vai và gán vai | BE 2 | RBAC-BE-03 | `CTX/iam` |
-| Song song với 3 | RBAC-FE-01 | Bỏ `role` ở web, thông báo tài khoản khóa | FE 2 | RBAC-BE-02 | `WEB/services/auth`, `WEB/features/settings/components/profile-card.tsx`, `en.json`, `vi.json` |
+| 1 | RBAC-BE-01 | Check the Google token and token type | BE 2 | None | `google-auth.service.ts`, `google-login.handler.ts`, `jwt.strategy.ts` |
+| 2 | RBAC-BE-02 | Migration `0009`, guard, declarations on every endpoint, `GET /iam/me/access`, admin commands, demo seed | BE 2 | RBAC-BE-01 | `backend/migrations`, `CTX/iam`, `BE/shared`, `app.module.ts`, every controller, `BE/scripts`, `backend/package.json`, `BE/seed` |
+| 3 | RBAC-BE-03 | Audit log, wired into the three word APIs, `GET /admin/audit-logs` | BE 2 | RBAC-BE-02 | `CTX/iam`, `BE/shared`, `CTX/vocabulary` |
+| 4 | RBAC-BE-04 | Role and assignment APIs | BE 2 | RBAC-BE-03 | `CTX/iam` |
+| Parallel with 3 | RBAC-FE-01 | Remove `role` from the web app, locked account message | FE 2 | RBAC-BE-02 | `WEB/services/auth`, `WEB/features/settings/components/profile-card.tsx`, `en.json`, `vi.json` |
 
-- RBAC-BE-02 thêm một dòng khai báo vào mọi controller, nên báo Lead trước khi gộp. BE khác đang thêm endpoint thì gộp trước, hoặc tự khai báo sau khi rebase.
-- Phần nền của trang quản trị (`spec-admin.md`) bắt đầu được sau RBAC-BE-02.
-- QA cần Postgres thật cho AC-205, AC-206, AC-218, AC-238, AC-240; dùng `test/integration` đang có.
+- RBAC-BE-02 adds a line to every controller, so tell the Lead before merging. Another BE who is adding endpoints merges first, or adds the declarations after rebasing.
+- The admin app shell (`spec-admin.md`) can start after RBAC-BE-02.
+- AC-205, AC-206, AC-218, AC-238 and AC-240 need a real Postgres; use the existing `test/integration` setup.
 
-## Chưa kiểm
+## Not verified
 
-- Hai lỗi đăng nhập được xác định bằng đọc code, chưa thử với token Google thật.
-- Chưa chạy test hay truy vấn nào cho đặc tả này.
-- Chưa biết DB production có tài khoản `admin@lumen.com` hay không.
+- The two sign-in holes were found by reading code, not tried with a real Google token.
+- No test or query was run for this spec.
+- Whether the production database has an `admin@lumen.com` account is unknown.
