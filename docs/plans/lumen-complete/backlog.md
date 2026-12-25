@@ -463,7 +463,7 @@ The owner allows the team to make its own images. Decision: `D-34`.
 
 **IMG-03** (all 301 images, `handoff.json` and the 336 alt texts of words and topics passed by QA. Still to do: look at them in the app)
 - When a word has an image, then the image shows the first definition of the word. `watch` and `swing` have no image, because their first definition is a verb. The 299 attached images count as the 300 of the completion gate.
-- AC-586: When a word, topic or folder image has its word or name as text beside it, or shows the meaning written beside it, then its `alt` is empty, so a screen reader says the word or name once and never reads an image as extra content. This covers the study card, the answer feedback, word detail, "often missed" words, the topic grid, folder cards and the "save to folder" list. If an image ever stands alone, its `alt` is the word or name, except in a question (AC-581). FE 1 does it with UI-09; the files in `WEB/features/study` are done by FE 2 with MEM-05 (`D-184`).
+- AC-586: When a word, topic or folder image has its word or name as text beside it, or shows the meaning written beside it, then its `alt` is empty, so a screen reader says the word or name once and never reads an image as extra content. This covers the study card, the answer feedback, word detail, "often missed" words, the topic grid, folder cards and the "save to folder" list. If an image ever stands alone, its `alt` is the word or name, except in a question (AC-581). FE 1 completed the non-study parts with UI-09 (`fb0be53`, waiting for QA); the files in `WEB/features/study` are done by FE 2 with MEM-05 (`D-184`).
 - When choosing words, then only words naming a thing, person, place or easily pictured action are taken, A1 and A2 first. Abstract words are left empty.
 - When QA takes 30 random images, then at least 29 match the word's first definition.
 - When 300 words are done and quota and size allow, then more may be made under the same rules. The extra part does not block the completion gate.
@@ -499,13 +499,13 @@ The table is in working order, except that UI-12a and UI-11 come right after UI-
 | UI-01b | Primary-coloured text on light backgrounds | 2 | FE | UI-01a, UI-10, FIX-FE-02 (shared `word-detail-sheet.tsx`) | done (QA, `356b7ea`) |
 | UI-02 | Status tokens, separate commit | 3 | FE | UI-01b, before images | done (QA, `356b7ea`); the faint text that is left belongs to UI-06, UI-07, UI-09 and UI-11 |
 | UI-03 | Right/wrong feedback frame | 4 | FE | UI-02 | waiting for QA (`006277d`) |
-| UI-09 | Focus, inputs and faint text | 5 | FE | UI-02, UI-08 | ready |
+| UI-09 | Focus, inputs and faint text | 5 | FE | UI-02, UI-08 | waiting for QA (`fb0be53`; includes BUG-10 and AC-586 outside `WEB/features/study`) |
 | UI-12a | One icon set, drawn behind the wrapper, separate commit | — | UI, FE | UI-10 | waiting for QA (`356b7ea`, `9f6eee9`: AC-522 to AC-524 and AC-528 passed; AC-526 bundle size and AC-529 images recorded; AC-527 pending QA) |
 | UI-11 | New dashboard, separate commit | — | UI, BA, FE | UI-02, UI-08, UI-12a | waiting for QA (`5af8b74`, direction B chosen `D-92`; before/after images committed in `9f6eee9`) |
-| UI-12b | Icon labels and wrong icons across the app | — | FE | UI-12a, UI-11 | waiting |
+| UI-12b | Icon labels and wrong icons across the app | — | FE | UI-12a, UI-11 | ready |
 | UI-04 | Overview with one main task | 7 | FE | — | replaced by UI-11 |
-| UI-05a | Reduced motion | 8 | FE | UI-02 | waiting |
-| UI-05b | Type scale | 9 | FE | UI-11 | waiting |
+| UI-05a | Reduced motion | 8 | FE | UI-02 | ready |
+| UI-05b | Type scale | 9 | FE | UI-11 | ready |
 | UI-06 | Flashcard and topic path | 10 | FE | UI-05b, SEED-05, MEM-05 | waiting |
 | UI-07 | Remaining raw colours | 11 | FE | UI-06 | waiting |
 
@@ -581,7 +581,7 @@ UI draws, BA chooses, FE connects it to the app, QA looks at each image. Decisio
 | Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
 | BRAND-01 | Three logo directions for BA to choose from | UI | None | `docs/plans/lumen-complete` | done (`580ea13`, direction B chosen) |
-| BRAND-02 | Logo, favicon and app icons, separate commit | UI, FE | UI-01a | `frontend/packages/uikit/src/components/ui/logo.tsx`, `frontend/apps/web/public`, icon files and `manifest.ts`, `opengraph-image.tsx` in `WEB/app` | waiting |
+| BRAND-02 | Logo, favicon and app icons, separate commit | UI, FE | UI-01a | `frontend/packages/uikit/src/components/ui/logo.tsx`, `frontend/apps/web/public`, icon files and `manifest.ts`, `opengraph-image.tsx` in `WEB/app` | ready |
 | BRAND-03 | Banner for the sign-in and language pages, separate commit | UI, FE | BRAND-02, UI-05a | `WEB/features/auth`, `frontend/apps/web/public/images` | waiting |
 | BRAND-04 | Social sharing image | UI, FE | BRAND-02 | `WEB/app/opengraph-image.tsx`, metadata | waiting |
 
@@ -652,7 +652,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-07 (QA-L08) | An account that has not studied still shows "Today's practice is complete" | Minor | FE | AC-128 | With UI-11 | to be checked (`5af8b74`) |
 | BUG-08 (QA-L09) | A topic that does not exist shows an empty page | Medium | FE | AC-129 | With BUG-04, shared `topic-detail-page.tsx` | closed (QA, `356b7ea`) |
 | BUG-09 (QA-L10) | The tab title is always English | Minor | FE 2 | AC-130 | Before BRAND-04, shared metadata | closed (QA, `356b7ea`) |
-| BUG-10 (QA-L11) | The bell button has no name; word set and topic cards cannot be used with a keyboard | Medium | FE | AC-131, AC-132 | With UI-09 | new |
+| BUG-10 (QA-L11) | The bell button has no name; word set and topic cards cannot be used with a keyboard | Medium | FE | AC-131, AC-132 | With UI-09 | to be checked (`fb0be53`) |
 | BUG-11 (QA-L12) | The console logs what is sent to the API, including emails and sign-in codes | Medium | FE 2 | AC-133 | With BUG-12 | closed (QA, `356b7ea`) |
 | BUG-12 (QA-L14) | After sign-in, the page goes to any address in `callbackUrl` | Medium | FE 2 | AC-134, AC-135 | First work of FE 2; with only one FE, right after BUG-04 | closed (QA, `356b7ea`) |
 | BUG-13 (QA-N02) | A word of only spaces, a 300-character word and a duplicate that differs only by spaces can be added | Medium | BE 1 | AC-136 to AC-138 | With ENG-BE-03b | closed (QA, `60f266d`) |
