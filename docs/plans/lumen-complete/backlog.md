@@ -115,7 +115,7 @@ Sources, measurements and validation rules: Research's report `lumen-seed-and-st
 | SEED-11 | Extend to about 10,000 words | DATA | SEED-10 passes | `BE/seed/` | waiting |
 | SEED-12-DATA | Own pronunciation for meanings that sound different, about 50 words (`D-95`) | DATA | SEED-03 | `BE/seed/` | ready |
 | SEED-12-BE | Migration `0019`, word and study APIs | BE | SEED-02 | `backend/migrations`, `CTX/vocabulary` | done (QA, `b1fdb89`); AC-558 is checked with SEED-05 |
-| SEED-12-FE | Pronunciation beside the meaning | FE | SEED-12-BE | `WEB/features/vocabulary`, `WEB/features/study`, `WEB/services`, `WEB/shared/hooks` | ready · FE 2, with SEED-09 |
+| SEED-12-FE | Pronunciation beside the meaning | FE | SEED-12-BE | `WEB/features/vocabulary`, `WEB/features/study`, `WEB/services`, `WEB/shared/hooks` | waiting for QA (`7873446` on `lumen-fe2`) |
 
 **SEED-01**
 - When `NODE_ENV=production`, then every seed command stops before connecting to the DB.
@@ -321,8 +321,8 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-BE-09 | Migration `0013`; settings (a notice in both languages or neither), learner numbers (totals of 1 to 4 people are hidden too) | BE | MEM-02, RBAC-BE-03 | `CTX/setting`, `CTX/iam`, `CTX/progress` | 338–343 | waiting · BE 2 |
 | ADM-DATA-01 | Seed rules that respect admin edits, reviews and deletions | DATA | ADM-BE-01; done with SEED-05 | `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | 300–302, 192, 193 | waiting for QA (`b97a304`; verified with SEED-05) |
 | ADM-FE-01 | Move shared frontend code into packages | FE | BUG-18; agree a time with FE 1 | `frontend/packages`, `WEB/services/core`, imports in `WEB/` | 250–259, for all of ADM-FE-01 and 02 | done (QA, `356b7ea`: the web app works as before) |
-| ADM-FE-02 | App shell, sign-in, menu by permission, CI | FE | ADM-FE-01, RBAC-BE-02 | `frontend/apps/admin`, root `package.json`, `ci.yml` | 250–259 | waiting · FE 2 |
-| ADM-FE-03 | Data table, filters, bulk bar, conflict and confirm dialogs | FE | ADM-FE-02, ADM-UI-01 | `ADM/shared` | 260–274 | in progress · FE 2 (`f3038dd`: shared uikit parts committed; app-level table and dialogs wait for ADM-FE-02) |
+| ADM-FE-02 | App shell, sign-in, menu by permission, CI | FE | ADM-FE-01, RBAC-BE-02 | `frontend/apps/admin`, root `package.json`, `ci.yml` | 250–259 | waiting for QA (`84bd80a` on `lumen-fe2`, root `cd69420` on `fe2`) |
+| ADM-FE-03 | Data table, filters, bulk bar, conflict and confirm dialogs | FE | ADM-FE-02, ADM-UI-01 | `ADM/shared` | 260–274 | in progress · FE 2 (`f3038dd`: shared uikit parts committed; app-level table and dialogs assigned after BUG-31 and BUG-32) |
 | ADM-FE-04 | Words and word editor | FE | ADM-FE-03, ADM-BE-01 | `ADM/features/vocabulary` | 275–286, 358, 359 | waiting |
 | ADM-FE-05 | Review queue | FE | ADM-FE-03, ADM-BE-02 | `ADM/features/review` | 287–293 | waiting |
 | ADM-FE-06 | Folders and topics | FE | ADM-FE-03, ADM-BE-03 | `ADM/features/folder` | 295–299 | waiting |
@@ -386,7 +386,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | FEAT-03 | Dictation: list and exercise | README section 3 | UI, FE | FEAT-02, UI-08 to start; SEED-07 to check fully | `WEB/features/dictation`, `WEB/services/material`, `WEB/app`, `sidebar-nav.tsx` | waiting · FE 2 |
 | FEAT-04 | API for ranking by period, badges with progress, activity grouped by day | README section 4 | BE | ENG-BE-02 | `CTX/progress`, `backend/migrations` | done (`41218bf`) |
 | FEAT-05 | "Achievements" page: leaderboard, badges, activity | README section 4, `gamification-and-progress-tracking.md` | UI, FE | FEAT-04, UI-08 to start; SEED-08 to check fully | `WEB/features/achievements`, `WEB/services/progress`, `WEB/features/settings`, `WEB/app`, `WEB/shared`, `sidebar-nav.tsx` | waiting · FE 2; includes AC-567 |
-| FEAT-06 | Buy streak freezes | `gamification-and-progress-tracking.md` | FE | ENG-BE-02 | `WEB/features/settings`, `WEB/services/progress` | ready · FE 2 |
+| FEAT-06 | Buy streak freezes | `gamification-and-progress-tracking.md` | FE | ENG-BE-02 | `WEB/features/settings`, `WEB/services/progress` | waiting for QA (`c995d9f` on `lumen-fe2`) |
 | FEAT-07 | Remaining forms use `useZodForm` | `form-management-and-zod-integration.md` | FE | FIX-FE-01 | `WEB/features/*/components` | waiting · FE 2 |
 | FEAT-08 | Correct focus when dialogs open and close | `modal-auto-focus-management.md` | FE | FEAT-01 | `frontend/packages/uikit`, `WEB/features` | waiting |
 | FEAT-09 | One source of topics for words and cards | `vocabulary-topic-deduplication-and-enrichment.md` | BE | None; before SEED-05 and MEM-02 | `CTX/vocabulary`, `backend/migrations` | done (QA, `60f266d`); `D-97` |
@@ -437,7 +437,7 @@ The owner allows the team to make its own images. Decision: `D-34`.
 | IMG-01 | List the old images, settle the style, trial of 20 images | UI | None | `docs/plans/lumen-complete` | done (QA: 19/20 images pass) |
 | IMG-02 | Topic images and system folder covers | IMAGE draws, DATA attaches them to the data set | IMG-01, SEED-03 | `frontend/apps/web/public/images/vocabulary`, `BE/seed/` | attached (frontend `3ec46b8`, backend `e3c2d5d`); QA looks at them in the app |
 | IMG-03 | Images for 300 concrete words | IMAGE draws, DATA attaches them to the data set | IMG-02 | Same as above | 299 attached (frontend `3ec46b8`, backend `e3c2d5d`), `watch` and `swing` left out (`D-185`); QA looks at them in the app |
-| IMG-05 | Covers for folders users create, without calling dicebear.com | UI, FE | None | `WEB/features/vocabulary/utils/folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | ready · FE 2 |
+| IMG-05 | Covers for folders users create, without calling dicebear.com | UI, FE | None | `WEB/features/vocabulary/utils/folder-cover.utils.ts`, `folder-card.tsx`, `save-to-folder-sheet.tsx`, `frontend/packages/utils/src/avatar.ts` | waiting for QA (`1170742`, `d7eca51`, `21e6167` on `lumen-fe2`) |
 | IMG-04 | Empty states and old images of unclear origin | UI, FE | IMG-01 | `frontend/apps/web/public/images/common`, `frontend/apps/web/public/images/plants`, places in `WEB/` that use the images | waiting |
 
 **For every image**
@@ -673,10 +673,10 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-28 (QA-N14) | A request body with 200,000 nested levels answers 500, also without signing in. The server keeps running | Minor | BE 2 | AC-585 | Next for BE 2, before BUG-24, own commit | closed (QA, `a517134`) |
 | BUG-29 (QA-N15) | When a session expires, "Invalid email or OTP" shows before the session-expired message | Medium | FE 2 | AC-587 | Now, with BUG-30; before the rest of ADM-FE-02, which uses the same code | to be checked (`e02123b`) |
 | BUG-30 (QA-N16) | Errors from the API show in English on Vietnamese pages, such as a wrong sign-in code | Medium | FE 2, no BE work (`D-186`) | AC-588 | Right after BUG-29, own commit | to be checked (`74efb87`) |
-| BUG-31 (QA-N17) | In Settings at 375 px a long email leaves its card and is cut | Minor | FE 2 | AC-589 | After ADM-FE-02, before ADM-FE-03 | new |
-| BUG-32 (QA-N18) | An address with `%25` answers 500, and a topic with `%` in its name cannot be opened from quick search | Minor | FE 2 | AC-590 | With BUG-31, own commit | new |
+| BUG-31 (QA-N17) | In Settings at 375 px a long email leaves its card and is cut | Minor | FE 2 | AC-589 | After ADM-FE-02, before ADM-FE-03 | being fixed |
+| BUG-32 (QA-N18) | An address with `%25` answers 500, and a topic with `%` in its name cannot be opened from quick search | Minor | FE 2 | AC-590 | With BUG-31, own commit | being fixed |
 | BUG-33 (QA-N19) | At `/overview` the sidebar marks no item | Minor | FE 1 | AC-591 | With UI-11, which changes the same menu item | new |
-| BUG-34 (FE 2) | A refused Google sign-in says "The code is wrong or has expired", although no code was typed | Minor | FE 2, no BE work | AC-592 | Next, right after BUG-30, own commit | new |
+| BUG-34 (FE 2) | A refused Google sign-in says "The code is wrong or has expired", although no code was typed | Minor | FE 2, no BE work | AC-592 | Next, right after BUG-30, own commit | to be checked (`c74d757` on `lumen-fe2`) |
 | BUG-35 (QA-N20) | People can remove their own role by writing their id in capitals. The last admin is still protected | Medium | BE 2 | AC-593 | Now, own commit | to be checked (`c0b8daf` on `lumen-be2`) |
 | BUG-36 (QA-N21) | The audit log and the staff list answer 500 to `limit=-1` and accept `limit=0` and `1.5`; `1.5` gives a wrong total | Minor | BE 2 | AC-594 | Right after BUG-35 | to be checked (`c2c0c7d` on `lumen-be2`) |
 | BUG-37 (QA-N22) | A very large `page` answers 500 on seven lists | Minor | BE 2, also for the lists of BE 1: the fix is in the shared `pagination.dto.ts` | AC-595 | Same commit as BUG-36 | to be checked (`c2c0c7d` on `lumen-be2`) |
