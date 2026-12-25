@@ -713,6 +713,12 @@ Corrections to the mockup:
 - **Condition:** the licence text with the copyright line ships with the app, as `packages/uikit/src/icons/LICENSE-lucide.txt` does for the icons.
 - **To reverse:** remove the package and use the font of the device.
 
+### D-188. Does `DELETE /admin/media/:id` return `usages[]` in its 409 response? (AC-306)
+
+- **Choice:** no. `DELETE /admin/media/:id` returns `409 MEDIA_IN_USE` with the standard error shape, and the admin UI lists the file's uses from `GET /admin/media/:id` (`usages[]`, already loaded in the detail panel or fetched on 409).
+- **Why:** the API contract table already puts `usages[]` `{ type, id, label }` on `GET /admin/media/:id` and specifies no custom body on `DELETE /admin/media/:id`. Keeping 409 standard avoids ad-hoc error payload parsing while still showing the admin every place the file is used.
+- **To reverse:** attach `usages[]` to the `MEDIA_IN_USE` exception details in `DeleteMediaHandler` and read it in `ADM-FE-07`.
+
 ### D-99. How are the gaps found while writing the privacy page closed?
 
 BA-2 compared the page with the code and found seven gaps (`content/privacy-evidence.md`).

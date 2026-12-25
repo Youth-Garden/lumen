@@ -314,12 +314,12 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-BE-02 | Review API, with `pronunciation` of each definition; hide rejected text from learners; content summary | BE | ADM-BE-01 | `CTX/vocabulary` | 287–291, 294 | ready · BE 1 |
 | ADM-BE-03 | Folders and topics API; record what the seed must not restore | BE | ADM-BE-01 | `CTX/vocabulary` | 295–299 | ready · BE 1 |
 | ADM-BE-04 | Import and export of words; an unknown synonym or antonym makes its row invalid | BE | ADM-BE-01, ADM-BE-05 | `CTX/vocabulary` | 344–352, 364 | ready · BE 1 |
-| ADM-BE-05 | Media API and storage, `local` provider for development | BE | Migration `0011`, RBAC-BE-03 | `CTX/media`, `BE/shared/infrastructure/storage`, `main.ts` | 303–306, 308–310 | built (`8d7471d`), waiting for QA. AC-307 and AC-360 are in ADM-FE-07 |
+| ADM-BE-05 | Media API and storage, `local` provider for development | BE | Migration `0011`, RBAC-BE-03 | `CTX/media`, `BE/shared/infrastructure/storage`, `main.ts` | 303–306, 308–310 | waiting for QA (`8d7471d` / `2b41683`: unit/static/code checks passed, AC-306 clarified in `D-188`; DB e2e/int suites wait for local Postgres). AC-307 and AC-360 are in ADM-FE-07 |
 | ADM-BE-06 | Users API (`memoryLevels` as in `GET /words/overview`), lock, sign out everywhere | BE | RBAC-BE-04, EXP-04-BE, MEM-02 | `CTX/iam`, `CTX/progress` | 313–322, 573 for removing a picture | ready · BE 2 (after merging `lumen-complete` up to `d89957f`) |
 | ADM-BE-07 | Dictation lessons admin API | BE | FEAT-02, ADM-BE-01 | `CTX/material` | 311–312 | waiting for QA · BE 2 (`ebeb027`, `8dd3712` on `lumen-be2`, root `13c71c9` on `be2`) |
 | ADM-BE-08 | Migration `0012`; banners count as a use of a file; campaigns, banners, scheduled notifications | BE | ADM-BE-05, ADM-BE-06 | `CTX/marketing`, `CTX/notification` | 327–337 | waiting · BE 2 (waits for ADM-BE-06) |
 | ADM-BE-09 | Migration `0013`; settings (a notice in both languages or neither), learner numbers (totals of 1 to 4 people are hidden too) | BE | MEM-02, RBAC-BE-03 | `CTX/setting`, `CTX/iam`, `CTX/progress` | 338–343 | ready · BE 2 (after merging `lumen-complete` up to `d89957f`) |
-| ADM-DATA-01 | Seed rules that respect admin edits, reviews and deletions | DATA | ADM-BE-01; done with SEED-05 | `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | 300–302, 192, 193 | waiting for QA (`b97a304`; verified with SEED-05) |
+| ADM-DATA-01 | Seed rules that respect admin edits, reviews and deletions | DATA | ADM-BE-01; done with SEED-05 | `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | 300–302, 192, 193 | waiting for QA (`b97a304` / `2b41683`: unit/static/code checks passed; DB int suite waits for local Postgres and SEED-05) |
 | ADM-FE-01 | Move shared frontend code into packages | FE | BUG-18; agree a time with FE 1 | `frontend/packages`, `WEB/services/core`, imports in `WEB/` | 250–259, for all of ADM-FE-01 and 02 | done (QA, `356b7ea`: the web app works as before) |
 | ADM-FE-02 | App shell, sign-in, menu by permission, CI | FE | ADM-FE-01, RBAC-BE-02 | `frontend/apps/admin`, root `package.json`, `ci.yml` | 250–259 | waiting for QA (`84bd80a` on `lumen-fe2`, root `cd69420` on `fe2`) |
 | ADM-FE-03 | Data table, filters, bulk bar, conflict and confirm dialogs | FE | ADM-FE-02, ADM-UI-01 | `ADM/shared` | 260–274 | waiting for QA · FE 2 (`2d816d4` on `lumen-fe2`, root `3d02e43` on `fe2`) |
@@ -498,10 +498,10 @@ The table is in working order, except that UI-12a and UI-11 come right after UI-
 | UI-10 | Delete 9 unused interface files | 11 | FE | None | in progress |
 | UI-01b | Primary-coloured text on light backgrounds | 2 | FE | UI-01a, UI-10, FIX-FE-02 (shared `word-detail-sheet.tsx`) | done (QA, `356b7ea`) |
 | UI-02 | Status tokens, separate commit | 3 | FE | UI-01b, before images | done (QA, `356b7ea`); the faint text that is left belongs to UI-06, UI-07, UI-09 and UI-11 |
-| UI-03 | Right/wrong feedback frame | 4 | FE | UI-02 | waiting for QA (`006277d`) |
+| UI-03 | Right/wrong feedback frame | 4 | FE | UI-02 | done (QA, `86ea2c4`, `8ed4a6d`) |
 | UI-09 | Focus, inputs and faint text | 5 | FE | UI-02, UI-08 | waiting for QA (`fb0be53`; includes BUG-10 and AC-586 outside `WEB/features/study`) |
-| UI-12a | One icon set, drawn behind the wrapper, separate commit | — | UI, FE | UI-10 | waiting for QA (`356b7ea`, `9f6eee9`: AC-522 to AC-524 and AC-528 passed; AC-526 bundle size and AC-529 images recorded; AC-527 pending QA) |
-| UI-11 | New dashboard, separate commit | — | UI, BA, FE | UI-02, UI-08, UI-12a | waiting for QA (`5af8b74`, direction B chosen `D-92`; before/after images committed in `9f6eee9`) |
+| UI-12a | One icon set, drawn behind the wrapper, separate commit | — | UI, FE | UI-10 | done (QA, `86ea2c4` / `9f6eee9`, `8ed4a6d`) |
+| UI-11 | New dashboard, separate commit | — | UI, BA, FE | UI-02, UI-08, UI-12a | done (QA, `86ea2c4` / `9f6eee9`, `8ed4a6d`; direction B `D-92`) |
 | UI-12b | Icon labels and wrong icons across the app | — | FE | UI-12a, UI-11 | ready |
 | UI-04 | Overview with one main task | 7 | FE | — | replaced by UI-11 |
 | UI-05a | Reduced motion | 8 | FE | UI-02 | ready |
@@ -649,7 +649,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-04 | Learning from a topic page says "Session finished" at once, with no word learned | Major | BE first, then FE | BE: AC-117; FE: AC-118 to AC-120; both: AC-121, in `spec.md` | FIX-FE-03, ENG-BE-02 | BE passed AC-117 (`44a2451`); FE (`ed15d75`): all three buttons on two topics and AC-119 passed in English, light, 1440 px; the quick search part of AC-118 waits for BUG-17; AC-120 not checked |
 | BUG-05 (QA-L04) | "Often missed" lists words never missed; the error rate is guessed from the mastery score | Medium | BE 1 first, then FE | AC-122 to AC-124 | Done in MEM-02 and MEM-05, not separately | BE part waiting for QA (`d89957f`); FE part waits for MEM-05 |
 | BUG-06 (QA-L06) | Sending the sign-in code fails but is reported as sent | Medium | BE 2 | AC-125 to AC-127 | With ENG-BE-03a | closed (QA: API `60f266d`, sign-in page `356b7ea`) |
-| BUG-07 (QA-L08) | An account that has not studied still shows "Today's practice is complete" | Minor | FE | AC-128 | With UI-11 | to be checked (`5af8b74`) |
+| BUG-07 (QA-L08) | An account that has not studied still shows "Today's practice is complete" | Minor | FE | AC-128 | With UI-11 | closed (QA, `86ea2c4`, `8ed4a6d`) |
 | BUG-08 (QA-L09) | A topic that does not exist shows an empty page | Medium | FE | AC-129 | With BUG-04, shared `topic-detail-page.tsx` | closed (QA, `356b7ea`) |
 | BUG-09 (QA-L10) | The tab title is always English | Minor | FE 2 | AC-130 | Before BRAND-04, shared metadata | closed (QA, `356b7ea`) |
 | BUG-10 (QA-L11) | The bell button has no name; word set and topic cards cannot be used with a keyboard | Medium | FE | AC-131, AC-132 | With UI-09 | to be checked (`fb0be53`) |
@@ -668,14 +668,14 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-23 (BA-2) | Unexpected errors are written whole to the server log, with values that can be personal data | Medium | BE 2 | AC-570 | Right after BUG-21, separate commit | closed (QA, `a517134`) |
 | BUG-24 (BA-2) | The stored copy of a Google picture has the person's Google id in its public address, and nothing records whose file it is | Medium | BE 2 | AC-571, AC-572 | After BUG-23. Migration `0020`. Deleting the file is in EXP-03-BE | closed (QA, `a517134`) |
 | BUG-25 (QA-N11) | `memory:convert` stops for a learner with more than about 4,300 words, and nobody after that learner is converted. No data is lost, but running it again stops at the same place. All words of a learner go into one `INSERT`, which passes the Postgres limit of 65,535 parameters | Medium | BE 1 | AC-577 to AC-579 | Now, own commit. Before MEM-02 is done, because the app will then depend on the conversion | closed (QA, `a517134`) |
-| BUG-26 (QA-N12) | Signing out does not end the session on the server: the web app sends no refresh token. The old token still gets new ones for up to 30 days | Major | FE 2 | AC-582, AC-583 | Now, before the rest of ADM-FE-02, which needs the same sign-out | to be checked (`3f8a57b`) |
-| BUG-27 (QA-N13) | When the API cannot be reached, "Log out" only shows "Network Error" and the person stays signed in | Medium | FE 2 | AC-584 | Same commit as BUG-26, same function (`D-183`) | to be checked (`3f8a57b`) |
+| BUG-26 (QA-N12) | Signing out does not end the session on the server: the web app sends no refresh token. The old token still gets new ones for up to 30 days | Major | FE 2 | AC-582, AC-583 | Now, before the rest of ADM-FE-02, which needs the same sign-out | closed (QA, `86ea2c4`, `8ed4a6d`) |
+| BUG-27 (QA-N13) | When the API cannot be reached, "Log out" only shows "Network Error" and the person stays signed in | Medium | FE 2 | AC-584 | Same commit as BUG-26, same function (`D-183`) | closed (QA, `86ea2c4`, `8ed4a6d`) |
 | BUG-28 (QA-N14) | A request body with 200,000 nested levels answers 500, also without signing in. The server keeps running | Minor | BE 2 | AC-585 | Next for BE 2, before BUG-24, own commit | closed (QA, `a517134`) |
-| BUG-29 (QA-N15) | When a session expires, "Invalid email or OTP" shows before the session-expired message | Medium | FE 2 | AC-587 | Now, with BUG-30; before the rest of ADM-FE-02, which uses the same code | to be checked (`e02123b`) |
-| BUG-30 (QA-N16) | Errors from the API show in English on Vietnamese pages, such as a wrong sign-in code | Medium | FE 2, no BE work (`D-186`) | AC-588 | Right after BUG-29, own commit | to be checked (`74efb87`) |
+| BUG-29 (QA-N15) | When a session expires, "Invalid email or OTP" shows before the session-expired message | Medium | FE 2 | AC-587 | Now, with BUG-30; before the rest of ADM-FE-02, which uses the same code | closed (QA, `86ea2c4`, `8ed4a6d`) |
+| BUG-30 (QA-N16) | Errors from the API show in English on Vietnamese pages, such as a wrong sign-in code | Medium | FE 2, no BE work (`D-186`) | AC-588 | Right after BUG-29, own commit | closed (QA, `86ea2c4`, `8ed4a6d`) |
 | BUG-31 (QA-N17) | In Settings at 375 px a long email leaves its card and is cut | Minor | FE 2 | AC-589 | After ADM-FE-02, before ADM-FE-03 | to be checked (`e3ad326` on `lumen-fe2`) |
 | BUG-32 (QA-N18) | An address with `%25` answers 500, and a topic with `%` in its name cannot be opened from quick search | Minor | FE 2 | AC-590 | With BUG-31, own commit | to be checked (`f974cd2` on `lumen-fe2`) |
-| BUG-33 (QA-N19) | At `/overview` the sidebar marks no item | Minor | FE 1 | AC-591 | With UI-11, which changes the same menu item | new |
+| BUG-33 (QA-N19) | At `/overview` the sidebar marks no item | Minor | FE 1 | AC-591 | With UI-11, which changes the same menu item | closed (QA, `86ea2c4`, `8ed4a6d`) |
 | BUG-34 (FE 2) | A refused Google sign-in says "The code is wrong or has expired", although no code was typed | Minor | FE 2, no BE work | AC-592 | Next, right after BUG-30, own commit | to be checked (`c74d757` on `lumen-fe2`) |
 | BUG-35 (QA-N20) | People can remove their own role by writing their id in capitals. The last admin is still protected | Medium | BE 2 | AC-593 | Now, own commit | to be checked (`c0b8daf` on `lumen-be2`) |
 | BUG-36 (QA-N21) | The audit log and the staff list answer 500 to `limit=-1` and accept `limit=0` and `1.5`; `1.5` gives a wrong total | Minor | BE 2 | AC-594 | Right after BUG-35 | to be checked (`c2c0c7d` on `lumen-be2`) |

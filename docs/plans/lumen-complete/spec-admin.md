@@ -644,7 +644,7 @@ Learner APIs:
 - AC-303: When uploading a valid image, then the stored file is WebP within the preset's size and has no metadata, including location.
 - AC-304: When uploading a script renamed to `.png`, an SVG, a broken image or one over the limit, then it is refused and nothing is stored.
 - AC-305: When uploading the same file twice, then one asset exists.
-- AC-306: When deleting a file in use, then the answer is 409 `MEDIA_IN_USE` and its uses are listed.
+- AC-306: When deleting a file in use, then `DELETE /admin/media/:id` answers 409 `MEDIA_IN_USE` and the interface lists its uses from `GET /admin/media/:id` (`D-188`).
 - AC-307: When one of five uploads fails, then the other four are kept and the failed one can be retried.
 - AC-308: When a Marketing account uploads with a preset other than `BANNER_IMAGE`, then the answer is 403.
 - AC-360: When uploading without having chosen what the files are for, then nothing is sent. A Marketing account sees only the banner image.
