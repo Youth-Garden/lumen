@@ -137,4 +137,20 @@ Search again before removing: some names may be used by work that is not merged 
 
 All names were collected by a script over `apps/web/src` and `packages/uikit/src`, then read where the meaning was unclear. The four own icons were looked at pixel by pixel at 16, 20 and 24 px, and the whole set at 20 px, in both themes. All comparison icons share the 24 px frame and 2 px stroke.
 
-Not checked: recognition by someone who has not seen them (AC-527, QA), and the bundle size (FE, UI-12a).
+**Size of the web bundle (AC-526), all JavaScript the browser can download after `pnpm build`:**
+
+| | Commit | Files | Bytes | Bytes with gzip |
+| --- | --- | ---: | ---: | ---: |
+| Before | `e067b3a` | 42 | 4,517,253 | 1,323,150 |
+| After | `8eba501` | 46 | 4,016,728 | 1,206,710 |
+
+UI-12a is `caf96e1`. The two builds also differ by UI-01b, UI-02 and the shared packages of ADM-FE-01, so the drop of about 500 kB is not from the icons alone. Measured in `frontend/apps/web/.next/static`; the gzip number adds up each file compressed on its own:
+
+```bash
+find . -name '*.js' -exec cat {} + | wc -c
+find . -name '*.js' -exec sh -c 'gzip -c "$1" | wc -c' _ {} \; | awk '{ sum += $1 } END { print sum }'
+```
+
+Images of the icon sheet and five screens are in `ui-before/` and `ui-after/` as `icons-<sheet or screen>--<theme>--<width>.jpg` (AC-529).
+
+Not checked: recognition by someone who has not seen them (AC-527, QA).
