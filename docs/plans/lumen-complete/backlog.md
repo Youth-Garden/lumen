@@ -56,7 +56,7 @@ Lumen is complete when all of the following are true, measured on a clean checko
 | --- | --- | --- | --- | --- | --- |
 | BASE-01 | Set up the local environment and record the baseline | QA | None | No code changes | done (`ca8fa59`) |
 | BASE-02 | Enough migrations to build an empty DB | BE | Local Postgres from BASE-01 | `backend/migrations`, `BE/shared/infrastructure/database`, `backend/package.json` | done (`1d0a064`) |
-| BASE-03 | README, ports and environment variables match the code | BE | BASE-02 | `README.md`, `backend/README.md`, `backend/.env.example`, `frontend/README.md`, `frontend/apps/web/README.md`, `frontend/apps/web/.env.example`, `documents/srs-specification.md`, `backend/Dockerfile`, `backend/package.json`, `validation.schema.ts` | ready · BE 2 |
+| BASE-03 | README, ports and environment variables match the code | BE | BASE-02 | `README.md`, `backend/README.md`, `backend/.env.example`, `frontend/README.md`, `frontend/apps/web/README.md`, `frontend/apps/web/.env.example`, `documents/srs-specification.md`, `backend/Dockerfile`, `backend/package.json`, `validation.schema.ts` | in progress · BE 2 (backend part waiting for QA: `2014aea` on `lumen-be2`, root `f354add` on `be2`; root README and frontend README/env remain) |
 | BASE-04 | Clean lint and format | BE, FE | None | BE: `learning-profile.aggregate.ts`, `seed-word-relations.ts`; FE: the 5 files Prettier reports | done (BE `bbf2b5c`, FE `5d579bf`) |
 
 **BASE-01**
@@ -644,7 +644,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | Id | Bug | Severity | Fixed by | AC | Related item | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | BUG-01 (QA-B02) | Web and API on the same host: the flag cookie `jwta=true` makes every signed-in API answer 401 | Blocker | BE | AC-75 to AC-79 in `spec.md` | GATE-01, BASE-03 | closed (`428856b`, passed by QA) |
-| BUG-02 (QA-N01) | `db:migrate --baseline` reports success but the DB lacks `pg_trgm`, so word search answers 500 | Medium | BE | AC-80, AC-81 in `spec.md` | Before BASE-03 | new |
+| BUG-02 (QA-N01) | `db:migrate --baseline` reports success but the DB lacks `pg_trgm`, so word search answers 500 | Medium | BE | AC-80, AC-81 in `spec.md` | Before BASE-03 | to be checked (`d6bff78` on `lumen-be2`) |
 | BUG-03 (QA-H06) | Adding or editing a word loses its definitions and examples | Major | BE | AC-82 in `spec.md` | FIX-BE-02 | closed (`9aa892f`, QA passed AC-82) |
 | BUG-04 | Learning from a topic page says "Session finished" at once, with no word learned | Major | BE first, then FE | BE: AC-117; FE: AC-118 to AC-120; both: AC-121, in `spec.md` | FIX-FE-03, ENG-BE-02 | BE passed AC-117 (`44a2451`); FE (`ed15d75`): all three buttons on two topics and AC-119 passed in English, light, 1440 px; the quick search part of AC-118 waits for BUG-17; AC-120 not checked |
 | BUG-05 (QA-L04) | "Often missed" lists words never missed; the error rate is guessed from the mastery score | Medium | BE 1 first, then FE | AC-122 to AC-124 | Done in MEM-02 and MEM-05, not separately | waits for MEM-02 |
@@ -677,9 +677,9 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-32 (QA-N18) | An address with `%25` answers 500, and a topic with `%` in its name cannot be opened from quick search | Minor | FE 2 | AC-590 | With BUG-31, own commit | new |
 | BUG-33 (QA-N19) | At `/overview` the sidebar marks no item | Minor | FE 1 | AC-591 | With UI-11, which changes the same menu item | new |
 | BUG-34 (FE 2) | A refused Google sign-in says "The code is wrong or has expired", although no code was typed | Minor | FE 2, no BE work | AC-592 | Next, right after BUG-30, own commit | new |
-| BUG-35 (QA-N20) | People can remove their own role by writing their id in capitals. The last admin is still protected | Medium | BE 2 | AC-593 | Now, own commit | new (ready for BE 2 on Antigravity) |
-| BUG-36 (QA-N21) | The audit log and the staff list answer 500 to `limit=-1` and accept `limit=0` and `1.5`; `1.5` gives a wrong total | Minor | BE 2 | AC-594 | Right after BUG-35 | new (ready for BE 2 on Antigravity) |
-| BUG-37 (QA-N22) | A very large `page` answers 500 on seven lists | Minor | BE 2, also for the lists of BE 1: the fix is in the shared `pagination.dto.ts` | AC-595 | Same commit as BUG-36 | new |
+| BUG-35 (QA-N20) | People can remove their own role by writing their id in capitals. The last admin is still protected | Medium | BE 2 | AC-593 | Now, own commit | to be checked (`c0b8daf` on `lumen-be2`) |
+| BUG-36 (QA-N21) | The audit log and the staff list answer 500 to `limit=-1` and accept `limit=0` and `1.5`; `1.5` gives a wrong total | Minor | BE 2 | AC-594 | Right after BUG-35 | to be checked (`c2c0c7d` on `lumen-be2`) |
+| BUG-37 (QA-N22) | A very large `page` answers 500 on seven lists | Minor | BE 2, also for the lists of BE 1: the fix is in the shared `pagination.dto.ts` | AC-595 | Same commit as BUG-36 | to be checked (`c2c0c7d` on `lumen-be2`) |
 | BUG-38 (QA-N23) | When the server and the database use different time zones, times filled in by the database are wrong by the difference, such as `createdAt` in the audit log | Minor | BE 2 | AC-596 | After ADM-BE-06, before EXP-02-BE and ADM-BE-08, which send at a set time | new |
 
 The AC of every BUG are in `spec.md`.
