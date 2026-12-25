@@ -268,10 +268,10 @@ Specs: `spec-memory.md` (BA), `spec-rbac.md` (BA-2). Done before any new feature
 | Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
 | MEM-01 | Add `ts-fsrs`, state and log tables, the scheduler class, and the comparison with the original library | BE | None | `CTX/vocabulary/domain`, `CTX/vocabulary/infrastructure/entities`, `backend/migrations`, `backend/package.json` | done (QA, `b1fdb89`); AC-147 is checked with BASE-03 |
-| MEM-02 | APIs for the study queue, recording reviews, undo, reset and daily limits; replace every query on the old levels | BE | MEM-01, MEM-04, FEAT-09 | `CTX/vocabulary` | waiting · BE 1 |
+| MEM-02 | APIs for the study queue, recording reviews, undo, reset and daily limits; replace every query on the old levels | BE | MEM-01, MEM-04, FEAT-09 | `CTX/vocabulary` | waiting for QA · BE 1 (`d89957f` merged into `lumen-complete`; unit tests, tsc, build, lint passed; Postgres e2e/int suites wait for local Docker/Postgres) |
 | MEM-03 | Command to convert old progress and command to go back | BE | MEM-01 | `CTX/vocabulary`, `BE/scripts` | done (QA, `a517134`) |
 | MEM-04 | User time zone; study day, streak and heatmap follow it | BE | FEAT-04, RBAC-BE-02 (both change `iam_users`) | `CTX/iam`, `CTX/progress`, `BE/shared/utils`, `backend/migrations` | AC-174, AC-176, AC-178 passed (QA, `a517134`), and AC-177 (FE `356b7ea`); AC-173, AC-175, AC-511 and AC-539 to AC-541 wait for the backend tests in three time zones |
-| MEM-05 | Study session with ratings, sending again after a lost connection, undo, daily limit and time zone settings, sending the device time zone (AC-177); remove level calculation from FE | UI, FE | MEM-02 | `WEB/features/study`, `WEB/services/study`, `WEB/features/vocabulary`, `WEB/features/settings` | waiting · FE 2 |
+| MEM-05 | Study session with ratings, sending again after a lost connection, undo, daily limit and time zone settings, sending the device time zone (AC-177); remove level calculation from FE | UI, FE | MEM-02 | `WEB/features/study`, `WEB/services/study`, `WEB/features/vocabulary`, `WEB/features/settings` | ready · FE 2 |
 | MEM-06 | Independent check of the algorithm, conversion, midnight and time zones | QA | MEM-02, MEM-03 | QA report | waiting |
 | RBAC-01 | Spec for permissions, roles and the audit log | BA-2 | None | `spec-rbac.md` | done (`0217859`) |
 | RBAC-BE-01 | Check that Google tokens were issued to Lumen, and the token type | BE | None | `google-auth.service.ts`, `google-login.handler.ts`, `jwt.strategy.ts` | done (QA, `60f266d`; Google was simulated, a real Google sign-in is not checked) |
@@ -310,10 +310,10 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | --- | --- | --- | --- | --- | --- | --- |
 | ADM-UI-01 | Mockups: shell, table, states, word editor, review queue, folders, media | UI | None | `admin-mockup/` | | in progress |
 | ADM-UI-02 | Mockups: users, marketing, overview, settings, import | UI | ADM-UI-01 | `admin-mockup/` | | waiting |
-| ADM-BE-01 | Migration `0011`; shared list, selection and version check; words API; remove the three old word write APIs | BE | RBAC-BE-03, FEAT-02 (`0011` changes its tables), FEAT-09, MEM-02 | `CTX/vocabulary`, `BE/shared`, `backend/migrations` | 260–286, 192 | in progress · BE 1 (`126eda3`: admin words API and shared list/bulk DTOs committed; needs BE verification and QA; delete/impact APIs wait for MEM-02) |
-| ADM-BE-02 | Review API, with `pronunciation` of each definition; hide rejected text from learners; content summary | BE | ADM-BE-01 | `CTX/vocabulary` | 287–291, 294 | waiting · BE 1 |
-| ADM-BE-03 | Folders and topics API; record what the seed must not restore | BE | ADM-BE-01 | `CTX/vocabulary` | 295–299 | waiting · BE 1 |
-| ADM-BE-04 | Import and export of words; an unknown synonym or antonym makes its row invalid | BE | ADM-BE-01, ADM-BE-05 | `CTX/vocabulary` | 344–352, 364 | waiting · BE 1 |
+| ADM-BE-01 | Migration `0011`; shared list, selection and version check; words API; remove the three old word write APIs | BE | RBAC-BE-03, FEAT-02 (`0011` changes its tables), FEAT-09, MEM-02 | `CTX/vocabulary`, `BE/shared`, `backend/migrations` | 260–286, 192 | waiting for QA · BE 1 (`70612cb`, `2b41683`; unit tests, tsc, build, lint passed; Postgres e2e/int suites wait for local Docker/Postgres) |
+| ADM-BE-02 | Review API, with `pronunciation` of each definition; hide rejected text from learners; content summary | BE | ADM-BE-01 | `CTX/vocabulary` | 287–291, 294 | ready · BE 1 |
+| ADM-BE-03 | Folders and topics API; record what the seed must not restore | BE | ADM-BE-01 | `CTX/vocabulary` | 295–299 | ready · BE 1 |
+| ADM-BE-04 | Import and export of words; an unknown synonym or antonym makes its row invalid | BE | ADM-BE-01, ADM-BE-05 | `CTX/vocabulary` | 344–352, 364 | ready · BE 1 |
 | ADM-BE-05 | Media API and storage, `local` provider for development | BE | Migration `0011`, RBAC-BE-03 | `CTX/media`, `BE/shared/infrastructure/storage`, `main.ts` | 303–306, 308–310 | built (`8d7471d`), waiting for QA. AC-307 and AC-360 are in ADM-FE-07 |
 | ADM-BE-06 | Users API (`memoryLevels` as in `GET /words/overview`), lock, sign out everywhere | BE | RBAC-BE-04, EXP-04-BE, MEM-02 | `CTX/iam`, `CTX/progress` | 313–322, 573 for removing a picture | waiting · BE 2 |
 | ADM-BE-07 | Dictation lessons admin API | BE | FEAT-02, ADM-BE-01 | `CTX/material` | 311–312 | waiting · BE 2 |
@@ -356,7 +356,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | Id | Work | Role | Depends on | AC | Status |
 | --- | --- | --- | --- | --- | --- |
 | EXP-11 | Return to the right page after sign-in; remove the card that falsely says notifications are on | FE | None; same code as BUG-12 | 400–403 | AC-400 to AC-402 passed (QA, `356b7ea`); AC-403 (`0a66607`) to be checked |
-| EXP-05-BE | Forecast of reviews for 7 days | BE | MEM-02 | 423–425, 428 | waiting · BE 1 |
+| EXP-05-BE | Forecast of reviews for 7 days | BE | MEM-02 | 423–425, 428 | ready · BE 1 |
 | EXP-10 | End of session: what was done, when words return, what to do next | UI, FE | MEM-05, EXP-05-BE | 404–410 | waiting · FE 2 |
 | EXP-01-BE | Migration `0014`; level, set in use, suggestions, onboarding, order of new words, account language | BE | MEM-02, SEED-05 | 411–420, 422, 545 | waiting · BE 1; `CTX/iam` and `CTX/progress`: BE 2 |
 | EXP-01-FE | Getting started page `/start` | UI, FE | EXP-01-BE, MEM-05, UI-08 | 411–422, 550, 551, 561 | waiting · FE 2 |
@@ -368,7 +368,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | EXP-06 | Terms and privacy, texts in `content/`, draft until the owner approves (`D-88`) | BA, FE | EXP-02, EXP-03, EXP-04 and EXP-07, BE and FE; then every other item marked Spec in `content/privacy-evidence.md`. Terms also FEAT-03 | 473–476, 575, 576 | waiting |
 | EXP-04-BE | Migration `0016`; session id in the access token, device APIs | BE | RBAC-BE-02 | 455–463, 574 | done (QA, `a517134`) |
 | EXP-04-FE | Device list. One refresh across tabs is done earlier, in BUG-18 | FE | EXP-04-BE | 456, 458, 461, 463 | waiting · FE 2 |
-| EXP-07-BE | Migration `0018`; reports of wrong words | BE | MEM-02, RBAC-BE-03; ADM-BE-01 for the admin list | 465–470 | waiting · BE 1 |
+| EXP-07-BE | Migration `0018`; reports of wrong words | BE | MEM-02, RBAC-BE-03; ADM-BE-01 for the admin list | 465–470 | ready · BE 1 |
 | EXP-07-FE | Report form, admin list, contact link (an email address, not tickets: `D-162`) | FE | EXP-07-BE, ADM-FE-04; ADM-BE-09 for the address | 464–472 | waiting · FE 2 |
 | EXP-08 | Help for learners. Guides for admin roles: ADM-DOC-01 | BA, FE | MEM-05 and the items it describes | 477–479 | waiting |
 | EXP-09 | QA runs the whole loop with new accounts | QA | All above | 480, 481 | waiting |
@@ -617,7 +617,7 @@ UI draws, BA chooses, FE connects it to the app, QA looks at each image. Decisio
 
 | Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
-| GATE-01 | Backend e2e tests for sign-in, permissions and word reviews | BE | a: none; b: MEM-02 | `backend/test` | part a ready · BE 2; part b waiting |
+| GATE-01 | Backend e2e tests for sign-in, permissions and word reviews | BE | a: none; b: MEM-02 | `backend/test` | part a ready · BE 2; part b ready · BE 1 |
 | GATE-02 | Full check on a clean checkout | QA | P0–P3, GATE-01 | QA report | waiting |
 
 - **GATE-01a:** e2e for sign-in and permissions. **GATE-01b:** e2e for learning and reviewing words.
@@ -647,7 +647,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-02 (QA-N01) | `db:migrate --baseline` reports success but the DB lacks `pg_trgm`, so word search answers 500 | Medium | BE | AC-80, AC-81 in `spec.md` | Before BASE-03 | to be checked (`d6bff78` on `lumen-be2`) |
 | BUG-03 (QA-H06) | Adding or editing a word loses its definitions and examples | Major | BE | AC-82 in `spec.md` | FIX-BE-02 | closed (`9aa892f`, QA passed AC-82) |
 | BUG-04 | Learning from a topic page says "Session finished" at once, with no word learned | Major | BE first, then FE | BE: AC-117; FE: AC-118 to AC-120; both: AC-121, in `spec.md` | FIX-FE-03, ENG-BE-02 | BE passed AC-117 (`44a2451`); FE (`ed15d75`): all three buttons on two topics and AC-119 passed in English, light, 1440 px; the quick search part of AC-118 waits for BUG-17; AC-120 not checked |
-| BUG-05 (QA-L04) | "Often missed" lists words never missed; the error rate is guessed from the mastery score | Medium | BE 1 first, then FE | AC-122 to AC-124 | Done in MEM-02 and MEM-05, not separately | waits for MEM-02 |
+| BUG-05 (QA-L04) | "Often missed" lists words never missed; the error rate is guessed from the mastery score | Medium | BE 1 first, then FE | AC-122 to AC-124 | Done in MEM-02 and MEM-05, not separately | BE part waiting for QA (`d89957f`); FE part waits for MEM-05 |
 | BUG-06 (QA-L06) | Sending the sign-in code fails but is reported as sent | Medium | BE 2 | AC-125 to AC-127 | With ENG-BE-03a | closed (QA: API `60f266d`, sign-in page `356b7ea`) |
 | BUG-07 (QA-L08) | An account that has not studied still shows "Today's practice is complete" | Minor | FE | AC-128 | With UI-11 | to be checked (`5af8b74`) |
 | BUG-08 (QA-L09) | A topic that does not exist shows an empty page | Medium | FE | AC-129 | With BUG-04, shared `topic-detail-page.tsx` | closed (QA, `356b7ea`) |
@@ -658,7 +658,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-13 (QA-N02) | A word of only spaces, a 300-character word and a duplicate that differs only by spaces can be added | Medium | BE 1 | AC-136 to AC-138 | With ENG-BE-03b | closed (QA, `60f266d`) |
 | BUG-14 (QA-N03) | A NUL character in a full name, folder name or word search answers 500 | Minor | BE 1 | AC-139 | With ENG-BE-03b; changes `BE/shared/presentation/pipes`, separate commit | closed (QA, `92a3990`) |
 | BUG-15 (QA-N04) | Deleting a folder while a card is being added makes the add request answer 500 | Minor | BE 1 | AC-140 | With the BE part of FEAT-01 | closed (QA, `60f266d`) |
-| BUG-16 (QA-N05) | 5 reviews of one card at the same moment count only 2 steps | Medium | BE 1 | Check again on `2bdd07e`; repeated sending: AC in `spec-memory.md` | MEM-02 | QA passed simultaneous reviews (`3c0a0cd`: 2, 5 and 10 parallel requests and 4 batches in reverse order); repeated sending (AC-162, AC-163) waits for MEM-02 |
+| BUG-16 (QA-N05) | 5 reviews of one card at the same moment count only 2 steps | Medium | BE 1 | Check again on `2bdd07e`; repeated sending: AC in `spec-memory.md` | MEM-02 | QA passed simultaneous reviews (`3c0a0cd`: 2, 5 and 10 parallel requests and 4 batches in reverse order); repeated sending (AC-162, AC-163) to be checked on MEM-02 (`d89957f`) |
 | BUG-17 (QA-N06) | Quick search finds nothing once the box has been open for about half a second; the word list search too | Major | FE 1, next | AC-500 to AC-503, AC-542 | QA confirmed three more faults, all given to FE 1: automatic audio plays only on the first card, the replacement voice is called twice, `useContinuousRetry` stops after 2 calls | closed (QA, `356b7ea`); the word list page has no address yet, so its search has unit tests only |
 | BUG-18 (QA-N07) | Using a second tab after the token was refreshed signs out both tabs | Major | FE 2, next; FE 1 after BUG-17 if there is no FE 2 | AC-504 to AC-506 | Taken out of EXP-04-FE. Frontend only, no wait for EXP-04-BE. Before ADM-FE-01, which moves the same file | closed (QA, `8eba501`) |
 | BUG-19 (QA-N08) | A server or network failure looks like "Page Not Found" or an empty list | Medium | FE 1, right after BUG-17 | AC-507 to AC-509 | Same files as BUG-17. The folder page part is already in `29d65d8` and only needs checking | closed (QA, `356b7ea`) |
