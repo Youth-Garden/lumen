@@ -270,7 +270,7 @@ Specs: `spec-memory.md` (BA), `spec-rbac.md` (BA-2). Done before any new feature
 | MEM-01 | Add `ts-fsrs`, state and log tables, the scheduler class, and the comparison with the original library | BE | None | `CTX/vocabulary/domain`, `CTX/vocabulary/infrastructure/entities`, `backend/migrations`, `backend/package.json` | done (QA, `b1fdb89`); AC-147 is checked with BASE-03 |
 | MEM-02 | APIs for the study queue, recording reviews, undo, reset and daily limits; replace every query on the old levels | BE | MEM-01, MEM-04, FEAT-09 | `CTX/vocabulary` | waiting for QA · BE 1 (`d89957f` merged into `lumen-complete`; unit tests, tsc, build, lint passed; Postgres e2e/int suites wait for local Docker/Postgres) |
 | MEM-03 | Command to convert old progress and command to go back | BE | MEM-01 | `CTX/vocabulary`, `BE/scripts` | done (QA, `a517134`) |
-| MEM-04 | User time zone; study day, streak and heatmap follow it | BE | FEAT-04, RBAC-BE-02 (both change `iam_users`) | `CTX/iam`, `CTX/progress`, `BE/shared/utils`, `backend/migrations` | AC-174, AC-176, AC-178 passed (QA, `a517134`), and AC-177 (FE `356b7ea`); AC-173, AC-175, AC-511 and AC-539 to AC-541 wait for the backend tests in three time zones |
+| MEM-04 | User time zone; study day, streak and heatmap follow it | BE | FEAT-04, RBAC-BE-02 (both change `iam_users`) | `CTX/iam`, `CTX/progress`, `BE/shared/utils`, `backend/migrations` | waiting for QA (AC-174, AC-176, AC-178 passed on `a517134`, AC-177 on FE `356b7ea`; 3-timezone backend tests for AC-173, AC-175, AC-511 and AC-539 to AC-541 committed at `a7f5ca3` on `lumen-be2`) |
 | MEM-05 | Study session with ratings, sending again after a lost connection, undo, daily limit and time zone settings, sending the device time zone (AC-177); remove level calculation from FE | UI, FE | MEM-02 | `WEB/features/study`, `WEB/services/study`, `WEB/features/vocabulary`, `WEB/features/settings` | ready · FE 2 |
 | MEM-06 | Independent check of the algorithm, conversion, midnight and time zones | QA | MEM-02, MEM-03 | QA report | waiting |
 | RBAC-01 | Spec for permissions, roles and the audit log | BA-2 | None | `spec-rbac.md` | done (`0217859`) |
@@ -315,10 +315,10 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-BE-03 | Folders and topics API; record what the seed must not restore | BE | ADM-BE-01 | `CTX/vocabulary` | 295–299 | ready · BE 1 |
 | ADM-BE-04 | Import and export of words; an unknown synonym or antonym makes its row invalid | BE | ADM-BE-01, ADM-BE-05 | `CTX/vocabulary` | 344–352, 364 | ready · BE 1 |
 | ADM-BE-05 | Media API and storage, `local` provider for development | BE | Migration `0011`, RBAC-BE-03 | `CTX/media`, `BE/shared/infrastructure/storage`, `main.ts` | 303–306, 308–310 | built (`8d7471d`), waiting for QA. AC-307 and AC-360 are in ADM-FE-07 |
-| ADM-BE-06 | Users API (`memoryLevels` as in `GET /words/overview`), lock, sign out everywhere | BE | RBAC-BE-04, EXP-04-BE, MEM-02 | `CTX/iam`, `CTX/progress` | 313–322, 573 for removing a picture | waiting · BE 2 |
-| ADM-BE-07 | Dictation lessons admin API | BE | FEAT-02, ADM-BE-01 | `CTX/material` | 311–312 | waiting · BE 2 |
-| ADM-BE-08 | Migration `0012`; banners count as a use of a file; campaigns, banners, scheduled notifications | BE | ADM-BE-05, ADM-BE-06 | `CTX/marketing`, `CTX/notification` | 327–337 | waiting · BE 2 |
-| ADM-BE-09 | Migration `0013`; settings (a notice in both languages or neither), learner numbers (totals of 1 to 4 people are hidden too) | BE | MEM-02, RBAC-BE-03 | `CTX/setting`, `CTX/iam`, `CTX/progress` | 338–343 | waiting · BE 2 |
+| ADM-BE-06 | Users API (`memoryLevels` as in `GET /words/overview`), lock, sign out everywhere | BE | RBAC-BE-04, EXP-04-BE, MEM-02 | `CTX/iam`, `CTX/progress` | 313–322, 573 for removing a picture | ready · BE 2 (after merging `lumen-complete` up to `d89957f`) |
+| ADM-BE-07 | Dictation lessons admin API | BE | FEAT-02, ADM-BE-01 | `CTX/material` | 311–312 | waiting for QA · BE 2 (`ebeb027`, `8dd3712` on `lumen-be2`, root `13c71c9` on `be2`) |
+| ADM-BE-08 | Migration `0012`; banners count as a use of a file; campaigns, banners, scheduled notifications | BE | ADM-BE-05, ADM-BE-06 | `CTX/marketing`, `CTX/notification` | 327–337 | waiting · BE 2 (waits for ADM-BE-06) |
+| ADM-BE-09 | Migration `0013`; settings (a notice in both languages or neither), learner numbers (totals of 1 to 4 people are hidden too) | BE | MEM-02, RBAC-BE-03 | `CTX/setting`, `CTX/iam`, `CTX/progress` | 338–343 | ready · BE 2 (after merging `lumen-complete` up to `d89957f`) |
 | ADM-DATA-01 | Seed rules that respect admin edits, reviews and deletions | DATA | ADM-BE-01; done with SEED-05 | `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | 300–302, 192, 193 | waiting for QA (`b97a304`; verified with SEED-05) |
 | ADM-FE-01 | Move shared frontend code into packages | FE | BUG-18; agree a time with FE 1 | `frontend/packages`, `WEB/services/core`, imports in `WEB/` | 250–259, for all of ADM-FE-01 and 02 | done (QA, `356b7ea`: the web app works as before) |
 | ADM-FE-02 | App shell, sign-in, menu by permission, CI | FE | ADM-FE-01, RBAC-BE-02 | `frontend/apps/admin`, root `package.json`, `ci.yml` | 250–259 | waiting for QA (`84bd80a` on `lumen-fe2`, root `cd69420` on `fe2`) |
@@ -329,7 +329,7 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-FE-07 | Media library and file picker | FE | ADM-FE-03, ADM-BE-05 | `ADM/features/media` | 303–310, 360 | in progress · FE 2 |
 | ADM-FE-08 | Roles, staff, audit log | FE | ADM-FE-03, RBAC-BE-04 | `ADM/features/access` | 323–326, 355, 356, 361 | ready |
 | ADM-FE-09 | Users | FE | ADM-FE-03, ADM-BE-06 | `ADM/features/user` | 313–322 | waiting |
-| ADM-FE-10 | Dictation lessons | FE | ADM-FE-03, ADM-BE-07 | `ADM/features/material` | 311–312 | waiting |
+| ADM-FE-10 | Dictation lessons | FE | ADM-FE-03, ADM-BE-07 | `ADM/features/material` | 311–312 | ready |
 | ADM-FE-11 | Import and export | FE | ADM-FE-04, ADM-BE-04 | `ADM/features/vocabulary-import` | 344–352, 364 | waiting |
 | ADM-FE-12 | Marketing screens; banner in the learner app | FE | ADM-FE-07, ADM-BE-08 | `ADM/features/marketing`, `WEB/features/dashboard` | 327–337, 362, 363 | waiting |
 | ADM-FE-13 | Overview, settings; notice strip and closed registration in the learner app | FE | ADM-BE-09 | `ADM/features/overview`, `ADM/features/setting`, `WEB/` | 338–343 | waiting |
@@ -363,7 +363,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | EXP-05-FE | Upcoming reviews and the main review card in the overview | FE | EXP-05-BE, UI-11 | 423, 426, 427 | waiting · FE 1 |
 | EXP-02-BE | Migration `0017`; reminder settings, job, email, unsubscribe (`D-86`) | BE | MEM-02, MEM-04, BUG-06, migration `0014` | 429–439 | waiting · BE 2 |
 | EXP-02-FE | Reminder settings, invitation, unsubscribe page | FE | EXP-02-BE, EXP-10, EXP-11 | 435, 439, 440 | waiting · FE 2 |
-| EXP-03-BE | Migration `0015`; export and account deletion (`D-87`) | BE | MEM-02, RBAC-BE-04, BUG-06, BUG-24, ADM-BE-05 (deleting a stored file) | 441–451, 453, 454, 573 | waiting · BE 2 |
+| EXP-03-BE | Migration `0015`; export and account deletion (`D-87`) | BE | MEM-02, RBAC-BE-04, BUG-06, BUG-24, ADM-BE-05 (deleting a stored file) | 441–451, 453, 454, 573 | ready · BE 2 (after merging `lumen-complete` up to `d89957f`) |
 | EXP-03-FE | "Your data"; clearing the device | FE | EXP-03-BE, MEM-05 | 444, 447, 452, 454, 566 | waiting · FE 2 |
 | EXP-06 | Terms and privacy, texts in `content/`, draft until the owner approves (`D-88`) | BA, FE | EXP-02, EXP-03, EXP-04 and EXP-07, BE and FE; then every other item marked Spec in `content/privacy-evidence.md`. Terms also FEAT-03 | 473–476, 575, 576 | waiting |
 | EXP-04-BE | Migration `0016`; session id in the access token, device APIs | BE | RBAC-BE-02 | 455–463, 574 | done (QA, `a517134`) |
@@ -617,7 +617,7 @@ UI draws, BA chooses, FE connects it to the app, QA looks at each image. Decisio
 
 | Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
-| GATE-01 | Backend e2e tests for sign-in, permissions and word reviews | BE | a: none; b: MEM-02 | `backend/test` | part a ready · BE 2; part b ready · BE 1 |
+| GATE-01 | Backend e2e tests for sign-in, permissions and word reviews | BE | a: none; b: MEM-02 | `backend/test` | part a waiting for QA (`2425ed3` on `lumen-be2`, awaits running Postgres); part b ready · BE 1 |
 | GATE-02 | Full check on a clean checkout | QA | P0–P3, GATE-01 | QA report | waiting |
 
 - **GATE-01a:** e2e for sign-in and permissions. **GATE-01b:** e2e for learning and reviewing words.
@@ -680,7 +680,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-35 (QA-N20) | People can remove their own role by writing their id in capitals. The last admin is still protected | Medium | BE 2 | AC-593 | Now, own commit | to be checked (`c0b8daf` on `lumen-be2`) |
 | BUG-36 (QA-N21) | The audit log and the staff list answer 500 to `limit=-1` and accept `limit=0` and `1.5`; `1.5` gives a wrong total | Minor | BE 2 | AC-594 | Right after BUG-35 | to be checked (`c2c0c7d` on `lumen-be2`) |
 | BUG-37 (QA-N22) | A very large `page` answers 500 on seven lists | Minor | BE 2, also for the lists of BE 1: the fix is in the shared `pagination.dto.ts` | AC-595 | Same commit as BUG-36 | to be checked (`c2c0c7d` on `lumen-be2`) |
-| BUG-38 (QA-N23) | When the server and the database use different time zones, times filled in by the database are wrong by the difference, such as `createdAt` in the audit log | Minor | BE 2 | AC-596 | After ADM-BE-06, before EXP-02-BE and ADM-BE-08, which send at a set time | new |
+| BUG-38 (QA-N23) | When the server and the database use different time zones, times filled in by the database are wrong by the difference, such as `createdAt` in the audit log | Minor | BE 2 | AC-596 | After ADM-BE-06, before EXP-02-BE and ADM-BE-08, which send at a set time | to be checked (`5b493d8` on `lumen-be2`) |
 
 The AC of every BUG are in `spec.md`.
 
