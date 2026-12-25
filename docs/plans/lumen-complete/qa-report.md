@@ -32,7 +32,14 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | BUG-06, sign-in page; BUG-08, 09, 11, 12, 19, 22; BUG-21, web part | FE `356b7ea` | Pass; Google and email are fake services |
 | RBAC-FE-01; FEAT-01, web part; ADM-FE-01 | FE `356b7ea` | Pass |
 | UI-08, UI-01b, UI-02 | FE `356b7ea` | Pass; the low contrast left belongs to UI-06, 07, 09 and 11 |
-| UI-12a | FE `356b7ea` | AC-522 to 524 and 528 pass. The bundle size (AC-526) and the before and after images (AC-529) were not found |
+| UI-12a | FE `356b7ea`, root `9f6eee9` | Pass (AC-522 to AC-524, AC-526 to AC-529 verified) |
+| UI-11, BUG-07 (and BUG-33) | FE `5af8b74` (in `86ea2c4`), root `9f6eee9` | Pass (code, 507 FE tests, build, before/after screenshots; AC-546 waits for MEM-02/MEM-05; no live browser run) |
+| UI-03 | FE `006277d` (in `86ea2c4`), root `9f6eee9` | Pass (code, build, after screenshots) |
+| BUG-26, BUG-27 | FE `3f8a57b` (in `86ea2c4`) | Pass (code and unit tests; live server/browser check blocked on DB/browser) |
+| BUG-29 | FE `e02123b` (in `86ea2c4`) | Pass (code and unit tests) |
+| BUG-30 | FE `74efb87` (in `86ea2c4`) | Pass (code and unit tests; `/iam/google-login` 401 distinction waits for BUG-34 on `lumen-fe2`) |
+| ADM-BE-05 | BE `8d7471d` (in `a484b60`, tested on `2b41683`) | Partial / Blocked on live DB: tsc, eslint, format, build, 44 unit tests pass; `media.e2e-spec.ts` blocked (Postgres/Docker not running); AC-306 409 body note for BA |
+| ADM-DATA-01 | BE `b97a304` (tested on `2b41683`) | Partial / Blocked on live DB: code review, tsc, eslint, format, build, unit tests pass; `seed-vocabulary.int-spec.ts` blocked (Postgres/Docker not running) |
 | BUG-17 | FE `356b7ea` | AC-500 and AC-542 pass in quick search. The word list page has no URL yet, so only its unit tests cover it |
 | FEAT-01, backend | BE `60f266d` | Pass |
 | FEAT-09 | BE `60f266d` | Pass |
@@ -63,6 +70,8 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | FE `8eba501` | Lint, tsc, format, build clean. 72 files, 420 tests pass |
 | FE `356b7ea` | Lint, tsc, format, build clean. 76 files, 443 tests pass |
 | BE `a517134` | tsc, ESLint, Prettier, build clean. 547 of 548 unit tests pass; the last one fails only where files still have CRLF, and passes on a new checkout. 94 integration and 115 end-to-end tests pass |
+| BE `2b41683` | Clean isolated worktree: tsc, ESLint, Prettier, build clean. 61 suites, 550 unit tests pass. Integration/e2e DB tests not run (Postgres/Docker not running on host) |
+| FE `86ea2c4` | Clean isolated worktree: `@lumen/shared-api` build, Prettier, ESLint, `tsc --noEmit`, `next build` clean. 84 test files, 507 tests pass |
 
 ## BUG-01: the `jwta` cookie broke sign-in
 
@@ -163,6 +172,29 @@ This commit is `cdaa59b` with FEAT-02 merged.
 - **BUG-28:** 32 levels are accepted, 33 and more answer 400, signed in or not. A body over the size limit answers 413.
 - **FEAT-02:** the scoring table, 16 wrong requests that save nothing, three submissions at once for 15 people, and 8 lessons together with 10 reviews. XP always equals the sum of the activities.
 - **Regression:** sign-in 37, XP 47, admin commands and migration `0009` 28, earlier backend fixes 148 checks pass; two known differences are unchanged. Two tabs with an expired token send one refresh (FE `356b7ea`).
+
+## Frontend `86ea2c4` and root `9f6eee9` (2026-12-26)
+
+Verified in an isolated clean worktree at FE `86ea2c4` (no interference with in-progress FE-1 edits). `@lumen/shared-api` build, Prettier, ESLint, `tsc --noEmit`, `next build`, and 84 Vitest suites (507 tests) all pass.
+
+- **UI-12a (AC-526, AC-527, AC-529):** `packages/uikit/src/icons/registry.ts` uses `satisfies Record<string, IconComponent>`, `IconName` is strictly typed, `import * as LucideIcons` is removed, and all six fallback names (`x`, `sliders`, `lightbulb`, `coffee`, `rotate-cw`, `alert-triangle`) are registered. `icon-audit.md` section 8 records before (`e067b3a`: 4,517,253 B / 1,323,150 B gzip) and after (`8eba501`: 4,016,728 B / 1,206,710 B gzip) bundle sizes and commands. All 22 before/after `icons-*` screenshot pairs exist in `ui-before/` and `ui-after/`. Visual inspection of `icons-sheet--light--1440.jpg` and `icons-sheet--dark--1440.jpg` confirms `study`, `review`, `flame`, and `memory` are distinct at 16 px with consistent 24×24 frame and 2 px round strokes.
+- **UI-11 and BUG-07 (FE `5af8b74`, root `9f6eee9`):** `TodayPage`, `TodayTask`, `NextStep`, `GoalStep`, `TodaySide`, `ActivitySection`, `calendar-day.ts`, `streak-tracker.utils.ts`, `activity.utils.ts`, `mastery-overview-card.tsx`, `sidebar-nav.tsx`, and `command-palette.tsx` match AC-513 to AC-521, AC-547 to AC-549, AC-580, AC-128 (BUG-07), and AC-591 (BUG-33). Zero raw colours, nested cards, or shadow/backdrop overrides in `features/dashboard/components/today/*.tsx`. Unit/component tests (`today-page.spec.tsx` 8, `today-task.utils.spec.ts` 5, `activity.utils.spec.ts` 7, `streak-tracker.utils.spec.ts` 7, `calendar-day.spec.ts` 3, `sidebar-nav.spec.tsx` 4, `contrast.spec.ts` 63) pass. 24 before and 48 after `dashboard-*` screenshots verified across light/dark, en/vi, 375/768/1024/1440 px, including `new`, `done`, `error`, and `stress` (1,000-day streak, 180-min goal). AC-546 waits for MEM-02/MEM-05.
+- **UI-03 (FE `006277d`):** `study-feedback-drawer.tsx` removes hard-coded `#183a31`/`#4e1d1f`, `text-white`, `backdrop-blur-xl`, and `flag`; uses `SheetContent` surface (`bg-popover`), `text-success`/`text-destructive`, `text-foreground`, `text-muted-foreground`, and borderless `bg-muted` image frame. Verified in `ui-after/study-correct--light--1440.jpg` and `ui-after/study-wrong--dark--1440.jpg`.
+- **BUG-26 and BUG-27 (FE `3f8a57b`):** `AuthenticatedApiService.endSession()` acquires `REFRESH_LOCK` (or awaits `pendingRenewal`), posts `{ refreshToken }` + `x-refresh-token` to `/iam/logout`, races against a 5 s `AbortController` timeout, suppresses network errors, and always clears auth/cache and redirects to `/login`. Covered by `core.service.spec.ts` (9 tests) and `authenticated-api.service.spec.ts` (11 tests).
+- **BUG-29 (FE `e02123b`):** Rejected refresh (401) or missing refresh token on an authenticated request calls `onSessionExpired()` once and throws `ApiError` without triggering `onError`, so "Invalid email or OTP" never appears on session expiry. Network failure on refresh reports one connection error and keeps the session. Covered by `authenticated-api.service.spec.ts` (11 tests).
+- **BUG-30 (FE `74efb87`):** `apiErrorChannel` + `getApiErrorTextKey()` + `useApiErrorListener` translate API errors by `code` then HTTP `status` in both `en.json` and `vi.json`, never showing raw English API `message`. Covered by `api-error.spec.ts` (23 tests), `use-api-error-listener.spec.tsx` (2 tests), and `login-page.spec.tsx` (7 tests). `/iam/google-login` 401 distinction waits for `BUG-34` on `lumen-fe2`.
+
+## Backend `2b41683` (ADM-BE-05 and ADM-DATA-01, 2026-12-26)
+
+Verified in an isolated clean worktree at BE `2b41683` (includes `a484b60` ADM-BE-05 and `b97a304` ADM-DATA-01). `tsc --noEmit`, ESLint, Prettier, `nest build`, and all 61 unit test suites (550 tests) pass. Postgres/Docker is not running on this host (`127.0.0.1:55432` unreachable), so DB-backed integration/e2e suites could not be executed live.
+
+- **ADM-BE-05 (BE `8d7471d` / `a484b60`):** Unit tests pass (5 suites, 44 tests: `file-content.spec.ts`, `sharp-media-processor.spec.ts`, `storage.spec.ts`, `validation.schema.spec.ts`, `access-declarations.spec.ts`). Code review confirms AC-303 (magic-byte check, metadata strip via raw pixels, WebP resize within byte limits), AC-304 (rejects disguised scripts, SVG, corrupt/empty/oversized files without storing), AC-305 (dedup by `(preset, sha256)` with race cleanup), AC-308 (`MARKETING` restricted to `BANNER_IMAGE`), AC-309 (`requireAssets` with `for_key_share` lock returns `400 MEDIA_NOT_ALLOWED`), AC-310 (`MEDIA_STORAGE=local` uses local disk only and is refused in `production`). **BA clarification needed (AC-306):** `DELETE /admin/media/:id` throws `409 MEDIA_IN_USE` without a `usages` array in the 409 response body (`media-asset.repository.ts:146-148`); `usages[]` is returned by `GET /admin/media/:id` per `spec-admin.md:465,467`. Live `test/media.e2e-spec.ts` is blocked until Postgres is running.
+- **ADM-DATA-01 (BE `b97a304`):** Code review of `seed-exclusions.ts`, `merge-word.ts`, `plan-words.ts`, `plan-folders.ts`, `seed-vocabulary.ts`, and `seed-vocabulary.int-spec.ts` confirms AC-300 (admin edits preserved and `version` bumped on seed changes), AC-301 (`WORD`, `FOLDER`, `TOPIC`, `CARD` exclusions respected), AC-302 (`AI_REJECTED` stays rejected for same text and returns to `AI_UNREVIEWED` on new text), AC-192 (`CONTENT` exclusion prevents recreating deleted definitions/examples), and AC-193 (admin-created words untouched). Live `test/integration/seed-vocabulary.int-spec.ts` is blocked until Postgres is running (and full verification waits for `SEED-05`).
+
+## Pending merges before QA
+
+- **`be2` (`lumen-be2` commit `2014aea`, root `f354add`):** `BUG-35` (`c0b8daf`), `BUG-36` (`c2c0c7d`), `BUG-37` (`c2c0c7d`), `BUG-02` (`d6bff78`), `BASE-03` backend (`2014aea`).
+- **`fe2` (`lumen-fe2`):** `ADM-FE-02` (`84bd80a`), `SEED-12-FE` (`7873446`), `BUG-34` (`c74d757`), `FEAT-06` (`c995d9f`), `IMG-05` (`1170742`, `d7eca51`, `21e6167`).
 
 ## Bugs found
 
