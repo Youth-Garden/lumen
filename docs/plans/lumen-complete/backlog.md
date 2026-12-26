@@ -358,17 +358,17 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | EXP-11 | Return to the right page after sign-in; remove the card that falsely says notifications are on | FE | None; same code as BUG-12 | 400–403 | AC-400 to AC-402 passed (QA, `356b7ea`); AC-403 (`0a66607`) to be checked |
 | EXP-05-BE | Forecast of reviews for 7 days | BE | MEM-02 | 423–425, 428 | waiting for QA · BE 1 (`8ea10a3` / `5b848a3`: unit/tsc/lint/format/build passed in `974d58a`; DB int/e2e waits for local Postgres) |
 | EXP-10 | End of session: what was done, when words return, what to do next | UI, FE | MEM-05, EXP-05-BE | 404–410 | waiting · FE 2 |
-| EXP-01-BE | Migration `0014`; level, set in use, suggestions, onboarding, order of new words, account language | BE | MEM-02, SEED-05 | 411–420, 422, 545 | waiting · BE 1; `CTX/iam` and `CTX/progress`: BE 2 |
+| EXP-01-BE | Migration `0014`; level, set in use, suggestions, onboarding, order of new words, account language | BE | MEM-02, SEED-05 | 411–420, 422, 545 | in progress · BE 1 / BE 2 (migration `0014` and `CTX/vocabulary` waiting for QA at `556851c`; `CTX/iam` and `CTX/progress` hooks dispatched to BE 2) |
 | EXP-01-FE | Getting started page `/start` | UI, FE | EXP-01-BE, MEM-05, UI-08 | 411–422, 550, 551, 561 | waiting · FE 2 |
 | EXP-05-FE | Upcoming reviews and the main review card in the overview | FE | EXP-05-BE, UI-11 | 423, 426, 427 | ready · FE 1 |
-| EXP-02-BE | Migration `0017`; reminder settings, job, email, unsubscribe (`D-86`) | BE | MEM-02, MEM-04, BUG-06, migration `0014` | 429–439 | waiting · BE 2 |
+| EXP-02-BE | Migration `0017`; reminder settings, job, email, unsubscribe (`D-86`) | BE | MEM-02, MEM-04, BUG-06, migration `0014` | 429–439 | in progress · BE 2 (migration `0014` ready at `556851c`; omit `notifications.path` since `0012` added it) |
 | EXP-02-FE | Reminder settings, invitation, unsubscribe page | FE | EXP-02-BE, EXP-10, EXP-11 | 435, 439, 440 | waiting · FE 2 |
 | EXP-03-BE | Migration `0015`; export and account deletion (`D-87`) | BE | MEM-02, RBAC-BE-04, BUG-06, BUG-24, ADM-BE-05 (deleting a stored file) | 441–451, 453, 454, 573 | waiting for QA · BE 2 (`2efee55` on `lumen-be2`, root `6000fca`) |
 | EXP-03-FE | "Your data"; clearing the device | FE | EXP-03-BE, MEM-05 | 444, 447, 452, 454, 566 | waiting · FE 2 |
 | EXP-06 | Terms and privacy, texts in `content/`, draft until the owner approves (`D-88`) | BA, FE | EXP-02, EXP-03, EXP-04 and EXP-07, BE and FE; then every other item marked Spec in `content/privacy-evidence.md`. Terms also FEAT-03 | 473–476, 575, 576 | waiting |
 | EXP-04-BE | Migration `0016`; session id in the access token, device APIs | BE | RBAC-BE-02 | 455–463, 574 | done (QA, `a517134`) |
 | EXP-04-FE | Device list. One refresh across tabs is done earlier, in BUG-18 | FE | EXP-04-BE | 456, 458, 461, 463 | ready |
-| EXP-07-BE | Migration `0018`; reports of wrong words | BE | MEM-02, RBAC-BE-03; ADM-BE-01 for the admin list | 465–470 | ready · BE 1 |
+| EXP-07-BE | Migration `0018`; reports of wrong words | BE | MEM-02, RBAC-BE-03; ADM-BE-01 for the admin list | 465–470 | waiting for QA · BE 1 (`4811b5e`, `59f9699`) |
 | EXP-07-FE | Report form, admin list, contact link (an email address, not tickets: `D-162`) | FE | EXP-07-BE, ADM-FE-04; ADM-BE-09 for the address | 464–472 | waiting · FE 2 |
 | EXP-08 | Help for learners. Guides for admin roles: ADM-DOC-01 | BA, FE | MEM-05 and the items it describes | 477–479 | waiting |
 | EXP-09 | QA runs the whole loop with new accounts | QA | All above | 480, 481 | waiting |
@@ -617,7 +617,7 @@ UI draws, BA chooses, FE connects it to the app, QA looks at each image. Decisio
 
 | Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
-| GATE-01 | Backend e2e tests for sign-in, permissions and word reviews | BE | a: none; b: MEM-02 | `backend/test` | part a waiting for QA (`2425ed3` on `lumen-be2`, awaits running Postgres); part b ready · BE 1 |
+| GATE-01 | Backend e2e tests for sign-in, permissions and word reviews | BE | a: none; b: MEM-02 | `backend/test` | part a waiting for QA (`2425ed3` on `lumen-be2`); part b waiting for QA (`67fded0` on `lumen-complete`) — both await running Postgres |
 | GATE-02 | Full check on a clean checkout | QA | P0–P3, GATE-01 | QA report | waiting |
 
 - **GATE-01a:** e2e for sign-in and permissions. **GATE-01b:** e2e for learning and reviewing words.
