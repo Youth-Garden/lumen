@@ -311,9 +311,9 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-UI-01 | Mockups: shell, table, states, word editor, review queue, folders, media | UI | None | `admin-mockup/` | | in progress |
 | ADM-UI-02 | Mockups: users, marketing, overview, settings, import | UI | ADM-UI-01 | `admin-mockup/` | | waiting |
 | ADM-BE-01 | Migration `0011`; shared list, selection and version check; words API; remove the three old word write APIs | BE | RBAC-BE-03, FEAT-02 (`0011` changes its tables), FEAT-09, MEM-02 | `CTX/vocabulary`, `BE/shared`, `backend/migrations` | 260–286, 192 | waiting for QA · BE 1 (`70612cb`, `2b41683`; unit tests, tsc, build, lint passed; Postgres e2e/int suites wait for local Docker/Postgres) |
-| ADM-BE-02 | Review API, with `pronunciation` of each definition; hide rejected text from learners; content summary | BE | ADM-BE-01 | `CTX/vocabulary` | 287–291, 294 | ready · BE 1 |
-| ADM-BE-03 | Folders and topics API; record what the seed must not restore | BE | ADM-BE-01 | `CTX/vocabulary` | 295–299 | ready · BE 1 |
-| ADM-BE-04 | Import and export of words; an unknown synonym or antonym makes its row invalid | BE | ADM-BE-01, ADM-BE-05 | `CTX/vocabulary` | 344–352, 364 | ready · BE 1 |
+| ADM-BE-02 | Review API, with `pronunciation` of each definition; hide rejected text from learners; content summary | BE | ADM-BE-01 | `CTX/vocabulary` | 287–291, 294 | waiting for QA · BE 1 (`7c6f3ed`) |
+| ADM-BE-03 | Folders and topics API; record what the seed must not restore | BE | ADM-BE-01 | `CTX/vocabulary` | 295–299 | waiting for QA · BE 1 (`9a11a10`) |
+| ADM-BE-04 | Import and export of words; an unknown synonym or antonym makes its row invalid | BE | ADM-BE-01, ADM-BE-05 | `CTX/vocabulary` | 344–352, 364 | waiting for QA · BE 1 (`5b848a3`) |
 | ADM-BE-05 | Media API and storage, `local` provider for development | BE | Migration `0011`, RBAC-BE-03 | `CTX/media`, `BE/shared/infrastructure/storage`, `main.ts` | 303–306, 308–310 | waiting for QA (`8d7471d` / `2b41683`: unit/static/code checks passed, AC-306 clarified in `D-188`; DB e2e/int suites wait for local Postgres). AC-307 and AC-360 are in ADM-FE-07 |
 | ADM-BE-06 | Users API (`memoryLevels` as in `GET /words/overview`), lock, sign out everywhere | BE | RBAC-BE-04, EXP-04-BE, MEM-02 | `CTX/iam`, `CTX/progress` | 313–322, 573 for removing a picture | ready · BE 2 (after merging `lumen-complete` up to `d89957f`) |
 | ADM-BE-07 | Dictation lessons admin API | BE | FEAT-02, ADM-BE-01 | `CTX/material` | 311–312 | waiting for QA · BE 2 (`ebeb027`, `8dd3712` on `lumen-be2`, root `13c71c9` on `be2`) |
@@ -324,13 +324,13 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-FE-02 | App shell, sign-in, menu by permission, CI | FE | ADM-FE-01, RBAC-BE-02 | `frontend/apps/admin`, root `package.json`, `ci.yml` | 250–259 | waiting for QA (`84bd80a` on `lumen-fe2`, root `cd69420` on `fe2`) |
 | ADM-FE-03 | Data table, filters, bulk bar, conflict and confirm dialogs | FE | ADM-FE-02, ADM-UI-01 | `ADM/shared` | 260–274 | waiting for QA · FE 2 (`2d816d4` on `lumen-fe2`, root `3d02e43` on `fe2`) |
 | ADM-FE-04 | Words and word editor | FE | ADM-FE-03, ADM-BE-01 | `ADM/features/vocabulary` | 275–286, 358, 359 | waiting for QA · FE 2 (`80d8408` on `lumen-fe2`, root `09b406d` on `fe2`) |
-| ADM-FE-05 | Review queue | FE | ADM-FE-03, ADM-BE-02 | `ADM/features/review` | 287–293 | waiting |
-| ADM-FE-06 | Folders and topics | FE | ADM-FE-03, ADM-BE-03 | `ADM/features/folder` | 295–299 | waiting |
+| ADM-FE-05 | Review queue | FE | ADM-FE-03, ADM-BE-02 | `ADM/features/review` | 287–293 | ready |
+| ADM-FE-06 | Folders and topics | FE | ADM-FE-03, ADM-BE-03 | `ADM/features/folder` | 295–299 | ready |
 | ADM-FE-07 | Media library and file picker | FE | ADM-FE-03, ADM-BE-05 | `ADM/features/media` | 303–310, 360 | waiting for QA · FE 2 (`a236587` on `lumen-fe2`, root `09b406d` on `fe2`) |
 | ADM-FE-08 | Roles, staff, audit log | FE | ADM-FE-03, RBAC-BE-04 | `ADM/features/access` | 323–326, 355, 356, 361 | in progress · FE 2 |
 | ADM-FE-09 | Users | FE | ADM-FE-03, ADM-BE-06 | `ADM/features/user` | 313–322 | waiting |
 | ADM-FE-10 | Dictation lessons | FE | ADM-FE-03, ADM-BE-07 | `ADM/features/material` | 311–312 | in progress · FE 2 |
-| ADM-FE-11 | Import and export | FE | ADM-FE-04, ADM-BE-04 | `ADM/features/vocabulary-import` | 344–352, 364 | waiting |
+| ADM-FE-11 | Import and export | FE | ADM-FE-04, ADM-BE-04 | `ADM/features/vocabulary-import` | 344–352, 364 | ready |
 | ADM-FE-12 | Marketing screens; banner in the learner app | FE | ADM-FE-07, ADM-BE-08 | `ADM/features/marketing`, `WEB/features/dashboard` | 327–337, 362, 363 | waiting |
 | ADM-FE-13 | Overview, settings; notice strip and closed registration in the learner app | FE | ADM-BE-09 | `ADM/features/overview`, `ADM/features/setting`, `WEB/` | 338–343 | waiting |
 | ADM-DOC-01 | One guide per admin role | BA | The screens they describe | `documents/` | 353–354 | waiting |
@@ -356,11 +356,11 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | Id | Work | Role | Depends on | AC | Status |
 | --- | --- | --- | --- | --- | --- |
 | EXP-11 | Return to the right page after sign-in; remove the card that falsely says notifications are on | FE | None; same code as BUG-12 | 400–403 | AC-400 to AC-402 passed (QA, `356b7ea`); AC-403 (`0a66607`) to be checked |
-| EXP-05-BE | Forecast of reviews for 7 days | BE | MEM-02 | 423–425, 428 | ready · BE 1 |
+| EXP-05-BE | Forecast of reviews for 7 days | BE | MEM-02 | 423–425, 428 | waiting for QA · BE 1 (`8ea10a3`) |
 | EXP-10 | End of session: what was done, when words return, what to do next | UI, FE | MEM-05, EXP-05-BE | 404–410 | waiting · FE 2 |
 | EXP-01-BE | Migration `0014`; level, set in use, suggestions, onboarding, order of new words, account language | BE | MEM-02, SEED-05 | 411–420, 422, 545 | waiting · BE 1; `CTX/iam` and `CTX/progress`: BE 2 |
 | EXP-01-FE | Getting started page `/start` | UI, FE | EXP-01-BE, MEM-05, UI-08 | 411–422, 550, 551, 561 | waiting · FE 2 |
-| EXP-05-FE | Upcoming reviews and the main review card in the overview | FE | EXP-05-BE, UI-11 | 423, 426, 427 | waiting · FE 1 |
+| EXP-05-FE | Upcoming reviews and the main review card in the overview | FE | EXP-05-BE, UI-11 | 423, 426, 427 | ready · FE 1 |
 | EXP-02-BE | Migration `0017`; reminder settings, job, email, unsubscribe (`D-86`) | BE | MEM-02, MEM-04, BUG-06, migration `0014` | 429–439 | waiting · BE 2 |
 | EXP-02-FE | Reminder settings, invitation, unsubscribe page | FE | EXP-02-BE, EXP-10, EXP-11 | 435, 439, 440 | waiting · FE 2 |
 | EXP-03-BE | Migration `0015`; export and account deletion (`D-87`) | BE | MEM-02, RBAC-BE-04, BUG-06, BUG-24, ADM-BE-05 (deleting a stored file) | 441–451, 453, 454, 573 | ready · BE 2 (after merging `lumen-complete` up to `d89957f`) |
