@@ -311,9 +311,9 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-UI-01 | Mockups: shell, table, states, word editor, review queue, folders, media | UI | None | `admin-mockup/` | | in progress |
 | ADM-UI-02 | Mockups: users, marketing, overview, settings, import | UI | ADM-UI-01 | `admin-mockup/` | | waiting |
 | ADM-BE-01 | Migration `0011`; shared list, selection and version check; words API; remove the three old word write APIs | BE | RBAC-BE-03, FEAT-02 (`0011` changes its tables), FEAT-09, MEM-02 | `CTX/vocabulary`, `BE/shared`, `backend/migrations` | 260–286, 192 | waiting for QA · BE 1 (`70612cb`, `2b41683`; unit tests, tsc, build, lint passed; Postgres e2e/int suites wait for local Docker/Postgres) |
-| ADM-BE-02 | Review API, with `pronunciation` of each definition; hide rejected text from learners; content summary | BE | ADM-BE-01 | `CTX/vocabulary` | 287–291, 294 | waiting for QA · BE 1 (`7c6f3ed`) |
-| ADM-BE-03 | Folders and topics API; record what the seed must not restore | BE | ADM-BE-01 | `CTX/vocabulary` | 295–299 | waiting for QA · BE 1 (`9a11a10`) |
-| ADM-BE-04 | Import and export of words; an unknown synonym or antonym makes its row invalid | BE | ADM-BE-01, ADM-BE-05 | `CTX/vocabulary` | 344–352, 364 | waiting for QA · BE 1 (`5b848a3`) |
+| ADM-BE-02 | Review API, with `pronunciation` of each definition; hide rejected text from learners; content summary | BE | ADM-BE-01 | `CTX/vocabulary` | 287–291, 294 | waiting for QA · BE 1 (`7c6f3ed` / `5b848a3`: unit/tsc/lint/format/build passed in `974d58a`; DB int/e2e waits for local Postgres) |
+| ADM-BE-03 | Folders and topics API; record what the seed must not restore | BE | ADM-BE-01 | `CTX/vocabulary` | 295–299 | waiting for QA · BE 1 (`9a11a10` / `5b848a3`: unit/tsc/lint/format/build passed in `974d58a`; DB int/e2e waits for local Postgres) |
+| ADM-BE-04 | Import and export of words; an unknown synonym or antonym makes its row invalid | BE | ADM-BE-01, ADM-BE-05 | `CTX/vocabulary` | 344–352, 364 | waiting for QA · BE 1 (`5b848a3`: unit/tsc/lint/format/build passed in `974d58a`; DB int/e2e waits for local Postgres) |
 | ADM-BE-05 | Media API and storage, `local` provider for development | BE | Migration `0011`, RBAC-BE-03 | `CTX/media`, `BE/shared/infrastructure/storage`, `main.ts` | 303–306, 308–310 | waiting for QA (`8d7471d` / `2b41683`: unit/static/code checks passed, AC-306 clarified in `D-188`; DB e2e/int suites wait for local Postgres). AC-307 and AC-360 are in ADM-FE-07 |
 | ADM-BE-06 | Users API (`memoryLevels` as in `GET /words/overview`), lock, sign out everywhere | BE | RBAC-BE-04, EXP-04-BE, MEM-02 | `CTX/iam`, `CTX/progress` | 313–322, 573 for removing a picture | waiting for QA · BE 2 (`22edf6d` on `lumen-be2`, root `6000fca`) |
 | ADM-BE-07 | Dictation lessons admin API | BE | FEAT-02, ADM-BE-01 | `CTX/material` | 311–312 | waiting for QA · BE 2 (`ebeb027`, `8dd3712` on `lumen-be2`, root `13c71c9` on `be2`) |
@@ -323,13 +323,13 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-FE-01 | Move shared frontend code into packages | FE | BUG-18; agree a time with FE 1 | `frontend/packages`, `WEB/services/core`, imports in `WEB/` | 250–259, for all of ADM-FE-01 and 02 | done (QA, `356b7ea`: the web app works as before) |
 | ADM-FE-02 | App shell, sign-in, menu by permission, CI | FE | ADM-FE-01, RBAC-BE-02 | `frontend/apps/admin`, root `package.json`, `ci.yml` | 250–259 | waiting for QA (`84bd80a` on `lumen-fe2`, root `cd69420` on `fe2`) |
 | ADM-FE-03 | Data table, filters, bulk bar, conflict and confirm dialogs | FE | ADM-FE-02, ADM-UI-01 | `ADM/shared` | 260–274 | waiting for QA · FE 2 (`2d816d4` on `lumen-fe2`, root `3d02e43` on `fe2`) |
-| ADM-FE-04 | Words and word editor | FE | ADM-FE-03, ADM-BE-01 | `ADM/features/vocabulary` | 275–286, 358, 359 | done (QA, `80d8408`, `67ccc7a`; 1 Minor bug BUG-43 left) |
+| ADM-FE-04 | Words and word editor | FE | ADM-FE-03, ADM-BE-01 | `ADM/features/vocabulary` | 275–286, 358, 359 | in progress · FE 2 (`80d8408`: reopened by Blocker BUG-44 + Minor BUG-43) |
 | ADM-FE-05 | Review queue | FE | ADM-FE-03, ADM-BE-02 | `ADM/features/review` | 287–293 | in progress · FE 2 |
 | ADM-FE-06 | Folders and topics | FE | ADM-FE-03, ADM-BE-03 | `ADM/features/folder` | 295–299 | in progress · FE 2 |
-| ADM-FE-07 | Media library and file picker | FE | ADM-FE-03, ADM-BE-05 | `ADM/features/media` | 303–310, 360 | in progress · FE 2 (QA failed on `a236587`, `67ccc7a`: blocked by BUG-41 Major and BUG-42 Medium) |
-| ADM-FE-08 | Roles, staff, audit log | FE | ADM-FE-03, RBAC-BE-04 | `ADM/features/access` | 323–326, 355, 356, 361 | waiting for QA · FE 2 (`c09f493` on `lumen-fe2`, root `a3e6875`) |
+| ADM-FE-07 | Media library and file picker | FE | ADM-FE-03, ADM-BE-05 | `ADM/features/media` | 303–310, 360 | in progress · FE 2 (`a236587`: blocked by Blocker BUG-44, Major BUG-41, Medium BUG-42) |
+| ADM-FE-08 | Roles, staff, audit log | FE | ADM-FE-03, RBAC-BE-04 | `ADM/features/access` | 323–326, 355, 356, 361 | in progress · FE 2 (`c09f493`: blocked by Blocker BUG-44) |
 | ADM-FE-09 | Users | FE | ADM-FE-03, ADM-BE-06 | `ADM/features/user` | 313–322 | ready |
-| ADM-FE-10 | Dictation lessons | FE | ADM-FE-03, ADM-BE-07 | `ADM/features/material` | 311–312 | waiting for QA · FE 2 (`01757d7` on `lumen-fe2`, root `a3e6875`) |
+| ADM-FE-10 | Dictation lessons | FE | ADM-FE-03, ADM-BE-07 | `ADM/features/material` | 311–312 | in progress · FE 2 (`01757d7`: blocked by Blocker BUG-44) |
 | ADM-FE-11 | Import and export | FE | ADM-FE-04, ADM-BE-04 | `ADM/features/vocabulary-import` | 344–352, 364 | in progress · FE 2 |
 | ADM-FE-12 | Marketing screens; banner in the learner app | FE | ADM-FE-07, ADM-BE-08 | `ADM/features/marketing`, `WEB/features/dashboard` | 327–337, 362, 363 | ready |
 | ADM-FE-13 | Overview, settings; notice strip and closed registration in the learner app | FE | ADM-BE-09 | `ADM/features/overview`, `ADM/features/setting`, `WEB/` | 338–343 | ready |
@@ -356,7 +356,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | Id | Work | Role | Depends on | AC | Status |
 | --- | --- | --- | --- | --- | --- |
 | EXP-11 | Return to the right page after sign-in; remove the card that falsely says notifications are on | FE | None; same code as BUG-12 | 400–403 | AC-400 to AC-402 passed (QA, `356b7ea`); AC-403 (`0a66607`) to be checked |
-| EXP-05-BE | Forecast of reviews for 7 days | BE | MEM-02 | 423–425, 428 | waiting for QA · BE 1 (`8ea10a3`) |
+| EXP-05-BE | Forecast of reviews for 7 days | BE | MEM-02 | 423–425, 428 | waiting for QA · BE 1 (`8ea10a3` / `5b848a3`: unit/tsc/lint/format/build passed in `974d58a`; DB int/e2e waits for local Postgres) |
 | EXP-10 | End of session: what was done, when words return, what to do next | UI, FE | MEM-05, EXP-05-BE | 404–410 | waiting · FE 2 |
 | EXP-01-BE | Migration `0014`; level, set in use, suggestions, onboarding, order of new words, account language | BE | MEM-02, SEED-05 | 411–420, 422, 545 | waiting · BE 1; `CTX/iam` and `CTX/progress`: BE 2 |
 | EXP-01-FE | Getting started page `/start` | UI, FE | EXP-01-BE, MEM-05, UI-08 | 411–422, 550, 551, 561 | waiting · FE 2 |
@@ -681,11 +681,12 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-36 (QA-N21) | The audit log and the staff list answer 500 to `limit=-1` and accept `limit=0` and `1.5`; `1.5` gives a wrong total | Minor | BE 2 | AC-594 | Right after BUG-35 | to be checked (`c2c0c7d` on `lumen-be2`) |
 | BUG-37 (QA-N22) | A very large `page` answers 500 on seven lists | Minor | BE 2, also for the lists of BE 1: the fix is in the shared `pagination.dto.ts` | AC-595 | Same commit as BUG-36 | to be checked (`c2c0c7d` on `lumen-be2`) |
 | BUG-38 (QA-N23) | When the server and the database use different time zones, times filled in by the database are wrong by the difference, such as `createdAt` in the audit log | Minor | BE 2 | AC-596 | After ADM-BE-06, before EXP-02-BE and ADM-BE-08, which send at a set time | to be checked (`5b493d8` on `lumen-be2`) |
-| BUG-39 (QA-N24) | `tsc --noEmit` fails with `TS2739` in `profile-card.spec.tsx:20` (missing required `UserInfo` fields) | Major | FE 2 | AC-597 | BUG-31 (`e3ad326` on `lumen-fe2`); fix before next FE-2 item | to be checked (`5bae7e4` on `lumen-fe2`) |
+| BUG-39 (QA-N24) | `tsc --noEmit` fails with `TS2739` in `profile-card.spec.tsx:20` (missing required `UserInfo` fields) | Major | FE 2 | AC-597 | BUG-31 (`e3ad326` on `lumen-fe2`); fix before next FE-2 item | closed (QA, `5bae7e4`, `974d58a`) |
 | BUG-40 (QA-N25) | `tsc --noEmit` fails with `TS2345` in `migration-runner.spec.ts:194` (`mockImplementation` return type) | Major | BE 2 | AC-598 | BUG-02 (`d6bff78` on `lumen-be2`); fix before next BE-2 item | to be checked (`9f88b0e` on `lumen-be2`, root `6000fca`) |
 | BUG-41 (QA-N26) | `mediaUsageMapper` stringifies `I18nString` `usages[].label` to `[object Object]` in `MediaDetailSheet` | Major | FE 2 | AC-599 | ADM-FE-07 (`a236587` on `lumen-fe2`); fix before next FE-2 item | new |
 | BUG-42 (QA-N27) | `mediaService.deleteMedia` passes `DELETE_CONFIG` as 2nd (`params`) arg to `_delete` instead of 3rd (`config`) arg | Medium | FE 2 | AC-600 | ADM-FE-07 (`a236587` on `lumen-fe2`); fix with BUG-41 | new |
 | BUG-43 (QA-N28) | Duplicate error toast in `vocabulary-list-page.tsx:189` (`CoreService` already toasts API errors) | Minor | FE 2 | AC-601 | ADM-FE-04 (`80d8408` on `lumen-fe2`) | new |
+| BUG-44 (QA-N29) | All `@lumen/admin` service modules (`media`, `vocabulary`, `access`, `material`) register list/paging mappers despite `BaseApiService` mapping per element (mangling list rows/array items) and pre-format `:id` URLs instead of passing `pathParams` (silently skipping detail/impact mappers) | Blocker | FE 2 | AC-602 | ADM-FE-04, ADM-FE-07, ADM-FE-08, ADM-FE-10; stop current work and fix at once across all admin services with real `BaseApiService` mapping tests | new |
 
 The AC of every BUG are in `spec.md`.
 
