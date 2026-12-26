@@ -912,3 +912,12 @@ Not part of this phase; reasons in `D-01`: placement test, grammar, reading, moc
 - The groups are kept as data, not in the question code. QA's full list from the image check belongs in `qa-report.md`; new images are checked against it.
 - When too few safe wrong options remain in the topic, the question uses text instead.
 - AC-581: When a question asks which word an image shows, then the image's stored alt text is not used before the answer, neither in `alt` nor in a label, title or file address read out by a screen reader, because 285 of the 301 alt texts contain the word. The image gets a neutral text that does not give the answer, and the same question can be answered from a text clue, such as the definition. After the answer, the stored alt text may be used.
+
+## QA run 2026-12-26 (replacement worker, local, nothing pushed)
+
+- Docs commit: 026aa63 (BA audit backlog + decisions). Frontend and backend worktrees were clean.
+- Activity period dropdown: `activity-section.tsx` already uses the standard UIKit `Select` (same as Settings); no hand-built overlay found. Trigger overlap not visually verified (browser testing is prohibited by project rules).
+- `use-study-answer-validation.spec.ts`: 3/3 passed, no change needed.
+- Frontend (apps/web): `tsc --noEmit` clean; `eslint` clean; `vitest run` 89 files / 518 tests passed; `pnpm --filter web build` exit 0.
+- Backend: `tsc --noEmit` clean; `eslint` 0 errors, 4 warnings (`setting-rules.spec.ts` no-unsafe-argument); `jest` 79 suites / 996 tests passed.
+- Unresolved: `docker ps` fails from this session (`dockerDesktopLinuxEngine` pipe not found), so BE integration and E2E suites were not run. Aside verification of /vocabulary/due, Today week card, goal modal and white primary foreground (light/dark, viewports) was not done: no Docker/API, and browser-based testing is disallowed by project rules. Owner action: start Docker Desktop in the user session, or run these checks manually.
