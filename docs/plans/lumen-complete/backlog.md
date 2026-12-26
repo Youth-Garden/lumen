@@ -104,16 +104,16 @@ Sources, measurements and validation rules: Research's report `lumen-seed-and-st
 | --- | --- | --- | --- | --- | --- |
 | SEED-01 | Remove the dangerous parts of the old seed and the API key | DATA | None | `BE/seed.ts`, `BE/scripts/`, `BE/shared/infrastructure/enrichment`, `backend/package.json`, `backend/.env.example` | done (`70d5686`) |
 | SEED-02 | New columns for definitions, examples and sources | BE | BASE-02, FIX-BE-03 | `backend/migrations`, `CTX/vocabulary` | done (`ac7116b`) |
-| SEED-03 | Data set of 5,693 words, without Vietnamese | DATA | SEED-01 | `BE/seed/`, `BE/scripts/` | in progress |
-| SEED-04 | Vietnamese meanings and translated example sentences | DATA | SEED-03 | `BE/seed/` | waiting |
-| SEED-05 | Load the data set into the DB, safe to run again | DATA | SEED-02, SEED-03, FEAT-09, SEED-12-BE | `BE/seed.ts`, `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | waiting |
-| SEED-06 | US and UK audio | DATA | SEED-03 | `BE/seed/`, `BE/scripts/` | in progress (`181eb07`: audio list and Kokoro synthesis scripts added; trial and generation pending) |
-| SEED-07 | 30 dictation lessons | DATA | SEED-01 and SEED-06 (voice trial) to write them; FEAT-02 to load them | `BE/seed/`, `frontend/apps/web/public/audio/dictation` | waiting |
-| SEED-08 | Valid badges and demo data | DATA | SEED-05, FEAT-04 | `BE/seed/` | waiting |
-| SEED-09 | "Data sources" page and credit on each word | FE | SEED-02, SEED-03 | `WEB/app`, `WEB/features/settings`, `WEB/features/vocabulary`, `WEB/services`, `WEB/shared` | waiting · FE 2 |
-| SEED-10 | Independent sample check | QA | SEED-04, SEED-06 | QA report | waiting |
+| SEED-03 | Data set of 5,693 words, without Vietnamese | DATA | SEED-01 | `BE/seed/`, `BE/scripts/` | waiting for QA (`25d50f1`, manifest v1.0.0: 5,693 words, 14 suites / 108 tests passed) |
+| SEED-04 | Vietnamese meanings and translated example sentences | DATA | SEED-03 | `BE/seed/` | waiting for QA (`25d50f1`, manifest v1.0.0: 10,474 definitions, 11,033 Tatoeba examples) |
+| SEED-05 | Load the data set into the DB, safe to run again | DATA | SEED-02, SEED-03, FEAT-09, SEED-12-BE | `BE/seed.ts`, `BE/seed/`, `CTX/vocabulary/infrastructure/seed` | ready |
+| SEED-06 | US and UK audio | DATA | SEED-03 | `BE/seed/`, `BE/scripts/` | in progress (`25d50f1`, root `40a5fd4`: 100-word + heteronym trial complete — 215 playable MP3s, ~56.7 MiB / ~5.7h estimate, `README.md` committed; `check_audio.py` CPU `ConvInteger(10)` fix and full batch pending) |
+| SEED-07 | 30 dictation lessons | DATA | SEED-01 and SEED-06 (voice trial) to write them; FEAT-02 to load them | `BE/seed/`, `frontend/apps/web/public/audio/dictation` | ready |
+| SEED-08 | Valid badges and demo data | DATA | SEED-05, FEAT-04 | `BE/seed/` | waiting (waits for SEED-05) |
+| SEED-09 | "Data sources" page and credit on each word | FE | SEED-02, SEED-03 | `WEB/app`, `WEB/features/settings`, `WEB/features/vocabulary`, `WEB/services`, `WEB/shared` | ready · FE 2 |
+| SEED-10 | Independent sample check | QA | SEED-04, SEED-06 | QA report | waiting (SEED-04 and SEED-12-DATA ready; SEED-06 trial ready, full batch pending) |
 | SEED-11 | Extend to about 10,000 words | DATA | SEED-10 passes | `BE/seed/` | waiting |
-| SEED-12-DATA | Own pronunciation for meanings that sound different, about 50 words (`D-95`) | DATA | SEED-03 | `BE/seed/` | ready |
+| SEED-12-DATA | Own pronunciation for meanings that sound different, about 50 words (`D-95`) | DATA | SEED-03 | `BE/seed/` | waiting for QA (`25d50f1`, manifest v1.0.0: 110 sense pronunciations across 80 heteronyms) |
 | SEED-12-BE | Migration `0019`, word and study APIs | BE | SEED-02 | `backend/migrations`, `CTX/vocabulary` | done (QA, `b1fdb89`); AC-558 is checked with SEED-05 |
 | SEED-12-FE | Pronunciation beside the meaning | FE | SEED-12-BE | `WEB/features/vocabulary`, `WEB/features/study`, `WEB/services`, `WEB/shared/hooks` | waiting for QA (`7873446` on `lumen-fe2`) |
 
