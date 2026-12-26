@@ -719,6 +719,12 @@ Corrections to the mockup:
 - **Why:** the API contract table already puts `usages[]` `{ type, id, label }` on `GET /admin/media/:id` and specifies no custom body on `DELETE /admin/media/:id`. Keeping 409 standard avoids ad-hoc error payload parsing while still showing the admin every place the file is used.
 - **To reverse:** attach `usages[]` to the `MEDIA_IN_USE` exception details in `DeleteMediaHandler` and read it in `ADM-FE-07`.
 
+### D-189. Does ADM-FE-11 (import and export UI) have acceptance criteria? (BA audit 2026-12-26)
+
+- **Choice:** yes. `spec-admin.md` AC-344 to AC-352 and AC-364 (also listed in the ADM-FE-11 backlog row) are sufficient to assign ADM-FE-11 to FE 2 after ADM-FE-04. No owner clarification is needed.
+- **Why:** a `lumen-fe2` handoff note marked ADM-FE-11 "blocked pending owner clarification because this backlog does not define its acceptance criteria". That note refers to an older backlog version on the diverged `lumen-fe2` root branch; the current `spec-admin.md` defines the import preview/commit, export, and invalid-row behaviour.
+- **To reverse:** record a spec gap in `spec-admin.md` first, then re-route the item (bug flow, `D-51`).
+
 ### D-99. How are the gaps found while writing the privacy page closed?
 
 BA-2 compared the page with the code and found seven gaps (`content/privacy-evidence.md`).
