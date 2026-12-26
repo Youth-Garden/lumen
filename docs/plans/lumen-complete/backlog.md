@@ -508,6 +508,7 @@ The table is in working order, except that UI-12a and UI-11 come right after UI-
 | UI-05b | Type scale | 9 | FE | UI-11 | waiting for QA (`7363703`, `ee0d849`) |
 | UI-06 | Flashcard and topic path | 10 | FE | UI-05b, SEED-05, MEM-05 | waiting |
 | UI-07 | Remaining raw colours | 11 | FE | UI-06 | waiting |
+| UI-13 | Daily Goal modal & selectable option cards: concentric border-radius, subtle default / primary selected borders, no premature ellipsis truncation (owner feedback 2026-12-26; AC-603 to AC-605) | — | FE 1 | UI-02, UI-09 | ready · FE 1 |
 
 **For every item**
 - When measuring in light and dark mode, then normal text reaches at least 4.5:1; large text, control borders and meaningful icons reach 3:1.
