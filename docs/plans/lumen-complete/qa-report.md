@@ -56,12 +56,14 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | MEM-04 | BE `a517134`, `a7f5ca3` (`lumen-be2`) | AC-174, 176, 178 pass, and AC-177 with FE `356b7ea`. Unit `date.util.spec.ts` passes on `8dd3712`; 3-TZ `learner-day.int-spec.ts` blocked on Postgres/Docker |
 | UI-09, BUG-10, AC-586 | FE `fb0be53` (`lumen-complete`) | Pass (87 files / 535 tests, `tsc --noEmit`, ESLint, Prettier, `next build` clean) |
 | ADM-FE-02, ADM-FE-03, SEED-12-FE, FEAT-06, IMG-05, BUG-32, BUG-34 | FE `2d816d4` (`lumen-fe2`) | Pass (Prettier, ESLint, `web` 83 files / 496 tests, `@lumen/admin` 9 files / 54 tests, `@lumen/admin typecheck`, `next build`, `vite build` clean) |
-| BUG-31 | FE `e3ad326` (in `2d816d4` `lumen-fe2`) | Fail on `apps/web tsc --noEmit` (`QA-N24`: `TS2739` in `profile-card.spec.tsx:20`) |
+| BUG-31, BUG-39 | FE `e3ad326`, `5bae7e4` (`lumen-fe2`) | Pass (`BUG-39` `5bae7e4` closes `QA-N24`; `apps/web tsc --noEmit` passes) |
 | MEM-02, ADM-BE-01 | BE `d89957f`, `70612cb`, `2b41683` (`lumen-complete`) | Partial / Blocked on live DB: `tsc --noEmit`, ESLint, Prettier, `nest build`, 61 unit suites (550 tests) pass; live DB e2e/integration suites blocked (Postgres/Docker stopped) |
 | BUG-35, BUG-36, BUG-37, BUG-38, BASE-03 (BE), GATE-01a, ADM-BE-07 | BE `8dd3712` (`lumen-be2`) | Partial / Blocked on live DB: ESLint, Prettier, `nest build`, 66 unit suites (848 tests) pass; live DB e2e/integration suites blocked (Postgres/Docker stopped) |
 | BUG-02 | BE `d6bff78` (in `8dd3712` `lumen-be2`) | Fail on `tsc --noEmit` (`QA-N25`: `TS2345` in `migration-runner.spec.ts:194`); runtime logic and unit tests pass |
-| ADM-FE-07 | FE `a236587` (in `80d8408` `lumen-fe2`) | Fail (`QA-N26` Major: `usage.label` stringifies `I18nString` to `"[object Object]"`; `QA-N27` Medium: `_delete` passes `DELETE_CONFIG` as query `params`). `@lumen/admin` tsc, lint, format, 60 tests, Vite build pass; AC-307, AC-360, D-188 refetch implemented |
-| ADM-FE-04 | FE `80d8408` (`lumen-fe2`) | Pass with Minor bug (`QA-N28`: duplicate error toast in `vocabulary-list-page.tsx:189` fallback branch). `@lumen/admin` tsc, lint, format, 60 tests, Vite build pass; AC-275–286, AC-358, AC-359 verified |
+| ADM-FE-07 | FE `a236587` (in `5bae7e4` `lumen-fe2`) | Fail (`QA-N29` Blocker: list/detail mapper registry bug; `QA-N26` Major: `usage.label` stringifies `I18nString`; `QA-N27` Medium: `_delete` arg order). Automated build/tests pass |
+| ADM-FE-04 | FE `80d8408` (in `5bae7e4` `lumen-fe2`) | Fail (`QA-N29` Blocker: list/detail mapper registry bug; `QA-N28` Minor: duplicate toast). Automated build/tests and editor/list ACs pass |
+| ADM-FE-08, ADM-FE-10 | FE `c09f493`, `01757d7` (in `5bae7e4` `lumen-fe2`) | Fail (`QA-N29` Blocker: list/paging/array mappers registered instead of item mappers and pre-formatted `:id` URLs bypass detail mappers). Automated `@lumen/admin` build, tsc, lint, and 64 tests pass |
+| ADM-BE-02, ADM-BE-03, EXP-05-BE, ADM-BE-04 | BE `7c6f3ed`, `9a11a10`, `8ea10a3`, `5b848a3` (`lumen-complete`) | Pass (unit/static/build: `tsc --noEmit`, ESLint, Prettier, `nest build`, 67 unit suites / 808 tests clean); live DB integration/e2e blocked on Docker/Postgres |
 
 ## Checks on whole commits
 
@@ -84,6 +86,8 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | FE `2d816d4` | Clean isolated worktree (`lumen-fe2`): `@lumen/shared-api` build, Prettier, ESLint (`web` + `@lumen/admin`), `@lumen/admin typecheck`, `next build`, `vite build` clean. `web`: 83 files / 496 tests pass; `@lumen/admin`: 9 files / 54 tests pass. **`apps/web tsc --noEmit` fails** (`TS2739` in `profile-card.spec.tsx:20`, `QA-N24`) |
 | BE `8dd3712` | Clean isolated worktree (`lumen-be2`): ESLint, Prettier, `nest build` clean. 66 suites, 848 unit tests pass. **`tsc --noEmit` fails** (`TS2345` in `migration-runner.spec.ts:194`, `QA-N25`). Integration/e2e DB tests not run (Postgres/Docker stopped) |
 | FE `80d8408` | Clean isolated worktree (`lumen-fe2`): `@lumen/shared-api` build, Prettier, `@lumen/admin` ESLint, `@lumen/admin` `tsc --noEmit`, `@lumen/admin` `vite build` clean; 11 test files, 60 tests pass. Contract audit found `QA-N26`, `QA-N27`, `QA-N28` |
+| FE `5bae7e4` | Clean isolated worktree (`lumen-fe2`): `@lumen/shared-api` build, Prettier, ESLint (`web` + `@lumen/admin`), `@lumen/admin typecheck`, `apps/web tsc --noEmit` (`BUG-39` closes `QA-N24`), `next build`, `vite build` all clean. `web`: 83 files / 496 tests; `@lumen/admin`: 13 files / 64 tests pass. Contract audit found systemic Blocker `QA-N29` |
+| BE `5b848a3` | Clean isolated worktree (`lumen-complete`): `tsc --noEmit`, ESLint, Prettier, `nest build` clean. 67 suites, 808 unit tests pass. Live DB integration/e2e not run (Docker/Postgres stopped) |
 
 ## BUG-01: the `jwta` cookie broke sign-in
 
@@ -237,6 +241,21 @@ Environment: clean isolated detached worktree of `lumen-fe2` at `80d8408` (`C:/t
   - **Minor (`QA-N28`, FE-2):** `vocabulary-list-page.tsx:188-190` calls `toast.error(tTable('bulkFailed'))` for non-`callerHandledCodes` errors already toasted by `CoreService` (duplicate toast).
   - Non-blocking notes: `vocabulary-list-page.tsx` (526 lines), `word-editor-page.tsx` (514 lines), `definition-editor-card.tsx` (436 lines), and `media-library-page.tsx` (346 lines) exceed the 300-line guideline; `activeFilterCount` omits URL `folderId`/`topicId` if set.
 
+## Batch 3b verification: FE2 `5bae7e4` and BE1 `5b848a3` (2026-12-26)
+
+Environment: clean isolated detached worktrees under `C:/tmp/qa4/{fe2,be1}`, coordinated via `heavy.sh`.
+
+- **FE `lumen-fe2` `5bae7e4` (`BUG-39`, `ADM-FE-08` `c09f493`, `ADM-FE-10` `01757d7`, plus re-check of `ADM-FE-07`/`ADM-FE-04`):**
+  - **Pass (`BUG-39` `5bae7e4`):** Closes `QA-N24`. Full workspace checks pass: `@lumen/shared-api` build, Prettier, ESLint (`web` + `@lumen/admin`), `@lumen/admin typecheck`, `apps/web tsc --noEmit`, `web` tests (83 files / 496 tests), `@lumen/admin` tests (13 files / 64 tests), `next build`, and `vite build`.
+  - **Fail — Systemic Blocker (`QA-N29`, FE-2) across `ADM-FE-07`, `ADM-FE-04`, `ADM-FE-08`, `ADM-FE-10`:**
+    1. All four admin `*.registry.ts` files (`media`, `vocabulary`, `access`, `material`) register list/paging mappers (`mediaListMapper`, `adminWordListMapper`, `permissionGroupsMapper`, `adminRoleListMapper`, `staffListMapper`, `auditLogListMapper`, `adminMaterialListMapper`), while `BaseApiService.mapSuccessResponse` (`packages/shared-api/src/base-api.service.ts:112-122`) runs the registered mapper **per element** when `raw.data` is an array or `raw.data.items` is an array. Against a live backend, every paginated list row is mangled into `{ items: [], meta: ... }` and every permission group / role element becomes `[]`. Fix: register item mappers (`mediaAssetMapper`, `adminWordRowMapper`, `permissionGroupMapper`, `adminRoleMapper`, `staffMemberMapper`, `auditLogEntryMapper`, `adminMaterialRowMapper`) and add service-level tests exercising `BaseApiService` response mapping.
+    2. All `:id` detail/impact calls in `media.service.ts`, `vocabulary.service.ts`, `material.service.ts`, and `access.service.ts` pre-format URLs via `formatUrl(...)` instead of passing `pathParams`, so `this.mappers[registryKey(method, url)]` never matches the `:id` registry key and detail/impact mappers are silently skipped at runtime.
+  - `QA-N26`, `QA-N27`, and `QA-N28` remain open on `5bae7e4`.
+- **BE `lumen-complete` `5b848a3` (`ADM-BE-02` `7c6f3ed`, `ADM-BE-03` `9a11a10`, `EXP-05-BE` `8ea10a3`, `ADM-BE-04` `5b848a3`):**
+  - **Pass (unit/static/build):** `tsc --noEmit`, ESLint, Prettier, `nest build`, and 67 unit suites (808 tests: including `review-content.spec.ts`, `admin-folder.dto.spec.ts`, `study-forecast.spec.ts`, `word-csv.spec.ts`, `word-definition.response.dto.spec.ts`, `access-declarations.spec.ts`, `pagination.dto.spec.ts`) all pass.
+  - Code review confirms `AdminReviewController` (`GET/POST /admin/vocabulary/reviews`, `GET /admin/vocabulary/summary`), `AdminFolderController` (all folder/topic CRUD, bulk add/remove/move, reorder, impact, seed exclusions), `GetStudyForecastHandler` + `forecastReviews` (7-day learner-calendar forecast), `AdminImportController` (`preview` + `commit` with AC-364 `VOCABULARY_REVIEW` / `FOLDER_UPDATE` guards), and `AdminWordController` `GET /admin/vocabulary/words/export` (placed before `:id`, unwrapped UTF-8 CSV with BOM, `VOCABULARY_EXPORT`).
+  - Live DB integration/e2e suites remain blocked on Docker/Postgres (`com.docker.service` Stopped/Manual).
+
 ## Bugs found
 
 | Bug | What happens | Severity | Tested on |
@@ -269,6 +288,7 @@ Environment: clean isolated detached worktree of `lumen-fe2` at `80d8408` (`C:/t
 | QA-N26 | `mediaUsageMapper` (`apps/admin/src/services/media/media.mappers.ts:27`) calls `String(raw?.label ?? '')` on `I18nString` `usages[].label` from `GET /admin/media/:id`, rendering `"[object Object]"` for every usage row in `MediaDetailSheet` | Major | FE `a236587` (`lumen-fe2`, FE-2) |
 | QA-N27 | `mediaService.deleteMedia` (`apps/admin/src/services/media/media.service.ts:62`) passes `DELETE_CONFIG` as the 2nd (`params`) argument to `_delete` instead of the 3rd (`config`) argument, leaking `callerHandledCodes` into the query string and causing a duplicate error toast on `409 MEDIA_IN_USE` | Medium | FE `a236587` (`lumen-fe2`, FE-2) |
 | QA-N28 | `vocabulary-list-page.tsx:189` calls `toast.error(tTable('bulkFailed'))` in the fallback `catch` branch for API errors already toasted by `CoreService` (duplicate toast) | Minor | FE `80d8408` (`lumen-fe2`, FE-2) |
+| QA-N29 | Systemic mapper bug across all 4 `@lumen/admin` service modules (`media`, `vocabulary`, `access`, `material`): `*.registry.ts` registers list/paging mappers even though `BaseApiService` maps per element (mangling every list row into `{ items: [], meta }` and every array element into `[]`), and `:id` calls pre-format URLs with `formatUrl(...)` instead of `pathParams` (so detail/impact mappers never match) | Blocker | FE `a236587`–`5bae7e4` (`lumen-fe2`, FE-2) |
 
 For BUG-18 the expired token was simulated by answering 401 to the old access token; the refresh itself used the real server.
 
