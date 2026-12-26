@@ -463,7 +463,7 @@ The owner allows the team to make its own images. Decision: `D-34`.
 
 **IMG-03** (all 301 images, `handoff.json` and the 336 alt texts of words and topics passed by QA. Still to do: look at them in the app)
 - When a word has an image, then the image shows the first definition of the word. `watch` and `swing` have no image, because their first definition is a verb. The 299 attached images count as the 300 of the completion gate.
-- AC-586: When a word, topic or folder image has its word or name as text beside it, or shows the meaning written beside it, then its `alt` is empty, so a screen reader says the word or name once and never reads an image as extra content. This covers the study card, the answer feedback, word detail, "often missed" words, the topic grid, folder cards and the "save to folder" list. If an image ever stands alone, its `alt` is the word or name, except in a question (AC-581). FE 1 completed the non-study parts with UI-09 (`fb0be53`, waiting for QA); the files in `WEB/features/study` are done by FE 2 with MEM-05 (`D-184`).
+- AC-586: When a word, topic or folder image has its word or name as text beside it, or shows the meaning written beside it, then its `alt` is empty, so a screen reader says the word or name once and never reads an image as extra content. This covers the study card, the answer feedback, word detail, "often missed" words, the topic grid, folder cards and the "save to folder" list. If an image ever stands alone, its `alt` is the word or name, except in a question (AC-581). FE 1's non-study parts passed QA (`fb0be53`, `0b16574`); the files in `WEB/features/study` are done by FE 2 with MEM-05 (`D-184`).
 - When choosing words, then only words naming a thing, person, place or easily pictured action are taken, A1 and A2 first. Abstract words are left empty.
 - When QA takes 30 random images, then at least 29 match the word's first definition.
 - When 300 words are done and quota and size allow, then more may be made under the same rules. The extra part does not block the completion gate.
@@ -499,7 +499,7 @@ The table is in working order, except that UI-12a and UI-11 come right after UI-
 | UI-01b | Primary-coloured text on light backgrounds | 2 | FE | UI-01a, UI-10, FIX-FE-02 (shared `word-detail-sheet.tsx`) | done (QA, `356b7ea`) |
 | UI-02 | Status tokens, separate commit | 3 | FE | UI-01b, before images | done (QA, `356b7ea`); the faint text that is left belongs to UI-06, UI-07, UI-09 and UI-11 |
 | UI-03 | Right/wrong feedback frame | 4 | FE | UI-02 | done (QA, `86ea2c4`, `8ed4a6d`) |
-| UI-09 | Focus, inputs and faint text | 5 | FE | UI-02, UI-08 | waiting for QA (`fb0be53`; includes BUG-10 and AC-586 outside `WEB/features/study`) |
+| UI-09 | Focus, inputs and faint text | 5 | FE | UI-02, UI-08 | done (QA, `fb0be53`, `0b16574`; includes BUG-10 and AC-586 outside `WEB/features/study`) |
 | UI-12a | One icon set, drawn behind the wrapper, separate commit | — | UI, FE | UI-10 | done (QA, `86ea2c4` / `9f6eee9`, `8ed4a6d`) |
 | UI-11 | New dashboard, separate commit | — | UI, BA, FE | UI-02, UI-08, UI-12a | done (QA, `86ea2c4` / `9f6eee9`, `8ed4a6d`; direction B `D-92`) |
 | UI-12b | Icon labels and wrong icons across the app | — | FE | UI-12a, UI-11 | ready |
@@ -644,7 +644,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | Id | Bug | Severity | Fixed by | AC | Related item | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | BUG-01 (QA-B02) | Web and API on the same host: the flag cookie `jwta=true` makes every signed-in API answer 401 | Blocker | BE | AC-75 to AC-79 in `spec.md` | GATE-01, BASE-03 | closed (`428856b`, passed by QA) |
-| BUG-02 (QA-N01) | `db:migrate --baseline` reports success but the DB lacks `pg_trgm`, so word search answers 500 | Medium | BE | AC-80, AC-81 in `spec.md` | Before BASE-03 | to be checked (`d6bff78` on `lumen-be2`) |
+| BUG-02 (QA-N01) | `db:migrate --baseline` reports success but the DB lacks `pg_trgm`, so word search answers 500 | Medium | BE | AC-80, AC-81 in `spec.md` | Before BASE-03 | to be checked (`d6bff78` on `lumen-be2`; `tsc` blocked by BUG-40) |
 | BUG-03 (QA-H06) | Adding or editing a word loses its definitions and examples | Major | BE | AC-82 in `spec.md` | FIX-BE-02 | closed (`9aa892f`, QA passed AC-82) |
 | BUG-04 | Learning from a topic page says "Session finished" at once, with no word learned | Major | BE first, then FE | BE: AC-117; FE: AC-118 to AC-120; both: AC-121, in `spec.md` | FIX-FE-03, ENG-BE-02 | BE passed AC-117 (`44a2451`); FE (`ed15d75`): all three buttons on two topics and AC-119 passed in English, light, 1440 px; the quick search part of AC-118 waits for BUG-17; AC-120 not checked |
 | BUG-05 (QA-L04) | "Often missed" lists words never missed; the error rate is guessed from the mastery score | Medium | BE 1 first, then FE | AC-122 to AC-124 | Done in MEM-02 and MEM-05, not separately | BE part waiting for QA (`d89957f`); FE part waits for MEM-05 |
@@ -652,7 +652,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-07 (QA-L08) | An account that has not studied still shows "Today's practice is complete" | Minor | FE | AC-128 | With UI-11 | closed (QA, `86ea2c4`, `8ed4a6d`) |
 | BUG-08 (QA-L09) | A topic that does not exist shows an empty page | Medium | FE | AC-129 | With BUG-04, shared `topic-detail-page.tsx` | closed (QA, `356b7ea`) |
 | BUG-09 (QA-L10) | The tab title is always English | Minor | FE 2 | AC-130 | Before BRAND-04, shared metadata | closed (QA, `356b7ea`) |
-| BUG-10 (QA-L11) | The bell button has no name; word set and topic cards cannot be used with a keyboard | Medium | FE | AC-131, AC-132 | With UI-09 | to be checked (`fb0be53`) |
+| BUG-10 (QA-L11) | The bell button has no name; word set and topic cards cannot be used with a keyboard | Medium | FE | AC-131, AC-132 | With UI-09 | closed (QA, `fb0be53`, `0b16574`) |
 | BUG-11 (QA-L12) | The console logs what is sent to the API, including emails and sign-in codes | Medium | FE 2 | AC-133 | With BUG-12 | closed (QA, `356b7ea`) |
 | BUG-12 (QA-L14) | After sign-in, the page goes to any address in `callbackUrl` | Medium | FE 2 | AC-134, AC-135 | First work of FE 2; with only one FE, right after BUG-04 | closed (QA, `356b7ea`) |
 | BUG-13 (QA-N02) | A word of only spaces, a 300-character word and a duplicate that differs only by spaces can be added | Medium | BE 1 | AC-136 to AC-138 | With ENG-BE-03b | closed (QA, `60f266d`) |
@@ -673,7 +673,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-28 (QA-N14) | A request body with 200,000 nested levels answers 500, also without signing in. The server keeps running | Minor | BE 2 | AC-585 | Next for BE 2, before BUG-24, own commit | closed (QA, `a517134`) |
 | BUG-29 (QA-N15) | When a session expires, "Invalid email or OTP" shows before the session-expired message | Medium | FE 2 | AC-587 | Now, with BUG-30; before the rest of ADM-FE-02, which uses the same code | closed (QA, `86ea2c4`, `8ed4a6d`) |
 | BUG-30 (QA-N16) | Errors from the API show in English on Vietnamese pages, such as a wrong sign-in code | Medium | FE 2, no BE work (`D-186`) | AC-588 | Right after BUG-29, own commit | closed (QA, `86ea2c4`, `8ed4a6d`) |
-| BUG-31 (QA-N17) | In Settings at 375 px a long email leaves its card and is cut | Minor | FE 2 | AC-589 | After ADM-FE-02, before ADM-FE-03 | to be checked (`e3ad326` on `lumen-fe2`) |
+| BUG-31 (QA-N17) | In Settings at 375 px a long email leaves its card and is cut | Minor | FE 2 | AC-589 | After ADM-FE-02, before ADM-FE-03 | to be checked (`e3ad326` on `lumen-fe2`; `tsc` blocked by BUG-39) |
 | BUG-32 (QA-N18) | An address with `%25` answers 500, and a topic with `%` in its name cannot be opened from quick search | Minor | FE 2 | AC-590 | With BUG-31, own commit | to be checked (`f974cd2` on `lumen-fe2`) |
 | BUG-33 (QA-N19) | At `/overview` the sidebar marks no item | Minor | FE 1 | AC-591 | With UI-11, which changes the same menu item | closed (QA, `86ea2c4`, `8ed4a6d`) |
 | BUG-34 (FE 2) | A refused Google sign-in says "The code is wrong or has expired", although no code was typed | Minor | FE 2, no BE work | AC-592 | Next, right after BUG-30, own commit | to be checked (`c74d757` on `lumen-fe2`) |
@@ -681,6 +681,8 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-36 (QA-N21) | The audit log and the staff list answer 500 to `limit=-1` and accept `limit=0` and `1.5`; `1.5` gives a wrong total | Minor | BE 2 | AC-594 | Right after BUG-35 | to be checked (`c2c0c7d` on `lumen-be2`) |
 | BUG-37 (QA-N22) | A very large `page` answers 500 on seven lists | Minor | BE 2, also for the lists of BE 1: the fix is in the shared `pagination.dto.ts` | AC-595 | Same commit as BUG-36 | to be checked (`c2c0c7d` on `lumen-be2`) |
 | BUG-38 (QA-N23) | When the server and the database use different time zones, times filled in by the database are wrong by the difference, such as `createdAt` in the audit log | Minor | BE 2 | AC-596 | After ADM-BE-06, before EXP-02-BE and ADM-BE-08, which send at a set time | to be checked (`5b493d8` on `lumen-be2`) |
+| BUG-39 (QA-N24) | `tsc --noEmit` fails with `TS2739` in `profile-card.spec.tsx:20` (missing required `UserInfo` fields) | Major | FE 2 | AC-597 | BUG-31 (`e3ad326` on `lumen-fe2`); fix before next FE-2 item | new |
+| BUG-40 (QA-N25) | `tsc --noEmit` fails with `TS2345` in `migration-runner.spec.ts:194` (`mockImplementation` return type) | Major | BE 2 | AC-598 | BUG-02 (`d6bff78` on `lumen-be2`); fix before next BE-2 item | new |
 
 The AC of every BUG are in `spec.md`.
 
