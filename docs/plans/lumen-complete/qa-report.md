@@ -59,11 +59,14 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | BUG-31, BUG-39 | FE `e3ad326`, `5bae7e4` (`lumen-fe2`) | Pass (`BUG-39` `5bae7e4` closes `QA-N24`; `apps/web tsc --noEmit` passes) |
 | MEM-02, ADM-BE-01 | BE `d89957f`, `70612cb`, `2b41683` (`lumen-complete`) | Partial / Blocked on live DB: `tsc --noEmit`, ESLint, Prettier, `nest build`, 61 unit suites (550 tests) pass; live DB e2e/integration suites blocked (Postgres/Docker stopped) |
 | BUG-35, BUG-36, BUG-37, BUG-38, BASE-03 (BE), GATE-01a, ADM-BE-07 | BE `8dd3712` (`lumen-be2`) | Partial / Blocked on live DB: ESLint, Prettier, `nest build`, 66 unit suites (848 tests) pass; live DB e2e/integration suites blocked (Postgres/Docker stopped) |
-| BUG-02 | BE `d6bff78` (in `8dd3712` `lumen-be2`) | Fail on `tsc --noEmit` (`QA-N25`: `TS2345` in `migration-runner.spec.ts:194`); runtime logic and unit tests pass |
+| BUG-02, BUG-40 | BE `d6bff78`, `9f88b0e` (`lumen-be2`) | Pass (`BUG-40` `9f88b0e` closes `QA-N25`; `tsc --noEmit`, ESLint, Prettier, 70 unit suites / 894 tests, `nest build` clean) |
 | ADM-FE-07 | FE `a236587` (in `5bae7e4` `lumen-fe2`) | Fail (`QA-N29` Blocker: list/detail mapper registry bug; `QA-N26` Major: `usage.label` stringifies `I18nString`; `QA-N27` Medium: `_delete` arg order). Automated build/tests pass |
 | ADM-FE-04 | FE `80d8408` (in `5bae7e4` `lumen-fe2`) | Fail (`QA-N29` Blocker: list/detail mapper registry bug; `QA-N28` Minor: duplicate toast). Automated build/tests and editor/list ACs pass |
 | ADM-FE-08, ADM-FE-10 | FE `c09f493`, `01757d7` (in `5bae7e4` `lumen-fe2`) | Fail (`QA-N29` Blocker: list/paging/array mappers registered instead of item mappers and pre-formatted `:id` URLs bypass detail mappers). Automated `@lumen/admin` build, tsc, lint, and 64 tests pass |
 | ADM-BE-02, ADM-BE-03, EXP-05-BE, ADM-BE-04 | BE `7c6f3ed`, `9a11a10`, `8ea10a3`, `5b848a3` (`lumen-complete`) | Pass (unit/static/build: `tsc --noEmit`, ESLint, Prettier, `nest build`, 67 unit suites / 808 tests clean); live DB integration/e2e blocked on Docker/Postgres |
+| UI-12b, UI-05a, UI-05b, BUG-20, BASE-03 (FE) | FE `6a712de`, `b058704`, `7363703`, `ee0d849`, `a53f2f1`, `1ca8783` (`lumen-complete`) | Pass (Prettier, ESLint, `tsc --noEmit`, `web` + `@lumen/admin` tests, `next build`, `vite build` clean) |
+| BRAND-02 | FE `a53f2f1` (in `ee0d849` `lumen-complete`) | Pass with Minor note (`QA-N30`: `apps/web/src/app/opengraph-image.tsx:14` still reads `public/logo.png`; `BRAND-04` will replace it) |
+| ADM-BE-06, ADM-BE-09, ADM-BE-08, EXP-03-BE | BE `22edf6d`, `6b8b7a7`, `8b55bc2`, `2efee55` (in `9f88b0e` `lumen-be2`) | Pass (unit/static/build: `tsc --noEmit`, ESLint, Prettier, `nest build`, 70 unit suites / 894 tests clean); live DB integration/e2e blocked on Docker/Postgres |
 
 ## Checks on whole commits
 
@@ -88,6 +91,8 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | FE `80d8408` | Clean isolated worktree (`lumen-fe2`): `@lumen/shared-api` build, Prettier, `@lumen/admin` ESLint, `@lumen/admin` `tsc --noEmit`, `@lumen/admin` `vite build` clean; 11 test files, 60 tests pass. Contract audit found `QA-N26`, `QA-N27`, `QA-N28` |
 | FE `5bae7e4` | Clean isolated worktree (`lumen-fe2`): `@lumen/shared-api` build, Prettier, ESLint (`web` + `@lumen/admin`), `@lumen/admin typecheck`, `apps/web tsc --noEmit` (`BUG-39` closes `QA-N24`), `next build`, `vite build` all clean. `web`: 83 files / 496 tests; `@lumen/admin`: 13 files / 64 tests pass. Contract audit found systemic Blocker `QA-N29` |
 | BE `5b848a3` | Clean isolated worktree (`lumen-complete`): `tsc --noEmit`, ESLint, Prettier, `nest build` clean. 67 suites, 808 unit tests pass. Live DB integration/e2e not run (Docker/Postgres stopped) |
+| FE `ee0d849` | Clean isolated worktree (`lumen-complete`): `@lumen/shared-api` build, Prettier, ESLint (`web` + `@lumen/admin`), `apps/web tsc --noEmit`, `next build`, `vite build`, and all `web` + `@lumen/admin` (5 files / 40 tests) tests pass |
+| BE `9f88b0e` | Clean isolated worktree (`lumen-be2`): `tsc --noEmit` (`BUG-40` closes `QA-N25`), ESLint (0 errors; minor `no-unsafe-argument` warnings in `setting-rules.spec.ts`), Prettier, `nest build` clean. 70 suites, 894 unit tests pass. Live DB integration/e2e not run (Docker/Postgres stopped) |
 
 ## BUG-01: the `jwta` cookie broke sign-in
 
@@ -256,6 +261,19 @@ Environment: clean isolated detached worktrees under `C:/tmp/qa4/{fe2,be1}`, coo
   - Code review confirms `AdminReviewController` (`GET/POST /admin/vocabulary/reviews`, `GET /admin/vocabulary/summary`), `AdminFolderController` (all folder/topic CRUD, bulk add/remove/move, reorder, impact, seed exclusions), `GetStudyForecastHandler` + `forecastReviews` (7-day learner-calendar forecast), `AdminImportController` (`preview` + `commit` with AC-364 `VOCABULARY_REVIEW` / `FOLDER_UPDATE` guards), and `AdminWordController` `GET /admin/vocabulary/words/export` (placed before `:id`, unwrapped UTF-8 CSV with BOM, `VOCABULARY_EXPORT`).
   - Live DB integration/e2e suites remain blocked on Docker/Postgres (`com.docker.service` Stopped/Manual).
 
+## Batch 4 verification: FE1 `ee0d849` and BE2 `9f88b0e` (2026-12-26)
+
+Environment: clean isolated detached worktrees under `C:/tmp/qa5/{fe1,be2}`, coordinated via `heavy.sh`.
+
+- **FE `lumen-complete` `ee0d849` (`UI-12b` `6a712de`, `UI-05a` `b058704`, `UI-05b` `7363703`/`ee0d849`, `BRAND-02` & `BUG-20` `a53f2f1`, `BASE-03` FE `1ca8783`):**
+  - `@lumen/shared-api` build, Prettier, ESLint (`web` + `@lumen/admin`), `apps/web tsc --noEmit`, `next build`, `vite build`, and all `web` + `@lumen/admin` (5 files / 40 tests) Vitest suites pass.
+  - Verified `UI-05a` (`MotionConfig reducedMotion="user"` in `WEB/shared/components/providers/index.tsx`, `@media (prefers-reduced-motion: reduce)` in `globals.css`, WebGL silk guard), `BUG-20` (`sw.js/route.ts` removed, no `serviceWorker.register`), `BRAND-02` (SVG `logo.tsx`, `icon.svg`, `apple-icon.png`, `favicon.ico`, `icon-192/512` + maskable icons, `site.webmanifest` removed, `"Lumen Learning"` removed from `manifest.ts`/`opengraph-image.tsx`/`en.json`/`vi.json`), `UI-12b` (icon registry cleaned, aria-labels added), `UI-05b` (type scale), and `BASE-03` FE (`NEXT_PUBLIC_API_URL=http://localhost:8080` in `apps/web/.env.example` and READMEs).
+  - **Minor note (`QA-N30`, FE-1):** `apps/web/src/app/opengraph-image.tsx:14` still reads `public/logo.png` (old logo asset) rather than the new SVG; `BRAND-04` will replace `opengraph-image.tsx`, so either swap it now or close with `BRAND-04`.
+- **BE `lumen-be2` `9f88b0e` (`BUG-40` `9f88b0e`, `ADM-BE-06` `22edf6d`, `ADM-BE-09` `6b8b7a7`, `ADM-BE-08` `8b55bc2`, `EXP-03-BE` `2efee55`):**
+  - **Pass (`BUG-40` `9f88b0e`, closes `QA-N25` & `BUG-02`):** `tsc --noEmit`, ESLint (0 errors; minor `no-unsafe-argument` warnings in `setting-rules.spec.ts`), Prettier, `nest build`, and 70 unit suites (894 tests) all pass.
+  - Code and unit test review confirms `ADM-BE-06` (`22edf6d`), `ADM-BE-09` (`6b8b7a7`: migration `0013`, `validateSettingValue` enforces both `en`+`vi` or `null` for `MAINTENANCE_NOTICE`, `get-learner-analytics.handler.ts` hides 1–4 counts as `{ value: null, isSmall: true }`), `ADM-BE-08` (`8b55bc2`: migration `0012`, `marketing_banners` included in `MediaAssetRepository` `USAGES`, campaigns/banners/broadcasts + `marketing-rules.spec.ts`), and `EXP-03-BE` (`2efee55`: migration `0015`, streaming `GET /iam/me/export` with `no-store` & throttle 3/hr, `POST /iam/me/deletion-code` & `POST /iam/me/deletion`, `user-data-coverage.spec.ts` verifies 100% of entities with `userId`/`authorId` are registered, `account-data.service.spec.ts` passes).
+  - Live DB integration/e2e suites remain blocked on Docker/Postgres (`com.docker.service` Stopped/Manual).
+
 ## Bugs found
 
 | Bug | What happens | Severity | Tested on |
@@ -289,6 +307,7 @@ Environment: clean isolated detached worktrees under `C:/tmp/qa4/{fe2,be1}`, coo
 | QA-N27 | `mediaService.deleteMedia` (`apps/admin/src/services/media/media.service.ts:62`) passes `DELETE_CONFIG` as the 2nd (`params`) argument to `_delete` instead of the 3rd (`config`) argument, leaking `callerHandledCodes` into the query string and causing a duplicate error toast on `409 MEDIA_IN_USE` | Medium | FE `a236587` (`lumen-fe2`, FE-2) |
 | QA-N28 | `vocabulary-list-page.tsx:189` calls `toast.error(tTable('bulkFailed'))` in the fallback `catch` branch for API errors already toasted by `CoreService` (duplicate toast) | Minor | FE `80d8408` (`lumen-fe2`, FE-2) |
 | QA-N29 | Systemic mapper bug across all 4 `@lumen/admin` service modules (`media`, `vocabulary`, `access`, `material`): `*.registry.ts` registers list/paging mappers even though `BaseApiService` maps per element (mangling every list row into `{ items: [], meta }` and every array element into `[]`), and `:id` calls pre-format URLs with `formatUrl(...)` instead of `pathParams` (so detail/impact mappers never match) | Blocker | FE `a236587`–`5bae7e4` (`lumen-fe2`, FE-2) |
+| QA-N30 | `apps/web/src/app/opengraph-image.tsx:14` still reads `public/logo.png` (old logo) after `BRAND-02` (`a53f2f1`); `BRAND-04` will replace this file | Minor | FE `a53f2f1` (`lumen-complete`, FE-1) |
 
 For BUG-18 the expired token was simulated by answering 401 to the old access token; the refresh itself used the real server.
 
