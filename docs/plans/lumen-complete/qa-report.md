@@ -60,6 +60,8 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | MEM-02, ADM-BE-01 | BE `d89957f`, `70612cb`, `2b41683` (`lumen-complete`) | Partial / Blocked on live DB: `tsc --noEmit`, ESLint, Prettier, `nest build`, 61 unit suites (550 tests) pass; live DB e2e/integration suites blocked (Postgres/Docker stopped) |
 | BUG-35, BUG-36, BUG-37, BUG-38, BASE-03 (BE), GATE-01a, ADM-BE-07 | BE `8dd3712` (`lumen-be2`) | Partial / Blocked on live DB: ESLint, Prettier, `nest build`, 66 unit suites (848 tests) pass; live DB e2e/integration suites blocked (Postgres/Docker stopped) |
 | BUG-02 | BE `d6bff78` (in `8dd3712` `lumen-be2`) | Fail on `tsc --noEmit` (`QA-N25`: `TS2345` in `migration-runner.spec.ts:194`); runtime logic and unit tests pass |
+| ADM-FE-07 | FE `a236587` (in `80d8408` `lumen-fe2`) | Fail (`QA-N26` Major: `usage.label` stringifies `I18nString` to `"[object Object]"`; `QA-N27` Medium: `_delete` passes `DELETE_CONFIG` as query `params`). `@lumen/admin` tsc, lint, format, 60 tests, Vite build pass; AC-307, AC-360, D-188 refetch implemented |
+| ADM-FE-04 | FE `80d8408` (`lumen-fe2`) | Pass with Minor bug (`QA-N28`: duplicate error toast in `vocabulary-list-page.tsx:189` fallback branch). `@lumen/admin` tsc, lint, format, 60 tests, Vite build pass; AC-275–286, AC-358, AC-359 verified |
 
 ## Checks on whole commits
 
@@ -81,6 +83,7 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | FE `fb0be53` | Clean isolated worktree (`lumen-complete`): `@lumen/shared-api` build, Prettier, ESLint, `tsc --noEmit`, `next build` clean. 87 test files, 535 tests pass |
 | FE `2d816d4` | Clean isolated worktree (`lumen-fe2`): `@lumen/shared-api` build, Prettier, ESLint (`web` + `@lumen/admin`), `@lumen/admin typecheck`, `next build`, `vite build` clean. `web`: 83 files / 496 tests pass; `@lumen/admin`: 9 files / 54 tests pass. **`apps/web tsc --noEmit` fails** (`TS2739` in `profile-card.spec.tsx:20`, `QA-N24`) |
 | BE `8dd3712` | Clean isolated worktree (`lumen-be2`): ESLint, Prettier, `nest build` clean. 66 suites, 848 unit tests pass. **`tsc --noEmit` fails** (`TS2345` in `migration-runner.spec.ts:194`, `QA-N25`). Integration/e2e DB tests not run (Postgres/Docker stopped) |
+| FE `80d8408` | Clean isolated worktree (`lumen-fe2`): `@lumen/shared-api` build, Prettier, `@lumen/admin` ESLint, `@lumen/admin` `tsc --noEmit`, `@lumen/admin` `vite build` clean; 11 test files, 60 tests pass. Contract audit found `QA-N26`, `QA-N27`, `QA-N28` |
 
 ## BUG-01: the `jwta` cookie broke sign-in
 
@@ -221,6 +224,19 @@ Environment: four isolated detached git worktrees under `C:/tmp/qa2/{fe1,fe2,be1
   - **Fail (`QA-N25`, Major, BE-2):** `pnpm exec tsc --noEmit` fails with `TS2345` at `src/shared/infrastructure/database/migrations/__tests__/migration-runner.spec.ts(194,37)` (`BUG-02` `d6bff78`): `runner.query.mockImplementation` callback return type `Promise<A | B | C>` is not assignable to Jest's inferred union of promises `Promise<A> | Promise<B> | Promise<C>`.
   - Code and unit tests confirm `BUG-35` (`c0b8daf`), `BUG-36`/`BUG-37` (`c2c0c7d`), `BUG-02` runtime extension installation (`d6bff78`), `BASE-03` backend (`2014aea`: Node 24 Dockerfile, `EXPOSE 8080`, `engines.node >= 24`, `db:migrate:prod`), `MEM-04` `date.util.spec.ts` (`a7f5ca3`), `GATE-01a` (`2425ed3`: sample `app.e2e-spec.ts` removed, `auth.e2e-spec.ts` added), `ADM-BE-07` (`ebeb027`, `8dd3712`), and `BUG-38` (`5b493d8`, `8dd3712`: `withServerTimeZone()`). Live DB integration/e2e suites blocked on Postgres/Docker.
 
+## Batch 3 verification: ADM-FE-07 and ADM-FE-04 (2026-12-26)
+
+Environment: clean isolated detached worktree of `lumen-fe2` at `80d8408` (`C:/tmp/qa3/fe2`), coordinated via `heavy.sh`. `@lumen/shared-api` build, Prettier, `@lumen/admin` ESLint, `@lumen/admin` `tsc --noEmit`, `@lumen/admin` Vitest (11 files, 60 tests), and `@lumen/admin` Vite build all pass.
+
+- **ADM-FE-07 (`a236587`) — Fail:**
+  - AC-307 (independent per-file upload queue with per-item error and Retry), AC-360 (preset selector required before upload; Marketing restricted to `BANNER_IMAGE` via `getAllowedMediaPresets`), and D-188 (`MediaDetailSheet` catches `409 MEDIA_IN_USE`, shows inline alert, and refetches `GET /admin/media/:id` for `usages[]`) are implemented and covered by `media.spec.tsx` (3 tests).
+  - **Fail (`QA-N26`, Major, FE-2):** `mediaUsageMapper` (`apps/admin/src/services/media/media.mappers.ts:24-28`) converts `raw?.label` with `String(raw?.label ?? '')`. Per `spec-admin.md:481` and `MediaAssetRepository`, `GET /admin/media/:id` returns `usages[].label` as an `I18nString` object (`{ en, vi? }`), so every usage renders as `"[object Object]"` in `MediaDetailSheet`. Must use `toI18nString(raw?.label)` and `i18nText(usage.label, locale)`.
+  - **Fail (`QA-N27`, Medium, FE-2):** `mediaService.deleteMedia` (`apps/admin/src/services/media/media.service.ts:59-64`) calls `this._delete<void>(url, DELETE_CONFIG)` instead of `this._delete<void>(url, undefined, DELETE_CONFIG)`. Since `_delete(url, params?, config?)` uses arg 2 for query params, `DELETE_CONFIG` leaks into the query string (`?callerHandledCodes[0]=MEDIA_IN_USE`) and `CoreService` emits a duplicate error toast on `409 MEDIA_IN_USE`.
+- **ADM-FE-04 (`80d8408`) — Pass (1 Minor bug):**
+  - Verified against `spec-admin.md` (AC-275–286, AC-358, AC-359) and `admin-review.md` (rows 11–14): word list with level (`A1`–`C2`, `NONE`), status, and missing-part filters, bulk level & bulk delete with impact check, word editor with per-definition own pronunciation (and AC-358 error/disabled Save when moved to first place), AC-359 seed-exclusion warning only on deleted/edited English of sourced definitions/examples, AC-282/283 impact fetch + typed-term confirmation + `409 VOCAB_DELETE_IMPACT_CHANGED` refetch, AC-286 `useBlocker` unsaved-leave guard, and `VersionConflictDialog` on 409. Covered by `vocabulary.spec.tsx` (3 tests).
+  - **Minor (`QA-N28`, FE-2):** `vocabulary-list-page.tsx:188-190` calls `toast.error(tTable('bulkFailed'))` for non-`callerHandledCodes` errors already toasted by `CoreService` (duplicate toast).
+  - Non-blocking notes: `vocabulary-list-page.tsx` (526 lines), `word-editor-page.tsx` (514 lines), `definition-editor-card.tsx` (436 lines), and `media-library-page.tsx` (346 lines) exceed the 300-line guideline; `activeFilterCount` omits URL `folderId`/`topicId` if set.
+
 ## Bugs found
 
 | Bug | What happens | Severity | Tested on |
@@ -250,6 +266,9 @@ Environment: four isolated detached git worktrees under `C:/tmp/qa2/{fe1,fe2,be1
 | QA-N23 | When the server and the database use different time zones, `createdAt` in the audit log is wrong by the difference, 7 hours on a computer in Vietnam. Migration `0016` shifts `lastUsedAt` of old sessions in the same way. No effect when both use UTC | Minor | BE `a517134` |
 | QA-N24 | `pnpm --filter web exec tsc --noEmit` fails (`TS2739`) at `apps/web/src/features/settings/components/__tests__/profile-card.spec.tsx:20` because the mock `UserInfo` omits required fields (`avatarUrl`, `phone`, `createdAt`, `timeZone`, `timeZoneMode`). Blocks DoD gate #2 | Major | FE `e3ad326` / `2d816d4` (`lumen-fe2`, FE-2) |
 | QA-N25 | `pnpm exec tsc --noEmit` fails (`TS2345`) at `src/shared/infrastructure/database/migrations/__tests__/migration-runner.spec.ts:194` (`runner.query.mockImplementation` return type mismatch). Missed by `nest build` because `tsconfig.build.json` excludes `*.spec.ts`. Blocks DoD gate #2 | Major | BE `d6bff78` / `8dd3712` (`lumen-be2`, BE-2) |
+| QA-N26 | `mediaUsageMapper` (`apps/admin/src/services/media/media.mappers.ts:27`) calls `String(raw?.label ?? '')` on `I18nString` `usages[].label` from `GET /admin/media/:id`, rendering `"[object Object]"` for every usage row in `MediaDetailSheet` | Major | FE `a236587` (`lumen-fe2`, FE-2) |
+| QA-N27 | `mediaService.deleteMedia` (`apps/admin/src/services/media/media.service.ts:62`) passes `DELETE_CONFIG` as the 2nd (`params`) argument to `_delete` instead of the 3rd (`config`) argument, leaking `callerHandledCodes` into the query string and causing a duplicate error toast on `409 MEDIA_IN_USE` | Medium | FE `a236587` (`lumen-fe2`, FE-2) |
+| QA-N28 | `vocabulary-list-page.tsx:189` calls `toast.error(tTable('bulkFailed'))` in the fallback `catch` branch for API errors already toasted by `CoreService` (duplicate toast) | Minor | FE `80d8408` (`lumen-fe2`, FE-2) |
 
 For BUG-18 the expired token was simulated by answering 401 to the old access token; the refresh itself used the real server.
 

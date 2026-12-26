@@ -324,13 +324,13 @@ Spec: `spec-admin.md` (work, APIs, tables, AC). Screens: `admin-ui.md` and `admi
 | ADM-FE-02 | App shell, sign-in, menu by permission, CI | FE | ADM-FE-01, RBAC-BE-02 | `frontend/apps/admin`, root `package.json`, `ci.yml` | 250–259 | waiting for QA (`84bd80a` on `lumen-fe2`, root `cd69420` on `fe2`) |
 | ADM-FE-03 | Data table, filters, bulk bar, conflict and confirm dialogs | FE | ADM-FE-02, ADM-UI-01 | `ADM/shared` | 260–274 | waiting for QA · FE 2 (`2d816d4` on `lumen-fe2`, root `3d02e43` on `fe2`) |
 | ADM-FE-04 | Words and word editor | FE | ADM-FE-03, ADM-BE-01 | `ADM/features/vocabulary` | 275–286, 358, 359 | waiting for QA · FE 2 (`80d8408` on `lumen-fe2`, root `09b406d` on `fe2`) |
-| ADM-FE-05 | Review queue | FE | ADM-FE-03, ADM-BE-02 | `ADM/features/review` | 287–293 | ready |
-| ADM-FE-06 | Folders and topics | FE | ADM-FE-03, ADM-BE-03 | `ADM/features/folder` | 295–299 | ready |
-| ADM-FE-07 | Media library and file picker | FE | ADM-FE-03, ADM-BE-05 | `ADM/features/media` | 303–310, 360 | waiting for QA · FE 2 (`a236587` on `lumen-fe2`, root `09b406d` on `fe2`) |
-| ADM-FE-08 | Roles, staff, audit log | FE | ADM-FE-03, RBAC-BE-04 | `ADM/features/access` | 323–326, 355, 356, 361 | in progress · FE 2 |
+| ADM-FE-05 | Review queue | FE | ADM-FE-03, ADM-BE-02 | `ADM/features/review` | 287–293 | in progress · FE 2 |
+| ADM-FE-06 | Folders and topics | FE | ADM-FE-03, ADM-BE-03 | `ADM/features/folder` | 295–299 | in progress · FE 2 |
+| ADM-FE-07 | Media library and file picker | FE | ADM-FE-03, ADM-BE-05 | `ADM/features/media` | 303–310, 360 | waiting for QA · FE 2 (`a236587` on `lumen-fe2`, root `09b406d`; `D-188` confirmed) |
+| ADM-FE-08 | Roles, staff, audit log | FE | ADM-FE-03, RBAC-BE-04 | `ADM/features/access` | 323–326, 355, 356, 361 | waiting for QA · FE 2 (`c09f493` on `lumen-fe2`, root `a3e6875`) |
 | ADM-FE-09 | Users | FE | ADM-FE-03, ADM-BE-06 | `ADM/features/user` | 313–322 | waiting |
-| ADM-FE-10 | Dictation lessons | FE | ADM-FE-03, ADM-BE-07 | `ADM/features/material` | 311–312 | in progress · FE 2 |
-| ADM-FE-11 | Import and export | FE | ADM-FE-04, ADM-BE-04 | `ADM/features/vocabulary-import` | 344–352, 364 | ready |
+| ADM-FE-10 | Dictation lessons | FE | ADM-FE-03, ADM-BE-07 | `ADM/features/material` | 311–312 | waiting for QA · FE 2 (`01757d7` on `lumen-fe2`, root `a3e6875`) |
+| ADM-FE-11 | Import and export | FE | ADM-FE-04, ADM-BE-04 | `ADM/features/vocabulary-import` | 344–352, 364 | in progress · FE 2 |
 | ADM-FE-12 | Marketing screens; banner in the learner app | FE | ADM-FE-07, ADM-BE-08 | `ADM/features/marketing`, `WEB/features/dashboard` | 327–337, 362, 363 | waiting |
 | ADM-FE-13 | Overview, settings; notice strip and closed registration in the learner app | FE | ADM-BE-09 | `ADM/features/overview`, `ADM/features/setting`, `WEB/` | 338–343 | waiting |
 | ADM-DOC-01 | One guide per admin role | BA | The screens they describe | `documents/` | 353–354 | waiting |
@@ -673,7 +673,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-28 (QA-N14) | A request body with 200,000 nested levels answers 500, also without signing in. The server keeps running | Minor | BE 2 | AC-585 | Next for BE 2, before BUG-24, own commit | closed (QA, `a517134`) |
 | BUG-29 (QA-N15) | When a session expires, "Invalid email or OTP" shows before the session-expired message | Medium | FE 2 | AC-587 | Now, with BUG-30; before the rest of ADM-FE-02, which uses the same code | closed (QA, `86ea2c4`, `8ed4a6d`) |
 | BUG-30 (QA-N16) | Errors from the API show in English on Vietnamese pages, such as a wrong sign-in code | Medium | FE 2, no BE work (`D-186`) | AC-588 | Right after BUG-29, own commit | closed (QA, `86ea2c4`, `8ed4a6d`) |
-| BUG-31 (QA-N17) | In Settings at 375 px a long email leaves its card and is cut | Minor | FE 2 | AC-589 | After ADM-FE-02, before ADM-FE-03 | to be checked (`e3ad326` on `lumen-fe2`; `tsc` blocked by BUG-39) |
+| BUG-31 (QA-N17) | In Settings at 375 px a long email leaves its card and is cut | Minor | FE 2 | AC-589 | After ADM-FE-02, before ADM-FE-03 | to be checked (`e3ad326`, `5bae7e4` on `lumen-fe2`) |
 | BUG-32 (QA-N18) | An address with `%25` answers 500, and a topic with `%` in its name cannot be opened from quick search | Minor | FE 2 | AC-590 | With BUG-31, own commit | to be checked (`f974cd2` on `lumen-fe2`) |
 | BUG-33 (QA-N19) | At `/overview` the sidebar marks no item | Minor | FE 1 | AC-591 | With UI-11, which changes the same menu item | closed (QA, `86ea2c4`, `8ed4a6d`) |
 | BUG-34 (FE 2) | A refused Google sign-in says "The code is wrong or has expired", although no code was typed | Minor | FE 2, no BE work | AC-592 | Next, right after BUG-30, own commit | to be checked (`c74d757` on `lumen-fe2`) |
@@ -681,7 +681,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-36 (QA-N21) | The audit log and the staff list answer 500 to `limit=-1` and accept `limit=0` and `1.5`; `1.5` gives a wrong total | Minor | BE 2 | AC-594 | Right after BUG-35 | to be checked (`c2c0c7d` on `lumen-be2`) |
 | BUG-37 (QA-N22) | A very large `page` answers 500 on seven lists | Minor | BE 2, also for the lists of BE 1: the fix is in the shared `pagination.dto.ts` | AC-595 | Same commit as BUG-36 | to be checked (`c2c0c7d` on `lumen-be2`) |
 | BUG-38 (QA-N23) | When the server and the database use different time zones, times filled in by the database are wrong by the difference, such as `createdAt` in the audit log | Minor | BE 2 | AC-596 | After ADM-BE-06, before EXP-02-BE and ADM-BE-08, which send at a set time | to be checked (`5b493d8` on `lumen-be2`) |
-| BUG-39 (QA-N24) | `tsc --noEmit` fails with `TS2739` in `profile-card.spec.tsx:20` (missing required `UserInfo` fields) | Major | FE 2 | AC-597 | BUG-31 (`e3ad326` on `lumen-fe2`); fix before next FE-2 item | new |
+| BUG-39 (QA-N24) | `tsc --noEmit` fails with `TS2739` in `profile-card.spec.tsx:20` (missing required `UserInfo` fields) | Major | FE 2 | AC-597 | BUG-31 (`e3ad326` on `lumen-fe2`); fix before next FE-2 item | to be checked (`5bae7e4` on `lumen-fe2`) |
 | BUG-40 (QA-N25) | `tsc --noEmit` fails with `TS2345` in `migration-runner.spec.ts:194` (`mockImplementation` return type) | Major | BE 2 | AC-598 | BUG-02 (`d6bff78` on `lumen-be2`); fix before next BE-2 item | new |
 
 The AC of every BUG are in `spec.md`.
