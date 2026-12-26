@@ -56,7 +56,7 @@ Lumen is complete when all of the following are true, measured on a clean checko
 | --- | --- | --- | --- | --- | --- |
 | BASE-01 | Set up the local environment and record the baseline | QA | None | No code changes | done (`ca8fa59`) |
 | BASE-02 | Enough migrations to build an empty DB | BE | Local Postgres from BASE-01 | `backend/migrations`, `BE/shared/infrastructure/database`, `backend/package.json` | done (`1d0a064`) |
-| BASE-03 | README, ports and environment variables match the code | BE | BASE-02 | `README.md`, `backend/README.md`, `backend/.env.example`, `frontend/README.md`, `frontend/apps/web/README.md`, `frontend/apps/web/.env.example`, `documents/srs-specification.md`, `backend/Dockerfile`, `backend/package.json`, `validation.schema.ts` | in progress · BE 2 (backend part waiting for QA: `2014aea` on `lumen-be2`, root `f354add` on `be2`; root README and frontend README/env remain) |
+| BASE-03 | README, ports and environment variables match the code | BE | BASE-02 | `README.md`, `backend/README.md`, `backend/.env.example`, `frontend/README.md`, `frontend/apps/web/README.md`, `frontend/apps/web/.env.example`, `documents/srs-specification.md`, `backend/Dockerfile`, `backend/package.json`, `validation.schema.ts` | in progress · BE 2 / FE 1 (backend `2014aea` on `lumen-be2`, frontend READMEs `1ca8783` on `lumen-complete`; root `README.md` / `documents/srs-specification.md` check remains) |
 | BASE-04 | Clean lint and format | BE, FE | None | BE: `learning-profile.aggregate.ts`, `seed-word-relations.ts`; FE: the 5 files Prettier reports | done (BE `bbf2b5c`, FE `5d579bf`) |
 
 **BASE-01**
@@ -367,7 +367,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 | EXP-03-FE | "Your data"; clearing the device | FE | EXP-03-BE, MEM-05 | 444, 447, 452, 454, 566 | waiting · FE 2 |
 | EXP-06 | Terms and privacy, texts in `content/`, draft until the owner approves (`D-88`) | BA, FE | EXP-02, EXP-03, EXP-04 and EXP-07, BE and FE; then every other item marked Spec in `content/privacy-evidence.md`. Terms also FEAT-03 | 473–476, 575, 576 | waiting |
 | EXP-04-BE | Migration `0016`; session id in the access token, device APIs | BE | RBAC-BE-02 | 455–463, 574 | done (QA, `a517134`) |
-| EXP-04-FE | Device list. One refresh across tabs is done earlier, in BUG-18 | FE | EXP-04-BE | 456, 458, 461, 463 | waiting · FE 2 |
+| EXP-04-FE | Device list. One refresh across tabs is done earlier, in BUG-18 | FE | EXP-04-BE | 456, 458, 461, 463 | ready |
 | EXP-07-BE | Migration `0018`; reports of wrong words | BE | MEM-02, RBAC-BE-03; ADM-BE-01 for the admin list | 465–470 | ready · BE 1 |
 | EXP-07-FE | Report form, admin list, contact link (an email address, not tickets: `D-162`) | FE | EXP-07-BE, ADM-FE-04; ADM-BE-09 for the address | 464–472 | waiting · FE 2 |
 | EXP-08 | Help for learners. Guides for admin roles: ADM-DOC-01 | BA, FE | MEM-05 and the items it describes | 477–479 | waiting |
@@ -502,10 +502,10 @@ The table is in working order, except that UI-12a and UI-11 come right after UI-
 | UI-09 | Focus, inputs and faint text | 5 | FE | UI-02, UI-08 | done (QA, `fb0be53`, `0b16574`; includes BUG-10 and AC-586 outside `WEB/features/study`) |
 | UI-12a | One icon set, drawn behind the wrapper, separate commit | — | UI, FE | UI-10 | done (QA, `86ea2c4` / `9f6eee9`, `8ed4a6d`) |
 | UI-11 | New dashboard, separate commit | — | UI, BA, FE | UI-02, UI-08, UI-12a | done (QA, `86ea2c4` / `9f6eee9`, `8ed4a6d`; direction B `D-92`) |
-| UI-12b | Icon labels and wrong icons across the app | — | FE | UI-12a, UI-11 | ready |
+| UI-12b | Icon labels and wrong icons across the app | — | FE | UI-12a, UI-11 | waiting for QA (`6a712de`; `folder-detail-page.tsx` lines 244/215 deferred until BUG-31/32 merge) |
 | UI-04 | Overview with one main task | 7 | FE | — | replaced by UI-11 |
-| UI-05a | Reduced motion | 8 | FE | UI-02 | ready |
-| UI-05b | Type scale | 9 | FE | UI-11 | ready |
+| UI-05a | Reduced motion | 8 | FE | UI-02 | waiting for QA (`b058704`) |
+| UI-05b | Type scale | 9 | FE | UI-11 | waiting for QA (`7363703`, `ee0d849`) |
 | UI-06 | Flashcard and topic path | 10 | FE | UI-05b, SEED-05, MEM-05 | waiting |
 | UI-07 | Remaining raw colours | 11 | FE | UI-06 | waiting |
 
@@ -581,9 +581,9 @@ UI draws, BA chooses, FE connects it to the app, QA looks at each image. Decisio
 | Id | Work | Role | Depends on | Folders | Status |
 | --- | --- | --- | --- | --- | --- |
 | BRAND-01 | Three logo directions for BA to choose from | UI | None | `docs/plans/lumen-complete` | done (`580ea13`, direction B chosen) |
-| BRAND-02 | Logo, favicon and app icons, separate commit | UI, FE | UI-01a | `frontend/packages/uikit/src/components/ui/logo.tsx`, `frontend/apps/web/public`, icon files and `manifest.ts`, `opengraph-image.tsx` in `WEB/app` | ready |
-| BRAND-03 | Banner for the sign-in and language pages, separate commit | UI, FE | BRAND-02, UI-05a | `WEB/features/auth`, `frontend/apps/web/public/images` | waiting |
-| BRAND-04 | Social sharing image | UI, FE | BRAND-02 | `WEB/app/opengraph-image.tsx`, metadata | waiting |
+| BRAND-02 | Logo, favicon and app icons, separate commit | UI, FE | UI-01a | `frontend/packages/uikit/src/components/ui/logo.tsx`, `frontend/apps/web/public`, icon files and `manifest.ts`, `opengraph-image.tsx` in `WEB/app` | waiting for QA (`a53f2f1`; includes BUG-20) |
+| BRAND-03 | Banner for the sign-in and language pages, separate commit | UI, FE | BRAND-02, UI-05a | `WEB/features/auth`, `frontend/apps/web/public/images` | ready |
+| BRAND-04 | Social sharing image | UI, FE | BRAND-02 | `WEB/app/opengraph-image.tsx`, metadata | ready |
 
 **BRAND-01**
 - When looking at the three directions, then they differ in idea, not only in colour; each has a one-sentence explanation.
@@ -662,7 +662,7 @@ Every bug goes through BA before it reaches a developer (`D-51`).
 | BUG-17 (QA-N06) | Quick search finds nothing once the box has been open for about half a second; the word list search too | Major | FE 1, next | AC-500 to AC-503, AC-542 | QA confirmed three more faults, all given to FE 1: automatic audio plays only on the first card, the replacement voice is called twice, `useContinuousRetry` stops after 2 calls | closed (QA, `356b7ea`); the word list page has no address yet, so its search has unit tests only |
 | BUG-18 (QA-N07) | Using a second tab after the token was refreshed signs out both tabs | Major | FE 2, next; FE 1 after BUG-17 if there is no FE 2 | AC-504 to AC-506 | Taken out of EXP-04-FE. Frontend only, no wait for EXP-04-BE. Before ADM-FE-01, which moves the same file | closed (QA, `8eba501`) |
 | BUG-19 (QA-N08) | A server or network failure looks like "Page Not Found" or an empty list | Medium | FE 1, right after BUG-17 | AC-507 to AC-509 | Same files as BUG-17. The folder page part is already in `29d65d8` and only needs checking | closed (QA, `356b7ea`) |
-| BUG-20 (QA-N09) | The unused service worker would break `/` and `/login` if turned on | Minor | FE 1 | AC-510 | With BRAND-02, which changes the manifest (`D-91`) | new |
+| BUG-20 (QA-N09) | The unused service worker would break `/` and `/login` if turned on | Minor | FE 1 | AC-510 | With BRAND-02, which changes the manifest (`D-91`) | to be checked (`a53f2f1`) |
 | BUG-21 (QA-N10) | The email with the sign-in code puts the code in a "Verify Email" button and a "copy this link" line. Both are broken links, and nothing says it is a code to type | Medium | BE 2; the page language: FE 2 | AC-562 to AC-565, AC-568 | BE: with the rest of BUG-14, same area. FE: with BUG-18, same sign-in files | closed (QA: BE `92a3990` with a fake mail service, FE `356b7ea`). Sending through Resend is not checked |
 | BUG-22 (BA-2) | Google's sign-in script loads on every page, also for people who sign in by email | Medium | FE 2 | AC-569 | With BUG-21, same page | closed (QA, `356b7ea`); a real Google sign-in is not checked |
 | BUG-23 (BA-2) | Unexpected errors are written whole to the server log, with values that can be personal data | Medium | BE 2 | AC-570 | Right after BUG-21, separate commit | closed (QA, `a517134`) |
