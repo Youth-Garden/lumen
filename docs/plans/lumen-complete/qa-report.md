@@ -53,7 +53,13 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | BUG-23, BUG-24, BUG-28 | BE `a517134` | Pass, with a fake Google and a fake storage service |
 | ENG-BE-04 | BE `a517134` | Pass on a new Windows checkout |
 | FEAT-02 | BE `a517134` | Pass (AC-38 to 52) |
-| MEM-04 | BE `a517134` | AC-174, 176, 178 pass, and AC-177 with FE `356b7ea`. AC-512 waits for MEM-02 |
+| MEM-04 | BE `a517134`, `a7f5ca3` (`lumen-be2`) | AC-174, 176, 178 pass, and AC-177 with FE `356b7ea`. Unit `date.util.spec.ts` passes on `8dd3712`; 3-TZ `learner-day.int-spec.ts` blocked on Postgres/Docker |
+| UI-09, BUG-10, AC-586 | FE `fb0be53` (`lumen-complete`) | Pass (87 files / 535 tests, `tsc --noEmit`, ESLint, Prettier, `next build` clean) |
+| ADM-FE-02, ADM-FE-03, SEED-12-FE, FEAT-06, IMG-05, BUG-32, BUG-34 | FE `2d816d4` (`lumen-fe2`) | Pass (Prettier, ESLint, `web` 83 files / 496 tests, `@lumen/admin` 9 files / 54 tests, `@lumen/admin typecheck`, `next build`, `vite build` clean) |
+| BUG-31 | FE `e3ad326` (in `2d816d4` `lumen-fe2`) | Fail on `apps/web tsc --noEmit` (`QA-N24`: `TS2739` in `profile-card.spec.tsx:20`) |
+| MEM-02, ADM-BE-01 | BE `d89957f`, `70612cb`, `2b41683` (`lumen-complete`) | Partial / Blocked on live DB: `tsc --noEmit`, ESLint, Prettier, `nest build`, 61 unit suites (550 tests) pass; live DB e2e/integration suites blocked (Postgres/Docker stopped) |
+| BUG-35, BUG-36, BUG-37, BUG-38, BASE-03 (BE), GATE-01a, ADM-BE-07 | BE `8dd3712` (`lumen-be2`) | Partial / Blocked on live DB: ESLint, Prettier, `nest build`, 66 unit suites (848 tests) pass; live DB e2e/integration suites blocked (Postgres/Docker stopped) |
+| BUG-02 | BE `d6bff78` (in `8dd3712` `lumen-be2`) | Fail on `tsc --noEmit` (`QA-N25`: `TS2345` in `migration-runner.spec.ts:194`); runtime logic and unit tests pass |
 
 ## Checks on whole commits
 
@@ -72,6 +78,9 @@ Environment: separate clone, Postgres and Redis on this machine, API `localhost:
 | BE `a517134` | tsc, ESLint, Prettier, build clean. 547 of 548 unit tests pass; the last one fails only where files still have CRLF, and passes on a new checkout. 94 integration and 115 end-to-end tests pass |
 | BE `2b41683` | Clean isolated worktree: tsc, ESLint, Prettier, build clean. 61 suites, 550 unit tests pass. Integration/e2e DB tests not run (Postgres/Docker not running on host) |
 | FE `86ea2c4` | Clean isolated worktree: `@lumen/shared-api` build, Prettier, ESLint, `tsc --noEmit`, `next build` clean. 84 test files, 507 tests pass |
+| FE `fb0be53` | Clean isolated worktree (`lumen-complete`): `@lumen/shared-api` build, Prettier, ESLint, `tsc --noEmit`, `next build` clean. 87 test files, 535 tests pass |
+| FE `2d816d4` | Clean isolated worktree (`lumen-fe2`): `@lumen/shared-api` build, Prettier, ESLint (`web` + `@lumen/admin`), `@lumen/admin typecheck`, `next build`, `vite build` clean. `web`: 83 files / 496 tests pass; `@lumen/admin`: 9 files / 54 tests pass. **`apps/web tsc --noEmit` fails** (`TS2739` in `profile-card.spec.tsx:20`, `QA-N24`) |
+| BE `8dd3712` | Clean isolated worktree (`lumen-be2`): ESLint, Prettier, `nest build` clean. 66 suites, 848 unit tests pass. **`tsc --noEmit` fails** (`TS2345` in `migration-runner.spec.ts:194`, `QA-N25`). Integration/e2e DB tests not run (Postgres/Docker stopped) |
 
 ## BUG-01: the `jwta` cookie broke sign-in
 
@@ -193,8 +202,24 @@ Verified in an isolated clean worktree at BE `2b41683` (includes `a484b60` ADM-B
 
 ## Pending merges before QA
 
-- **`be2` (`lumen-be2` commit `2014aea`, root `f354add`):** `BUG-35` (`c0b8daf`), `BUG-36` (`c2c0c7d`), `BUG-37` (`c2c0c7d`), `BUG-02` (`d6bff78`), `BASE-03` backend (`2014aea`).
-- **`fe2` (`lumen-fe2`):** `ADM-FE-02` (`84bd80a`), `SEED-12-FE` (`7873446`), `BUG-34` (`c74d757`), `FEAT-06` (`c995d9f`), `IMG-05` (`1170742`, `d7eca51`, `21e6167`).
+- **`be2` (`lumen-be2` up to `8dd3712`):** `BUG-35`, `BUG-36`, `BUG-37`, `BUG-02` (fix `QA-N25` `tsc --noEmit` first), `BASE-03` backend, `MEM-04` 3-TZ tests, `GATE-01a`, `ADM-BE-07`, `BUG-38`.
+- **`fe2` (`lumen-fe2` up to `2d816d4`):** `ADM-FE-02`, `ADM-FE-03`, `SEED-12-FE`, `BUG-34`, `FEAT-06`, `IMG-05`, `BUG-31` (fix `QA-N24` `tsc --noEmit` first), `BUG-32`.
+
+## Batch 2 verification (2026-12-26)
+
+Environment: four isolated detached git worktrees under `C:/tmp/qa2/{fe1,fe2,be1,be2}` (no edits to active developer worktrees), coordinated via `heavy.sh`.
+
+- **Local Postgres / Docker check:** `Get-Service *docker*,*postgres*` reports `com.docker.service` is `Stopped` (`Manual`), and no native Windows PostgreSQL service or `pg_ctl`/`postgres` binary is installed on the host. Starting Docker Desktop daemon cannot be done non-interactively without elevated privileges, so DB-backed integration/e2e suites (`media.e2e-spec.ts`, `seed-vocabulary.int-spec.ts`, `learner-day.int-spec.ts`, `auth.e2e-spec.ts`, `access.e2e-spec.ts`, `study.e2e-spec.ts`, `study-queue.int-spec.ts`, `study-reviews.int-spec.ts`) remain blocked until Docker/Postgres is started.
+- **FE `lumen-complete` `fb0be53` (`UI-09`, `BUG-10`, `AC-586`):** Pass. `@lumen/shared-api` build, Prettier, ESLint, `tsc --noEmit`, `next build`, and 87 Vitest files (535 tests) pass. Verified `contrast.spec.ts` (83 tests), `UikitLabelsProvider` (localized `close` in `dialog.tsx`/`sheet.tsx`, no hardcoded `"Close"`), `NotificationDropdown` bell `aria-label` with unread count (`notification-dropdown.spec.tsx` 2 tests), real `<Link>` cards without nested buttons (`keyboard-cards.spec.tsx` 3 tests), and empty `alt=""` across `folder-card.tsx`, `folder-topic-grid.tsx`, `word-detail-sheet.tsx`, `frequently-missed-words-card.tsx`, and `save-to-folder-sheet.tsx`.
+- **FE `lumen-fe2` `2d816d4` (`ADM-FE-02`, `ADM-FE-03`, `SEED-12-FE`, `FEAT-06`, `IMG-05`, `BUG-31`, `BUG-32`, `BUG-34`):**
+  - `@lumen/shared-api` build, Prettier, ESLint (`web` + `@lumen/admin`), `@lumen/admin typecheck`, `next build`, `vite build`, `web` tests (83 files / 496 tests), and `@lumen/admin` tests (9 files / 54 tests) all pass.
+  - **Fail (`QA-N24`, Major, FE-2):** `pnpm --filter web exec tsc --noEmit` fails with `TS2739` at `apps/web/src/features/settings/components/__tests__/profile-card.spec.tsx(20,11)` (`BUG-31` `e3ad326`): mock `UserInfo` object is missing `avatarUrl`, `phone`, `createdAt`, `timeZone`, `timeZoneMode`.
+  - Verified `ADM-FE-02` (`cbd4f86`, `84bd80a`), `ADM-FE-03` (`f3038dd`, `2d816d4`; minor note: `data-table.tsx` is 351 lines and `dialogs.spec.tsx` emits a React `act(...)` stderr warning), `SEED-12-FE` (`7873446`), `FEAT-06` (`c995d9f`), `IMG-05` (zero `dicebear`/`getAvatarUrl`/`getAvatarDataUri` references), `BUG-32` (`f974cd2`), and `BUG-34` (`c74d757`).
+- **BE `lumen-complete` `2b41683` (`MEM-02` `d89957f`, `ADM-BE-01` `70612cb` / `2b41683`):** Unit/static/build checks pass (`tsc --noEmit`, ESLint, Prettier, `nest build`, 61 unit suites / 550 tests). Code review confirms `StudyController` (`queue`, `reviews`, `reviews/:id/undo`, `words/:wordId/reset`, `settings`) with legacy progress/review APIs removed, and `AdminWordController` (all 8 spec routes including `bulk-delete`, `bulk-impact`, `:id/impact`, `VOCAB_DELETE_IMPACT_CHANGED`) with legacy word write/delete routes removed. Live DB integration/e2e suites blocked on Postgres/Docker.
+- **BE `lumen-be2` `8dd3712` (`BUG-35`, `BUG-36`, `BUG-37`, `BUG-02`, `BUG-38`, `MEM-04`, `BASE-03`, `GATE-01a`, `ADM-BE-07`):**
+  - ESLint, Prettier, `nest build`, and 66 unit suites (848 tests) pass.
+  - **Fail (`QA-N25`, Major, BE-2):** `pnpm exec tsc --noEmit` fails with `TS2345` at `src/shared/infrastructure/database/migrations/__tests__/migration-runner.spec.ts(194,37)` (`BUG-02` `d6bff78`): `runner.query.mockImplementation` callback return type `Promise<A | B | C>` is not assignable to Jest's inferred union of promises `Promise<A> | Promise<B> | Promise<C>`.
+  - Code and unit tests confirm `BUG-35` (`c0b8daf`), `BUG-36`/`BUG-37` (`c2c0c7d`), `BUG-02` runtime extension installation (`d6bff78`), `BASE-03` backend (`2014aea`: Node 24 Dockerfile, `EXPOSE 8080`, `engines.node >= 24`, `db:migrate:prod`), `MEM-04` `date.util.spec.ts` (`a7f5ca3`), `GATE-01a` (`2425ed3`: sample `app.e2e-spec.ts` removed, `auth.e2e-spec.ts` added), `ADM-BE-07` (`ebeb027`, `8dd3712`), and `BUG-38` (`5b493d8`, `8dd3712`: `withServerTimeZone()`). Live DB integration/e2e suites blocked on Postgres/Docker.
 
 ## Bugs found
 
@@ -223,6 +248,8 @@ Verified in an isolated clean worktree at BE `2b41683` (includes `a484b60` ADM-B
 | QA-N21 | `/admin/audit-logs` and `/admin/role-assignments`: `limit=-1` answers 500; `limit=0` and `limit=1.5` are accepted, and `1.5` gives a wrong `totalItems`. Other lists answer 400 | Minor | BE `a517134` |
 | QA-N22 | `page=99999999999999999999` answers 500 on seven lists; the folder list does not read `page` | Minor | BE `a517134` |
 | QA-N23 | When the server and the database use different time zones, `createdAt` in the audit log is wrong by the difference, 7 hours on a computer in Vietnam. Migration `0016` shifts `lastUsedAt` of old sessions in the same way. No effect when both use UTC | Minor | BE `a517134` |
+| QA-N24 | `pnpm --filter web exec tsc --noEmit` fails (`TS2739`) at `apps/web/src/features/settings/components/__tests__/profile-card.spec.tsx:20` because the mock `UserInfo` omits required fields (`avatarUrl`, `phone`, `createdAt`, `timeZone`, `timeZoneMode`). Blocks DoD gate #2 | Major | FE `e3ad326` / `2d816d4` (`lumen-fe2`, FE-2) |
+| QA-N25 | `pnpm exec tsc --noEmit` fails (`TS2345`) at `src/shared/infrastructure/database/migrations/__tests__/migration-runner.spec.ts:194` (`runner.query.mockImplementation` return type mismatch). Missed by `nest build` because `tsconfig.build.json` excludes `*.spec.ts`. Blocks DoD gate #2 | Major | BE `d6bff78` / `8dd3712` (`lumen-be2`, BE-2) |
 
 For BUG-18 the expired token was simulated by answering 401 to the old access token; the refresh itself used the real server.
 
