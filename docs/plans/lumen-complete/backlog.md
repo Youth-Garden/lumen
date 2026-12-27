@@ -439,7 +439,7 @@ Spec: `spec-experience.md` (flow, APIs, tables, AC). The loop: sign up, get star
 - Several FE items change the settings page. One person does them in turn, each in its own section file.
 - MEM-05 builds the session; EXP-10 then replaces only the content of the finished screen.
 
-**UI-15 Owner UI feedback:** implemented (`4ecf133`, primary-foreground sweep), waiting for QA contrast recheck. Primary surfaces use the `primary-foreground` token; shared UIKit Button, Badge, Checkbox, Avatar and icon variants are the source of truth. Web and admin primary surfaces will remain shared through UIKit tokens.
+**UI-15 Owner UI feedback:** implemented (`4ecf133`, primary-foreground sweep). QA contrast recheck on 2026-12-27: white `primary-foreground` on the primary `#66abff` gradient measures 2.38–2.74:1, below WCAG AA 4.5:1 normal and 3:1 large text; the previous dark foreground measured 8.07:1. `contrast.spec.ts` asserts the white token, not text legibility. Owner decision needed; see `qa-report-vocabulary.md`. Primary surfaces use the `primary-foreground` token; shared UIKit Button, Badge, Checkbox, Avatar and icon variants are the source of truth. Web and admin primary surfaces will remain shared through UIKit tokens.
 
 ## P2. Unfinished features
 
@@ -584,8 +584,8 @@ The table is in working order, except that UI-12a and UI-11 come right after UI-
 | UI-05b | Type scale                                                                                                                                                                                                                | 9       | FE         | UI-11                                                     | done (QA Pass, `7363703`, `ee0d849`)                                                             |
 | UI-06  | Flashcard and topic path                                                                                                                                                                                                  | 10      | FE         | UI-05b, SEED-05, MEM-05                                   | waiting                                                                                           |
 | UI-07  | Remaining raw colours                                                                                                                                                                                                     | 11      | FE         | UI-06                                                     | waiting                                                                                           |
-| UI-13 | Daily Goal modal & selectable option cards: concentric border-radius, subtle default / primary selected borders, no premature ellipsis truncation (owner feedback 2026-12-26; AC-603 to AC-605) | — | FE 1 | UI-02, UI-09 | implemented (`5501569`, `d53ba34`), waiting for QA visual sign-off (blocked on local auth/API, see `qa-report-vocabulary.md`) |
-| UI-14 | Today week polish and dropdown audit: professional week tracker with per-day minutes, checked studied days, today's ring, dimmed future days, and standard project select/dropdown components (owner feedback 2026-12-26) | — | FE 1 | UI-11, UI-13 | implemented (`5501569`, `d53ba34`), waiting for QA visual sign-off (blocked on local auth/API) |
+| UI-13 | Daily Goal modal & selectable option cards: concentric border-radius, subtle default / primary selected borders, no premature ellipsis truncation (owner feedback 2026-12-26; AC-603 to AC-605) | — | FE 1 | UI-02, UI-09 | QA visual pass 2026-12-27 (`5776129`, AC-603 to AC-605; evidence in `qa-item30-screenshots/`, see `qa-report-vocabulary.md`) |
+| UI-14 | Today week polish and dropdown audit: professional week tracker with per-day minutes, checked studied days, today's ring, dimmed future days, and standard project select/dropdown components (owner feedback 2026-12-26) | — | FE 1 | UI-11, UI-13 | QA visual pass 2026-12-27 (`5776129`; evidence in `qa-item30-screenshots/`, see `qa-report-vocabulary.md`) |
 
 **For every item**
 
@@ -921,3 +921,10 @@ Not part of this phase; reasons in `D-01`: placement test, grammar, reading, moc
 - Frontend (apps/web): `tsc --noEmit` clean; `eslint` clean; `vitest run` 89 files / 518 tests passed; `pnpm --filter web build` exit 0.
 - Backend: `tsc --noEmit` clean; `eslint` 0 errors, 4 warnings (`setting-rules.spec.ts` no-unsafe-argument); `jest` 79 suites / 996 tests passed.
 - Unresolved: `docker ps` fails from this session (`dockerDesktopLinuxEngine` pipe not found), so BE integration and E2E suites were not run. Aside verification of /vocabulary/due, Today week card, goal modal and white primary foreground (light/dark, viewports) was not done: no Docker/API, and browser-based testing is disallowed by project rules. Owner action: start Docker Desktop in the user session, or run these checks manually.
+
+## QA run 2026-12-27 (local dashboard/vocabulary visual recheck)
+
+- Frontend commit `5776129`: `next dev --webpack` dev fix, payload mapper scope for `GET /study/queue` fixing `/vocabulary/due`, goal modal card `p-3` restored. Frontend gates passed: shared-api build, `tsc --noEmit`, `eslint`, `vitest` (90 files / 520 tests), `next build --webpack`, Prettier check. Backend untouched; nothing pushed.
+- Aside evidence captured in `docs/plans/lumen-complete/qa-item30-screenshots/`. UI-13 (AC-603 to AC-605) and UI-14 visual pass; details and residual observations in `qa-report-vocabulary.md`.
+- UI-15 contrast recheck: white `primary-foreground` on the primary `#66abff` gradient measures 2.38–2.74:1, below WCAG AA 4.5:1 normal / 3:1 large text. Owner decision needed; white foreground not reverted.
+- Residual findings for follow-up: `/vocabulary/due` learned tab reuses due cards and unused practice/flashcard props; goal modal preset cards are click-only `role="radio"` without keyboard handlers and custom card lacks `role`/`aria-checked`; Activity select extends about 10.6 px past trigger right edge at 375 px while staying inside the viewport.

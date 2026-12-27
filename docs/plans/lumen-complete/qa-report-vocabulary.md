@@ -88,3 +88,77 @@ Fresh BE-2 results:
 | `pnpm.cmd test -- --runInBand` | 0 | 79 suites, 996 tests passed. |
 
 The database blocker was rechecked after the fixes. `docker version --format '{{.Server.Version}}'` failed because Docker could not connect to `npipe:////./pipe/dockerDesktopLinuxEngine`; `Test-NetConnection` returned `PG_55432=False` and `REDIS_56379=False`. No integration/E2E rerun can produce meaningful evidence until the isolated services are available, so due API, mark-learned persistence, and AC-423 remain unverified; no commit, push, or main/develop modification was performed.
+
+## Continuation: 2026-12-27 local dashboard and vocabulary visual QA
+
+Result: UI-13 and UI-14 visual QA passed after fixes in frontend commit `5776129`. AC-603, AC-604 and AC-605 have visual evidence. UI-15 contrast recheck found a residual legibility risk that needs an owner decision. The backend was not modified and nothing was pushed.
+
+### Local environment and safety
+
+- Local backend ran on `127.0.0.1:8080` with `NODE_ENV=development` and `RESEND_API_KEY=""`. OTP values were written to local logs only; no real email or OTP was sent.
+- Used an isolated local QA account and local seed data only. SQL seed inserted 90 activity rows for 2026-12-15 through 2026-12-27 with marker `QA local dashboard seed`. The activity API and heatmap showed 8 days studied and 91 minutes in total.
+- Aside browser inspection was used as requested for this QA pass. Session credentials and tokens stayed outside the repository and are not recorded here.
+- Existing backend dirty files and untracked root file `scratch-be2.txt` were left untouched.
+
+### Fixes in frontend commit `5776129`
+
+| Area | Change | File |
+|---|---|---|
+| Dev server resolution | Changed `dev` from `next dev` to `next dev --webpack`, matching the existing `build` script, to avoid the Windows pnpm Turbopack resolution error for `@radix-ui/react-dismissable-layer`. Verified `pnpm dev` reaches Ready. | `frontend/apps/web/package.json` |
+| `/vocabulary/due` runtime crash | Added `mapperScope?: 'items' \| 'payload'` to `RequestConfig` with default `items`. `BaseApiService` now maps per item only for the default scope, so a payload mapper runs once on the whole response. `StudyService.getQueue` passes `mapperScope: 'payload'` because the queue mapper transforms the whole `{ items, summary }` payload. Added two regression tests covering default item mapping and payload mapping. | `frontend/packages/shared-api/src/types.ts`, `frontend/packages/shared-api/src/base-api.service.ts`, `frontend/packages/shared-api/src/__tests__/base-api.service.spec.ts`, `frontend/apps/web/src/services/study/study.service.ts` |
+| Goal modal card padding | Commit `5501569` removed `p-3` from the goal cards, leaving raw `Card` content with zero horizontal padding and clipped `mins`/`phút`. Restored `p-3` on the four preset cards and the custom card. | `frontend/apps/web/src/features/dashboard/components/daily-goal-dialog.tsx` |
+
+### Visual verification and evidence
+
+Screenshot paths are relative to this report under `qa-item30-screenshots/`.
+
+#### `/vocabulary/due`
+
+The previous runtime crash is resolved. Verified in light and dark mode, English and Vietnamese, at 375 px and 1440 px: title `Words Due for Review`, tabs `Due for review (1)` and `All learned words (1)`, word card `supervisor` with `noun A person who supervises`, and the word detail bottom sheet opens and closes with Escape. No error boundary appeared and page horizontal overflow was 0.
+
+Evidence: `qa-item30-screenshots/due-light-en-1440.jpg`, `due-detail-sheet-light-en-1440.jpg`, `due-dark-en-1440.jpg`, `due-light-en-375.jpg`, `due-light-vi-1440.jpg`, `due-light-vi-375.jpg`.
+
+Observations, not changed:
+
+- `All learned words` receives `learnedCards={dueCardsList}`, so it currently shows the same due word instead of all learned words.
+- `DueWordsPage` passes `onPractice` and `onFlashcards`, but `DueWordsListView` does not use them.
+- The word card meaning uses CSS `truncate` (`A person who supe...`), while the detail sheet shows the full meaning `A person who supervises`.
+
+#### Dashboard This Week
+
+Verified in light and dark mode, English and Vietnamese, at 375 px and 1440 px with page horizontal overflow 0. Mon–Sun minutes were `10/3/20/5/12/1/10`, with goal met on 4 days. Sunday had the today ring and `aria-current="date"`, and studied/goal-met day states render as checked/circle states.
+
+Evidence: `qa-item30-screenshots/dashboard-light-en-1440.jpg`, `dashboard-dark-en-1440.jpg`, `dashboard-light-en-375.jpg`, `dashboard-activity-light-en-375.jpg`, `dashboard-light-vi-1440.jpg`, `dashboard-light-vi-375.jpg`.
+
+#### Activity
+
+The period picker is the standard UIKit `Select` listbox, not a hand-built overlay. It exposes `Last 5 months` and `2026`. The recent view rendered 154 cells; the 2026 full-year grid rendered 364 cells with 361 titled cells, 5 color levels, month labels, and the 8 days / 91 minutes summary. The full-year grid scrolls internally only; page overflow was 0. At 375 px the listbox fits the viewport (`x 221.43..370` in a 375 px viewport), though it extends about 10.6 px beyond the trigger's right edge (`359.43`). This is recorded as a minor observation, not fixed.
+
+Evidence: `qa-item30-screenshots/activity-select-open-light-en-1440.jpg`, `activity-select-open-light-en-375.jpg`, `dashboard-activity-2026-light-en-1440.jpg`, `dashboard-activity-light-en-375.jpg`.
+
+#### Daily Goal modal and option cards (AC-603 to AC-605)
+
+- AC-603: Pass. Dialog radius and padding measured 25.5 px at 1440 px and 24 px at 375 px. Preset and custom cards measured 21.25 px radius at 1440 px and 20 px at 375 px. Default border was a thin subtle token (`rgb(203,213,225)` light, `rgb(51,65,85)` dark); selected state used `ring-1 ring-primary/70` with primary/10 light or primary/15 dark background. Verified in light and dark mode.
+- AC-604: Pass after the padding fix. Verified in English and Vietnamese at 375 px and 1440 px. All card content insets were about 12–13 px. Descriptions wrapped cleanly where needed, with `scrollWidth=clientWidth` and `scrollHeight=clientHeight`, no ellipsis, no clipped text, and the modal fit the viewport.
+- AC-605: Pass for the audit scope. Only the goal modal cards use the border/ring selectable pattern. Other clickable cards in `frontend/apps/web` (`welcome-language-page`, study choice components, vocabulary and folder cards) are borderless `rounded-2xl` or tinted surfaces. No other heavy-border, oversized-radius selectable option card pattern was found.
+
+Evidence: `qa-item30-screenshots/goal-modal-element-light-en-1440.jpg`, `goal-modal-element-dark-en-1440.jpg`, `goal-modal-element-light-en-375.jpg`, `goal-modal-element-dark-en-375.jpg`, `goal-modal-element-light-vi-1440.jpg`, `goal-modal-element-light-vi-375.jpg`, `goal-modal-element-dark-vi-375.jpg`, `goal-modal-selected-preset-light-en-1440.jpg`, `goal-modal-selected-preset-dark-en-1440.jpg`.
+
+Residual accessibility observation, not changed: preset cards are click-only `div role="radio"` elements without `tabIndex` or keyboard handlers, and the custom card has no `role` or `aria-checked`. The custom input, radio semantics and buttons remain reachable. This needs a follow-up.
+
+#### UI-15 contrast recheck
+
+White `primary-foreground` on the primary `#66abff` gradient measures 2.38:1 at the top and 2.74:1 at the bottom mix `#5f9fed`. Both are below WCAG AA 4.5:1 for normal text and 3:1 for large text. The previous dark foreground `#0b0f17` on `#66abff` measured 8.07:1. Commit `4ecf133` changed to the white token and `contrast.spec.ts` now asserts the white token rather than text legibility. The white foreground was not reverted; this is reported as an owner decision risk.
+
+### Checks on final frontend state
+
+| Command | Exit | Output / result |
+|---|---:|---|
+| `pnpm --filter @lumen/shared-api build` | 0 | Passed. |
+| `pnpm --filter web exec tsc --noEmit` | 0 | Passed. |
+| `pnpm --filter web lint` | 0 | Passed. |
+| `pnpm --filter web test` | 0 | 90 test files and 520 tests passed, including the new shared-api mapper scope spec. |
+| `pnpm --filter web build` | 0 | `next build --webpack` passed; only the existing `metadataBase` warning. |
+| `pnpm exec prettier --check` on the 6 changed frontend files | 0 | All matched files use Prettier style. |
+
+Backend: untouched. No backend checks, commits or edits were made in this continuation. Existing backend dirty files and `scratch-be2.txt` remain preserved. Frontend commit: `5776129`. Root documentation, screenshots and the updated frontend gitlink are committed separately in the root repository. Nothing was pushed.
