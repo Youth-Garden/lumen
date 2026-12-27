@@ -162,3 +162,36 @@ White `primary-foreground` on the primary `#66abff` gradient measures 2.38:1 at 
 | `pnpm exec prettier --check` on the 6 changed frontend files | 0 | All matched files use Prettier style. |
 
 Backend: untouched. No backend checks, commits or edits were made in this continuation. Existing backend dirty files and `scratch-be2.txt` remain preserved. Frontend commit: `5776129`. Root documentation, screenshots and the updated frontend gitlink are committed separately in the root repository. Nothing was pushed.
+
+## Follow-up 2026-12-27: Turbopack root cause and Activity dropdown positioning
+
+Frontend commit `76b32c3` supersedes the `--webpack` dev workaround and fixes the Activity period dropdown placement. Nothing was pushed; backend dirty files and `scratch-be2.txt` were preserved.
+
+### Turbopack resolution root cause and fix
+
+- Clean default Turbopack on dev reproduced `Module not found: Can't resolve '@radix-ui/react-dismissable-layer'` from `@radix-ui/react-dialog/dist/index.mjs:10` on `/en/welcome`.
+- Root cause: this Windows pnpm isolated-store layout exceeded `MAX_PATH` once Turbopack followed `.pnpm` symlinks. The real path for `@radix-ui/react-dismissable-layer` was 257 characters, its `package.json` 270, and `dist/index.mjs` 272. Node resolved the package through the same layout; Turbopack did not.
+- Fix: added `frontend/.npmrc` with `virtual-store-dir-max-length=40` and regenerated `frontend/node_modules` with a clean frozen offline pnpm install. The longest virtual-store file path dropped to 207 characters. Restored `apps/web` scripts from `next dev --webpack` / `next build --webpack` to default `next dev` / `next build`.
+- Verification: `pnpm --filter web dev` (default Turbopack) reached Ready and returned 200 for `/en/welcome`. Default Turbopack authenticated `/en/vocabulary/due` returned 200 with the `supervisor` word card; `/vi/vocabulary/due` redirected to `/vocabulary/due` and rendered `Từ vựng cần ôn tập`; `GET /api/vocabulary/study/queue?mode=REVIEW&limit=100` returned 200 with no runtime or resolution errors. The earlier Turbopack error is consistent with this long-path resolution failure; the generic active-tab `Something went wrong` was not reproduced after the fix.
+
+### Activity period dropdown audit and fix
+
+- The control was already the standard UIKit/Base UI `Select`, not a custom overlay. However, `SelectContent align="end"` was effectively overridden by Base UI's default `alignItemWithTrigger={true}`, so the popup overlapped the trigger and extended roughly 10–63 px past its right edge.
+- Fix: added `alignItemWithTrigger={false}` to Activity's `SelectContent` in `frontend/apps/web/src/features/dashboard/components/today/activity-section.tsx`. No custom dropdown or UIKit change was needed.
+- Verification with local seed data (8 days studied, 91 minutes) in Aside at 1440 and 375 px, light and dark: popup opens `data-side="bottom"` with `data-align="end"` and `data-align-trigger="false"`, 3.84–4.20 px below the trigger, no trigger overlap, and right edge aligned to the trigger within 0.21 px at 1440 px and 0 px at 375 px. Popup fit the viewport with zero horizontal overflow (`overflowRight: 0`). Recent view showed 154 cells; 2026 showed 364 cells with 361 titled cells; returning to recent preserved the 8 days / 91 minutes summary. Enter opens from the focused trigger and focuses the selected option; Escape collapses the popup (`aria-expanded="false"`) and returns focus to the trigger; selecting 2026 and switching back worked.
+
+Evidence: `qa-item30-screenshots/activity-grid-light-en-1440.jpg`, `activity-dropdown-light-en-1440.jpg`, `activity-dropdown-year-light-en-1440.jpg`, `activity-dropdown-dark-en-1440.jpg`, `activity-dropdown-light-en-375.jpg`, `activity-dropdown-dark-en-375.jpg`. The earlier `activity-select-open-*.jpg` captures are pre-fix evidence of the overlap.
+
+### Follow-up checks on final frontend state (`76b32c3`)
+
+| Command | Exit | Output / result |
+|---|---:|---|
+| `pnpm --filter web exec tsc --noEmit` | 0 | Passed. |
+| `pnpm --filter web lint` | 0 | Passed. |
+| `pnpm --filter web test` | 0 | 90 test files and 520 tests passed. |
+| `pnpm exec prettier --check` on changed frontend files | 0 | All matched files use Prettier style. |
+| `pnpm --filter web build` | 0 | Default `next build` using Turbopack compiled and typed successfully; only the existing `metadataBase` warning. |
+| Production smoke on port 3101 (`next start`) | 0 | Authenticated `/en/vocabulary/due` rendered `Words Due for Review` with `supervisor`; `/vi/vocabulary/due` rendered `Từ vựng cần ôn tập`; study queue, dashboard, notifications and `/iam/me` returned 200; no error boundary or horizontal overflow. `next start` warns that `output: standalone` is configured (existing config; deploy should use the standalone server). |
+| `pnpm --filter web dev` (default Turbopack) | 0 | Reachable on port 3000 with `/en/welcome` 200 and unauthenticated `/en/vocabulary/due` redirecting to welcome. |
+
+Note for other machines: `.npmrc` only takes effect after dependencies are installed/reinstalled with pnpm in the frontend workspace. Existing `node_modules` from the old layout may still fail under Turbopack until then. Backend untouched; no backend checks, commits or edits in this follow-up. Frontend commit: `76b32c3`. Root documentation, screenshots and the updated frontend gitlink are committed separately in the root repository.
