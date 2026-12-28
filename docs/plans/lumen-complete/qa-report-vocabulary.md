@@ -195,3 +195,38 @@ Evidence: `qa-item30-screenshots/activity-grid-light-en-1440.jpg`, `activity-dro
 | `pnpm --filter web dev` (default Turbopack) | 0 | Reachable on port 3000 with `/en/welcome` 200 and unauthenticated `/en/vocabulary/due` redirecting to welcome. |
 
 Note for other machines: `.npmrc` only takes effect after dependencies are installed/reinstalled with pnpm in the frontend workspace. Existing `node_modules` from the old layout may still fail under Turbopack until then. Backend untouched; no backend checks, commits or edits in this follow-up. Frontend commit: `76b32c3`. Root documentation, screenshots and the updated frontend gitlink are committed separately in the root repository.
+
+## Follow-up 2026-12-28: residual UI fixes and verification
+
+Frontend commit `d9d6d8f` resolves the remaining UI QA residuals from the 2026-12-27 pass and rechecks the Activity dropdown at 375 px. Nothing was pushed; backend dirty state and untracked `scratch-be2.txt` were preserved untouched.
+
+### Fixes in frontend commit `d9d6d8f`
+
+- **`/vocabulary/due` learned words tab:** `DueWordsPage` now queries the REVIEW queue (`limit: 100`) for due cards and the AHEAD queue (`limit: 200`) through a new `useLearnedWords` hook. The due tab continues to show REVIEW cards. The learned tab merges due REVIEW words with `memory.level >= 1` and the AHEAD non-due learned words, de-duplicated by `wordId ?? id`. Loading, error and retry state now combine both queries. Added regression test `due-words-page.spec.tsx` covering both queue calls, tab counts, separate due/learned lists and detail data.
+- **Daily Goal radio semantics and keyboard interaction:** the goal cards are wrapped in `role="radiogroup"` labelled by the existing `Set Daily Study Goal` title. All five cards (four presets plus custom) are `role="radio"` with `aria-checked`, roving `tabIndex`, and focus-visible rings. Arrow keys wrap through options, Home/End jump to the first/last option, and Space/Enter select the focused option while moving focus with selection. Child controls inside the custom card keep their own clicks/keys from being handled as card selection. Tests in `daily-goal-dialog.spec.tsx` cover the labelled radiogroup, single tab stop, keyboard navigation and custom controls.
+- **UI-15 primary contrast:** kept `--primary-foreground: #ffffff` and changed `--primary` to `#2563eb` in both light and dark themes. White on the primary base measures 5.17:1, on the primary gradient bottom (7% black mix) 6.06:1, and on the hover top (5% brightness) 4.77:1. All meet WCAG AA 4.5:1. `contrast.spec.ts` now asserts text contrast for white on primary, gradient and hover instead of only asserting the token value.
+- **Activity period dropdown recheck:** the standard UIKit/Base UI `Select` fix from `76b32c3` was rechecked at 375 px with no code change required. The popup opened `data-side="bottom"`, `data-align="end"`, `data-align-trigger="false"`, 4.20 px below the trigger, right-aligned to the trigger with 0 px difference, no trigger overlap, viewport fit with `overflowRight: 0`, and no page overflow.
+
+### Aside verification and evidence
+
+Aside ran against the default Turbopack dev server on port 3000 with the local QA account and existing learned-word fixture. Screenshot paths below are relative to this report under `qa-item30-screenshots/`.
+
+- **Due page:** `/en/vocabulary/due` showed `Due for review (1)` with only `supervisor`; switching to `All learned words (2)` showed both learned words, `supervisor` and `qa-item30-new-word` ("Isolated QA new word for mark-learned check"). The detail sheet for `qa-item30-new-word` opened with its full definition and closed with Escape. Verified light/dark at 1440 px, light at 375 px, and Vietnamese at 1440 px (`Tất cả từ đã học (2)` with both words). REVIEW and AHEAD queue API calls returned 200, no error boundary appeared, and page horizontal overflow was 0 at all checked sizes.
+  - Evidence: `due-fixed-light-en-1440.jpg`, `due-learned-fixed-light-en-1440.jpg`, `due-learned-fixed-dark-en-1440.jpg`, `due-learned-fixed-light-en-375.jpg`, `due-learned-fixed-light-vi-1440.jpg`.
+- **Daily Goal modal:** the dialog exposed radiogroup `Set Daily Study Goal` with five radios, exactly one `aria-checked="true"` radio and one tab stop at every step. In the keyboard run, Home selected and focused `15 mins`, ArrowRight selected and focused `30 mins`, and End selected and focused `Custom`. The dialog fit the viewport at 1440 px and 375 px with no page overflow. Light and dark mode were verified; custom increment behavior is covered by the unit test.
+  - Evidence: `goal-modal-keyboard-focus-light-en-1440.jpg`, `goal-modal-keyboard-focus-dark-en-1440.jpg`, `goal-modal-keyboard-light-en-375.jpg`.
+- **Primary surfaces:** computed tokens were `--primary: #2563eb` and `--primary-foreground: #fff` in light and dark mode. The active sidebar item and `Review now` gradient button rendered with `rgb(37, 99, 235)` base primary background and `rgb(255, 255, 255)` text/icons.
+  - Evidence: `dashboard-primary-light-en-1440.jpg`, `dashboard-primary-dark-en-1440.jpg`.
+- **Activity dropdown at 375 px:** evidence captured at `activity-dropdown-recheck-light-en-375.jpg`.
+
+### Checks on final frontend state (`d9d6d8f`)
+
+| Command | Exit | Output / result |
+|---|---:|---|
+| `pnpm --filter web exec tsc --noEmit` | 0 | Passed. |
+| `pnpm --filter web lint` | 0 | Passed. |
+| `pnpm --filter web test` | 0 | 91 test files and 528 tests passed, including the new due-page regression test and expanded goal/contrast tests. |
+| `pnpm exec prettier --check` on the 7 changed frontend files | 0 | All matched files use Prettier style. |
+| `pnpm --filter web build` | 0 | Default Turbopack `next build` compiled and typed successfully; only the existing `metadataBase` warning. |
+
+Residual notes: the non-blocking 2026-12-27 observation remains that `DueWordsPage` passes `onPractice` and `onFlashcards` while `DueWordsListView` does not use them; this was left untouched as out of scope. Backend was not modified or checked in this follow-up. Frontend commit: `d9d6d8f`. Root documentation, screenshots and the updated frontend gitlink are committed separately in the root repository.
