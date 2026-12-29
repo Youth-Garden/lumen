@@ -416,6 +416,13 @@ In each group one object is part of another, is a kind of another, or looks almo
 - Activity dropdown could not be rendered because the disposable account has no activity data, so the dashboard Activity section/dropdown is absent. Light mobile due and dark goal-modal captures were also not completed after the Playwright kernel reset during the theme-switch action.
 - Current fixes are therefore not fully visual-QA-confirmed; no BA next-feature handoff or proposal was made. Existing backend integration/E2E evidence remains 14 suites/113 tests and 12 suites/210 tests from commit `b596ff2`.
 
+### Gap follow-up
+
+- Light mobile Today capture completed at 375x812 with no console or failed-network errors: `qa-item30-screenshots/dashboard-live-light-en-375.jpg`.
+- Dark daily-goal modal capture completed at 375x812; the modal exposed one `radiogroup`, five `radio` controls, and one dialog with no console or failed-network errors: `qa-item30-screenshots/goal-modal-live-dark-en-375.jpg`.
+- Rechecked the dashboard with the disposable account after login; it still contains no `Activity` text/section because no activity data exists. No product seed or shared data mutation was performed, so the Activity dropdown remains unverified.
+- The remaining visual result is still partial: all available captures pass, but Activity dropdown requires an account with existing activity data.
+
 - Real email, Google sign-in, storage and text-to-speech: only fake keys here.
 - Remote databases and deployments.
 - The first `db:up` with the original container names.
