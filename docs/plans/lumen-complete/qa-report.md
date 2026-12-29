@@ -397,6 +397,15 @@ In each group one object is part of another, is a kind of another, or looks almo
 
 ## Not verified
 
+## QA run 2026-12-29 (live containers, OTP and backend persistence)
+
+- Docker Desktop was started; `docker ps --format '{{.Names}}\t{{.Status}}\t{{.Ports}}'` showed `lumen_complete_postgres` and `lumen_complete_redis` running. `cd backend; pnpm.cmd db:migrate` returned `Database is up to date.`
+- Local-only `backend/.env` had `RESEND_API_KEY=re_local_fake`, which made development OTP call Resend and return `503 AUTH_EMAIL_SEND_FAILED`. Clearing that value (no tracked code change and no auth bypass) made `POST http://localhost:8080/api/iam/email-otp/send` return `201`; the server logged a six-digit code, and OTP verification remains required against the Redis bcrypt hash.
+- `cd backend; $env:TEST_DATABASE_URL='postgresql://lumen:lumen_local@127.0.0.1:55432/lumen_complete'; pnpm.cmd exec jest --config ./test/integration/jest-integration.json --runInBand`: **14 suites, 113 tests passed**.
+- `cd backend; $env:TEST_DATABASE_URL='postgresql://lumen:lumen_local@127.0.0.1:55432/lumen_complete'; pnpm.cmd exec jest --config ./test/jest-e2e.json --runInBand`: **12 suites, 210 tests passed**. The output included expected injected-error logs for audit logging, media storage and Google-picture storage tests; no test failed.
+- Due queue and mark-learned persistence are covered by the passing study-queue/study-list/study-reviews E2E and integration suites, including repeat-review and queue-count assertions. A fresh Aside browser confirmation of `/vocabulary/due`, the Today week card, Activity dropdown, daily-goal modal, and primary light/dark foreground was attempted but could not run: Aside returned provider error `402 Insufficient credits`.
+- No next-feature proposal was added because the requested current-fix QA set is not fully confirmed without the required browser pass.
+
 - Real email, Google sign-in, storage and text-to-speech: only fake keys here.
 - Remote databases and deployments.
 - The first `db:up` with the original container names.

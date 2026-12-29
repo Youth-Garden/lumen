@@ -60,6 +60,10 @@ An item in `waiting for QA` is enough for its dependents to start. If QA finds a
 
 Paths: `WEB/` = `frontend/apps/web/src/`, `API/` = `frontend/packages/shared-api/src/`, `BE/` = `backend/src/`, `CTX/` = `backend/src/contexts/`.
 
+## QA environment update 2026-12-29
+
+The live database bundle is no longer environment-blocked: 14 integration suites (113 tests) and 12 E2E suites (210 tests) passed against the isolated local containers. The required Aside visual pass remains blocked by provider `402 Insufficient credits`; rerun `/vocabulary/due`, Today week card, Activity dropdown, daily-goal modal, and light/dark primary contrast when browser quota is available. No next-feature proposal is approved until that browser pass confirms the current fixes.
+
 ## Definition of done
 
 Lumen is complete when all of the following are true, measured on a clean checkout with a local Postgres:
