@@ -406,6 +406,16 @@ In each group one object is part of another, is a kind of another, or looks almo
 - Due queue and mark-learned persistence are covered by the passing study-queue/study-list/study-reviews E2E and integration suites, including repeat-review and queue-count assertions. A fresh Aside browser confirmation of `/vocabulary/due`, the Today week card, Activity dropdown, daily-goal modal, and primary light/dark foreground was attempted but could not run: Aside returned provider error `402 Insufficient credits`.
 - No next-feature proposal was added because the requested current-fix QA set is not fully confirmed without the required browser pass.
 
+## QA run 2026-12-29 (Playwright visual fallback)
+
+- Aside CLI was attempted first and returned provider error `402 Insufficient credits`; no further Aside credits were spent. Playwright fallback used the live local app at `http://localhost:3000` with API `http://localhost:8080`.
+- Local QA login succeeded for `qa-local@example.com`: onboarding language selection, OTP request, logged six-digit code, and `Verify & log in` redirected to `/en/vocabulary/due`. Playwright console/network capture had no application errors during login or due-page checks.
+- `/en/vocabulary/due`: light desktop (1440x1000), dark desktop (1440x1000), and dark mobile (375x812) rendered the queue page and empty-state copy without overflow or console errors. Screenshots: `qa-item30-screenshots/due-live-light-en-1440.jpg`, `due-live-dark-en-1440.jpg`, `due-live-dark-en-375.jpg`.
+- Today dashboard rendered at light desktop (1440x1000) with the expected empty onboarding state and no console errors; screenshot: `qa-item30-screenshots/dashboard-live-light-en-1440.jpg`.
+- Daily goal modal opened from Settings at light desktop and exposed one `radiogroup`, five `radio` controls, and one dialog; screenshot: `qa-item30-screenshots/goal-modal-live-light-en-1440.jpg`. One unrelated failed request for the streak-freeze image (`/_next/image?...streak-freeze.png`, `ERR_ABORTED`) was observed while opening Settings.
+- Activity dropdown could not be rendered because the disposable account has no activity data, so the dashboard Activity section/dropdown is absent. Light mobile due and dark goal-modal captures were also not completed after the Playwright kernel reset during the theme-switch action.
+- Current fixes are therefore not fully visual-QA-confirmed; no BA next-feature handoff or proposal was made. Existing backend integration/E2E evidence remains 14 suites/113 tests and 12 suites/210 tests from commit `b596ff2`.
+
 - Real email, Google sign-in, storage and text-to-speech: only fake keys here.
 - Remote databases and deployments.
 - The first `db:up` with the original container names.

@@ -64,6 +64,8 @@ Paths: `WEB/` = `frontend/apps/web/src/`, `API/` = `frontend/packages/shared-api
 
 The live database bundle is no longer environment-blocked: 14 integration suites (113 tests) and 12 E2E suites (210 tests) passed against the isolated local containers. The required Aside visual pass remains blocked by provider `402 Insufficient credits`; rerun `/vocabulary/due`, Today week card, Activity dropdown, daily-goal modal, and light/dark primary contrast when browser quota is available. No next-feature proposal is approved until that browser pass confirms the current fixes.
 
+Playwright fallback on 2026-12-29 confirmed local OTP login, due-page light/dark desktop and dark mobile rendering, the light Today empty state, and the light daily-goal modal semantics; screenshots and residual limitations are recorded in `qa-report.md`. The disposable account had no activity data, so Activity dropdown and full light-mobile coverage remain pending; BA feature planning stays gated on independent QA review.
+
 ## Definition of done
 
 Lumen is complete when all of the following are true, measured on a clean checkout with a local Postgres:
