@@ -94,52 +94,98 @@ Repository layout:
   - `@lumen/eslint-config` & `@lumen/typescript-config`.
 - **Quality & Testing**: Vitest + `@testing-library/react` + `jsdom` with path alias resolution.
 
-## Testing & Quality Gates
+## Local Setup
 
-Lumen enforces strict automated test verification across both backend and frontend:
+The repository is a workspace with two Git submodules. Install Node.js 22.x and pnpm 9.4.0 (the versions used by CI), and install Docker Desktop if you want local PostgreSQL and Redis.
 
-- **Backend Unit Tests (Jest)**:
-  ```bash
-  cd backend
-  pnpm test              # runs all unit tests under __tests__/
-  pnpm run lint          # ESLint verification
-  pnpm exec tsc --noEmit # TypeScript type check
-  ```
-- **Frontend Unit Tests (Vitest)**:
-  ```bash
-  cd frontend
-  pnpm test              # runs Vitest across apps and shared packages
-  pnpm run lint          # ESLint check
-  pnpm --filter web exec tsc --noEmit # TypeScript type check
-  ```
-- **CI / GitHub Actions**:
-  - Defined in `.github/workflows/ci.yml`.
-  - Dual parallel jobs: `backend-quality-gates` and `frontend-quality-gates` running formatting, linting, typechecking, unit tests, and production builds (`nest build` & `next build`) on every push and pull request.
+Clone with submodules, or initialize them after cloning:
 
-## Development Setup
+```bash
+git clone --recurse-submodules <repository-url>
+cd lumen
+# If the repository was cloned without submodules:
+git submodule update --init --recursive
+```
 
-### Prerequisites
-- Node.js v20+
-- pnpm v9+
-- Docker Desktop (for local Postgres/Redis, optional if using hosted Neon/Upstash)
+### Backend install and infrastructure
 
-### Backend
 ```bash
 cd backend
-cp .env.example .env      # fill DATABASE_URL, JWT_*, GOOGLE_CLIENT_ID, UPSTASH_REDIS_URL, RESEND_API_KEY, R2_*, etc.
-pnpm install
-pnpm run db:up             # local Postgres/Redis via Docker (if used)
-pnpm run seed              # seed vocabulary words, folders, and users
-pnpm run start:dev         # http://localhost:3000 (Swagger at /docs or /api)
+pnpm install --frozen-lockfile
+cp .env.example .env
 ```
 
-### Frontend
+Fill the required values in `backend/.env` before starting the server. The validation schema requires `COOKIE_SECRET`, `FRONTEND_URL`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `UPSTASH_REDIS_URL`, `RESEND_API_KEY`, and the `R2_*` variables.
+
+For local PostgreSQL and Redis, run this from the repository root:
+
+```bash
+docker compose -f backend/docker-compose.yml up -d
+```
+
+The compose file publishes PostgreSQL on `localhost:5432` and Redis on `localhost:6379`. Stop those containers with `docker compose -f backend/docker-compose.yml down` when they are no longer needed.
+
+### Database schema and seed
+
+The backend currently has no TypeORM migration files or migration package scripts. In `NODE_ENV=development`, TypeORM uses `synchronize: true` to create/update the schema when the application or a seed command starts; do not treat this as a production migration workflow.
+
+Run the full development seed from `backend/`:
+
+```bash
+pnpm run seed
+```
+
+This resets the seeded application data and runs the system, TOEIC, and NGSL seeders. The narrower seed commands exposed by the backend are `pnpm run seed:toeic` and `pnpm run seed:ngsl`. The full seed is destructive to the seeded tables, so use it only against a development database.
+
+### Start the services
+
+Start the backend from `backend/` (the configured default port is 8080):
+
+```bash
+pnpm run start:dev
+```
+
+The API listens at `http://localhost:8080`; the public health check is `GET /api`, and Swagger UI is available at `http://localhost:8080/api/docs`.
+
+Install and start the frontend in a second terminal:
+
 ```bash
 cd frontend
-pnpm install
-pnpm run dev               # starts apps/web (Next.js dev server)
-pnpm test                  # runs Vitest test runner
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
+
+The frontend workspace delegates `dev` to `apps/web` (normally `http://localhost:3000`).
+
+## Verification and Quality Gates
+
+Run the same checks used by `.github/workflows/ci.yml` from each submodule:
+
+```bash
+cd backend
+pnpm install --frozen-lockfile
+pnpm run format:check
+pnpm run lint
+pnpm test
+pnpm run build
+```
+
+```bash
+cd frontend
+pnpm install --frozen-lockfile
+pnpm run format:check
+pnpm run lint
+pnpm test
+pnpm run build
+```
+
+After starting the backend, verify that the health endpoint responds and that the API documentation loads:
+
+```bash
+curl http://localhost:8080/api
+```
+
+The health response reports application and database status. CI does not run a separate migration, type-check, or live-service smoke-test command; the commands above are the repository's current documented verification surface.
 
 ## Environment Variables (backend)
 - `NODE_ENV`, `PORT`, `COOKIE_SECRET`, `FRONTEND_URL`, `BACKEND_URL`
