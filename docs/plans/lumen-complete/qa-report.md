@@ -397,6 +397,48 @@ In each group one object is part of another, is a kind of another, or looks almo
 
 ## Not verified
 
+## QA run 2026-12-29 (live containers, OTP and backend persistence)
+
+- Docker Desktop was started; `docker ps --format '{{.Names}}\t{{.Status}}\t{{.Ports}}'` showed `lumen_complete_postgres` and `lumen_complete_redis` running. `cd backend; pnpm.cmd db:migrate` returned `Database is up to date.`
+- Local-only `backend/.env` had `RESEND_API_KEY=re_local_fake`, which made development OTP call Resend and return `503 AUTH_EMAIL_SEND_FAILED`. Clearing that value (no tracked code change and no auth bypass) made `POST http://localhost:8080/api/iam/email-otp/send` return `201`; the server logged a six-digit code, and OTP verification remains required against the Redis bcrypt hash.
+- `cd backend; $env:TEST_DATABASE_URL='postgresql://lumen:lumen_local@127.0.0.1:55432/lumen_complete'; pnpm.cmd exec jest --config ./test/integration/jest-integration.json --runInBand`: **14 suites, 113 tests passed**.
+- `cd backend; $env:TEST_DATABASE_URL='postgresql://lumen:lumen_local@127.0.0.1:55432/lumen_complete'; pnpm.cmd exec jest --config ./test/jest-e2e.json --runInBand`: **12 suites, 210 tests passed**. The output included expected injected-error logs for audit logging, media storage and Google-picture storage tests; no test failed.
+- Due queue and mark-learned persistence are covered by the passing study-queue/study-list/study-reviews E2E and integration suites, including repeat-review and queue-count assertions. A fresh Aside browser confirmation of `/vocabulary/due`, the Today week card, Activity dropdown, daily-goal modal, and primary light/dark foreground was attempted but could not run: Aside returned provider error `402 Insufficient credits`.
+- No next-feature proposal was added because the requested current-fix QA set is not fully confirmed without the required browser pass.
+
+## QA run 2026-12-29 (Playwright visual fallback)
+
+- Aside CLI was attempted first and returned provider error `402 Insufficient credits`; no further Aside credits were spent. Playwright fallback used the live local app at `http://localhost:3000` with API `http://localhost:8080`.
+- Local QA login succeeded for `qa-local@example.com`: onboarding language selection, OTP request, logged six-digit code, and `Verify & log in` redirected to `/en/vocabulary/due`. Playwright console/network capture had no application errors during login or due-page checks.
+- `/en/vocabulary/due`: light desktop (1440x1000), dark desktop (1440x1000), and dark mobile (375x812) rendered the queue page and empty-state copy without overflow or console errors. Screenshots: `qa-item30-screenshots/due-live-light-en-1440.jpg`, `due-live-dark-en-1440.jpg`, `due-live-dark-en-375.jpg`.
+- Today dashboard rendered at light desktop (1440x1000) with the expected empty onboarding state and no console errors; screenshot: `qa-item30-screenshots/dashboard-live-light-en-1440.jpg`.
+- Daily goal modal opened from Settings at light desktop and exposed one `radiogroup`, five `radio` controls, and one dialog; screenshot: `qa-item30-screenshots/goal-modal-live-light-en-1440.jpg`. One unrelated failed request for the streak-freeze image (`/_next/image?...streak-freeze.png`, `ERR_ABORTED`) was observed while opening Settings.
+- Activity dropdown could not be rendered because the disposable account has no activity data, so the dashboard Activity section/dropdown is absent. Light mobile due and dark goal-modal captures were also not completed after the Playwright kernel reset during the theme-switch action.
+- Current fixes are therefore not fully visual-QA-confirmed; no BA next-feature handoff or proposal was made. Existing backend integration/E2E evidence remains 14 suites/113 tests and 12 suites/210 tests from commit `b596ff2`.
+
+### Gap follow-up
+
+- Light mobile Today capture completed at 375x812 with no console or failed-network errors: `qa-item30-screenshots/dashboard-live-light-en-375.jpg`.
+- Dark daily-goal modal capture completed at 375x812; the modal exposed one `radiogroup`, five `radio` controls, and one dialog with no console or failed-network errors: `qa-item30-screenshots/goal-modal-live-dark-en-375.jpg`.
+- Rechecked the dashboard with the disposable account after login; it still contains no `Activity` text/section because no activity data exists. No product seed or shared data mutation was performed, so the Activity dropdown remains unverified.
+- The remaining visual result is still partial: all available captures pass, but Activity dropdown requires an account with existing activity data.
+
+### Activity gap follow-up (2026-12-30)
+
+- Safe QA-only provisioning used the existing disposable user `qa-local@example.com` (`6faaf9b6-17f0-424b-ba31-de87e26b5baa`) and local Postgres only: inserted one private folder (`QA Activity Folder`), one synthetic word, and one flashcard owned by that user. No seed/reset/shared/system rows were changed.
+- Through the authenticated local API, `POST /api/vocabulary/study/reviews` recorded an INTRO/LEARN event followed by an EXERCISE/PASSED event. The account then showed the Today week card (`1/10 min`) and Activity section with December activity.
+- Activity dropdown light desktop (1440x1000) exposed `Last 5 months` and `2026`; selecting `2026` rendered Jan-Dec labels. Screenshot: `qa-item30-screenshots/activity-dropdown-live-light-en-1440.jpg`.
+- Activity dropdown dark mobile (375x812) exposed the same two options, opened without horizontal overflow, and was captured in `qa-item30-screenshots/activity-dropdown-live-dark-en-375.jpg`.
+- A fresh dashboard reload after clearing prior diagnostics produced zero console errors and zero failed HTTP responses. The earlier 401 seen during the first login/session was stale setup noise and did not recur in the clean verification.
+- Activity is now visually verified on the isolated QA data path; no product/shared data was touched.
+
+## QA run 2026-12-30 (dirty backend verification)
+
+- The backend submodule initially had 17 modified tracked files and one untracked file, all scoped to the progress default goal, nullable system-folder authors/FK-safe fixtures, reset-table coverage, and integration/E2E test configuration and fixtures. The changes were coherent and were committed locally as backend `fed26d8` (`test(backend): verify dirty persistence and integration fixes`); no frontend or FE2 files were changed.
+- From `backend`, `pnpm.cmd exec tsc --noEmit`: pass. `pnpm.cmd exec eslint "{src,apps,libs,test}/**/*.ts"`: pass with 0 errors and 4 existing warnings in `src/contexts/setting/domain/__tests__/setting-rules.spec.ts` (`@typescript-eslint/no-unsafe-argument`).
+- `pnpm.cmd test -- --runInBand`: 79 suites and 996 tests passed.
+- With `$env:TEST_DATABASE_URL='postgresql://lumen:lumen_local@127.0.0.1:55432/lumen_complete'`, `pnpm.cmd exec jest --config ./test/integration/jest-integration.json --runInBand`: 14 suites and 113 tests passed; the same environment with `pnpm.cmd exec jest --config ./test/jest-e2e.json --runInBand`: 12 suites and 210 tests passed. Docker containers `lumen_complete_postgres` and `lumen_complete_redis` were healthy during the run.
+
 - Real email, Google sign-in, storage and text-to-speech: only fake keys here.
 - Remote databases and deployments.
 - The first `db:up` with the original container names.
