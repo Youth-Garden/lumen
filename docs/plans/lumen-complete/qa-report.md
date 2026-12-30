@@ -432,6 +432,13 @@ In each group one object is part of another, is a kind of another, or looks almo
 - A fresh dashboard reload after clearing prior diagnostics produced zero console errors and zero failed HTTP responses. The earlier 401 seen during the first login/session was stale setup noise and did not recur in the clean verification.
 - Activity is now visually verified on the isolated QA data path; no product/shared data was touched.
 
+## QA run 2026-12-30 (dirty backend verification)
+
+- The backend submodule initially had 17 modified tracked files and one untracked file, all scoped to the progress default goal, nullable system-folder authors/FK-safe fixtures, reset-table coverage, and integration/E2E test configuration and fixtures. The changes were coherent and were committed locally as backend `fed26d8` (`test(backend): verify dirty persistence and integration fixes`); no frontend or FE2 files were changed.
+- From `backend`, `pnpm.cmd exec tsc --noEmit`: pass. `pnpm.cmd exec eslint "{src,apps,libs,test}/**/*.ts"`: pass with 0 errors and 4 existing warnings in `src/contexts/setting/domain/__tests__/setting-rules.spec.ts` (`@typescript-eslint/no-unsafe-argument`).
+- `pnpm.cmd test -- --runInBand`: 79 suites and 996 tests passed.
+- With `$env:TEST_DATABASE_URL='postgresql://lumen:lumen_local@127.0.0.1:55432/lumen_complete'`, `pnpm.cmd exec jest --config ./test/integration/jest-integration.json --runInBand`: 14 suites and 113 tests passed; the same environment with `pnpm.cmd exec jest --config ./test/jest-e2e.json --runInBand`: 12 suites and 210 tests passed. Docker containers `lumen_complete_postgres` and `lumen_complete_redis` were healthy during the run.
+
 - Real email, Google sign-in, storage and text-to-speech: only fake keys here.
 - Remote databases and deployments.
 - The first `db:up` with the original container names.
