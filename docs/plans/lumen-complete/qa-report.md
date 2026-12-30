@@ -423,6 +423,15 @@ In each group one object is part of another, is a kind of another, or looks almo
 - Rechecked the dashboard with the disposable account after login; it still contains no `Activity` text/section because no activity data exists. No product seed or shared data mutation was performed, so the Activity dropdown remains unverified.
 - The remaining visual result is still partial: all available captures pass, but Activity dropdown requires an account with existing activity data.
 
+### Activity gap follow-up (2026-12-30)
+
+- Safe QA-only provisioning used the existing disposable user `qa-local@example.com` (`6faaf9b6-17f0-424b-ba31-de87e26b5baa`) and local Postgres only: inserted one private folder (`QA Activity Folder`), one synthetic word, and one flashcard owned by that user. No seed/reset/shared/system rows were changed.
+- Through the authenticated local API, `POST /api/vocabulary/study/reviews` recorded an INTRO/LEARN event followed by an EXERCISE/PASSED event. The account then showed the Today week card (`1/10 min`) and Activity section with December activity.
+- Activity dropdown light desktop (1440x1000) exposed `Last 5 months` and `2026`; selecting `2026` rendered Jan-Dec labels. Screenshot: `qa-item30-screenshots/activity-dropdown-live-light-en-1440.jpg`.
+- Activity dropdown dark mobile (375x812) exposed the same two options, opened without horizontal overflow, and was captured in `qa-item30-screenshots/activity-dropdown-live-dark-en-375.jpg`.
+- A fresh dashboard reload after clearing prior diagnostics produced zero console errors and zero failed HTTP responses. The earlier 401 seen during the first login/session was stale setup noise and did not recur in the clean verification.
+- Activity is now visually verified on the isolated QA data path; no product/shared data was touched.
+
 - Real email, Google sign-in, storage and text-to-speech: only fake keys here.
 - Remote databases and deployments.
 - The first `db:up` with the original container names.
